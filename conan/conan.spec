@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_conan_base  1.12.2
-%define       V_conan_snap  20190210
+%define       V_conan_base  1.12.3
+%define       V_conan_snap  20190219
 
 #   package information
 Name:         conan
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT
 Version:      %{V_conan_base}.%{V_conan_snap}
-Release:      20190210
+Release:      20190219
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/conan/conan-%{V_conan_snap}.tar.xz
