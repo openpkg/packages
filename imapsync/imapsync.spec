@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      1.920
+Version:      1.921
 Release:      20190219
 
 #   list of sources
