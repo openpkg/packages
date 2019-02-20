@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 19.2.1
-%define       V_dist 19.2.1
+%define       V_crossbar_base  19.2.1
+%define       V_crossbar_snap  20190219
 
 #   package information
 Name:         crossbar
@@ -35,47 +35,56 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      AGPL
-Version:      %{V_opkg}
-Release:      20190215
+Version:      %{V_crossbar_base}.%{V_crossbar_snap}
+Release:      20190220
 
 #   list of sources
-Source0:      https://github.com/crossbario/crossbar/archive/v%{V_dist}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/crossbar/crossbar-%{V_crossbar_snap}.tar.xz
 Source1:      crossbar.json
 Source2:      rc.crossbar
-Patch0:       crossbar.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, config
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  python-net, python-setup, python-text, python-util, python-sys, python-yaml
-PreReq:       python-net, python-setup, python-text, python-util, python-sys, python-yaml
-BuildPreReq:  python-crypto, python-ds, python-xml, python-json, python-gfx, python-parse
-PreReq:       python-crypto, python-ds, python-xml, python-json, python-gfx, python-parse
-BuildPreReq:  python-db, python-db::with_lmdb = yes
-PreReq:       python-db, python-db::with_lmdb = yes
+BuildPreReq:  python, python-setup
+PreReq:       python, python-setup
 
 %description
     Crossbar.io is a unified application router (broker and dealer) for
     the Web Application Messaging Protocol (WAMP).
 
 %track
-    prog crossbar = {
-        version   = %{V_dist}
+    prog crossbar:base = {
+        version   = %{V_crossbar_base}
         url       = https://github.com/crossbario/crossbar/releases
         regex     = v(__VER__)\.tar\.gz
     }
+    prog crossbar:snap = {
+        version   = %{V_crossbar_snap}
+        url       = http://download.openpkg.org/components/versioned/crossbar/
+        regex     = crossbar-(__VER__)\.tar\.xz
+    }
 
 %prep
-    %setup -q -n crossbar-%{V_dist}
-    %patch -p0
+    %setup -q -n crossbar
 
 %build
 
 %install
     #   build and install program
-    %{l_prefix}/bin/python setup.py install \
+    export HOME=`pwd`
+    %{l_prefix}/bin/python -m pip \
+        install \
         --root=$RPM_BUILD_ROOT \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --isolated \
+        --ignore-installed \
+        --no-warn-script-location \
+        *
+
+    #   remove problematic files
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/python*/site-packages/setuptools/command/launcher\ manifest.xml
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/python*/site-packages/setuptools/script\ \(dev\).tmpl
 
     #   install default configuration
     %{l_shtool} mkdir -f -p -m 755 \
