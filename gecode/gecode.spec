@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Algorithm
 License:      MIT-style
-Version:      6.1.0
-Release:      20181021
+Version:      6.1.1
+Release:      20190220
 
 #   list of sources
 Source0:      https://github.com/Gecode/gecode/archive/release-%{version}.tar.gz

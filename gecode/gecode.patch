@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2017-04-10 13:21:37.000000000 +0200
-+++ Makefile.in	2018-01-21 00:25:23.270967000 +0100
-@@ -1784,7 +1784,7 @@
+--- Makefile.in.orig	2019-02-13 22:49:08.000000000 +0100
++++ Makefile.in	2019-02-20 15:12:36.193480000 +0100
+@@ -1801,7 +1801,7 @@
  $(FLATZINCEXE): $(FLATZINCEXEOBJ) $(FLATZINCEXERES) $(ALLLIB)
  	$(CXX) @EXEOUTPUT@$@ $(FLATZINCEXEOBJ) $(FLATZINCEXERES) \
  	$(DLLPATH) $(CXXFLAGS) \
@@ -11,13 +11,13 @@ Index: Makefile.in
  	$(MANIFEST) -manifest $@.manifest -outputresource:$@\;1
  
 Index: gecode/third-party/boost/numeric/interval/hw_rounding.hpp
---- gecode/third-party/boost/numeric/interval/hw_rounding.hpp.orig	2014-10-03 15:34:37.000000000 +0200
-+++ gecode/third-party/boost/numeric/interval/hw_rounding.hpp	2018-01-21 00:27:39.487390000 +0100
-@@ -17,7 +17,7 @@
- #define GECODE_BOOST_NUMERIC_INTERVAL_NO_HARDWARE
+--- gecode/third-party/boost/numeric/interval/hw_rounding.hpp.orig	2019-02-20 15:12:36.193652000 +0100
++++ gecode/third-party/boost/numeric/interval/hw_rounding.hpp	2019-02-20 15:15:07.754640000 +0100
+@@ -21,7 +21,7 @@
+ #endif
  
  // define appropriate specialization of rounding_control for built-in types
--#if defined(__x86_64__) && (defined(__USE_ISOC99) || defined(__APPLE__))
+-#if defined(__x86_64__) && (defined(GECODE_BOOST_C99_ENABLED) || defined(__APPLE__))
 +#if 1
  #  include <gecode/third-party/boost/numeric/interval/detail/c99_rounding_control.hpp>
  #elif defined(__i386__) || defined(_M_IX86) || defined(__BORLANDC__) || defined(_M_X64)
