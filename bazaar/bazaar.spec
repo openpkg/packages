@@ -38,15 +38,15 @@ Class:        PLUS
 Group:        SCM
 License:      GPL
 Version:      %{V_bzr_full}
-Release:      20160305
+Release:      20190223
 
 #   list of sources
 Source0:      http://launchpad.net/bzr/%{V_bzr_major}/%{V_bzr_full}/+download/bzr-%{V_bzr_full}.tar.gz
 Source1:      http://launchpad.net/bzrtools/stable/%{V_bzrtools_major}/+download/bzrtools-%{V_bzrtools_full}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, python
-PreReq:       OpenPKG, openpkg >= 20160101, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python2
+PreReq:       OpenPKG, openpkg >= 20160101, python2
 
 %description
     Bazaar is a distributed version control system that aids open
@@ -92,13 +92,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, python
         %{l_shtool} subst \
             -e 's;#! /usr/bin/env python;#!%{l_prefix}/bin/python;g' \
             bzr
-        %{l_prefix}/bin/python setup.py install \
+        %{l_prefix}/bin/python2 setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix} \
             --install-lib=%{l_prefix}/lib/bazaar
     ) || exit $?
     (   cd bzrtools
-        %{l_prefix}/bin/python setup.py install \
+        %{l_prefix}/bin/python2 setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix} \
             --install-lib=%{l_prefix}/lib/bazaar
@@ -108,7 +108,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python
     (   echo "#!/bin/sh"
         echo "PYTHONPATH=\"%{l_prefix}/lib/bazaar\""
         echo "export PYTHONPATH"
-        echo "%{l_prefix}/bin/python %{l_prefix}/libexec/bazaar/bzr \${1+\"\$@\"}"
+        echo "%{l_prefix}/bin/python2 %{l_prefix}/libexec/bazaar/bzr \${1+\"\$@\"}"
     ) >$RPM_BUILD_ROOT%{l_prefix}/bin/bzr
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/bzr
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
