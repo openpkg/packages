@@ -34,7 +34,7 @@ Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
-License:      AGPL
+License:      RSAL
 Version:      %{V_opkg}
 Release:      20190222
 
