@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      0.99.1
-Release:      20180425
+Version:      0.99.2
+Release:      20190222
 
 #   list of sources
 Source0:      https://github.com/RedisLabsModules/redis-ml/archive/v%{version}.tar.gz
@@ -59,7 +59,7 @@ PreReq:       redis
     }
 
 %prep
-    %setup -q -n redis-ml-%{version}
+    %setup -q -n redisml-%{version}
     %patch -p0
 
 %build
