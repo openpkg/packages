@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_streaming_client_base  0.4.0
-%define       V_nats_streaming_client_snap  20190106
+%define       V_nats_streaming_client_snap  20190223
 
 #   package information
 Name:         nats-streaming-client
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_nats_streaming_client_base}.%{V_nats_streaming_client_snap}
-Release:      20190106
+Release:      20190223
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-streaming-client-%{V_nats_streaming_client_snap}.tar.xz
