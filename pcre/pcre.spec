@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        RegExp
 License:      BSD
-Version:      8.42
-Release:      20180320
+Version:      8.43
+Release:      20190223
 
 #   package options
 %option       with_utf8  yes
