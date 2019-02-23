@@ -42,7 +42,7 @@
 %define       V_plugin_externallinks       6.8.1
 %define       V_plugin_youtube             13.0.1
 %define       V_plugin_youtubeadvanced     5.5
-%define       V_plugin_woocommerce         3.5.4
+%define       V_plugin_woocommerce         3.5.5
 %define       V_plugin_buddypress          4.2.0
 %define       V_plugin_bbpress             2.5.14
 %define       V_plugin_jetpack             7.0.1
@@ -58,7 +58,7 @@
 %define       V_plugin_wordpressimporter   0.6.4
 %define       V_plugin_metaslider          3.11.1
 %define       V_plugin_wpseo               9.6
-%define       V_plugin_wpsso               4.23.0
+%define       V_plugin_wpsso               4.23.1
 %define       V_plugin_contactform7        5.1.1
 %define       V_plugin_yarpp               4.4
 %define       V_plugin_gdpr_core           2.1.1
@@ -74,7 +74,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20190222
+Release:      20190223
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
