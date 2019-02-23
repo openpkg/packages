@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20190217
+Release:      20190223
 
 #   list of sources
 Source0:      https://github.com/zombodb/zombodb/archive/v%{V_dist}.tar.gz
@@ -54,9 +54,10 @@ PreReq:       postgresql = %{V_pgsql}
 
 %track
     prog postgresql-zombodb = {
-        version   = %{V_dist}
+        version   = %{V_opkg}
         url       = https://github.com/zombodb/zombodb/releases
-        regex     = (\d+-\d+\.\d+\.\d+)\.tar\.gz
+        regex     = (\d+)-(\d+\.\d+\.\d+)\.tar\.gz
+        transform = $1.$2
     }
 
 %prep
