@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_vers 1.4.197
-%define       V_date 2018-03-18
+%define       V_vers 1.4.198
+%define       V_date 2019-02-22
 
 #   package information
 Name:         h2
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      MPL/EPL
 Version:      %{V_vers}
-Release:      20180319
+Release:      20190223
 
 #   list of sources
 Source0:      http://www.h2database.com/h2-%{V_date}.zip
