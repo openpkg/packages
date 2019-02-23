@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 18.09.3
-%define       V_dist 18.09.3-ce
+%define       V_opkg 18.09.2
+%define       V_dist 18.09.2-ce
 %define       V_snap 20190224
 
 #   package information
