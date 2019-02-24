@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_jupyter_base  4.4.0
-%define       V_jupyter_snap  20190204
+%define       V_jupyter_snap  20190224
 
 #   package information
 Name:         jupyter
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      %{V_jupyter_base}.%{V_jupyter_snap}
-Release:      20190204
+Release:      20190224
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jupyter/jupyter-%{V_jupyter_snap}.tar.xz
@@ -89,9 +89,9 @@ PreReq:       zmq
     (   cd $RPM_BUILD_ROOT%{l_prefix}
 
         #   remove problematic files
-        rm -rf lib/python/site-packages/nbconvert/preprocessors/tests
-        rm -f "lib/python/site-packages/setuptools/command/launcher manifest.xml"
-        rm -f "lib/python/site-packages/setuptools/script (dev).tmpl"
+        rm -rf lib/python*/site-packages/nbconvert/preprocessors/tests
+        rm -f  lib/python*/site-packages/setuptools/command/launcher\ manifest.xml
+        rm -f  lib/python*/site-packages/setuptools/script\ \(dev\).tmpl
 
         #   remove useless files
         rm -rf share/man
