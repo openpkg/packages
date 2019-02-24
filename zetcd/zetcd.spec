@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg   0.0.5
-%define       V_dist   20190112
+%define       V_dist   20190224
 
 #   package information
 Name:         zetcd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190112
+Release:      20190224
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/zetcd/zetcd-%{V_dist}.tar.xz
@@ -70,9 +70,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/etcd-io/zetcd
-    go build -x -o zetcd cmd/zetcd/zetcd.go
-    go build -x -o zkboom cmd/zkboom/zkboom.go
-    go build -x -o zkctl cmd/zkctl/*.go
+    go build -v -o zetcd cmd/zetcd/zetcd.go
+    go build -v -o zkboom cmd/zkboom/zkboom.go
+    go build -v -o zkctl cmd/zkctl/*.go
 
 %install
     #   create directory hierarchy
