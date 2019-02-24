@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_dist 0.12
-%define       V_snap 20190104
+%define       V_snap 20190224
 
 #   package information
 Name:         elvish
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Shell
 License:      BSD
 Version:      %{V_dist}.%{V_snap}
-Release:      20190104
+Release:      20190224
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/elvish/elvish-%{V_snap}.tar.xz
@@ -70,13 +70,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
     export CGO_CFLAGS="%{l_cflags} -Wno-deprecated-declarations"
     export CGO_CXXFLAGS="%{l_cxxflags} -Wno-deprecated-declarations"
     export CGO_LDFLAGS="%{l_ldflags} -lstdc++ -lm"
-    export GOFLAGS="-x"
+    export GOFLAGS="-v"
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
     cd src/github.com/elves/elvish
-    go build -x
+    go build -v
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
