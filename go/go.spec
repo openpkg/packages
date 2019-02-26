@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      BSD
-Version:      1.11.5
-Release:      20190124
+Version:      1.12
+Release:      20190226
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
@@ -73,6 +73,7 @@ PreReq:       go-cc
         src/crypto/x509/root_unix.go
 
     #   configure package
+    export GOCACHE="`pwd`"
     export GOROOT="`pwd`"
     export GOBIN="`pwd`/bin"
     export GOROOT_FINAL="%{l_prefix}/lib/go"
@@ -130,6 +131,10 @@ PreReq:       go-cc
     #   install wrapper executables
     for prg in go gofmt; do
         ( echo "#!/bin/sh"
+          echo "if [ \".\$GOCACHE\" = . ]; then"
+          echo "    GOCACHE=\`pwd\`"
+          echo "    export GOCACHE"
+          echo "fi"
           echo "exec %{l_prefix}/lib/go/bin/$prg \${1+\"\$@\"}"
         ) >$prg
         %{l_shtool} install -c -m 755 \
