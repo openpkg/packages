@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.0.0.12
-%define       V_dist 1.0.0-12
+%define       V_opkg 1.0.0.13
+%define       V_dist 1.0.0-13
 
 #   package information
 Name:         postgresql-pipelinedb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20190217
+Release:      20190226
 
 #   list of sources
 Source0:      https://github.com/pipelinedb/pipelinedb/archive/%{V_dist}.tar.gz
@@ -63,9 +63,10 @@ PreReq:       postgresql, zmq
 
 %track
     prog postgresql-pipelinedb = {
-        version   = %{version}
+        version   = %{V_opkg}
         url       = https://github.com/pipelinedb/pipelinedb/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)-(\d+)\.tar\.gz
+        transform = $1.$2
     }
 
 %prep
