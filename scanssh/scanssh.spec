@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        SSH
 License:      BSD
 Version:      2.1
-Release:      20080101
+Release:      20190226
 
 #   list of sources
 Source0:      http://www.monkey.org/~provos/scanssh-%{version}.tar.gz
@@ -55,8 +55,8 @@ PreReq:       openssl, libpcap, libdnet, libevent
     prog scanssh = {
         version   = %{version}
         url       = http://www.monkey.org/~provos/scanssh/
-        regex     = scanssh-(__VER__)\.tar\.gz
-        transform = "s/^(\\d+\\.\\d)([^\\d]+)$/${1}0${2}/; $_"
+        regex     = scanssh-(\\d+\\.\\d)([^\\d]+)\.tar\.gz
+        transform = $10$2
     }
 
 %prep
