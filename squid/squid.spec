@@ -53,11 +53,12 @@ Source0:      http://www.squid-cache.org/Versions/v%{V_maj}/squid-%{V_maj}.%{V_m
 Source1:      rc.squid
 Source2:      fsl.squid
 Source3:      squid.conf
+Source4:      squid-passwd.sh
 Patch0:       squid.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, perl
-PreReq:       OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, apache-utils
 BuildPreReq:  db, db::with_compat = yes
 PreReq:       db, db::with_compat = yes
 %if "%{with_fsl}" == "yes"
@@ -176,7 +177,6 @@ BuildPreReq:  libecap
     %{l_make} %{l_mflags -O}
 
 %install
-
     #   pregenerate some (not automatically created) installation directories
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/cgi \
@@ -207,6 +207,14 @@ BuildPreReq:  libecap
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE squid.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/squid/
+    touch $RPM_BUILD_ROOT%{l_prefix}/etc/squid/squid.passwd
+
+    #   install utility
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE squid-passwd.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/squid-passwd
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
