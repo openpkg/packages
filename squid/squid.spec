@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_maj}.%{V_min}
-Release:      20190227
+Release:      20190228
 
 #   package options
 %option       with_fsl        yes
@@ -59,8 +59,8 @@ Patch0:       squid.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, perl
 PreReq:       OpenPKG, openpkg >= 20160101, apache-utils
-BuildPreReq:  db, db::with_compat = yes
-PreReq:       db, db::with_compat = yes
+BuildPreReq:  openssl, db, db::with_compat = yes
+PreReq:       openssl, db, db::with_compat = yes
 %if "%{with_fsl}" == "yes"
 BuildPreReq:  fsl
 PreReq:       fsl
@@ -75,6 +75,10 @@ PreReq:       samba
 %if "%{with_ecap}" == "yes"
 PreReq:       libecap
 BuildPreReq:  libecap
+%endif
+%if "%{with_esi}" == "yes"
+PreReq:       libxml
+BuildPreReq:  libxml
 %endif
 
 %description
