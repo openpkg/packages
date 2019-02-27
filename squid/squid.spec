@@ -22,9 +22,8 @@
 ##
 
 #   package version
-%define       V_maj  3
-%define       V_min  5
-%define       V_rev  28
+%define       V_maj  4
+%define       V_min  6
 
 #   package information
 Name:         squid
@@ -36,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      GPL
-Version:      %{V_maj}.%{V_min}.%{V_rev}
-Release:      20180716
+Version:      %{V_maj}.%{V_min}
+Release:      20190227
 
 #   package options
 %option       with_fsl        yes
@@ -50,7 +49,7 @@ Release:      20180716
 %option       with_esi        no
 
 #   list of sources
-Source0:      http://www.squid-cache.org/Versions/v%{V_maj}/%{V_maj}.%{V_min}/squid-%{V_maj}.%{V_min}.%{V_rev}.tar.gz
+Source0:      http://www.squid-cache.org/Versions/v%{V_maj}/squid-%{V_maj}.%{V_min}.tar.gz
 Source1:      rc.squid
 Source2:      fsl.squid
 Source3:      squid.conf
@@ -85,13 +84,13 @@ BuildPreReq:  libecap
 
 %track
     prog squid = {
-        version   = %{V_maj}.%{V_min}.%{V_rev}
-        url       = http://www.squid-cache.org/Versions/v%{V_maj}/%{V_maj}.%{V_min}/
-        regex     = squid-(%{V_maj}\.\d+(?:\.\d+)+)\.tar\.gz
+        version   = %{V_maj}.%{V_min}
+        url       = http://www.squid-cache.org/Versions/v%{V_maj}/
+        regex     = squid-(\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n squid-%{V_maj}.%{V_min}.%{V_rev}
+    %setup -q
     %patch -p0
 
 %build
