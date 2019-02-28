@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      5.3
-Release:      20190204
+Version:      5.4
+Release:      20190228
 
 #   package options
 %option       with_fuse  yes
