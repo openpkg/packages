@@ -1,7 +1,7 @@
 Index: makedefs
---- makedefs.orig	2016-08-20 02:08:42.000000000 +0200
-+++ makedefs	2016-12-10 19:40:55.102658163 +0100
-@@ -272,6 +272,15 @@
+--- makedefs.orig	2019-02-11 00:11:21.000000000 +0100
++++ makedefs	2019-02-28 09:04:04.516504000 +0100
+@@ -298,6 +298,15 @@
  		: ${SHLIB_ENV="LD_LIBRARY_PATH=`pwd`/lib"}
  		: ${PLUGIN_LD="${CC} -shared"}
  		;;
@@ -19,7 +19,7 @@ Index: makedefs
    OpenBSD.2*)	SYSTYPE=OPENBSD2
 Index: src/util/file_limit.c
 --- src/util/file_limit.c.orig	2003-10-22 20:48:36.000000000 +0200
-+++ src/util/file_limit.c	2016-12-10 19:40:25.872736483 +0100
++++ src/util/file_limit.c	2019-02-28 09:04:04.516644000 +0100
 @@ -80,12 +80,21 @@
  void    set_file_limit(off_t limit)
  {
@@ -43,9 +43,9 @@ Index: src/util/file_limit.c
  	msg_fatal("setrlimit: %m");
  #ifdef SIGXFSZ
 Index: src/util/msg_syslog.c
---- src/util/msg_syslog.c.orig	2006-06-15 20:07:16.000000000 +0200
-+++ src/util/msg_syslog.c	2016-12-10 19:40:25.872736483 +0100
-@@ -50,6 +50,11 @@
+--- src/util/msg_syslog.c.orig	2019-01-29 23:24:42.000000000 +0100
++++ src/util/msg_syslog.c	2019-02-28 09:04:04.516791000 +0100
+@@ -63,6 +63,11 @@
  #include <syslog.h>
  #include <string.h>
  #include <time.h>
@@ -57,7 +57,7 @@ Index: src/util/msg_syslog.c
  
  /* Application-specific. */
  
-@@ -144,6 +149,9 @@
+@@ -159,6 +164,9 @@
  
  static void msg_syslog_print(int level, const char *text)
  {
@@ -67,7 +67,7 @@ Index: src/util/msg_syslog.c
      static int log_level[] = {
  	LOG_INFO, LOG_WARNING, LOG_ERR, LOG_CRIT, LOG_CRIT,
      };
-@@ -154,6 +162,15 @@
+@@ -172,6 +180,15 @@
      if (level < 0 || level >= (int) (sizeof(log_level) / sizeof(log_level[0])))
  	msg_panic("msg_syslog_print: invalid severity level: %d", level);
  
@@ -81,10 +81,10 @@ Index: src/util/msg_syslog.c
 +    (void)setrlimit(RLIMIT_FSIZE, &rlim);
 +#endif
      if (level == MSG_INFO) {
- 	syslog(syslog_facility | log_level[level], "%.*s",
+ 	syslog(msg_syslog_facility | log_level[level], "%.*s",
  	       (int) MSG_SYSLOG_RECLEN, text);
-@@ -161,6 +178,9 @@
- 	syslog(syslog_facility | log_level[level], "%s: %.*s",
+@@ -179,6 +196,9 @@
+ 	syslog(msg_syslog_facility | log_level[level], "%s: %.*s",
  	       severity_name[level], (int) MSG_SYSLOG_RECLEN, text);
      }
 +#ifdef USE_SOFTLIMITONLY
@@ -94,14 +94,13 @@ Index: src/util/msg_syslog.c
  
  /* msg_syslog_init - initialize */
 Index: src/util/sys_defs.h
---- src/util/sys_defs.h.orig	2016-05-15 18:39:11.000000000 +0200
-+++ src/util/sys_defs.h	2016-12-10 19:41:13.652731427 +0100
-@@ -25,7 +25,7 @@
-   */
- #if defined(FREEBSD2) || defined(FREEBSD3) || defined(FREEBSD4) \
+--- src/util/sys_defs.h.orig	2019-02-28 09:04:04.517140000 +0100
++++ src/util/sys_defs.h	2019-02-28 09:05:41.830662000 +0100
+@@ -31,6 +31,7 @@
      || defined(FREEBSD5) || defined(FREEBSD6) || defined(FREEBSD7) \
--    || defined(FREEBSD8) || defined(FREEBSD9) || defined(FREEBSD10) \
-+    || defined(FREEBSD8) || defined(FREEBSD9) || defined(FREEBSD10) || defined(FREEBSD11) \
+     || defined(FREEBSD8) || defined(FREEBSD9) || defined(FREEBSD10) \
+     || defined(FREEBSD11) \
++    || defined(FREEBSD12) \
      || defined(BSDI2) || defined(BSDI3) || defined(BSDI4) \
      || defined(OPENBSD2) || defined(OPENBSD3) || defined(OPENBSD4) \
      || defined(OPENBSD5) || defined(OPENBSD6) \
