@@ -30,7 +30,7 @@
 %define       V_celery        4.2.1
 %define       V_carrot        0.10.7
 %define       V_ghettoq       0.4.5
-%define       V_ipy           0.83
+%define       V_ipy           1.00
 %define       V_netaddr       0.7.19
 %define       V_autobahn      19.2.1
 %define       V_ipaddress     1.0.22
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190215
+Release:      20190301
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/py3dns/py3dns-%{V_py3dns}.tar.gz
