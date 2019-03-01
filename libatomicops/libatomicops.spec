@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 7.6.8
-%define       V_dist 7.6.8
+%define       V_opkg 7.6.10
+%define       V_dist 7.6.10
 
 #   package information
 Name:         libatomicops
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20181212
+Release:      20190301
 
 #   list of sources
 Source0:      https://github.com/ivmai/libatomic_ops/releases/download/v%{V_dist}/libatomic_ops-%{V_dist}.tar.gz
