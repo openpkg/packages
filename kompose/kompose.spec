@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_kompose_base 1.17.0
-%define       V_kompose_snap 20190224
+%define       V_kompose_base 1.18.0
+%define       V_kompose_snap 20190302
 
 #   package information
 Name:         kompose
@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_kompose_base}.%{V_kompose_snap}
-Release:      20190224
+Release:      20190302
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kompose/kompose-%{V_kompose_snap}.tar.xz
+Patch0:       kompose.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -64,6 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n kompose
+    %patch -p0
 
 %build
     #   build program

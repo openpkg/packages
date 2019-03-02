@@ -1,48 +1,12 @@
-Index: src/github.com/kubernetes/kompose/vendor/github.com/docker/docker/pkg/archive/archive_unix.go
---- src/github.com/kubernetes/kompose/vendor/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2018-07-01 13:22:34.000000000 +0200
-+++ src/github.com/kubernetes/kompose/vendor/github.com/docker/docker/pkg/archive/archive_unix.go	2018-07-01 13:35:59.891641000 +0200
-@@ -62,7 +62,7 @@
- 	s, ok := stat.(*syscall.Stat_t)
- 
- 	if ok {
--		inode = s.Ino
-+		inode = uint64(s.Ino)
- 	}
- 
- 	return
-Index: src/github.com/kubernetes/kompose/vendor/github.com/docker/docker/pkg/archive/changes_unix.go
---- src/github.com/kubernetes/kompose/vendor/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2018-07-01 13:22:33.000000000 +0200
-+++ src/github.com/kubernetes/kompose/vendor/github.com/docker/docker/pkg/archive/changes_unix.go	2018-07-01 13:35:59.891776000 +0200
-@@ -29,7 +29,7 @@
+Index: src/github.com/kubernetes/kompose/vendor/github.com/fsouza/go-dockerclient/external/github.com/docker/docker/pkg/system/mknod.go
+--- src/github.com/kubernetes/kompose/vendor/github.com/fsouza/go-dockerclient/external/github.com/docker/docker/pkg/system/mknod.go.orig	2019-03-02 09:54:16.000000000 +0100
++++ src/github.com/kubernetes/kompose/vendor/github.com/fsouza/go-dockerclient/external/github.com/docker/docker/pkg/system/mknod.go	2019-03-02 10:01:12.136026000 +0100
+@@ -9,7 +9,7 @@
+ // Mknod creates a filesystem node (file, device special file or named pipe) named path
+ // with attributes specified by mode and dev.
+ func Mknod(path string, mode uint32, dev int) error {
+-	return syscall.Mknod(path, mode, dev)
++	return syscall.Mknod(path, mode, uint64(dev))
  }
  
- func getIno(fi os.FileInfo) uint64 {
--	return fi.Sys().(*syscall.Stat_t).Ino
-+	return uint64(fi.Sys().(*syscall.Stat_t).Ino)
- }
- 
- func hasHardlinks(fi os.FileInfo) bool {
-Index: src/github.com/kubernetes/kompose/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go
---- src/github.com/kubernetes/kompose/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go.orig	2018-07-01 13:22:33.000000000 +0200
-+++ src/github.com/kubernetes/kompose/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go	2018-07-01 13:39:17.643070000 +0200
-@@ -37,7 +37,7 @@
- 
- 		if filter != nil {
- 			// filter out entries we're not interested in
--			skip, stop = filter(p)
-+			skip, stop = filter(&mountinfo)
- 			if skip {
- 				continue
- 			}
-Index: src/github.com/kubernetes/kompose/vendor/github.com/docker/docker/vendor/github.com/tonistiigi/fsutil/walker_unix.go
---- src/github.com/kubernetes/kompose/vendor/github.com/docker/docker/vendor/github.com/tonistiigi/fsutil/walker_unix.go.orig	2018-07-01 13:21:49.000000000 +0200
-+++ src/github.com/kubernetes/kompose/vendor/github.com/docker/docker/vendor/github.com/tonistiigi/fsutil/walker_unix.go	2018-07-01 13:35:59.891921000 +0200
-@@ -41,7 +41,7 @@
- 			stat.Devminor = int64(minor(uint64(s.Rdev)))
- 		}
- 
--		ino := s.Ino
-+		ino := uint64(s.Ino)
- 		if s.Nlink > 1 {
- 			if oldpath, ok := seenFiles[ino]; ok {
- 				stat.Linkname = oldpath
+ // Mkdev is used to build the value of linux devices (in /dev/) which specifies major
