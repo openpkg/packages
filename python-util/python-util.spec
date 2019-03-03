@@ -28,7 +28,7 @@
 %define       V_zope_interface 4.6.0
 %define       V_zope_event     4.4
 %define       V_futures        3.2.0
-%define       V_attrs          18.2.0
+%define       V_attrs          19.1.0
 %define       V_constantly     15.1.0
 %define       V_automat        0.7.0
 %define       V_monk           0.13.2
@@ -45,7 +45,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190206
+Release:      20190303
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/u/utils/utils-%{V_utils}.tar.gz
