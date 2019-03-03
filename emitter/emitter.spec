@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_emitter_base 2.0.571
-%define       V_emitter_snap 20190302
+%define       V_emitter_base 2.0.600
+%define       V_emitter_snap 20190303
 
 #   package information
 Name:         emitter
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      AGPL
 Version:      %{V_emitter_base}.%{V_emitter_snap}
-Release:      20190302
+Release:      20190303
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/emitter/emitter-%{V_emitter_snap}.tar.xz
