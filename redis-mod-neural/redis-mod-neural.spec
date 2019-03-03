@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      20190223
-Release:      20190223
+Version:      20190303
+Release:      20190303
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/redis-neural/redis-neural-%{version}.tar.xz
