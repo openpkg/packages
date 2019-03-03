@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      20190224
-Release:      20190224
+Version:      20190303
+Release:      20190303
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/redis-rtexp/redis-rtexp-%{version}.tar.xz
