@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major       2.3
-%define       V_minor       4.1
+%define       V_minor       5
 %define       V_pigeonhole  0.5.4
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20190206
+Release:      20190305
 
 #   package options
 %option       with_fsl          yes
