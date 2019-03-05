@@ -1,6 +1,6 @@
 Index: src/Makefile
---- src/Makefile.orig	2018-09-01 14:17:09.000000000 +0200
-+++ src/Makefile	2018-09-01 14:19:15.989150000 +0200
+--- src/Makefile.orig	2019-03-05 23:16:59.000000000 +0100
++++ src/Makefile	2019-03-05 23:17:10.058564000 +0100
 @@ -13,7 +13,7 @@
      suffix := .debug
  else
@@ -10,7 +10,7 @@ Index: src/Makefile
          suffix := .opt
      else
          $(error debug should be either yes or no)
-@@ -37,40 +37,17 @@
+@@ -52,40 +52,17 @@
  DESTDIR ?= # root dir
  
  bindir := $(DESTDIR)$(PREFIX)/bin
@@ -53,8 +53,8 @@ Index: src/Makefile
 +CPPFLAGS += -I$(PREFIX)/include -I$(PREFIX)/include/ncurses
 +LDFLAGS += -L$(PREFIX)/lib
  
--CXXFLAGS += -pedantic -std=gnu++14 -g -Wall -Wextra -Wno-unused-parameter -Wno-reorder -Wno-sign-compare -Wno-address -Wno-noexcept-type -Wno-unknown-attributes -Wno-unknown-warning-option
-+CXXFLAGS += -std=gnu++14 -Wno-unused-parameter -Wno-reorder -Wno-sign-compare -Wno-address -Wno-noexcept-type -Wno-unknown-attributes -Wno-unknown-warning-option
+-CXXFLAGS += -pedantic -std=c++17 -g -Wall -Wextra -Wno-unused-parameter -Wno-sign-compare -Wno-address
++CXXFLAGS += -std=c++17 -Wno-unused-parameter -Wno-sign-compare -Wno-address
  
  all : kak
  
