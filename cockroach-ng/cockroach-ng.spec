@@ -1,5 +1,5 @@
 ##
-##  cockroach22.spec -- OpenPKG RPM Package Specification
+##  cockroach-ng.spec -- OpenPKG RPM Package Specification
 ##  Copyright (c) 2000-2019 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
@@ -22,12 +22,13 @@
 ##
 
 #   package version
-%define       V_opkg 19.1.0b20190304
-%define       V_dist 19.1.0-beta.20190304
+%define       V_opkg  19.1.0b20190304
+%define       V_dist  19.1.0-beta.20190304
+%define       V_track 19.1.0.20190304
 
 #   package information
-Name:         cockroach22
-Summary:      Scalable, Distributed, Transactional SQL Database
+Name:         cockroach-ng
+Summary:      Scalable, Distributed, Transactional SQL Database (Next Generation)
 URL:          http://www.cockroachlabs.com/
 Vendor:       Spencer Kimball & Peter Mattis
 Packager:     OpenPKG Project
@@ -48,7 +49,7 @@ Source5:      cockroach-haproxy.cfg
 Source6:      cockroach-gobetween.toml
 Source7:      cockroach-consul.hcl
 Source8:      cockroach.conf
-Patch0:       cockroach22.patch
+Patch0:       cockroach-ng.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go, pkgconfig, cmake
@@ -73,10 +74,11 @@ Provides:     cockroachdb = %{version}
     PostgreSQL SQL functionalities.
 
 %track
-    prog cockroach22:snapshot = {
-        version   = %{V_dist}
+    prog cockroach-ng:snapshot = {
+        version   = %{V_track}
         url       = https://www.cockroachlabs.com/docs/releases/
-        regex     = cockroach-v(2\.2\.0-(?:alpha|beta|rc).\d+)\.src\.tgz
+        regex     = cockroach-v(19\.\d+\.\d+)-(?:alpha|beta|rc).(\d+)\.src\.tgz
+        transform = $1.$2
     }
 
 %prep
