@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.2.0a20190211
-%define       V_dist 2.2.0-alpha.20190211
+%define       V_opkg 19.1.0b20190304
+%define       V_dist 19.1.0-beta.20190304
 
 #   package information
 Name:         cockroach22
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20190217
+Release:      20190306
 
 #   list of sources
 Source0:      https://binaries.cockroachdb.com/cockroach-v%{V_dist}.src.tgz
