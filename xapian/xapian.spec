@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      1.4.10
-Release:      20190212
+Version:      1.4.11
+Release:      20190306
 
 #   list of sources
 Source0:      https://oligarchy.co.uk/xapian/%{version}/xapian-core-%{version}.tar.xz
