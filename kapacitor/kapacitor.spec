@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_kapacitor_base  1.5.2
-%define       V_kapacitor_snap  20190105
+%define       V_kapacitor_snap  20190307
 
 #   package information
 Name:         kapacitor
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_kapacitor_base}.%{V_kapacitor_snap}
-Release:      20190105
+Release:      20190307
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kapacitor/kapacitor-%{V_kapacitor_snap}.tar.xz
@@ -65,8 +65,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/influxdata/kapacitor
-        go build -x -o kapacitor  cmd/kapacitor/*.go
-        go build -x -o kapacitord cmd/kapacitord/*.go
+        go build -v -o kapacitor  cmd/kapacitor/*.go
+        go build -v -o kapacitord cmd/kapacitord/*.go
     ) || exit $?
 
 %install
