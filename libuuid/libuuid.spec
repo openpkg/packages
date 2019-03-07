@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      LGPL
-Version:      1.44.6
+Version:      1.45.0
 Release:      20190307
 
 #   list of sources
