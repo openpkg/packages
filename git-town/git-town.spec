@@ -68,7 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, git
     #   build program
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/Originate/git-town
-    go build -x .
+    go build -v .
 
 %install
     #   create installation hierarchy
