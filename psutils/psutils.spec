@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_psutils 1.23
-%define       V_gnulib  20190302
-
 #   package information
 Name:         psutils
 Summary:      Postscript Utilities
@@ -35,49 +31,36 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Postscript
 License:      GPL
-Version:      %{V_psutils}
-Release:      20190303
+Version:      1.90
+Release:      20190308
 
 #   list of sources
-Source0:      https://github.com/rrthomas/psutils/archive/v%{V_psutils}.tar.gz
-Source1:      http://download.openpkg.org/components/versioned/gnulib/gnulib-%{V_gnulib}.tar.xz
+Source0:      https://github.com/rrthomas/psutils/releases/download/v%{version}/psutils-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, automake, autoconf, libtool
+BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  perl
-PreReq:       perl
+BuildPreReq:  perl, paper
+PreReq:       perl, paper
 
 %description
     Various utilties for manipulating Postscript files.
 
 %track
-    prog psutils:psutils = {
-        version   = %{V_psutils}
+    prog psutils = {
+        version   = %{version}
         url       = https://github.com/rrthomas/psutils/releases
-        regex     = v(__VER__)\.tar\.gz
-    }
-    prog psutils:gnulib = {
-        version   = %{V_gnulib}
-        url       = http://download.openpkg.org/components/versioned/gnulib/
-        regex     = gnulib-(__VER__)\.tar\.xz
+        regex     = psutils-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n psutils-%{version}
-    %setup -q -T -D -a 1
+    %setup -q
 
 %build
     %{l_shtool} subst \
-        -e 's;#!/usr/bin/env perl;%{l_prefix}/bin/perl;g' \
-        extractres psjoin
-    ./bootstrap \
-        --skip-git \
-        --gnulib-srcdir=gnulib
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+        -e 's;#!/usr/bin/env perl;#!%{l_prefix}/bin/perl;g' \
+        epsffit.in extractres.in includeres.in psbook.in psjoin.in \
+        psnup.in psresize.in psselect.in pstops.in
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man
@@ -85,7 +68,12 @@ PreReq:       perl
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
+    eval `%{l_prefix}/bin/perl -V:installvendorlib`
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT$installvendorlib
+    mv  $RPM_BUILD_ROOT%{l_prefix}/share/perl/PSUtils.pm \
+        $RPM_BUILD_ROOT$installvendorlib/
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
