@@ -22,9 +22,8 @@
 ##
 
 #   package version
-%define       V_git2consul      0.12.13
 %define       V_git2consul_dist 0.12.13
-%define       V_git2consul_snap 20190224
+%define       V_git2consul_snap 20190310
 
 #   package information
 Name:         git2consul
@@ -36,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      %{V_git2consul}
-Release:      20190224
+Version:      %{V_git2consul_dist}.%{V_git2consul_snap}
+Release:      20190310
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/git2consul/git2consul-%{V_git2consul}-%{V_git2consul_snap}.tar.xz
+Source0:      http://download.openpkg.org/components/versioned/git2consul/git2consul-%{V_git2consul_dist}-%{V_git2consul_snap}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
@@ -54,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, git, consul
 
 %track
     prog git2consul = {
-        version   = %{version}
+        version   = %{V_git2consul_dist}
         url       = https://github.com/Cimpress-MCP/git2consul/releases
         regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
