@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  2.7.1
-%define       V_dist  20190226
+%define       V_dist  20190310
 
 #   package information
 Name:         git-lfs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      MIT
 Version:      %{V_opkg}
-Release:      20190226
+Release:      20190311
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/git-lfs/git-lfs-%{V_dist}.tar.xz
@@ -87,8 +87,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %install
     #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/git \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/git-lfs \
         $RPM_BUILD_ROOT%{l_prefix}/var/git-lfs/log \
@@ -98,7 +98,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   install program
     %{l_shtool} install -c -s -m 755 \
         src/github.com/git-lfs/git-lfs/git-lfs \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
+        $RPM_BUILD_ROOT%{l_prefix}/libexec/git/git-lfs
     %{l_shtool} install -c -s -m 755 \
         src/github.com/git-lfs/lfs-test-server/git-lfs-server \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
