@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_postman_base 1.0
-%define       V_postman_snap 20180505
+%define       V_postman_snap 20190310
 
 #   package information
 Name:         postman
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Mail
 License:      MIT
 Version:      %{V_postman_base}.%{V_postman_snap}
-Release:      20180505
+Release:      20190310
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postman/postman-%{V_postman_snap}.tar.xz
@@ -67,7 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/zachlatta/postman
-    go build -x -o postman
+    go build -v -o postman
 
 %install
     #   create directory hierarchy
