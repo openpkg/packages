@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_crossbar_base  19.2.1
-%define       V_crossbar_snap  20190219
+%define       V_crossbar_snap  20190310
 
 #   package information
 Name:         crossbar
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      AGPL
 Version:      %{V_crossbar_base}.%{V_crossbar_snap}
-Release:      20190220
+Release:      20190310
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/crossbar/crossbar-%{V_crossbar_snap}.tar.xz
