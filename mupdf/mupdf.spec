@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        Postscript
 License:      AGPL
 Version:      1.14.0
-Release:      20181118
+Release:      20190312
 
 #   list of sources
 Source0:      http://mupdf.com/downloads/archive/mupdf-%{version}-source.tar.gz
 Patch0:       mupdf.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
@@ -68,6 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc} %{l_cflags -O}" \
+        CXX="%{l_cxx} %{l_cxxflags -O}" \
         HAVE_X11=no \
         prefix=%{l_prefix}
 
