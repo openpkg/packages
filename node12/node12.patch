@@ -1,16 +1,16 @@
 Index: common.gypi
---- common.gypi.orig	2019-01-29 07:32:33.000000000 +0100
-+++ common.gypi	2019-01-30 08:42:02.699297000 +0100
-@@ -190,7 +190,7 @@
-         'variables': {
-           'v8_enable_handle_zapping': 0,
+--- common.gypi.orig	2019-03-13 07:33:24.000000000 +0100
++++ common.gypi	2019-03-13 21:58:58.785355000 +0100
+@@ -189,7 +189,7 @@
+             }],
+           ],
          },
 -        'cflags': [ '-O3' ],
 +        'cflags': [ '-O2' ],
          'conditions': [
-           ['target_arch=="x64"', {
-             'msvs_configuration_platform': 'x64',
-@@ -400,7 +400,7 @@
+           ['OS=="solaris"', {
+             # pull in V8's postmortem metadata
+@@ -357,7 +357,7 @@
          'ldflags': [ '-pthread' ],
        }],
        [ 'OS in "linux freebsd openbsd solaris android aix cloudabi"', {
@@ -19,7 +19,7 @@ Index: common.gypi
          'cflags_cc': [ '-fno-rtti', '-fno-exceptions', '-std=gnu++1y' ],
          'ldflags': [ '-rdynamic' ],
          'target_conditions': [
-@@ -502,10 +502,7 @@
+@@ -459,10 +459,7 @@
              '-fno-strict-aliasing',
            ],
            'WARNING_CFLAGS': [
@@ -32,8 +32,8 @@ Index: common.gypi
          },
          'target_conditions': [
 Index: deps/uv/common.gypi
---- deps/uv/common.gypi.orig	2019-01-29 07:32:36.000000000 +0100
-+++ deps/uv/common.gypi	2019-01-30 08:42:02.699588000 +0100
+--- deps/uv/common.gypi.orig	2019-03-13 07:33:28.000000000 +0100
++++ deps/uv/common.gypi	2019-03-13 21:58:58.785532000 +0100
 @@ -46,7 +46,7 @@
        'Release': {
          'defines': [ 'NDEBUG' ],
@@ -44,8 +44,8 @@ Index: deps/uv/common.gypi
          'msvs_settings': {
            'VCCLCompilerTool': {
 Index: deps/uv/uv.gyp
---- deps/uv/uv.gyp.orig	2019-01-29 07:32:36.000000000 +0100
-+++ deps/uv/uv.gyp	2019-01-30 08:42:02.699836000 +0100
+--- deps/uv/uv.gyp.orig	2019-03-13 07:33:28.000000000 +0100
++++ deps/uv/uv.gyp	2019-03-13 21:58:58.785673000 +0100
 @@ -175,7 +175,7 @@
              'src/unix/udp.c',
            ],
@@ -56,8 +56,8 @@ Index: deps/uv/uv.gyp
                ['OS=="solaris"', {
                  'ldflags': [ '-pthreads' ],
 Index: deps/v8/gypfiles/toolchain.gypi
---- deps/v8/gypfiles/toolchain.gypi.orig	2019-01-29 07:32:36.000000000 +0100
-+++ deps/v8/gypfiles/toolchain.gypi	2019-01-30 08:42:02.700266000 +0100
+--- deps/v8/gypfiles/toolchain.gypi.orig	2019-03-13 07:33:28.000000000 +0100
++++ deps/v8/gypfiles/toolchain.gypi	2019-03-13 21:58:58.785937000 +0100
 @@ -1110,12 +1110,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
@@ -94,8 +94,8 @@ Index: deps/v8/gypfiles/toolchain.gypi
                  'cflags': ['-O2'],
                  'cflags!': ['-O3'],
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2019-01-29 07:32:37.000000000 +0100
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2019-01-30 08:42:02.700460000 +0100
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2019-03-13 07:33:29.000000000 +0100
++++ deps/v8/src/base/platform/platform-freebsd.cc	2019-03-13 21:58:58.786064000 +0100
 @@ -25,6 +25,7 @@
  #include <strings.h>    // index
  
@@ -105,8 +105,8 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  #undef MAP_TYPE
  
 Index: deps/v8/src/log-utils.cc
---- deps/v8/src/log-utils.cc.orig	2019-01-29 07:32:37.000000000 +0100
-+++ deps/v8/src/log-utils.cc	2019-01-30 08:42:02.700769000 +0100
+--- deps/v8/src/log-utils.cc.orig	2019-03-13 07:33:29.000000000 +0100
++++ deps/v8/src/log-utils.cc	2019-03-13 21:58:58.786196000 +0100
 @@ -2,6 +2,9 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -118,8 +118,8 @@ Index: deps/v8/src/log-utils.cc
  
  #include "src/assert-scope.h"
 Index: deps/v8/src/wasm/wasm-result.cc
---- deps/v8/src/wasm/wasm-result.cc.orig	2019-01-29 07:32:38.000000000 +0100
-+++ deps/v8/src/wasm/wasm-result.cc	2019-01-30 08:42:02.700982000 +0100
+--- deps/v8/src/wasm/wasm-result.cc.orig	2019-03-13 07:33:30.000000000 +0100
++++ deps/v8/src/wasm/wasm-result.cc	2019-03-13 21:58:58.786321000 +0100
 @@ -2,6 +2,8 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -130,8 +130,8 @@ Index: deps/v8/src/wasm/wasm-result.cc
  
  #include "src/heap/factory.h"
 Index: lib/dns.js
---- lib/dns.js.orig	2019-01-30 08:42:02.701273000 +0100
-+++ lib/dns.js	2019-01-30 08:54:20.578700000 +0100
+--- lib/dns.js.orig	2019-03-13 07:33:33.000000000 +0100
++++ lib/dns.js	2019-03-13 21:58:58.786461000 +0100
 @@ -140,6 +140,10 @@
    req.hostname = hostname;
    req.oncomplete = all ? onlookupall : onlookup;
@@ -144,9 +144,9 @@ Index: lib/dns.js
    if (err) {
      process.nextTick(callback, dnsException(err, 'getaddrinfo', hostname));
 Index: lib/internal/modules/cjs/loader.js
---- lib/internal/modules/cjs/loader.js.orig	2019-01-29 07:32:41.000000000 +0100
-+++ lib/internal/modules/cjs/loader.js	2019-01-30 08:42:02.701708000 +0100
-@@ -832,7 +832,10 @@
+--- lib/internal/modules/cjs/loader.js.orig	2019-03-13 07:33:33.000000000 +0100
++++ lib/internal/modules/cjs/loader.js	2019-03-13 21:58:58.786681000 +0100
+@@ -906,7 +906,10 @@
    } else {
      prefixDir = path.resolve(process.execPath, '..', '..');
    }
@@ -159,8 +159,8 @@ Index: lib/internal/modules/cjs/loader.js
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: src/inspector_socket_server.cc
---- src/inspector_socket_server.cc.orig	2019-01-29 07:32:41.000000000 +0100
-+++ src/inspector_socket_server.cc	2019-01-30 08:42:02.702032000 +0100
+--- src/inspector_socket_server.cc.orig	2019-03-13 07:33:33.000000000 +0100
++++ src/inspector_socket_server.cc	2019-03-13 21:58:58.786837000 +0100
 @@ -19,7 +19,7 @@
                              bool include_protocol);
  namespace {
@@ -171,25 +171,25 @@ Index: src/inspector_socket_server.cc
  };
  
 Index: src/node_constants.cc
---- src/node_constants.cc.orig	2019-01-29 07:32:41.000000000 +0100
-+++ src/node_constants.cc	2019-01-30 08:42:02.702419000 +0100
-@@ -35,10 +35,10 @@
- #include <limits>
+--- src/node_constants.cc.orig	2019-03-13 21:58:58.787148000 +0100
++++ src/node_constants.cc	2019-03-13 22:00:17.797756000 +0100
+@@ -34,10 +34,10 @@
+ 
  
  #if HAVE_OPENSSL
--# include <openssl/ec.h>
--# include <openssl/ssl.h>
-+# include "openssl/ec.h"
-+# include "openssl/ssl.h"
- # ifndef OPENSSL_NO_ENGINE
--#  include <openssl/engine.h>
-+#  include "openssl/engine.h"
- # endif  // !OPENSSL_NO_ENGINE
- #endif
+-#include <openssl/ec.h>
+-#include <openssl/ssl.h>
++#include "openssl/ec.h"
++#include "openssl/ssl.h"
+ #ifndef OPENSSL_NO_ENGINE
+-#include <openssl/engine.h>
++#include "openssl/engine.h"
+ #endif  // !OPENSSL_NO_ENGINE
+ #endif  // HAVE_OPENSSL
  
 Index: src/node_crypto.h
---- src/node_crypto.h.orig	2019-01-29 07:32:41.000000000 +0100
-+++ src/node_crypto.h	2019-01-30 08:42:02.702753000 +0100
+--- src/node_crypto.h.orig	2019-03-13 07:33:33.000000000 +0100
++++ src/node_crypto.h	2019-03-13 21:58:58.787426000 +0100
 @@ -36,22 +36,22 @@
  
  #include "v8.h"
@@ -227,8 +227,8 @@ Index: src/node_crypto.h
  namespace node {
  namespace crypto {
 Index: src/tls_wrap.h
---- src/tls_wrap.h.orig	2019-01-29 07:32:41.000000000 +0100
-+++ src/tls_wrap.h	2019-01-30 08:42:02.702967000 +0100
+--- src/tls_wrap.h.orig	2019-03-13 07:33:33.000000000 +0100
++++ src/tls_wrap.h	2019-03-13 21:58:58.787540000 +0100
 @@ -32,7 +32,7 @@
  #include "stream_wrap.h"
  #include "v8.h"
@@ -239,9 +239,9 @@ Index: src/tls_wrap.h
  #include <string>
  
 Index: src/util.h
---- src/util.h.orig	2019-01-29 07:32:41.000000000 +0100
-+++ src/util.h	2019-01-30 08:42:02.703234000 +0100
-@@ -126,14 +126,23 @@
+--- src/util.h.orig	2019-03-13 07:33:33.000000000 +0100
++++ src/util.h	2019-03-13 21:58:58.787705000 +0100
+@@ -135,14 +135,23 @@
      }                                                                         \
    } while (0)
  
@@ -265,7 +265,7 @@ Index: src/util.h
  #define CHECK_IMPLIES(a, b) CHECK(!(a) || (b))
  
  #ifdef DEBUG
-@@ -161,6 +170,7 @@
+@@ -170,6 +179,7 @@
  #endif
  
  
@@ -274,8 +274,8 @@ Index: src/util.h
  
  // TAILQ-style intrusive list node.
 Index: tools/install.py
---- tools/install.py.orig	2019-01-29 07:32:43.000000000 +0100
-+++ tools/install.py	2019-01-30 08:42:02.703424000 +0100
+--- tools/install.py.orig	2019-03-13 07:33:35.000000000 +0100
++++ tools/install.py	2019-03-13 21:58:58.787832000 +0100
 @@ -152,10 +152,7 @@
    action(['deps/v8/tools/gdbinit'], 'share/doc/node/')
    action(['deps/v8/tools/lldb_commands.py'], 'share/doc/node/')
