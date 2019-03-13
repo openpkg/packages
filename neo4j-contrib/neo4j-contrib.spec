@@ -26,7 +26,7 @@
 %define       V_uuid           3.4.8.52.17
 %define       V_uuid_framework 3.4.8.52
 %define       V_apoc           3.5.0.2
-%define       V_algo           3.5.3.2
+%define       V_algo           3.5.3.3
 
 #   package information
 Name:         neo4j-contrib
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL, AGPL
 Version:      %{V_neo4j}
-Release:      20190306
+Release:      20190313
 
 #   list of sources
 Source0:      https://products.graphaware.com/download/uuid/graphaware-uuid-%{V_uuid}.jar
