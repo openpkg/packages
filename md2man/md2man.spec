@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base  1.0.7
-%define       V_snap  20180328
+%define       V_base  1.0.10
+%define       V_snap  20190315
 
 #   package information
 Name:         md2man
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_base}
-Release:      20180328
+Release:      20190315
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/md2man/md2man-%{V_snap}.tar.xz
@@ -68,7 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/cpuguy83/go-md2man
-    go build -x -o md2man.exe md2man.go
+    go build -v -o md2man.exe md2man.go
     ./md2man.exe -out md2man.1 -in go-md2man.1.md
 
 %install
