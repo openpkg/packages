@@ -1,6 +1,6 @@
-Index: mattermost-server-5.8.0/Makefile
---- mattermost-server-5.8.0/Makefile.orig	2019-02-13 22:19:28.000000000 +0100
-+++ mattermost-server-5.8.0/Makefile	2019-02-16 09:47:14.664713000 +0100
+Index: mattermost-server-5.9.0/Makefile
+--- mattermost-server-5.9.0/Makefile.orig	2019-02-13 22:19:28.000000000 +0100
++++ mattermost-server-5.9.0/Makefile	2019-02-16 09:47:14.664713000 +0100
 @@ -6,13 +6,13 @@
  # Build Flags
  BUILD_NUMBER ?= $(BUILD_NUMBER:)
@@ -17,9 +17,9 @@ Index: mattermost-server-5.8.0/Makefile
  BUILD_ENTERPRISE_READY = false
  BUILD_TYPE_NAME = team
  BUILD_HASH_ENTERPRISE = none
-Index: mattermost-server-5.8.0/build/release.mk
---- mattermost-server-5.8.0/build/release.mk.orig	2019-02-13 22:19:28.000000000 +0100
-+++ mattermost-server-5.8.0/build/release.mk	2019-02-16 09:47:14.664856000 +0100
+Index: mattermost-server-5.9.0/build/release.mk
+--- mattermost-server-5.9.0/build/release.mk.orig	2019-02-13 22:19:28.000000000 +0100
++++ mattermost-server-5.9.0/build/release.mk	2019-02-16 09:47:14.664856000 +0100
 @@ -13,7 +13,8 @@
  	@echo Build Windows amd64
  	env GOOS=windows GOARCH=amd64 $(GO) install -i $(GOFLAGS) $(GO_LINKER_FLAGS) ./...
