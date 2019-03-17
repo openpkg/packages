@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      MIT
-Version:      2.4.0
-Release:      20190222
+Version:      2.5.0
+Release:      20190317
 
 #   list of sources
 Source0:      https://github.com/go-task/task/archive/v%{version}.tar.gz
