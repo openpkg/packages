@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      GPL
-Version:      2.5.11
-Release:      20150715
+Version:      2.5.12
+Release:      20190319
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/gif2png/gif2png-%{version}.tar.gz
-Patch0:       gif2png.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
@@ -60,13 +59,13 @@ PreReq:       png, zlib
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O} %{l_cppflags} -DVERSION=\\\"%{version}\\\"" \
-        LDFLAGS="%{l_ldflags}"
+        LDFLAGS="%{l_ldflags}" \
+        VERSION="%{version}"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
