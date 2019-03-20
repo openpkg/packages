@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.21
-%define       V_dist  221
+%define       V_opkg  2.30
+%define       V_dist  230
 
 #   package information
 Name:         liblinear
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      BSD
 Version:      %{V_opkg}
-Release:      20181005
+Release:      20190320
 
 #   list of sources
 Source0:      https://github.com/cjlin1/liblinear/archive/v%{V_dist}.tar.gz
