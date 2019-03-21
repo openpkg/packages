@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
-Version:      0.74.0
-Release:      20190208
+Version:      0.75.0
+Release:      20190321
 
 #   package options
 %option       with_svg  no
@@ -85,6 +85,7 @@ PreReq:       zlib, png, jpeg, tiff, openjpeg, freetype, fontconfig, lcms, curl,
         -DBUILD_SHARED_LIBS=off \
         -DCAIRO_INCLUDE_DIRS="%{l_prefix}/include/cairo:%{l_prefix}/include" \
         -DCAIRO_LIBRARIES="`pkg-config cairo --libs`" \
+        -DCMAKE_CXX_STANDARD_LIBRARIES="-lnghttp2 -lssl -lcrypto" \
         ..
     %{l_make} %{l_mflags -O}
 
