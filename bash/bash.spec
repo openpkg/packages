@@ -24,8 +24,8 @@
 #   package version
 %define       V_base_real 5.0
 %define       V_base_comp 50
-%define       V_plvl_raw  2
-%define       V_plvl_pad  002
+%define       V_plvl_raw  3
+%define       V_plvl_pad  003
 
 #   package information
 Name:         bash
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20190121
+Release:      20190321
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
@@ -46,6 +46,7 @@ Source1:      bash.txt
 Patch0:       bash.patch
 Patch1:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-001
 Patch2:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-002
+Patch3:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-003
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -77,6 +78,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %patch -p0
     %patch -p0 -P 1
     %patch -p0 -P 2
+    %patch -p0 -P 3
 
     #   ensure generated data is not re-generated on-the-fly
     sleep 1
