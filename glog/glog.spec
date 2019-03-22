@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD
-Version:      0.3.5
-Release:      20170509
+Version:      0.4.0
+Release:      20190322
 
 #   list of sources
 Source0:      https://github.com/google/glog/archive/v%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, automake, autoconf, libtool
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gflags, libexecinfo
 PreReq:       gflags, libexecinfo
@@ -57,6 +57,7 @@ PreReq:       gflags, libexecinfo
     %setup -q
 
 %build
+    sh autogen.sh
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
