@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  9.12.4
-%define       V_dist  9.12.4
+%define       V_opkg  9.14.0
+%define       V_dist  9.14.0
 
 #   package information
 Name:         bind
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20190301
+Release:      20190322
 
 #   package options
 %option       with_dnssec    no
@@ -130,7 +130,6 @@ Conflicts:    powerdns
         --with-openssl=%{l_prefix} \
         --with-python=%{l_prefix}/bin/python \
 %else
-        --without-openssl \
         --without-python \
 %endif
 %if "%{with_pgsql}" == "yes"
