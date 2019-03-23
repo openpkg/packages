@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg 0.1.0
-%define       V_snap 20190309
+%define       V_snap 20190323
 
 #   package information
 Name:         dav1d
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      BSD
 Version:      %{V_opkg}.%{V_snap}
-Release:      20190309
+Release:      20190323
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dav1d/dav1d-%{V_snap}.tar.xz
