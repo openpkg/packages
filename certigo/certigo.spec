@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_certigo_base  1.11.0
-%define       V_certigo_snap  20190211
+%define       V_certigo_snap  20190323
 
 #   package information
 Name:         certigo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Apache
 Version:      %{V_certigo_base}
-Release:      20190211
+Release:      20190323
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/certigo/certigo-%{V_certigo_snap}.tar.xz
