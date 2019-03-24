@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_rclone_base  1.46.0
-%define       V_rclone_snap  20190210
+%define       V_rclone_snap  20190324
 
 #   package information
 Name:         rclone
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_rclone_base}.%{V_rclone_snap}
-Release:      20190210
+Release:      20190324
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/rclone/rclone-%{V_rclone_snap}.tar.xz
@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/ncw/rclone
-        go build -x -o rclone rclone.go
+        go build -v -o rclone rclone.go
     ) || exit $?
 
 %install
