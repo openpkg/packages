@@ -1,6 +1,6 @@
 Index: src/github.com/docker/docker/pkg/archive/archive_unix.go
---- src/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2018-05-01 12:10:27.000000000 +0200
-+++ src/github.com/docker/docker/pkg/archive/archive_unix.go	2018-05-01 12:14:41.712582000 +0200
+--- src/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2019-03-24 09:43:15.000000000 +0100
++++ src/github.com/docker/docker/pkg/archive/archive_unix.go	2019-03-24 09:44:17.043028000 +0100
 @@ -62,7 +62,7 @@
  	s, ok := stat.(*syscall.Stat_t)
  
@@ -11,9 +11,9 @@ Index: src/github.com/docker/docker/pkg/archive/archive_unix.go
  
  	return
 Index: src/github.com/docker/docker/pkg/archive/changes_unix.go
---- src/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2018-05-01 12:10:27.000000000 +0200
-+++ src/github.com/docker/docker/pkg/archive/changes_unix.go	2018-05-01 12:14:41.712712000 +0200
-@@ -29,7 +29,7 @@
+--- src/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2019-03-24 09:43:15.000000000 +0100
++++ src/github.com/docker/docker/pkg/archive/changes_unix.go	2019-03-24 09:44:17.043153000 +0100
+@@ -35,7 +35,7 @@
  }
  
  func getIno(fi os.FileInfo) uint64 {
@@ -23,8 +23,8 @@ Index: src/github.com/docker/docker/pkg/archive/changes_unix.go
  
  func hasHardlinks(fi os.FileInfo) bool {
 Index: src/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go
---- src/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go.orig	2018-05-01 12:10:27.000000000 +0200
-+++ src/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go	2018-05-01 12:17:31.988948000 +0200
+--- src/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go.orig	2019-03-24 09:43:15.000000000 +0100
++++ src/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go	2019-03-24 09:44:17.043267000 +0100
 @@ -37,7 +37,7 @@
  
  		if filter != nil {
@@ -34,9 +34,21 @@ Index: src/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go
  			if skip {
  				continue
  			}
+Index: src/github.com/docker/docker/pkg/system/mknod.go
+--- src/github.com/docker/docker/pkg/system/mknod.go.orig	2019-03-24 09:43:15.000000000 +0100
++++ src/github.com/docker/docker/pkg/system/mknod.go	2019-03-24 09:44:48.138507000 +0100
+@@ -9,7 +9,7 @@
+ // Mknod creates a filesystem node (file, device special file or named pipe) named path
+ // with attributes specified by mode and dev.
+ func Mknod(path string, mode uint32, dev int) error {
+-	return unix.Mknod(path, mode, dev)
++	return unix.Mknod(path, mode, uint64(dev))
+ }
+ 
+ // Mkdev is used to build the value of linux devices (in /dev/) which specifies major
 Index: src/github.com/jwilder/docker-gen/template.go
---- src/github.com/jwilder/docker-gen/template.go.orig	2018-05-01 12:09:49.000000000 +0200
-+++ src/github.com/jwilder/docker-gen/template.go	2018-05-01 12:14:41.712906000 +0200
+--- src/github.com/jwilder/docker-gen/template.go.orig	2019-03-24 09:38:29.000000000 +0100
++++ src/github.com/jwilder/docker-gen/template.go	2019-03-24 09:44:17.043445000 +0100
 @@ -16,6 +16,7 @@
  	"regexp"
  	"strconv"

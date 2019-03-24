@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.7.4
-%define       V_dist  20190126
+%define       V_dist  20190324
 
 #   package information
 Name:         docker-gen
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190126
+Release:      20190324
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker-gen/docker-gen-%{V_dist}.tar.xz
@@ -73,7 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, nginx
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -x -o docker-gen src/github.com/jwilder/docker-gen/cmd/docker-gen/main.go
+    go build -v -o docker-gen src/github.com/jwilder/docker-gen/cmd/docker-gen/main.go
 
 %install
     #   create installation hierarchy
