@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   3.2
-%define       V_dist   3.2
-%define       V_subdir 3
+%define       V_opkg   4.0
+%define       V_dist   4.0
+%define       V_subdir 4
 
 #   package information
 Name:         nano
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
-Release:      20181111
+Release:      20190324
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v%{V_subdir}/nano-%{V_dist}.tar.xz

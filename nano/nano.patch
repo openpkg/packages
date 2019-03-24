@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2018-11-11 16:50:48.000000000 +0100
-+++ configure	2018-11-11 22:42:33.850973000 +0100
-@@ -33998,6 +33998,9 @@
+--- configure.orig	2019-03-24 12:44:13.000000000 +0100
++++ configure	2019-03-24 19:01:21.022901000 +0100
+@@ -33907,6 +33907,9 @@
  int main(void)
  {
  	SLutf8_enable(1);
@@ -11,7 +11,7 @@ Index: configure
  	return 0;
  }
  _ACEOF
-@@ -34079,6 +34082,9 @@
+@@ -33988,6 +33991,9 @@
  int main(void)
  {
  	SLutf8_enable(1);
@@ -21,7 +21,7 @@ Index: configure
  	return 0;
  }
  _ACEOF
-@@ -34114,6 +34120,9 @@
+@@ -34023,6 +34029,9 @@
  int main(void)
  {
  	SLutf8_enable(1);
