@@ -1,9 +1,9 @@
 Index: src/github.com/wal-g/wal-g/Makefile
---- src/github.com/wal-g/wal-g/Makefile.orig	2018-12-18 19:10:55.000000000 +0100
-+++ src/github.com/wal-g/wal-g/Makefile	2018-12-18 20:02:14.702612000 +0100
-@@ -2,12 +2,14 @@
- PKG_FILES = $(wildcard internal/**/*.go internal/**/**/*.go internal/*.go)
+--- src/github.com/wal-g/wal-g/Makefile.orig	2019-03-24 21:01:23.000000000 +0100
++++ src/github.com/wal-g/wal-g/Makefile	2019-03-24 21:06:59.821698000 +0100
+@@ -4,12 +4,14 @@
  TEST_FILES = $(wildcard test/*.go testtools/*.go)
+ PKG := github.com/wal-g/wal-g
  
 -.PHONY: test fmt lint all install clean
 +.PHONY: all
@@ -17,7 +17,7 @@ Index: src/github.com/wal-g/wal-g/Makefile
  test: build
  	go list ./... | grep -Ev 'vendor|submodules|tmp' | xargs go vet
  	go test -v ./test/
-@@ -19,11 +21,7 @@
+@@ -26,11 +28,7 @@
  lint: $(CMD_FILES) $(PKG_FILES) $(TEST_FILES)
  	go list ./... | grep -Ev 'vendor|submodules|tmp' | xargs golint
  
@@ -28,16 +28,16 @@ Index: src/github.com/wal-g/wal-g/Makefile
 -	dep ensure
  
  install:
- 	(cd cmd/wal-g && go install)
-@@ -32,4 +30,4 @@
- 	(cd cmd/wal-g && go clean)
+ 	(cd $(MAIN_PATH) && go install)
+@@ -39,4 +37,4 @@
+ 	(cd $(MAIN_PATH) && go clean)
  
  build: $(CMD_FILES) $(PKG_FILES)
--	(cd cmd/wal-g && go build $(GOTAGS) -ldflags "-s -w -X main.BuildDate=`date -u +%Y.%m.%d_%H:%M:%S` -X main.GitRevision=`git rev-parse --short HEAD` -X main.WalgVersion=`git tag -l --points-at HEAD`")
-+	(cd cmd/wal-g && go build -v $(GOTAGS) -ldflags "-s -w -X main.BuildDate=`date -u +%Y.%m.%d_%H:%M:%S` -X main.GitRevision=000000 -X main.WalgVersion=master")
+-	(cd $(MAIN_PATH) && go build $(GOTAGS) -ldflags "-s -w -X github.com/wal-g/wal-g/cmd.BuildDate=`date -u +%Y.%m.%d_%H:%M:%S` -X github.com/wal-g/wal-g/cmd.GitRevision=`git rev-parse --short HEAD` -X github.com/wal-g/wal-g/cmd.WalgVersion=`git tag -l --points-at HEAD`")
++	(cd $(MAIN_PATH) && go build -v $(GOTAGS) -ldflags "-X github.com/wal-g/wal-g/cmd.BuildDate=`date -u +%Y.%m.%d_%H:%M:%S` -X github.com/wal-g/wal-g/cmd.GitRevision=`git rev-parse --short HEAD` -X github.com/wal-g/wal-g/cmd.WalgVersion=`git tag -l --points-at HEAD`")
 Index: src/github.com/wal-g/wal-g/build.sh
---- src/github.com/wal-g/wal-g/build.sh.orig	2018-12-18 19:10:55.000000000 +0100
-+++ src/github.com/wal-g/wal-g/build.sh	2018-12-18 20:01:47.905704000 +0100
+--- src/github.com/wal-g/wal-g/build.sh.orig	2019-03-24 21:01:23.000000000 +0100
++++ src/github.com/wal-g/wal-g/build.sh	2019-03-24 21:06:35.357296000 +0100
 @@ -1,12 +1,6 @@
  #!/bin/sh
  set -e -x
