@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
 License:      BSD
-Version:      1.0.47
-Release:      20171027
+Version:      1.0.48
+Release:      20190326
 
 #   package options
 %option       with_fsl        yes
