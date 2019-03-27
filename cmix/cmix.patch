@@ -1,12 +1,13 @@
 Index: makefile
---- makefile.orig	2017-11-22 12:34:15.225854000 +0100
-+++ makefile	2017-11-22 12:34:58.549826000 +0100
+--- makefile.orig	2019-03-27 02:16:34.000000000 +0100
++++ makefile	2019-03-27 08:37:48.092203000 +0100
 @@ -1,6 +1,6 @@
- CC = g++
+-CC = g++-8
 -CFLAGS = -std=c++11 -Wall -c
 -LFLAGS = -std=c++11 -Wall
++CC = g++
 +CFLAGS = -std=c++11 -c
 +LFLAGS = -std=c++11
  
- OBJS = build/preprocessor.o build/encoder.o build/decoder.o build/predictor.o build/logistic.o build/mixer-input.o build/mixer.o build/byte-mixer.o build/byte-model.o build/sse.o build/manager.o build/direct.o build/direct-hash.o build/indirect.o build/nonstationary.o build/run-map.o build/byte-run.o build/match.o build/dmc.o build/ppm.o build/ppmd.o build/bracket.o build/paq8l.o build/paq8hp.o build/bracket-context.o build/context-hash.o build/sparse.o build/lstm.o build/layer.o build/indirect-hash.o build/interval.o build/interval-hash.o build/bit-context.o
+ OBJS = build/preprocessor.o build/dictionary.o build/encoder.o build/decoder.o build/predictor.o build/sigmoid.o build/mixer-input.o build/mixer.o build/byte-mixer.o build/byte-model.o build/sse.o build/context-manager.o build/direct.o build/direct-hash.o build/indirect.o build/nonstationary.o build/run-map.o build/byte-run.o build/match.o build/ppmd.o build/bracket.o build/paq8.o build/paq8hp.o build/bracket-context.o build/context-hash.o build/sparse.o build/lstm.o build/lstm-layer.o build/indirect-hash.o build/interval.o build/interval-hash.o build/bit-context.o build/combined-context.o
  

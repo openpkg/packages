@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      16
-Release:      20181006
+Version:      17
+Release:      20190327
 
 #   list of sources
 Source0:      http://www.byronknoll.com/cmix-v%{version}.zip
@@ -63,9 +63,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %patch -p0
 
 %build
-    %{l_shtool} subst \
-        -e 's;\(WRT_DICT_DIR "\)..\("\);\1%{l_prefix}/share/cmix/\2;' \
-        src/preprocess/textfilter.cpp
     %{l_make} %{l_mflags -O}
 
 %install
