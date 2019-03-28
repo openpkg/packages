@@ -76,8 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+        $RPM_BUILD_ROOT%{l_prefix}/sbin
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
