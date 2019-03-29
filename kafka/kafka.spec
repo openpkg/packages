@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_kafka  2.0.0
+%define       V_kafka  2.2.0
 %define       V_scala  2.12
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_kafka}
-Release:      20180731
+Release:      20190329
 
 #   list of sources
 Source0:      https://www.apache.org/dist/kafka/%{V_kafka}/kafka_%{V_scala}-%{V_kafka}.tgz
@@ -55,9 +55,9 @@ PreReq:       java, JAVA-JDK
 
 %track
     prog kafka = {
-        version   = %{V_scala}-%{V_kafka}
+        version   = %{V_kafka}
         url       = https://kafka.apache.org/downloads
-        regex     = kafka_(__VER__-__VER__)\.tgz
+        regex     = kafka_%{V_scala}-(__VER__)\.tgz
     }
 
 %prep
