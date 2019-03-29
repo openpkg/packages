@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_liftbridge_base  0.0.0
-%define       V_liftbridge_snap  20181229
+%define       V_liftbridge_snap  20190329
 
 #   package information
 Name:         liftbridge
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_liftbridge_base}.%{V_liftbridge_snap}
-Release:      20181229
+Release:      20190329
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/liftbridge/liftbridge-%{V_liftbridge_snap}.tar.xz
@@ -78,7 +78,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
     #   build program
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/liftbridge-io/liftbridge
-        go build -x -o liftbridge main.go
+        go build -v -o liftbridge main.go
     ) || exit $?
 
 %install
