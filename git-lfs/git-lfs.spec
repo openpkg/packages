@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  2.7.1
-%define       V_dist  20190323
+%define       V_dist  20190329
 
 #   package information
 Name:         git-lfs
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      MIT
-Version:      %{V_opkg}
-Release:      20190323
+Version:      %{V_opkg}.%{V_dist}
+Release:      20190329
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/git-lfs/git-lfs-%{V_dist}.tar.xz
