@@ -78,7 +78,8 @@ PreReq:       java, JAVA-JDK
         $RPM_BUILD_ROOT%{l_prefix}/libexec/kafka/bin \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/kafka/libs \
         $RPM_BUILD_ROOT%{l_prefix}/var/kafka/run \
-        $RPM_BUILD_ROOT%{l_prefix}/var/kafka/log
+        $RPM_BUILD_ROOT%{l_prefix}/var/kafka/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/kafka/data
 
     #   install program
     %{l_shtool} install -c -m 755 \
@@ -90,7 +91,7 @@ PreReq:       java, JAVA-JDK
 
     #   install configuration
     %{l_shtool} install -c -m 644 \
-        -e 's;/tmp/kafka-logs;%{l_prefix}/var/kafka/log;g' \
+        -e 's;/tmp/kafka-logs;%{l_prefix}/var/kafka/data;g' \
         config/* \
         $RPM_BUILD_ROOT%{l_prefix}/etc/kafka/
     ln -s ../../etc/kafka \
@@ -152,7 +153,7 @@ PreReq:       java, JAVA-JDK
 %preun
     #   before erase, stop service and remove log files
     if [ $1 -eq 0 ]; then
-        %{l_rc} jocko stop 2>/dev/null
+        %{l_rc} kafka stop 2>/dev/null
         rm -f  $RPM_INSTALL_PREFIX/var/kafka/log/* >/dev/null 2>&1 || true
         rm -f  $RPM_INSTALL_PREFIX/var/kafka/run/* >/dev/null 2>&1 || true
     fi
