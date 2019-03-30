@@ -1,7 +1,7 @@
 Index: SConstruct
---- SConstruct.orig	2018-06-21 21:46:07.000000000 +0200
-+++ SConstruct	2018-06-28 20:26:14.474953000 +0200
-@@ -598,7 +598,6 @@
+--- SConstruct.orig	2019-03-20 03:39:11.000000000 +0100
++++ SConstruct	2019-03-26 08:12:48.586483000 +0100
+@@ -610,7 +610,6 @@
  def variable_tools_converter(val):
      tool_list = shlex.split(val)
      return tool_list + [
@@ -9,7 +9,17 @@ Index: SConstruct
          "gziptool",
          'idl_tool',
          "jsheader",
-@@ -994,9 +993,9 @@
+@@ -962,7 +961,8 @@
+                MODULE_INJECTORS=dict(),
+                ARCHIVE_ADDITION_DIR_MAP={},
+                ARCHIVE_ADDITIONS=[],
+-               PYTHON=utils.find_python(),
++               PYTHON=utils.which("python"),
++               PATH=os.environ.get("PATH"),
+                SERVER_ARCHIVE='${SERVER_DIST_BASENAME}${DIST_ARCHIVE_SUFFIX}',
+                UNITTEST_ALIAS='unittests',
+                # TODO: Move unittests.txt to $BUILD_DIR, but that requires
+@@ -1013,9 +1013,9 @@
      print(env_vars.GenerateHelpText(env))
      Exit(0)
  
@@ -22,7 +32,7 @@ Index: SConstruct
  
  def set_config_header_define(env, varname, varval = 1):
      env['CONFIG_HEADER_DEFINES'][varname] = varval
-@@ -1701,21 +1700,19 @@
+@@ -1752,21 +1752,19 @@
              # If runtime hardening is requested, then build anything
              # destined for an executable with the necessary flags for PIE.
              env.AppendUnique(
@@ -46,7 +56,7 @@ Index: SConstruct
          if not has_option("disable-warnings-as-errors"):
              env.Append( CCFLAGS=["-Werror"] )
  
-@@ -1751,21 +1748,12 @@
+@@ -1803,21 +1801,12 @@
          env.Append( LINKFLAGS=["-fprofile-arcs", "-ftest-coverage"] )
  
      if optBuild and not optBuildForSize:
@@ -69,7 +79,7 @@ Index: SConstruct
  mmapv1 = False
  if get_option('mmapv1') == 'auto':
      # The mmapv1 storage engine is only supported on x86
-@@ -2679,7 +2667,7 @@
+@@ -2751,7 +2740,7 @@
          }}
          """
          context.Message('Checking for storage class thread_local ')
@@ -78,7 +88,7 @@ Index: SConstruct
          context.Result(ret)
          return ret
  
-@@ -3009,7 +2997,7 @@
+@@ -3081,7 +3070,7 @@
      if not env.TargetOSIs("windows") \
          and free_monitoring == "on" \
          and not conf.CheckLibWithHeader(
@@ -87,7 +97,17 @@ Index: SConstruct
          ["curl/curl.h"], "C",
          "curl_global_init(0);",
          autoadd=False):
-@@ -3458,8 +3446,6 @@
+@@ -3455,9 +3444,6 @@
+ elif get_option('separate-debug') == "on":
+     env.FatalError('Cannot use --separate-debug without --install-mode=hygienic')
+ 
+-# Now that we are done with configure checks, enable icecream, if available.
+-env.Tool('icecream')
+-
+ # If the flags in the environment are configured for -gsplit-dwarf,
+ # inject the necessary emitter.
+ split_dwarf = Tool('split_dwarf')
+@@ -3562,8 +3548,6 @@
              )
          )
  
@@ -96,7 +116,7 @@ Index: SConstruct
  env['SERVER_DIST_BASENAME'] = env.subst('mongodb-%s-$MONGO_DISTNAME' % (getSystemInstallName()))
  
  module_sconscripts = moduleconfig.get_module_sconscripts(mongo_modules)
-@@ -3504,17 +3490,9 @@
+@@ -3608,25 +3592,9 @@
  vcxprojFile = env.Command(
      "mongodb.vcxproj",
      compileCommands,
@@ -104,18 +124,26 @@ Index: SConstruct
 +    r"$PYTHON buildscripts/make_vcxproj.py mongodb")
  vcxproj = env.Alias("vcxproj", vcxprojFile)
  
--env.Alias("distsrc-tar", env.DistSrc("mongodb-src-${MONGO_VERSION}.tar"))
--env.Alias("distsrc-tgz", env.GZip(
+-distSrc = env.DistSrc("mongodb-src-${MONGO_VERSION}.tar")
+-env.NoCache(distSrc)
+-env.Alias("distsrc-tar", distSrc)
+-
+-distSrcGzip = env.GZip(
 -    target="mongodb-src-${MONGO_VERSION}.tgz",
--    source=["mongodb-src-${MONGO_VERSION}.tar"])
--)
--env.Alias("distsrc-zip", env.DistSrc("mongodb-src-${MONGO_VERSION}.zip"))
+-    source=[distSrc])
+-env.NoCache(distSrcGzip)
+-env.Alias("distsrc-tgz", distSrcGzip)
+-
+-distSrcZip = env.DistSrc("mongodb-src-${MONGO_VERSION}.zip")
+-env.NoCache(distSrcZip)
+-env.Alias("distsrc-zip", distSrcZip)
+-
 -env.Alias("distsrc", "distsrc-tgz")
 -
- # Do this as close to last as possible before reading SConscripts, so
- # that any tools that may have injected other things via emitters are included
- # among the side effect adornments.
-@@ -3562,7 +3540,7 @@
+ # Defaults for SCons provided flags. SetOption only sets the option to our value
+ # if the user did not provide it. So for any flag here if it's explicitly passed
+ # the values below set with SetOption will be overwritten.
+@@ -3726,7 +3694,7 @@
      variant_dir='$BUILD_DIR',
  )
  
@@ -125,8 +153,8 @@ Index: SConstruct
  # run the Dagger tool if it's installed
  if should_dagger:
 Index: site_scons/site_tools/mongo_integrationtest.py
---- site_scons/site_tools/mongo_integrationtest.py.orig	2018-06-21 21:46:07.000000000 +0200
-+++ site_scons/site_tools/mongo_integrationtest.py	2018-06-28 20:26:14.475119000 +0200
+--- site_scons/site_tools/mongo_integrationtest.py.orig	2019-03-20 03:39:11.000000000 +0100
++++ site_scons/site_tools/mongo_integrationtest.py	2019-03-26 08:11:36.757757000 +0100
 @@ -7,9 +7,7 @@
  
  _integration_tests = []
@@ -156,8 +184,8 @@ Index: site_scons/site_tools/mongo_integrationtest.py
  def generate(env):
      env.Command('$INTEGRATION_TEST_LIST', env.Value(_integration_tests),
 Index: site_scons/site_tools/mongo_unittest.py
---- site_scons/site_tools/mongo_unittest.py.orig	2018-06-21 21:46:07.000000000 +0200
-+++ site_scons/site_tools/mongo_unittest.py	2018-06-28 20:26:14.475246000 +0200
+--- site_scons/site_tools/mongo_unittest.py.orig	2019-03-20 03:39:11.000000000 +0100
++++ site_scons/site_tools/mongo_unittest.py	2019-03-26 08:11:36.757866000 +0100
 @@ -7,8 +7,7 @@
  
  _unittests = []
@@ -189,8 +217,8 @@ Index: site_scons/site_tools/mongo_unittest.py
  def generate(env):
      env.Command('$UNITTEST_LIST', env.Value(_unittests),
 Index: src/mongo/SConscript
---- src/mongo/SConscript.orig	2018-06-21 21:46:07.000000000 +0200
-+++ src/mongo/SConscript	2018-06-28 20:26:14.475456000 +0200
+--- src/mongo/SConscript.orig	2019-03-20 03:39:11.000000000 +0100
++++ src/mongo/SConscript	2019-03-26 08:11:36.758035000 +0100
 @@ -29,7 +29,6 @@
          'embedded',
          'executor',
@@ -200,9 +228,9 @@ Index: src/mongo/SConscript
          'platform',
          'rpc',
 Index: src/mongo/base/secure_allocator.cpp
---- src/mongo/base/secure_allocator.cpp.orig	2018-06-21 21:46:07.000000000 +0200
-+++ src/mongo/base/secure_allocator.cpp	2018-06-28 23:36:34.462220000 +0200
-@@ -240,11 +240,13 @@
+--- src/mongo/base/secure_allocator.cpp.orig	2019-03-20 03:39:11.000000000 +0100
++++ src/mongo/base/secure_allocator.cpp	2019-03-26 08:11:36.758186000 +0100
+@@ -249,11 +249,13 @@
          fassertFailed(28831);
      }
  
@@ -216,7 +244,7 @@ Index: src/mongo/base/secure_allocator.cpp
  
  #if defined(MADV_DONTDUMP)
      // We deliberately ignore the return value since if the Linux version is < 3.4, madvise
-@@ -261,10 +263,12 @@
+@@ -270,10 +272,12 @@
      (void)madvise(ptr, bytes, MADV_DODUMP);
  #endif
  
@@ -230,8 +258,8 @@ Index: src/mongo/base/secure_allocator.cpp
      if (munmap(ptr, bytes) != 0) {
          severe() << errnoWithPrefix("Failed to munmap");
 Index: src/mongo/crypto/SConscript
---- src/mongo/crypto/SConscript.orig	2018-06-21 21:46:07.000000000 +0200
-+++ src/mongo/crypto/SConscript	2018-06-28 20:26:14.475595000 +0200
+--- src/mongo/crypto/SConscript.orig	2019-03-20 03:39:11.000000000 +0100
++++ src/mongo/crypto/SConscript	2019-03-26 08:11:36.758308000 +0100
 @@ -2,6 +2,10 @@
  
  Import("env")
@@ -253,9 +281,9 @@ Index: src/mongo/crypto/SConscript
          source=[
              'sha_block_${MONGO_CRYPTO}.cpp'
 Index: src/mongo/db/pipeline/document_source_bucket_auto.cpp
---- src/mongo/db/pipeline/document_source_bucket_auto.cpp.orig	2018-06-21 21:46:07.000000000 +0200
-+++ src/mongo/db/pipeline/document_source_bucket_auto.cpp	2018-06-28 20:26:14.475827000 +0200
-@@ -167,7 +167,7 @@
+--- src/mongo/db/pipeline/document_source_bucket_auto.cpp.orig	2019-03-20 03:39:11.000000000 +0100
++++ src/mongo/db/pipeline/document_source_bucket_auto.cpp	2019-03-26 08:11:36.758474000 +0100
+@@ -207,7 +207,7 @@
  
      // Calculate the approximate bucket size. We attempt to fill each bucket with this many
      // documents.
@@ -265,9 +293,9 @@ Index: src/mongo/db/pipeline/document_source_bucket_auto.cpp
      if (approxBucketSize < 1) {
          // If the number of buckets is larger than the number of documents, then we try to make as
 Index: src/mongo/db/pipeline/expression.cpp
---- src/mongo/db/pipeline/expression.cpp.orig	2018-06-21 21:46:07.000000000 +0200
-+++ src/mongo/db/pipeline/expression.cpp	2018-06-28 20:26:14.476627000 +0200
-@@ -35,6 +35,7 @@
+--- src/mongo/db/pipeline/expression.cpp.orig	2019-03-20 03:39:11.000000000 +0100
++++ src/mongo/db/pipeline/expression.cpp	2019-03-26 08:11:36.759110000 +0100
+@@ -37,6 +37,7 @@
  #include <boost/algorithm/string.hpp>
  #include <cstdio>
  #include <vector>
@@ -275,7 +303,7 @@ Index: src/mongo/db/pipeline/expression.cpp
  
  #include "mongo/db/commands/feature_compatibility_version_documentation.h"
  #include "mongo/db/jsobj.h"
-@@ -4762,7 +4763,7 @@
+@@ -4806,7 +4807,7 @@
              return Value(numericArg.getDecimal().quantize(Decimal128::kNormalizedZero,
                                                            Decimal128::kRoundTowardZero));
          case NumberDouble:
@@ -285,9 +313,9 @@ Index: src/mongo/db/pipeline/expression.cpp
              return numericArg;
      }
 Index: src/mongo/db/pipeline/granularity_rounder_powers_of_two.cpp
---- src/mongo/db/pipeline/granularity_rounder_powers_of_two.cpp.orig	2018-06-21 21:46:07.000000000 +0200
-+++ src/mongo/db/pipeline/granularity_rounder_powers_of_two.cpp	2018-06-28 20:26:14.476776000 +0200
-@@ -67,7 +67,7 @@
+--- src/mongo/db/pipeline/granularity_rounder_powers_of_two.cpp.orig	2019-03-20 03:39:11.000000000 +0100
++++ src/mongo/db/pipeline/granularity_rounder_powers_of_two.cpp	2019-03-26 08:11:36.759243000 +0100
+@@ -69,7 +69,7 @@
  
      Value exp;
      if (value.getType() == BSONType::NumberDouble) {
@@ -296,7 +324,7 @@ Index: src/mongo/db/pipeline/granularity_rounder_powers_of_two.cpp
      } else if (value.getType() == BSONType::NumberDecimal) {
          Decimal128 input = value.getDecimal();
          exp = Value(Decimal128(
-@@ -92,7 +92,7 @@
+@@ -94,7 +94,7 @@
  
      Value exp;
      if (value.getType() == BSONType::NumberDouble) {
@@ -306,9 +334,9 @@ Index: src/mongo/db/pipeline/granularity_rounder_powers_of_two.cpp
          Decimal128 input = value.getDecimal();
          exp = Value(Decimal128(
 Index: src/mongo/util/represent_as.h
---- src/mongo/util/represent_as.h.orig	2018-06-21 21:46:07.000000000 +0200
-+++ src/mongo/util/represent_as.h	2018-06-28 20:26:14.476992000 +0200
-@@ -202,7 +202,7 @@
+--- src/mongo/util/represent_as.h.orig	2019-03-20 03:39:11.000000000 +0100
++++ src/mongo/util/represent_as.h	2019-03-26 08:11:36.759383000 +0100
+@@ -204,7 +204,7 @@
      // If Output is integral and number is a non-integral floating point value,
      // return a disengaged optional.
      if (std::is_floating_point<Input>::value && std::is_integral<Output>::value) {
@@ -318,9 +346,9 @@ Index: src/mongo/util/represent_as.h
          }
      }
 Index: src/mongo/util/summation.h
---- src/mongo/util/summation.h.orig	2018-06-21 21:46:07.000000000 +0200
-+++ src/mongo/util/summation.h	2018-06-28 20:26:14.477123000 +0200
-@@ -104,7 +104,7 @@
+--- src/mongo/util/summation.h.orig	2019-03-20 03:39:11.000000000 +0100
++++ src/mongo/util/summation.h	2019-03-26 08:11:36.759501000 +0100
+@@ -106,7 +106,7 @@
       * Returns whether the accumulated sum has a fractional part.
       */
      bool isInteger() const {
@@ -330,8 +358,8 @@ Index: src/mongo/util/summation.h
  
      /**
 Index: src/third_party/SConscript
---- src/third_party/SConscript.orig	2018-06-21 21:46:07.000000000 +0200
-+++ src/third_party/SConscript	2018-06-28 20:26:14.477283000 +0200
+--- src/third_party/SConscript.orig	2019-03-20 03:39:11.000000000 +0100
++++ src/third_party/SConscript	2019-03-26 08:11:36.759636000 +0100
 @@ -128,8 +128,8 @@
  if use_system_version_of_library("pcre"):
      pcreEnv = env.Clone(
@@ -342,3 +370,32 @@ Index: src/third_party/SConscript
          ])
  else:
      pcreEnv = env.Clone()
+Index: site_scons/site_tools/idl_tool.py
+--- site_scons/site_tools/idl_tool.py.orig	2019-03-20 03:39:11.000000000 +0100
++++ site_scons/site_tools/idl_tool.py	2019-03-26 08:11:36.757649000 +0100
+@@ -15,6 +15,7 @@
+ #
+ """IDL Compiler Scons Tool."""
+ 
++import os
+ import os.path
+ import subprocess
+ import sys
+@@ -42,7 +43,7 @@
+ 
+ def idl_scanner(node, env, path):
+     # Use the import scanner mode of the IDL compiler to file imported files
+-    cmd = [sys.executable, "buildscripts/idl/idlc.py",  '--include','src', str(node), '--write-dependencies']
++    cmd = [os.environ.get("PYTHON", "python"), "buildscripts/idl/idlc.py",  '--include','src', str(node), '--write-dependencies']
+     deps_str = subprocess.check_output(cmd)
+ 
+     deps_list = deps_str.splitlines()
+@@ -73,7 +74,7 @@
+ 
+     env['BUILDERS']['Idlc'] = bld
+ 
+-    env['IDLC'] = sys.executable + " buildscripts/idl/idlc.py"
++    env['IDLC'] = os.environ.get("PYTHON", "python") + " buildscripts/idl/idlc.py"
+     env['IDLCFLAGS'] = ''
+     base_dir = env.subst('$BUILD_ROOT/$VARIANT_DIR').replace("#", "")
+     env['IDLCCOM'] = '$IDLC --include src --base_dir %s --target_arch $TARGET_ARCH --header ${TARGETS[1]} --output ${TARGETS[0]} $SOURCES ' % (base_dir)

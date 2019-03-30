@@ -21,6 +21,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_mongodb       4.0.8
+%define       V_mongodb_scons 20190330
+%define       V_python        2.7
+
 #   package information
 Name:         mongodb
 Summary:      MongoDB Document Database
@@ -31,20 +36,21 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      SSPL
-Version:      4.0.5
-Release:      20190125
+Version:      %{V_mongodb}
+Release:      20190330
 
 #   package options
 %option       with_ssl  no
 
 #   list of sources
-Source0:      http://downloads.mongodb.org/src/mongodb-src-r%{version}.tar.gz
-Source1:      rc.mongodb
-Source2:      mongodb.conf
+Source0:      http://downloads.mongodb.org/src/mongodb-src-r%{V_mongodb}.tar.gz
+Source1:      http://download.openpkg.org/components/versioned/mongodb/mongodb-scons-%{V_mongodb_scons}.tar.xz
+Source4:      rc.mongodb
+Source5:      mongodb.conf
 Patch0:       mongodb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, scons, python, python-util
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, python2
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy, curl
 PreReq:       libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy, curl
@@ -71,9 +77,33 @@ PreReq:       openssl, x509
 
 %prep
     %setup -q -n mongodb-src-r%{version}
+    %setup -q -n mongodb-src-r%{version} -T -D -a 1
     %patch -p0
 
 %build
+    #   provide Python 2 based SCons environment, because SCons works
+    #   with Python 3, but as MongoDB still works with Python 2 only,
+    #   we have to provide a Python 2 based SCons environment plus the
+    #   necessary Python modules MongoDB's Python scripts require.
+    (   echo "#!/bin/sh"
+        echo "PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages"
+        echo "export PYTHONPATH"
+        echo "exec %{l_prefix}/bin/python2 \${1+\"\$@\"}"
+    ) >python
+    chmod a+x python
+    PATH=`pwd`:$PATH
+    (   cd mongodb-scons
+        HOME=`pwd`
+        python -m pip install \
+            --root=$RPM_BUILD_ROOT \
+            --prefix=%{l_prefix} \
+            --isolated \
+            --ignore-installed \
+            --no-warn-script-location \
+            --no-cache-dir \
+            *
+    ) || exit $?
+
     #   patch paths
     %{l_shtool} subst \
         -e 's;/data/db;%{l_prefix}/var/mongo/db;g' \
@@ -93,7 +123,8 @@ PreReq:       openssl, x509
     %{l_shtool} mkdir -f -p -m 755 \
         `pwd`/scons-cache
     TERM=vt100 \
-    scons \
+    PYTHON=`pwd`/python \
+    python $RPM_BUILD_ROOT%{l_prefix}/bin/scons \
         -Q -j 4 \
         --prefix=%{l_prefix} \
         --cache-dir=`pwd`/scons-cache \
