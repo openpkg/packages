@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   3.49
-%define       V_dist   3.49
-%define       V_subdir 3.49
+%define       V_opkg   3.50
+%define       V_dist   3.50
+%define       V_subdir 3.50
 
 #   package information
 Name:         highlight
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20190208
+Release:      20190330
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.bz2
