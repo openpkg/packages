@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_devd_base 0.9
-%define       V_devd_snap 20190121
+%define       V_devd_snap 20190330
 
 #   package information
 Name:         devd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_devd_base}.%{V_devd_snap}
-Release:      20190121
+Release:      20190330
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/devd/devd-%{V_devd_snap}.tar.xz
@@ -67,7 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/cortesi/devd
-    go build -x -o devd cmd/devd/devd.go
+    go build -v -o devd cmd/devd/devd.go
 
 %install
     #   create directory hierarchy
