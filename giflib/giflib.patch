@@ -1,17 +1,16 @@
 Index: Makefile
---- Makefile.orig	2019-02-12 15:26:13.000000000 +0100
-+++ Makefile	2019-02-12 23:28:07.945155000 +0100
-@@ -60,8 +60,7 @@
+--- Makefile.orig	2019-03-28 19:57:23.000000000 +0100
++++ Makefile	2019-03-30 10:00:29.453775000 +0100
+@@ -62,7 +62,7 @@
  
  LDLIBS=libgif.a -lm
  
--all: libgif.so libgif.a $(UTILS)
--	$(MAKE) -C doc
-+all: libgif.a $(UTILS)
+-all: libgif.so libgif.a libutil.so libutil.a $(UTILS)
++all: libgif.a libutil.a $(UTILS)
+ 	$(MAKE) -C doc
  
- $(UTILS):: libgif.a
- 
-@@ -92,9 +91,6 @@
+ $(UTILS):: libgif.a libutil.a
+@@ -100,9 +100,6 @@
  install-lib:
  	$(INSTALL) -d "$(DESTDIR)$(LIBDIR)"
  	$(INSTALL) -m 644 libgif.a "$(DESTDIR)$(LIBDIR)/libgif.a"
@@ -19,5 +18,5 @@ Index: Makefile
 -	ln -sf libgif.so.$(LIBVER) "$(DESTDIR)$(LIBDIR)/libgif.so.$(LIBMAJOR)"
 -	ln -sf libgif.so.$(LIBMAJOR) "$(DESTDIR)$(LIBDIR)/libgif.so"
  install-man:
- 	$(INSTALL) -d "$(DESTDIR)$(MANDIR)"
- 	$(INSTALL) -m 644 doc/*.1 "$(DESTDIR)$(MANDIR)"
+ 	$(INSTALL) -d "$(DESTDIR)$(MANDIR)/man1"
+ 	$(INSTALL) -m 644 doc/*.1 "$(DESTDIR)$(MANDIR)/man1"
