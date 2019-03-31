@@ -22,9 +22,9 @@
 ##
 
 #   package information
-%define       V_gitea_base  1.7.4
-%define       V_gitea_dist  1.7.4
-%define       V_gitea_snap  20190329
+%define       V_gitea_base  1.8.0rc2
+%define       V_gitea_dist  1.8.0rc2
+%define       V_gitea_snap  20190331
 
 #   package information
 Name:         gitea
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_gitea_base}.%{V_gitea_snap}
-Release:      20190329
+Release:      20190331
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gitea/gitea-%{V_gitea_snap}.tar.xz
