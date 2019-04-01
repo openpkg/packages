@@ -1,7 +1,7 @@
 Index: common.gypi
---- common.gypi.orig	2019-03-13 07:33:24.000000000 +0100
-+++ common.gypi	2019-03-13 21:58:58.785355000 +0100
-@@ -189,7 +189,7 @@
+--- common.gypi.orig	2019-04-01 08:36:28.000000000 +0200
++++ common.gypi	2019-04-01 20:15:52.466918000 +0200
+@@ -165,7 +165,7 @@
              }],
            ],
          },
@@ -10,7 +10,7 @@ Index: common.gypi
          'conditions': [
            ['OS=="solaris"', {
              # pull in V8's postmortem metadata
-@@ -357,7 +357,7 @@
+@@ -333,7 +333,7 @@
          'ldflags': [ '-pthread' ],
        }],
        [ 'OS in "linux freebsd openbsd solaris android aix cloudabi"', {
@@ -19,7 +19,7 @@ Index: common.gypi
          'cflags_cc': [ '-fno-rtti', '-fno-exceptions', '-std=gnu++1y' ],
          'ldflags': [ '-rdynamic' ],
          'target_conditions': [
-@@ -459,10 +459,7 @@
+@@ -435,10 +435,7 @@
              '-fno-strict-aliasing',
            ],
            'WARNING_CFLAGS': [
@@ -32,8 +32,8 @@ Index: common.gypi
          },
          'target_conditions': [
 Index: deps/uv/common.gypi
---- deps/uv/common.gypi.orig	2019-03-13 07:33:28.000000000 +0100
-+++ deps/uv/common.gypi	2019-03-13 21:58:58.785532000 +0100
+--- deps/uv/common.gypi.orig	2019-04-01 08:36:31.000000000 +0200
++++ deps/uv/common.gypi	2019-04-01 20:15:52.467071000 +0200
 @@ -46,7 +46,7 @@
        'Release': {
          'defines': [ 'NDEBUG' ],
@@ -44,8 +44,8 @@ Index: deps/uv/common.gypi
          'msvs_settings': {
            'VCCLCompilerTool': {
 Index: deps/uv/uv.gyp
---- deps/uv/uv.gyp.orig	2019-03-13 07:33:28.000000000 +0100
-+++ deps/uv/uv.gyp	2019-03-13 21:58:58.785673000 +0100
+--- deps/uv/uv.gyp.orig	2019-04-01 08:36:32.000000000 +0200
++++ deps/uv/uv.gyp	2019-04-01 20:15:52.467211000 +0200
 @@ -175,7 +175,7 @@
              'src/unix/udp.c',
            ],
@@ -55,47 +55,9 @@ Index: deps/uv/uv.gyp
              'conditions': [
                ['OS=="solaris"', {
                  'ldflags': [ '-pthreads' ],
-Index: deps/v8/gypfiles/toolchain.gypi
---- deps/v8/gypfiles/toolchain.gypi.orig	2019-03-13 07:33:28.000000000 +0100
-+++ deps/v8/gypfiles/toolchain.gypi	2019-03-13 21:58:58.785937000 +0100
-@@ -1110,12 +1110,6 @@
-       ['OS=="solaris"', {
-         'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
-       }],
--      ['OS=="freebsd" or OS=="openbsd"', {
--        'cflags': [ '-I/usr/local/include' ],
--      }],
--      ['OS=="netbsd"', {
--        'cflags': [ '-I/usr/pkg/include' ],
--      }],
-       ['OS=="aix"', {
-         'defines': [
-           # Support for malloc(0)
-@@ -1283,8 +1277,8 @@
-                   # Don't use -O3 with sanitizers.
-                   ['asan==0 and msan==0 and lsan==0 \
-                 and tsan==0 and ubsan==0 and ubsan_vptr==0', {
--                    'cflags': ['-O3'],
--                    'cflags!': ['-O2'],
-+                    'cflags': ['-O2'],
-+                    'cflags!': ['-O3'],
-                   }, {
-                      'cflags': ['-O2'],
-                      'cflags!': ['-O3'],
-@@ -1332,8 +1326,8 @@
-               # Don't use -O3 with sanitizers.
-               ['asan==0 and msan==0 and lsan==0 \
-                 and tsan==0 and ubsan==0 and ubsan_vptr==0', {
--                'cflags': ['-O3'],
--                'cflags!': ['-O2'],
-+                'cflags': ['-O2'],
-+                'cflags!': ['-O3'],
-               }, {
-                 'cflags': ['-O2'],
-                 'cflags!': ['-O3'],
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2019-03-13 07:33:29.000000000 +0100
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2019-03-13 21:58:58.786064000 +0100
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2019-04-01 08:36:32.000000000 +0200
++++ deps/v8/src/base/platform/platform-freebsd.cc	2019-04-01 20:15:52.467609000 +0200
 @@ -25,6 +25,7 @@
  #include <strings.h>    // index
  
@@ -105,8 +67,8 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  #undef MAP_TYPE
  
 Index: deps/v8/src/log-utils.cc
---- deps/v8/src/log-utils.cc.orig	2019-03-13 07:33:29.000000000 +0100
-+++ deps/v8/src/log-utils.cc	2019-03-13 21:58:58.786196000 +0100
+--- deps/v8/src/log-utils.cc.orig	2019-04-01 08:36:33.000000000 +0200
++++ deps/v8/src/log-utils.cc	2019-04-01 20:15:52.467752000 +0200
 @@ -2,6 +2,9 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -118,8 +80,8 @@ Index: deps/v8/src/log-utils.cc
  
  #include "src/assert-scope.h"
 Index: deps/v8/src/wasm/wasm-result.cc
---- deps/v8/src/wasm/wasm-result.cc.orig	2019-03-13 07:33:30.000000000 +0100
-+++ deps/v8/src/wasm/wasm-result.cc	2019-03-13 21:58:58.786321000 +0100
+--- deps/v8/src/wasm/wasm-result.cc.orig	2019-04-01 08:36:33.000000000 +0200
++++ deps/v8/src/wasm/wasm-result.cc	2019-04-01 20:15:52.467886000 +0200
 @@ -2,6 +2,8 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -130,8 +92,8 @@ Index: deps/v8/src/wasm/wasm-result.cc
  
  #include "src/heap/factory.h"
 Index: lib/dns.js
---- lib/dns.js.orig	2019-03-13 07:33:33.000000000 +0100
-+++ lib/dns.js	2019-03-13 21:58:58.786461000 +0100
+--- lib/dns.js.orig	2019-04-01 20:15:52.468068000 +0200
++++ lib/dns.js	2019-04-01 20:16:20.493351000 +0200
 @@ -140,6 +140,10 @@
    req.hostname = hostname;
    req.oncomplete = all ? onlookupall : onlookup;
@@ -140,13 +102,13 @@ Index: lib/dns.js
 +  if (process.platform === "freebsd")
 +      hints &= ~(exports.V4MAPPED);
 +
-   var err = cares.getaddrinfo(req, toASCII(hostname), family, hints, verbatim);
-   if (err) {
-     process.nextTick(callback, dnsException(err, 'getaddrinfo', hostname));
+   const err = cares.getaddrinfo(
+     req, toASCII(hostname), family, hints, verbatim
+   );
 Index: lib/internal/modules/cjs/loader.js
---- lib/internal/modules/cjs/loader.js.orig	2019-03-13 07:33:33.000000000 +0100
-+++ lib/internal/modules/cjs/loader.js	2019-03-13 21:58:58.786681000 +0100
-@@ -906,7 +906,10 @@
+--- lib/internal/modules/cjs/loader.js.orig	2019-04-01 08:36:37.000000000 +0200
++++ lib/internal/modules/cjs/loader.js	2019-04-01 20:15:52.468358000 +0200
+@@ -920,7 +920,10 @@
    } else {
      prefixDir = path.resolve(process.execPath, '..', '..');
    }
@@ -159,8 +121,8 @@ Index: lib/internal/modules/cjs/loader.js
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: src/inspector_socket_server.cc
---- src/inspector_socket_server.cc.orig	2019-03-13 07:33:33.000000000 +0100
-+++ src/inspector_socket_server.cc	2019-03-13 21:58:58.786837000 +0100
+--- src/inspector_socket_server.cc.orig	2019-04-01 08:36:37.000000000 +0200
++++ src/inspector_socket_server.cc	2019-04-01 20:15:52.468501000 +0200
 @@ -19,7 +19,7 @@
                              bool include_protocol);
  namespace {
@@ -171,8 +133,8 @@ Index: src/inspector_socket_server.cc
  };
  
 Index: src/node_constants.cc
---- src/node_constants.cc.orig	2019-03-13 21:58:58.787148000 +0100
-+++ src/node_constants.cc	2019-03-13 22:00:17.797756000 +0100
+--- src/node_constants.cc.orig	2019-04-01 08:36:37.000000000 +0200
++++ src/node_constants.cc	2019-04-01 20:15:52.468685000 +0200
 @@ -34,10 +34,10 @@
  
  
@@ -188,8 +150,8 @@ Index: src/node_constants.cc
  #endif  // HAVE_OPENSSL
  
 Index: src/node_crypto.h
---- src/node_crypto.h.orig	2019-03-13 07:33:33.000000000 +0100
-+++ src/node_crypto.h	2019-03-13 21:58:58.787426000 +0100
+--- src/node_crypto.h.orig	2019-04-01 08:36:37.000000000 +0200
++++ src/node_crypto.h	2019-04-01 20:15:52.468850000 +0200
 @@ -36,22 +36,22 @@
  
  #include "v8.h"
@@ -227,8 +189,8 @@ Index: src/node_crypto.h
  namespace node {
  namespace crypto {
 Index: src/tls_wrap.h
---- src/tls_wrap.h.orig	2019-03-13 07:33:33.000000000 +0100
-+++ src/tls_wrap.h	2019-03-13 21:58:58.787540000 +0100
+--- src/tls_wrap.h.orig	2019-04-01 08:36:37.000000000 +0200
++++ src/tls_wrap.h	2019-04-01 20:15:52.468963000 +0200
 @@ -32,7 +32,7 @@
  #include "stream_wrap.h"
  #include "v8.h"
@@ -239,9 +201,9 @@ Index: src/tls_wrap.h
  #include <string>
  
 Index: src/util.h
---- src/util.h.orig	2019-03-13 07:33:33.000000000 +0100
-+++ src/util.h	2019-03-13 21:58:58.787705000 +0100
-@@ -135,14 +135,23 @@
+--- src/util.h.orig	2019-04-01 08:36:37.000000000 +0200
++++ src/util.h	2019-04-01 20:15:52.469120000 +0200
+@@ -131,14 +131,23 @@
      }                                                                         \
    } while (0)
  
@@ -265,7 +227,7 @@ Index: src/util.h
  #define CHECK_IMPLIES(a, b) CHECK(!(a) || (b))
  
  #ifdef DEBUG
-@@ -170,6 +179,7 @@
+@@ -166,6 +175,7 @@
  #endif
  
  
@@ -274,8 +236,8 @@ Index: src/util.h
  
  // TAILQ-style intrusive list node.
 Index: tools/install.py
---- tools/install.py.orig	2019-03-13 07:33:35.000000000 +0100
-+++ tools/install.py	2019-03-13 21:58:58.787832000 +0100
+--- tools/install.py.orig	2019-04-01 08:36:42.000000000 +0200
++++ tools/install.py	2019-04-01 20:15:52.469261000 +0200
 @@ -152,10 +152,7 @@
    action(['deps/v8/tools/gdbinit'], 'share/doc/node/')
    action(['deps/v8/tools/lldb_commands.py'], 'share/doc/node/')
@@ -288,3 +250,41 @@ Index: tools/install.py
  
    if 'true' == variables.get('node_install_npm'): npm_files(action)
  
+Index: tools/v8_gypfiles/toolchain.gypi
+--- tools/v8_gypfiles/toolchain.gypi.orig	2019-04-01 08:36:47.000000000 +0200
++++ tools/v8_gypfiles/toolchain.gypi	2019-04-01 20:15:52.467474000 +0200
+@@ -1115,12 +1115,6 @@
+       ['OS=="solaris"', {
+         'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
+       }],
+-      ['OS=="freebsd" or OS=="openbsd"', {
+-        'cflags': [ '-I/usr/local/include' ],
+-      }],
+-      ['OS=="netbsd"', {
+-        'cflags': [ '-I/usr/pkg/include' ],
+-      }],
+       ['OS=="aix"', {
+         'defines': [
+           # Support for malloc(0)
+@@ -1288,8 +1282,8 @@
+                   # Don't use -O3 with sanitizers.
+                   ['asan==0 and msan==0 and lsan==0 \
+                 and tsan==0 and ubsan==0 and ubsan_vptr==0', {
+-                    'cflags': ['-O3'],
+-                    'cflags!': ['-O2'],
++                    'cflags': ['-O2'],
++                    'cflags!': ['-O3'],
+                   }, {
+                      'cflags': ['-O2'],
+                      'cflags!': ['-O3'],
+@@ -1337,8 +1331,8 @@
+               # Don't use -O3 with sanitizers.
+               ['asan==0 and msan==0 and lsan==0 \
+                 and tsan==0 and ubsan==0 and ubsan_vptr==0', {
+-                'cflags': ['-O3'],
+-                'cflags!': ['-O2'],
++                'cflags': ['-O2'],
++                'cflags!': ['-O3'],
+               }, {
+                 'cflags': ['-O2'],
+                 'cflags!': ['-O3'],
