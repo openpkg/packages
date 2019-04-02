@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        3.7
-%define       V_pillow        5.4.1
+%define       V_pillow        6.0.0
 %define       V_pyqrcode      1.2.1
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190204
+Release:      20190402
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/P/Pillow/Pillow-%{V_pillow}.tar.gz
