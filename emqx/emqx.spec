@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  3.0.1
-%define       V_snap  20190310
+%define       V_snap  20190402
 
 #   package information
 Name:         emqx
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_base}.%{V_snap}
-Release:      20190310
+Release:      20190402
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/emqx/emqx-%{V_snap}.tar.xz
@@ -68,6 +68,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %setup -q -n emqx
 
 %build
+    #   remove problematic filed
+    rm -f "deps/sqlparse/priv/oracle_keywords/Query Oracle Keywords.sql"
+    rm -f "deps/sqlparse/priv/oracle_keywords/Oracle 12c.2 Keywords.xlsx"
+
     #   build program
     %{l_make} %{l_mflags} app rel
 
