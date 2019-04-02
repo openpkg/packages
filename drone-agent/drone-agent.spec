@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  1.0.0
-%define       V_dist  20190329
+%define       V_dist  20190402
 
 #   package information
 Name:         drone-agent
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190329
+Release:      20190402
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/drone/drone-agent-%{V_dist}.tar.xz
