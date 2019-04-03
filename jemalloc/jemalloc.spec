@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD
-Version:      5.1.0
-Release:      20180509
+Version:      5.2.0
+Release:      20190403
 
 #   list of sources
 Source0:      https://github.com/jemalloc/jemalloc/releases/download/%{version}/jemalloc-%{version}.tar.bz2
