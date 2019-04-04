@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/ory/hydra
-    go build -x -o hydra
+    go build -v -o hydra
 
 %install
     #   create directory hierarchy
