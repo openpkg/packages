@@ -31,13 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        P2P
 License:      LGPL
-Version:      2.1.1
-Release:      20181017
+Version:      2.2.2
+Release:      20190404
 
 #   list of sources
 Source0:      https://github.com/jpmorganchase/quorum/archive/v%{version}.tar.gz
 Source1:      rc.quorum-bootnode
-Patch0:       quorum-bootnode.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -72,7 +71,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n quorum-%{version}
-    %patch -p0
 
 %build
     #   build program
