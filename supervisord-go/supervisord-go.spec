@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_opkg  0.5
+%define       V_opkg  0.6
 %define       V_dist  20190406
 
 #   package information
@@ -55,12 +55,12 @@ Provides:     supervisord = %{version}
     Python-based implementation for small environments.
 
 %track
-    prog supervisord:release = {
+    prog supervisord-go:release = {
         version   = %{V_opkg}
         url       = https://github.com/ochinchina/supervisord/releases
         regex     = v(__VER__)\.tar\.gz
     }
-    prog supervisord:snapshot = {
+    prog supervisord-go:snapshot = {
         version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/supervisord/
         regex     = supervisord-(__VER__)\.tar\.xz
