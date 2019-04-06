@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      BSD
-Version:      3.3.5
-Release:      20181224
+Version:      4.0.0
+Release:      20190406
 
 #   list of sources
-Source0:      http://pypi.python.org/packages/source/s/supervisor/supervisor-%{version}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/s/supervisor/supervisor-%{version}.tar.gz
 Source1:      rc.supervisord
 Source2:      supervisord.conf
 Patch0:       supervisord.patch
@@ -54,7 +54,7 @@ PreReq:       python, python-www, python-setup, python-xml
 %track
     prog supervisord = {
         version   = %{version}
-        url       = http://pypi.python.org/pypi/supervisor/
+        url       = https://pypi.org/project/supervisor/
         regex     = supervisor-(__VER__)\.tar\.gz
     }
 
