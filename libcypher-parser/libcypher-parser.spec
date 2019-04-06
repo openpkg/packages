@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      Apache
-Version:      0.6.0
-Release:      20181013
+Version:      0.6.2
+Release:      20190406
 
 #   list of sources
 Source0:      https://github.com/cleishm/libcypher-parser/releases/download/v%{version}/libcypher-parser-%{version}.tar.gz
