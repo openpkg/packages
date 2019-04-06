@@ -46,6 +46,7 @@ Source2:      supervisord.conf
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
+Provides:     supervisord = %{version}
 
 %description
     Supervisor is a client/server system that allows its users to
