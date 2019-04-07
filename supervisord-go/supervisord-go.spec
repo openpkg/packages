@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.6
-%define       V_dist  20190406
+%define       V_opkg  0.6.2
+%define       V_dist  20190407
 
 #   package information
 Name:         supervisord-go
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        System
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190406
+Release:      20190407
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/supervisord/supervisord-%{V_dist}.tar.xz
