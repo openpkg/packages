@@ -44,7 +44,7 @@
 %define       V_hpack         3.0.0
 %define       V_hyperframe    5.2.0
 %define       V_h2            3.1.0
-%define       V_hyperlink     18.0.0
+%define       V_hyperlink     19.0.0
 %define       V_urllib3       1.24.1
 
 #   package information
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190402
+Release:      20190409
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/py3dns/py3dns-%{V_py3dns}.tar.gz
