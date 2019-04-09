@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_hugo_base  0.54.0
-%define       V_hugo_snap  20190224
+%define       V_hugo_base  0.55.0
+%define       V_hugo_snap  20190409
 
 #   package information
 Name:         hugo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_hugo_base}.%{V_hugo_snap}
-Release:      20190224
+Release:      20190409
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hugo/hugo-%{V_hugo_snap}.tar.xz
@@ -60,7 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog hugo = {
         version   = %{V_hugo_base}
-        url       = https://github.com/spf13/hugo/releases
+        url       = https://github.com/gohugoio/hugo/releases
         regex     = v(__VER__)\.tar\.gz
     }
 
@@ -70,9 +70,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    cd $GOPATH/src/github.com/spf13/hugo
+    cd $GOPATH/src/github.com/gohugoio/hugo
     go build -v \
-        -ldflags "-X github.com/spf13/hugo/hugolib.CommitHash=000000 -X github.com/spf13/hugo/hugolib.BuildDate=`date +%FT%T%z`" \
+        -ldflags "-X github.com/gohugoio/hugo/hugolib.CommitHash=000000 -X github.com/gohugoio/hugo/hugolib.BuildDate=`date +%FT%T%z`" \
         -o hugo main.go
 
 %install
@@ -82,7 +82,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/spf13/hugo/hugo \
+        src/github.com/gohugoio/hugo/hugo \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
