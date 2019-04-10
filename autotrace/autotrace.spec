@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.42.0.20190329
-%define       V_dist 20190329.42
+%define       V_opkg 0.51.0.20190409
+%define       V_dist 20190409.51
 
 #   package information
 Name:         autotrace
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20190329
+Release:      20190410
 
 #   list of sources
 Source0:      https://github.com/autotrace/autotrace/archive/travis-%{V_dist}.tar.gz
