@@ -25,7 +25,7 @@
 %define       V_nginx              1.15.11
 %define       V_nginx_headmore     0.33
 %define       V_nginx_ajp          0.3.0
-%define       V_nginx_lua          0.10.14rc7
+%define       V_nginx_lua          0.10.15rc1
 %define       V_nginx_lua_stream   0.0.7rc1
 %define       V_nginx_lua_upstream 0.07
 %define       V_nginx_redis        0.15rc1
