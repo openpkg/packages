@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD
-Version:      1.0.2
-Release:      20190406
+Version:      1.0.3
+Release:      20190411
 
 #   list of sources
 Source0:      https://github.com/Juniper/libxo/releases/download/%{version}/libxo-%{version}.tar.gz
