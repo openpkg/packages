@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_consul_template_base 0.20.0
-%define       V_consul_template_snap 20190222
+%define       V_consul_template_snap 20190412
 
 #   package information
 Name:         consul-template
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_consul_template_base}.%{V_consul_template_snap}
-Release:      20190222
+Release:      20190412
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-template-%{V_consul_template_snap}.tar.xz
@@ -73,7 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, consul
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/hashicorp/consul-template
-    go build -x -o bin/consul-template
+    go build -v -o bin/consul-template
 
 %install
     #   create directory hierarchy
