@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_packer_base 1.3.5
-%define       V_packer_snap 20190305
+%define       V_packer_base 1.4.0
+%define       V_packer_snap 20190412
 
 #   package information
 Name:         packer
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MPL
 Version:      %{V_packer_base}.%{V_packer_snap}
-Release:      20190305
+Release:      20190412
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/packer/packer-%{V_packer_snap}.tar.xz
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/mitchellh/packer
-    go build -x -o bin/packer
+    go build -v -o bin/packer
 
 %install
     #   create directory hierarchy
