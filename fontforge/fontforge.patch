@@ -94,29 +94,6 @@ Index: fontforge/ufo.c
  	return target;
  }
  
-Index: gutils/gioftp.c
---- gutils/gioftp.c.orig	2018-05-25 20:36:33.000000000 +0200
-+++ gutils/gioftp.c	2018-12-31 10:52:40.361097000 +0100
-@@ -614,7 +614,9 @@
-     } else {
- 	ftp = calloc(1,sizeof(struct ftpconnectiondata));
- 	gc->connectiondata = (struct gio_connectiondata *) ftp;
-+#ifdef HAVE_PTHREAD_H
- 	pthread_mutex_lock(&stdfuncs->hostacccess_mutex);
-+#endif
- 	for ( had=(struct ftphostaccessdata *) (addr->had); had!=NULL &&
- 		(had->port!=port || had->protocol_index!=ftp_protocol_index);
- 		had=had->next );
-@@ -624,7 +626,9 @@
- 	    had->protocol_index = ftp_protocol_index;
- 	    had->tzoff = -9999;
- 	}
-+#ifdef HAVE_PTHREAD_H
- 	pthread_mutex_unlock(&stdfuncs->hostacccess_mutex);
-+#endif
- 	ftp->ctl = ctl = socket(PF_INET,SOCK_STREAM,IPPROTO_TCP);
- 	setnopipe(ctl);
- 	locaddr = addr->addr;
 Index: gutils/gnetwork.c
 --- gutils/gnetwork.c.orig	2014-12-14 10:17:29.000000000 +0100
 +++ gutils/gnetwork.c	2018-12-31 10:52:40.361229000 +0100
