@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MIT
-Version:      20190303
-Release:      20190303
+Version:      20190413
+Release:      20190413
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/redis-roaring/redis-roaring-%{version}.tar.xz
