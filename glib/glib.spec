@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major  2.58
-%define       V_minor  3
+%define       V_major  2.60
+%define       V_minor  0
 
 #   package information
 Name:         glib
@@ -36,17 +36,17 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20190204
+Release:      20190414
 
 #   package options
 %option       with_threads  yes
 
 #   list of sources
-Source0:      http://ftp.gnome.org/pub/gnome/sources/glib/%{V_major}/glib-%{version}.tar.xz
+Source0:      http://download.gnome.org/sources/glib/%{V_major}/glib-%{version}.tar.xz
 Patch0:       glib.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, python, make, automake, autoconf, libtool, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python, make, pkgconfig, meson, ninja
 PreReq:       OpenPKG, openpkg >= 20160101, python
 BuildPreReq:  gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
 PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
@@ -60,7 +60,7 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
 %track
     prog glib = {
         version   = %{version}
-        url       = http://ftp.gnome.org/pub/gnome/sources/glib/%{V_major}/
+        url       = http://download.gnome.org/sources/glib/%{V_major}/
         regex     = glib-(__VER__)\.tar\.(gz|bz2|xz)
     }
 
@@ -70,59 +70,39 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
 
 %build
     #   configure package
-    sh autogen.sh
-    libs=""
-%if "%{with_threads}" == "yes"
-    case "%{l_platform -t}" in
-        *-netbsd*  ) libs="-lpthread" ;;
-    esac
-%endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="$libs" \
-    LIBFFI_CFLAGS="%{l_cppflags}" \
-    LIBFFI_LIBS="%{l_ldflags} -lffi" \
-    PCRE_CFLAGS="%{l_cppflags}" \
-    PCRE_LIBS="%{l_ldflags} -lpcre" \
-    PERL="%{l_prefix}/bin/perl" \
-    PERL_PATH="%{l_prefix}/bin/perl" \
-    GREP="grep" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man \
-        --with-libiconv=gnu \
-        --with-pcre=system \
-        --with-python=%{l_prefix}/bin/python \
-%if "%{with_threads}" == "yes"
-        --with-threads=posix \
-%endif
-        --disable-compile-warnings \
-        --disable-dtrace \
-        --disable-xattr \
-        --disable-fam \
-        --disable-libmount \
-        --disable-debug \
-        --disable-shared
+    meson build \
+        --prefix %{l_prefix} \
+        --buildtype release \
+        --default-library static \
+        --backend ninja \
+        -Dxattr=false \
+        -Diconv=gnu \
+        -Ddtrace=false \
+        -Dfam=false \
+        -Dlibmount=false \
+        -Dinternal_pcre=false \
+        -Dinstalled_tests=false \
+        -Dman=false \
+        -Dnls=disabled \
+        -Dselinux=disabled
 
     #   build package
-    %{l_make} %{l_mflags}
+    ninja -C build
 
 %install
     #   install package
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    DESTDIR=$RPM_BUILD_ROOT ninja -C build install
 
     #   strip down installation
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/info/dir
-    rm -f  $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/glib-2.0
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gdb
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/bash-completion
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    rm $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
