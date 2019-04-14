@@ -108,7 +108,6 @@ PreReq:       python
         --mandir=%{l_prefix}/man \
         --disable-freetype-debugger \
         --disable-gcc-warnings \
-        --enable-gb12345 \
         --without-cairo \
         --without-x \
 %if "%{with_python}" == "yes"
@@ -120,9 +119,6 @@ PreReq:       python
 %endif
         --without-libreadline \
         --disable-shared
-    (   cd plugins
-        %{l_make} %{l_mflags} SHELL=%{l_bash}
-    ) || exit $?
     %{l_make} %{l_mflags -O} SHELL=%{l_bash}
 
 %install
