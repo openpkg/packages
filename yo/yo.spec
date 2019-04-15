@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_yo      2.0.5
-%define       V_yo_snap 20190112
+%define       V_yo      2.0.6
+%define       V_yo_snap 20190415
 
 #   package information
 Name:         yo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_yo}
-Release:      20190112
+Release:      20190415
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yeoman/yo-%{V_yo}-%{V_yo_snap}.tar.gz
@@ -60,8 +60,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
-    mv  "node_modules/twig/docs/release checklist.md" \
-        "node_modules/twig/docs/release-checklist.md"
     %{l_prefix}/bin/node-openpkg squeeze
 
 %install
