@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Languages
 License:      Apache
-Version:      0.11.2
-Release:      20180720
+Version:      0.12.1
+Release:      20190415
 
 #   list of sources
 Source0:      https://github.com/google/jsonnet/archive/v%{version}.tar.gz
@@ -60,8 +60,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_make} %{l_mflags -O} \
         CC="%{l_cc}" \
         CXX="%{l_cxx}" \
-        CFLAGS="%{l_cflags -O} -Iinclude -Ithird_party/md5" \
-        CXXFLAGS="%{l_cxxflags -O} -Iinclude -Ithird_party/md5" \
+        CFLAGS="%{l_cflags -O} -Iinclude -Ithird_party/md5 -Ithird_party/json" \
+        CXXFLAGS="%{l_cxxflags -O} -Iinclude -Ithird_party/md5 -Ithird_party/json" \
         jsonnet
 
 %install
