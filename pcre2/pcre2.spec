@@ -31,15 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RegExp
 License:      BSD
-Version:      10.32
-Release:      20180911
+Version:      10.33
+Release:      20190416
 
 #   package options
 %option       with_utf8  yes
 
 #   list of sources
 Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre2-%{version}.tar.gz
-Patch0:       pcre2.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make
@@ -57,7 +56,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
