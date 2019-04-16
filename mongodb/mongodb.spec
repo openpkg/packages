@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_mongodb       4.0.8
+%define       V_mongodb       4.0.9
 %define       V_mongodb_scons 20190330
 %define       V_python        2.7
 
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Database
 License:      SSPL
 Version:      %{V_mongodb}
-Release:      20190330
+Release:      20190416
 
 #   package options
 %option       with_ssl  no
