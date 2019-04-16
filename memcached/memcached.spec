@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      1.5.12
-Release:      20181104
+Version:      1.5.13
+Release:      20190416
 
 #   list of sources
 Source0:      http://www.memcached.org/files/memcached-%{version}.tar.gz
