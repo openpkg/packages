@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tslint      5.15.0
-%define       V_tslint_snap 20190402
+%define       V_tslint      5.16.0
+%define       V_tslint_snap 20190417
 
 #   package information
 Name:         tslint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_tslint}.%{V_tslint_snap}
-Release:      20190402
+Release:      20190417
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tslint/tslint-%{V_tslint}-%{V_tslint_snap}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %track
     prog tslint = {
-        version   = %{version}
+        version   = %{V_tslint}
         url       = https://github.com/palantir/tslint/releases
         regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
