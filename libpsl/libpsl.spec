@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      MIT
-Version:      0.20.2
-Release:      20180426
+Version:      0.21.0
+Release:      20190417
 
 #   list of sources
 Source0:      https://github.com/rockdaboot/libpsl/releases/download/libpsl-%{version}/libpsl-%{version}.tar.gz
