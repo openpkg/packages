@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CMS
 License:      Apache
-Version:      5.9.0
-Release:      20190316
+Version:      5.10.0
+Release:      20190417
 
 #   list of sources
 Source0:      https://github.com/mattermost/mattermost-server/archive/v%{version}.tar.gz
@@ -105,9 +105,6 @@ PreReq:       OpenPKG, openpkg >= 20140101, postgresql, curl
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         mattermost/config/config.json \
         $RPM_BUILD_ROOT%{l_prefix}/etc/mattermost/mattermost.json
-    %{l_shtool} install -c -m 644 \
-        mattermost/config/timezones.json \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/mattermost/
 
     #   install regular distribution parts
     cp -rp \
