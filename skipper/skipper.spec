@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.10.205
-%define       V_dist  20190415
+%define       V_opkg  0.10.206
+%define       V_dist  20190418
 
 #   package information
 Name:         skipper
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190415
+Release:      20190418
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/skipper/skipper-%{V_dist}.tar.xz
