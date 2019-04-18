@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      BSD
-Version:      1.3.8
-Release:      20181228
+Version:      1.4.0
+Release:      20190418
 
 #   package options
 %option       with_zlib  no
