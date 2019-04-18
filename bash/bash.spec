@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20190418
+Release:      20190419
 
 #   package options
 %option       with_multibyte yes
@@ -54,9 +54,11 @@ Patch3:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_ba
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  readline
+PreReq:       readline
 %if "%{with_multibyte}" == "yes"
-BuildPreReq:  libiconv
-PreReq:       libiconv
+BuildPreReq:  libiconv, readline::with_multibyte = yes
+PreReq:       libiconv, readline::with_multibyte = yes
 %endif
 
 %description
