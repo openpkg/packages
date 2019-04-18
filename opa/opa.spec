@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opa_base 0.10.7
-%define       V_opa_snap 20190409
+%define       V_opa_snap 20190418
 
 #   package information
 Name:         opa
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opa_base}.%{V_opa_snap}
-Release:      20190409
+Release:      20190418
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/opa/opa-%{V_opa_snap}.tar.xz
