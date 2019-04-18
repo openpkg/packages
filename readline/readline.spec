@@ -38,10 +38,11 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20190107
+Release:      20190419
 
 #   package options
-%option       with_ncurses  yes
+%option       with_ncurses   yes
+%option       with_multibyte yes
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}.tar.gz
@@ -54,6 +55,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %if "%{with_ncurses}" == "yes"
 BuildPreReq:  ncurses
 PreReq:       ncurses
+%endif
+%if "%{with_multibyte}" == "yes"
+BuildPreReq:  libiconv
+PreReq:       libiconv
 %endif
 
 %description
@@ -88,7 +93,11 @@ PreReq:       ncurses
 %if "%{with_ncurses}" == "yes"
         --with-curses \
 %endif
+%if "%{with_multibyte}" == "yes"
+        --enable-multibyte \
+%else
         --disable-multibyte \
+%endif
         --disable-shared
 
     #   build package
