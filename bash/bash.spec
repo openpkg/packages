@@ -38,7 +38,10 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20190321
+Release:      20190418
+
+#   package options
+%option       with_multibyte yes
 
 #   list of sources
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
@@ -51,6 +54,10 @@ Patch3:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_ba
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
+%if "%{with_multibyte}" == "yes"
+BuildPreReq:  libiconv
+PreReq:       libiconv
+%endif
 
 %description
     Bash (Bourne-Again Shell) is an sh-compatible command language
@@ -109,10 +116,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %build
     #   configure package
-    (   #   force disabled wide-character support
+    (
+%if "%{with_multibyte}" == "no"
+        #   force disabled wide-character support
         echo "ac_cv_header_wchar_h=no"
         echo "ac_cv_header_wctype_h=no"
         echo "ac_cv_func_mbsrtowcs=no"
+%endif
         #   force disabled internationalization support
         echo "ac_cv_header_libintl_h=no"
         echo "ac_cv_func_gettext=no"
@@ -153,7 +163,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
         --enable-select \
         --without-gnu-malloc \
         --without-curses \
+%if "%{with_multibyte}" == "yes"
+        --enable-multibyte \
+%else
         --disable-multibyte \
+%endif
         --disable-nls
 
     #   build package
