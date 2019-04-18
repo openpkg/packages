@@ -28,11 +28,11 @@ URL:          http://www.gnu.org/software/libiconv/
 Vendor:       Bruno Haible
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
-Class:        BASE
+Class:        CORE
 Group:        Charset
 License:      LGPL
 Version:      1.15
-Release:      20170203
+Release:      20190418
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-%{version}.tar.gz
