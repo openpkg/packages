@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      MIT
-Version:      1.3.2
+Version:      1.4.0
 Release:      20190419
 
 #   list of sources
