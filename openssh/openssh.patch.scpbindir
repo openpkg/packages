@@ -1,6 +1,6 @@
 Index: session.c
---- session.c.orig	2018-10-17 02:01:20.000000000 +0200
-+++ session.c	2018-10-21 00:17:15.005722000 +0200
+--- session.c.orig	2019-04-18 00:52:57.000000000 +0200
++++ session.c	2019-04-19 21:10:24.379818000 +0200
 @@ -111,6 +111,10 @@
  	  c[sizeof(INTERNAL_SFTP_NAME) - 1] == ' ' || \
  	  c[sizeof(INTERNAL_SFTP_NAME) - 1] == '\t'))
@@ -12,7 +12,7 @@ Index: session.c
  /* func */
  
  Session *session_new(void);
-@@ -695,6 +699,20 @@
+@@ -665,6 +669,20 @@
  	int ret;
  	const char *forced = NULL, *tty = NULL;
  	char session_type[1024];
@@ -33,7 +33,7 @@ Index: session.c
  
  	if (options.adm_forced_command) {
  		original_command = command;
-@@ -757,6 +775,8 @@
+@@ -727,6 +745,8 @@
  		ret = do_exec_no_pty(ssh, s, command);
  
  	original_command = NULL;

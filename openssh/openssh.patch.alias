@@ -1,7 +1,7 @@
 Index: auth2.c
---- auth2.c.orig	2018-10-17 02:01:20.000000000 +0200
-+++ auth2.c	2018-10-21 00:16:17.216153000 +0200
-@@ -52,6 +52,9 @@
+--- auth2.c.orig	2019-04-18 00:52:57.000000000 +0200
++++ auth2.c	2019-04-19 21:08:35.014741000 +0200
+@@ -53,6 +53,9 @@
  #include "pathnames.h"
  #include "sshbuf.h"
  #include "ssherr.h"
@@ -11,9 +11,9 @@ Index: auth2.c
  
  #ifdef GSSAPI
  #include "ssh-gss.h"
-@@ -258,6 +261,10 @@
- 	char *user, *service, *method, *style = NULL;
- 	int authenticated = 0;
+@@ -268,6 +271,10 @@
+ 	char *user = NULL, *service = NULL, *method = NULL, *style = NULL;
+ 	int r, authenticated = 0;
  	double tstart = monotime_double();
 +#ifdef USE_ALIAS
 +	int i, n;
@@ -22,7 +22,7 @@ Index: auth2.c
  
  	if (authctxt == NULL)
  		fatal("input_userauth_request: no authctxt");
-@@ -271,6 +278,25 @@
+@@ -282,6 +289,25 @@
  	if ((style = strchr(user, ':')) != NULL)
  		*style++ = 0;
  
@@ -47,10 +47,10 @@ Index: auth2.c
 +
  	if (authctxt->attempt++ == 0) {
  		/* setup auth context */
- 		authctxt->pw = PRIVSEP(getpwnamallow(user));
+ 		authctxt->pw = PRIVSEP(getpwnamallow(ssh, user));
 Index: servconf.c
---- servconf.c.orig	2018-10-17 02:01:20.000000000 +0200
-+++ servconf.c	2018-10-21 00:16:36.423708000 +0200
+--- servconf.c.orig	2019-04-18 00:52:57.000000000 +0200
++++ servconf.c	2019-04-19 21:08:35.015678000 +0200
 @@ -180,6 +180,9 @@
  	options->fingerprint_hash = -1;
  	options->disable_forwarding = -1;
@@ -61,7 +61,7 @@ Index: servconf.c
  }
  
  /* Returns 1 if a string option is unset or set to "none" or 0 otherwise. */
-@@ -497,6 +500,9 @@
+@@ -510,6 +513,9 @@
  	sStreamLocalBindMask, sStreamLocalBindUnlink,
  	sAllowStreamLocalForwarding, sFingerprintHash, sDisableForwarding,
  	sExposeAuthInfo, sRDomain,
@@ -71,7 +71,7 @@ Index: servconf.c
  	sDeprecated, sIgnore, sUnsupported
  } ServerOpCodes;
  
-@@ -645,6 +651,9 @@
+@@ -658,6 +664,9 @@
  	{ "exposeauthinfo", sExposeAuthInfo, SSHCFG_ALL },
  	{ "rdomain", sRDomain, SSHCFG_ALL },
  	{ "casignaturealgorithms", sCASignatureAlgorithms, SSHCFG_ALL },
@@ -81,7 +81,7 @@ Index: servconf.c
  	{ NULL, sBadOption, 0 }
  };
  
-@@ -2149,6 +2158,26 @@
+@@ -2167,6 +2176,26 @@
  			*charptr = xstrdup(arg);
  		break;
  
@@ -109,9 +109,9 @@ Index: servconf.c
  	case sIgnore:
  	case sUnsupported:
 Index: servconf.h
---- servconf.h.orig	2018-10-17 02:01:20.000000000 +0200
-+++ servconf.h	2018-10-21 00:16:17.217126000 +0200
-@@ -210,6 +210,14 @@
+--- servconf.h.orig	2019-04-18 00:52:57.000000000 +0200
++++ servconf.h	2019-04-19 21:08:35.016102000 +0200
+@@ -211,6 +211,14 @@
  	int	fingerprint_hash;
  	int	expose_userauth_info;
  	u_int64_t timing_secret;
@@ -127,8 +127,8 @@ Index: servconf.h
  
  /* Information about the incoming connection as used by Match */
 Index: sshd_config.5
---- sshd_config.5.orig	2018-10-17 02:01:20.000000000 +0200
-+++ sshd_config.5	2018-10-21 00:16:17.217489000 +0200
+--- sshd_config.5.orig	2019-04-18 00:52:57.000000000 +0200
++++ sshd_config.5	2019-04-19 21:08:35.016759000 +0200
 @@ -106,6 +106,15 @@
  Note that disabling agent forwarding does not improve security
  unless users are also denied shell access, as they can always install
