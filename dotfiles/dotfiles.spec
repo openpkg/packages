@@ -32,24 +32,24 @@ Class:        EVAL
 Group:        Shell
 License:      MIT
 Version:      1.4.1
-Release:      20190419
+Release:      20190420
 
 #   list of sources
 Source0:      https://github.com/rse/dotfiles/archive/%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
-PreReq:       OpenPKG, openpkg >= 20160101, bash, tmux, vim, less, git
+PreReq:       OpenPKG, openpkg >= 20160101, bash, tmux, vim, vifm, less, git
 
 %description
     This is a very small collection of really essential Unix "dot-files"
     ~/.xxx, i.e., opinionated configuration files for the shell
     environment of a Unix user, based on the absolutely essential
     GNU Bash shell environment, the TMux terminal multiplexer, the
-    file pager Less, the Vim file editor and the Git distributed
-    version control system. The intention is not an extensive
-    feature configuration, but the bare minimum of an opinionated
-    pre-configuration.
+    file pager Less, the Vim file editor, the Vifm file manager and
+    the Git distributed version control system. The intention is not
+    an extensive feature configuration, but the bare minimum of an
+    opinionated pre-configuration.
 
 %track
     prog dotfiles = {
