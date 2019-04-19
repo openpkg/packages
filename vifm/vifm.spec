@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_opkg   0.10
-%define       V_dist   0.10-beta
-%define       V_subdir 0.10-beta
+%define       V_dist   0.10
+%define       V_subdir 0.10
 
 #   package information
 Name:         vifm
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      %{V_opkg}
-Release:      20181028
+Release:      20190419
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/vifm/vifm-%{V_dist}.tar.bz2
