@@ -1,28 +1,44 @@
 Index: client/CMakeLists.txt
---- client/CMakeLists.txt.orig	2019-02-06 16:54:59.000000000 +0100
-+++ client/CMakeLists.txt	2019-02-09 09:21:26.491598000 +0100
-@@ -13,13 +13,13 @@
- add_executable(mosquitto_sub sub_client.c sub_client_output.c ${shared_src})
+--- client/CMakeLists.txt.orig	2019-04-17 21:54:00.000000000 +0200
++++ client/CMakeLists.txt	2019-04-19 09:02:40.613091000 +0200
+@@ -14,9 +14,9 @@
+ add_executable(mosquitto_rr rr_client.c pub_shared.c sub_client_output.c ${shared_src})
  
  
 -target_link_libraries(mosquitto_pub libmosquitto)
 -target_link_libraries(mosquitto_sub libmosquitto)
+-target_link_libraries(mosquitto_rr libmosquitto)
 +target_link_libraries(mosquitto_pub libmosquitto_static)
 +target_link_libraries(mosquitto_sub libmosquitto_static)
++target_link_libraries(mosquitto_rr libmosquitto_static)
  
  if (QNX)
      target_link_libraries(mosquitto_pub socket)
-     target_link_libraries(mosquitto_sub socket)
+@@ -24,6 +24,6 @@
+     target_link_libraries(mosquitto_rr socket)
  endif()
  
 -install(TARGETS mosquitto_pub RUNTIME DESTINATION "${BINDIR}" LIBRARY DESTINATION "${LIBDIR}")
 -install(TARGETS mosquitto_sub RUNTIME DESTINATION "${BINDIR}" LIBRARY DESTINATION "${LIBDIR}")
+-install(TARGETS mosquitto_rr RUNTIME DESTINATION "${BINDIR}" LIBRARY DESTINATION "${LIBDIR}")
 +install(TARGETS mosquitto_pub RUNTIME DESTINATION "${BINDIR}" ARCHIVE DESTINATION "${LIBDIR}")
 +install(TARGETS mosquitto_sub RUNTIME DESTINATION "${BINDIR}" ARCHIVE DESTINATION "${LIBDIR}")
++install(TARGETS mosquitto_rr RUNTIME DESTINATION "${BINDIR}" ARCHIVE DESTINATION "${LIBDIR}")
+Index: client/client_shared.h
+--- client/client_shared.h.orig	2019-04-17 21:54:00.000000000 +0200
++++ client/client_shared.h	2019-04-19 09:10:42.741849000 +0200
+@@ -18,6 +18,7 @@
+ #define CLIENT_CONFIG_H
+ 
+ #include <stdio.h>
++#include <sys/time.h>
+ 
+ /* pub_client.c modes */
+ #define MSGMODE_NONE 0
 Index: config.mk
---- config.mk.orig	2019-02-06 16:54:59.000000000 +0100
-+++ config.mk	2019-02-09 09:21:26.491889000 +0100
-@@ -272,7 +272,7 @@
+--- config.mk.orig	2019-04-17 21:54:00.000000000 +0200
++++ config.mk	2019-04-19 09:02:40.613391000 +0200
+@@ -269,7 +269,7 @@
  
  ifeq ($(WITH_WEBSOCKETS),yes)
  	BROKER_CFLAGS:=$(BROKER_CFLAGS) -DWITH_WEBSOCKETS
@@ -31,7 +47,7 @@ Index: config.mk
  endif
  
  ifeq ($(WITH_WEBSOCKETS),static)
-@@ -281,11 +281,11 @@
+@@ -278,11 +278,11 @@
  endif
  
  INSTALL?=install
@@ -48,9 +64,9 @@ Index: config.mk
  
  ifeq ($(WITH_STRIP),yes)
 Index: lib/CMakeLists.txt
---- lib/CMakeLists.txt.orig	2019-02-06 16:54:59.000000000 +0100
-+++ lib/CMakeLists.txt	2019-02-09 09:22:45.167314000 +0100
-@@ -71,21 +71,6 @@
+--- lib/CMakeLists.txt.orig	2019-04-17 21:54:00.000000000 +0200
++++ lib/CMakeLists.txt	2019-04-19 09:02:40.613638000 +0200
+@@ -76,21 +76,6 @@
  	endif (ARES_HEADER)
  endif (WITH_SRV)
  
@@ -72,7 +88,7 @@ Index: lib/CMakeLists.txt
  if (WITH_STATIC_LIBRARIES)
  	add_library(libmosquitto_static STATIC ${C_SRC})
  	if (WITH_PIC)
-@@ -107,7 +92,3 @@
+@@ -112,7 +97,3 @@
  
  install(FILES mosquitto.h DESTINATION "${INCLUDEDIR}")
  
@@ -81,8 +97,8 @@ Index: lib/CMakeLists.txt
 -endif (UNIX AND NOT APPLE)
 -
 Index: lib/cpp/CMakeLists.txt
---- lib/cpp/CMakeLists.txt.orig	2019-02-06 16:54:59.000000000 +0100
-+++ lib/cpp/CMakeLists.txt	2019-02-09 09:23:00.343862000 +0100
+--- lib/cpp/CMakeLists.txt.orig	2019-04-17 21:54:00.000000000 +0200
++++ lib/cpp/CMakeLists.txt	2019-04-19 09:02:40.613881000 +0200
 @@ -4,17 +4,6 @@
  
  set(CPP_SRC mosquittopp.cpp mosquittopp.h)
@@ -110,8 +126,8 @@ Index: lib/cpp/CMakeLists.txt
 -endif (UNIX AND NOT APPLE)
 -
 Index: lib/mosquitto.c
---- lib/mosquitto.c.orig	2019-02-06 16:54:59.000000000 +0100
-+++ lib/mosquitto.c	2019-02-09 09:21:26.492882000 +0100
+--- lib/mosquitto.c.orig	2019-04-17 21:54:00.000000000 +0200
++++ lib/mosquitto.c	2019-04-19 09:02:40.614184000 +0200
 @@ -16,6 +16,10 @@
  
  #include "config.h"
@@ -124,8 +140,8 @@ Index: lib/mosquitto.c
  #include <signal.h>
  #include <string.h>
 Index: lib/tls_mosq.c
---- lib/tls_mosq.c.orig	2019-02-06 16:54:59.000000000 +0100
-+++ lib/tls_mosq.c	2019-02-09 09:21:26.493108000 +0100
+--- lib/tls_mosq.c.orig	2019-04-17 21:54:00.000000000 +0200
++++ lib/tls_mosq.c	2019-04-19 09:02:40.614406000 +0200
 @@ -24,6 +24,7 @@
  #else
  #  include <arpa/inet.h>
@@ -135,20 +151,20 @@ Index: lib/tls_mosq.c
  #endif
  
 Index: lib/tls_mosq.h
---- lib/tls_mosq.h.orig	2019-02-06 16:54:59.000000000 +0100
-+++ lib/tls_mosq.h	2019-02-09 09:21:26.493318000 +0100
-@@ -26,6 +26,7 @@
- #ifdef WITH_TLS
+--- lib/tls_mosq.h.orig	2019-04-17 21:54:00.000000000 +0200
++++ lib/tls_mosq.h	2019-04-19 09:02:40.614612000 +0200
+@@ -27,6 +27,7 @@
  
  #include <openssl/ssl.h>
+ #include <openssl/engine.h>
 +#include <sys/socket.h>
  
  int mosquitto__server_certificate_verify(int preverify_ok, X509_STORE_CTX *ctx);
  int mosquitto__verify_certificate_hostname(X509 *cert, const char *hostname);
 Index: src/CMakeLists.txt
---- src/CMakeLists.txt.orig	2019-02-06 16:54:59.000000000 +0100
-+++ src/CMakeLists.txt	2019-02-09 09:24:14.590393000 +0100
-@@ -132,7 +132,11 @@
+--- src/CMakeLists.txt.orig	2019-04-17 21:54:00.000000000 +0200
++++ src/CMakeLists.txt	2019-04-19 09:02:40.614888000 +0200
+@@ -149,7 +149,11 @@
      elseif(QNX)
          set(MOSQ_LIBS ${MOSQ_LIBS} m socket)
      else(APPLE)
@@ -161,7 +177,7 @@ Index: src/CMakeLists.txt
          find_library(LIBRT rt)
          if (LIBRT)
              set (MOSQ_LIBS ${MOSQ_LIBS} rt)
-@@ -146,13 +150,13 @@
+@@ -163,13 +167,13 @@
  
  if (WITH_WEBSOCKETS)
  	if (STATIC_WEBSOCKETS)
@@ -177,7 +193,7 @@ Index: src/CMakeLists.txt
  	endif (STATIC_WEBSOCKETS)
  endif (WITH_WEBSOCKETS)
  
-@@ -176,15 +180,12 @@
+@@ -184,15 +188,12 @@
  	endif (APPLE)
  endif (UNIX)
  
@@ -196,8 +212,8 @@ Index: src/CMakeLists.txt
 -	install(CODE "EXEC_PROGRAM(/sbin/ldconfig)")
 -endif (UNIX AND NOT APPLE)
 Index: src/mosquitto.c
---- src/mosquitto.c.orig	2019-02-06 16:54:59.000000000 +0100
-+++ src/mosquitto.c	2019-02-09 09:21:26.493960000 +0100
+--- src/mosquitto.c.orig	2019-04-17 21:54:00.000000000 +0200
++++ src/mosquitto.c	2019-04-19 09:02:40.615176000 +0200
 @@ -16,6 +16,11 @@
  
  #include "config.h"
@@ -228,8 +244,8 @@ Index: src/mosquitto.c
  #  include <systemd/sd-daemon.h>
  #endif
 Index: src/mosquitto_broker_internal.h
---- src/mosquitto_broker_internal.h.orig	2019-02-06 16:54:59.000000000 +0100
-+++ src/mosquitto_broker_internal.h	2019-02-09 09:21:26.494278000 +0100
+--- src/mosquitto_broker_internal.h.orig	2019-04-17 21:54:00.000000000 +0200
++++ src/mosquitto_broker_internal.h	2019-04-19 09:02:40.615509000 +0200
 @@ -20,6 +20,8 @@
  
  #include "config.h"
@@ -240,8 +256,8 @@ Index: src/mosquitto_broker_internal.h
  #ifdef WITH_WEBSOCKETS
  #  include <libwebsockets.h>
 Index: src/signals.c
---- src/signals.c.orig	2019-02-06 16:54:59.000000000 +0100
-+++ src/signals.c	2019-02-09 09:21:26.494501000 +0100
+--- src/signals.c.orig	2019-04-17 21:54:00.000000000 +0200
++++ src/signals.c	2019-04-19 09:02:40.615737000 +0200
 @@ -39,6 +39,8 @@
  #include <signal.h>
  #include <stdio.h>
@@ -252,8 +268,8 @@ Index: src/signals.c
  #  include <systemd/sd-daemon.h>
  #endif
 Index: src/websockets.c
---- src/websockets.c.orig	2019-02-06 16:54:59.000000000 +0100
-+++ src/websockets.c	2019-02-09 09:21:26.494922000 +0100
+--- src/websockets.c.orig	2019-04-17 21:54:00.000000000 +0200
++++ src/websockets.c	2019-04-19 09:02:40.623983000 +0200
 @@ -31,6 +31,8 @@
  
  #include "config.h"
