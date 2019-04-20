@@ -24,8 +24,8 @@
 #   package version
 %define       V_base_real 5.0
 %define       V_base_comp 50
-%define       V_plvl_raw  3
-%define       V_plvl_pad  003
+%define       V_plvl_raw  7
+%define       V_plvl_pad  007
 
 #   package information
 Name:         bash
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20190419
+Release:      20190420
 
 #   package options
 %option       with_multibyte yes
@@ -50,6 +50,10 @@ Patch0:       bash.patch
 Patch1:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-001
 Patch2:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-002
 Patch3:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-003
+Patch4:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-004
+Patch5:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-005
+Patch6:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-006
+Patch7:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-007
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -88,6 +92,10 @@ PreReq:       libiconv, readline::with_multibyte = yes
     %patch -p0 -P 1
     %patch -p0 -P 2
     %patch -p0 -P 3
+    %patch -p0 -P 4
+    %patch -p0 -P 5
+    %patch -p0 -P 6
+    %patch -p0 -P 7
 
     #   ensure generated data is not re-generated on-the-fly
     sleep 1
