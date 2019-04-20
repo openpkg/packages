@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      LGPL
-Version:      5.0.0
-Release:      20190407
+Version:      6.0.0
+Release:      20190420
 
 #   list of sources
 Source0:      http://downloads.jboss.org/keycloak/%{version}/keycloak-%{version}.tar.gz
