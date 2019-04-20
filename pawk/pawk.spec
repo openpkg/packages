@@ -34,7 +34,7 @@ Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
-License:      ?
+License:      Open Source
 Version:      %{V_pawk_base}.%{V_pawk_snap}
 Release:      20190420
 
