@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg  19.1.0b20190304
-%define       V_dist  19.1.0-beta.20190304
-%define       V_track 19.1.0.20190304
+%define       V_opkg  19.1.0rc3
+%define       V_dist  19.1.0-rc.3
+%define       V_track 19.1.0.rc.3
 
 #   package information
 Name:         cockroach-ng
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20190306
+Release:      20190420
 
 #   list of sources
 Source0:      https://binaries.cockroachdb.com/cockroach-v%{V_dist}.src.tgz
@@ -77,8 +77,8 @@ Provides:     cockroachdb = %{version}
     prog cockroach-ng:snapshot = {
         version   = %{V_track}
         url       = https://www.cockroachlabs.com/docs/releases/
-        regex     = cockroach-v(19\.\d+\.\d+)-(?:alpha|beta|rc).(\d+)\.src\.tgz
-        transform = $1.$2
+        regex     = cockroach-v(19\.\d+\.\d+)-(alpha|beta|rc).(\d+)\.src\.tgz
+        transform = $1.$2.$3
     }
 
 %prep
@@ -105,6 +105,7 @@ Provides:     cockroachdb = %{version}
     export CXXFLAGS="%{l_cxxflags -O}"
     export CPPFLAGS="$cppflags %{l_cppflags}"
     export LDFLAGS="$ldflags %{l_ldflags}"
+    export IGNORE_GOVERS=1
     cd src/github.com/cockroachdb/cockroach
     %{l_make} %{l_mflags} build
 
