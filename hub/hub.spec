@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_hub_base  2.11.2
-%define       V_hub_snap  20190414
+%define       V_hub_snap  20190420
 
 #   package information
 Name:         hub
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_hub_base}.%{V_hub_snap}
-Release:      20190414
+Release:      20190420
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hub/hub-%{V_hub_snap}.tar.xz
