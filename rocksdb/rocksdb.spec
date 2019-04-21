@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache/GPL
 Version:      6.0.1
-Release:      20190418
+Release:      20190421
 
 #   package options
 %option       with_java  no
@@ -78,6 +78,7 @@ PreReq:       java, JAVA-JDK
     export DEBUG_LEVEL=0
     export DISABLE_JEMALLOC=1
     export ROCKSDB_DISABLE_ZLIB=1
+    export ROCKSDB_DISABLE_ZSTD=1
     export ROCKSDB_DISABLE_BZIP=1
     export ROCKSDB_DISABLE_LZ4=1
     export ROCKSDB_DISABLE_NUMA=1
