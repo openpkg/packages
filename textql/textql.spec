@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_textql_base  2.0.3
-%define       V_textql_snap  20190112
+%define       V_textql_snap  20190421
 
 #   package information
 Name:         textql
@@ -35,8 +35,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MIT
-Version:      %{V_textql_base}
-Release:      20190112
+Version:      %{V_textql_base}.%{V_textql_snap}
+Release:      20190421
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/textql/textql-%{V_textql_snap}.tar.xz
