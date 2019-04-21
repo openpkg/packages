@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2017-02-08 05:48:44.000000000 +0100
-+++ configure	2017-02-08 20:26:56.567795000 +0100
-@@ -4647,9 +4647,9 @@
+--- configure.orig	2019-03-28 09:35:49.000000000 +0100
++++ configure	2019-04-21 14:02:23.460812000 +0200
+@@ -4682,9 +4682,9 @@
    CFLAGS=$ac_save_CFLAGS
  elif test $ac_cv_prog_cc_g = yes; then
    if test "$GCC" = yes; then
@@ -13,7 +13,7 @@ Index: configure
    fi
  else
    if test "$GCC" = yes; then
-@@ -5803,9 +5803,9 @@
+@@ -5838,9 +5838,9 @@
    CXXFLAGS=$ac_save_CXXFLAGS
  elif test $ac_cv_prog_cxx_g = yes; then
    if test "$GXX" = yes; then
@@ -25,7 +25,7 @@ Index: configure
    fi
  else
    if test "$GXX" = yes; then
-@@ -6380,9 +6380,9 @@
+@@ -7075,9 +7075,9 @@
    CFLAGS=$ac_save_CFLAGS
  elif test $ac_cv_prog_cc_g = yes; then
    if test "$GCC" = yes; then
@@ -37,7 +37,7 @@ Index: configure
    fi
  else
    if test "$GCC" = yes; then
-@@ -6997,7 +6997,7 @@
+@@ -7692,7 +7692,7 @@
  NO_STRICT_ALIASING_CFLAGS=""
  NO_FLOAT_EQUAL_CFLAGS=""
  NO_BAD_FUNCTION_CAST_CFLAGS=""
@@ -45,11 +45,76 @@ Index: configure
 +if false; then
  
  
- 
+   { $as_echo "$as_me:${as_lineno-$LINENO}: checking if gcc supports -Wall" >&5
+Index: lib/ii.c
+--- lib/ii.c.orig	2019-03-28 09:31:10.000000000 +0100
++++ lib/ii.c	2019-04-21 14:05:15.270009000 +0200
+@@ -4488,11 +4488,11 @@
+         buffer_merge(ctx, ii, seg, h, sb, sc, db, &dc);
+         if (ctx->rc == GRN_SUCCESS) {
+           const uint32_t actual_chunk_size = db->header.chunk_size;
+-          bool need_chunk_free = true;
++          grn_bool need_chunk_free = GRN_TRUE;
+           if (actual_chunk_size > 0) {
+             chunk_new(ctx, ii, &dcn, actual_chunk_size);
+             if (ctx->rc == GRN_SUCCESS) {
+-              need_chunk_free = true;
++              need_chunk_free = GRN_TRUE;
+             }
+           }
+           if (ctx->rc == GRN_SUCCESS) {
+@@ -4505,7 +4505,7 @@
+               dc = NULL;
+               buffer_segment_update(ii, seg, ds);
+               ii->header->total_chunk_size += actual_chunk_size;
+-              need_chunk_free = false;
++              need_chunk_free = GRN_FALSE;
+               if (scn != GRN_II_PSEG_NOT_ASSIGNED) {
+                 chunk_free(ctx, ii, scn, 0, sb->header.chunk_size);
+                 ii->header->total_chunk_size -= sb->header.chunk_size;
+@@ -4883,11 +4883,11 @@
+           buffer_merge(ctx, ii, seg, h, sb, sc, db0, &dc0);
+           if (ctx->rc == GRN_SUCCESS) {
+             const uint32_t actual_db0_chunk_size = db0->header.chunk_size;
+-            bool need_db0_chunk_free = false;
++            grn_bool need_db0_chunk_free = GRN_FALSE;
+             if (actual_db0_chunk_size > 0) {
+               chunk_new(ctx, ii, &dcn0, actual_db0_chunk_size);
+               if (ctx->rc == GRN_SUCCESS) {
+-                need_db0_chunk_free = true;
++                need_db0_chunk_free = GRN_TRUE;
+               }
+             }
+             if (ctx->rc == GRN_SUCCESS) {
+@@ -4902,11 +4902,11 @@
+                 buffer_merge(ctx, ii, seg, h, sb, sc, db1, &dc1);
+                 if (ctx->rc == GRN_SUCCESS) {
+                   const uint32_t actual_db1_chunk_size = db1->header.chunk_size;
+-                  bool need_db1_chunk_free = false;
++                  grn_bool need_db1_chunk_free = GRN_FALSE;
+                   if (actual_db1_chunk_size > 0) {
+                     chunk_new(ctx, ii, &dcn1, actual_db1_chunk_size);
+                     if (ctx->rc == GRN_SUCCESS) {
+-                      need_db1_chunk_free = true;
++                      need_db1_chunk_free = GRN_TRUE;
+                     }
+                   }
+                   if (ctx->rc == GRN_SUCCESS) {
+@@ -4926,8 +4926,8 @@
+                       buffer_segment_clear(ii, seg);
+                       ii->header->total_chunk_size += actual_db0_chunk_size;
+                       ii->header->total_chunk_size += actual_db1_chunk_size;
+-                      need_db0_chunk_free = false;
+-                      need_db1_chunk_free = false;
++                      need_db0_chunk_free = GRN_FALSE;
++                      need_db1_chunk_free = GRN_FALSE;
+                       if (scn != GRN_II_PSEG_NOT_ASSIGNED) {
+                         chunk_free(ctx, ii, scn, 0, sb->header.chunk_size);
+                         ii->header->total_chunk_size -= sb->header.chunk_size;
 Index: src/Makefile.in
---- src/Makefile.in.orig	2017-02-08 05:48:48.000000000 +0100
-+++ src/Makefile.in	2017-02-08 20:33:37.521450000 +0100
-@@ -553,8 +553,9 @@
+--- src/Makefile.in.orig	2019-03-28 09:35:52.000000000 +0100
++++ src/Makefile.in	2019-04-21 14:02:23.461047000 +0200
+@@ -546,8 +546,9 @@
  
  nodist_EXTRA_groonga_SOURCES = $(NONEXISTENT_CXX_SOURCE)
  groonga_CFLAGS = $(AM_CFLAGS) $(LIBEDIT_CFLAGS)
@@ -60,7 +125,7 @@ Index: src/Makefile.in
  	$(LIBEDIT_LIBS)				\
  	$(MESSAGE_PACK_LIBS)
  
-@@ -562,16 +563,18 @@
+@@ -555,16 +556,18 @@
  	grnslap.c
  
  nodist_EXTRA_grnslap_SOURCES = $(NONEXISTENT_CXX_SOURCE)
@@ -82,9 +147,9 @@ Index: src/Makefile.in
  
  grndb_SOURCES = \
 Index: src/suggest/Makefile.in
---- src/suggest/Makefile.in.orig	2017-02-08 05:48:48.000000000 +0100
-+++ src/suggest/Makefile.in	2017-02-08 20:33:28.410190000 +0100
-@@ -554,8 +554,9 @@
+--- src/suggest/Makefile.in.orig	2019-03-28 09:35:52.000000000 +0100
++++ src/suggest/Makefile.in	2019-04-21 14:02:23.461252000 +0200
+@@ -547,8 +547,9 @@
  groonga_suggest_create_dataset_CFLAGS = \
  	$(AM_CFLAGS)
  
