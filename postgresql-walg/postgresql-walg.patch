@@ -1,63 +1,43 @@
 Index: src/github.com/wal-g/wal-g/Makefile
---- src/github.com/wal-g/wal-g/Makefile.orig	2019-03-24 21:01:23.000000000 +0100
-+++ src/github.com/wal-g/wal-g/Makefile	2019-03-24 21:06:59.821698000 +0100
-@@ -4,12 +4,14 @@
+--- src/github.com/wal-g/wal-g/Makefile.orig	2019-04-22 23:19:00.029869000 +0200
++++ src/github.com/wal-g/wal-g/Makefile	2019-04-22 23:20:56.420096000 +0200
+@@ -6,18 +6,20 @@
  TEST_FILES = $(wildcard test/*.go testtools/*.go)
  PKG := github.com/wal-g/wal-g
  
--.PHONY: test fmt lint all install clean
+-.PHONY: unittest fmt lint install clean
 +.PHONY: all
  
  ifdef GOTAGS
  override GOTAGS := -tags $(GOTAGS)
  endif
  
-+all: build
++all: deps pg_build
 +
- test: build
- 	go list ./... | grep -Ev 'vendor|submodules|tmp' | xargs go vet
- 	go test -v ./test/
-@@ -26,11 +28,7 @@
- lint: $(CMD_FILES) $(PKG_FILES) $(TEST_FILES)
+ test: install deps lint unittest pg_build mysql_build unlink_brotli pg_integration_test mysql_integration_test
+ 
+ pg_test: install deps pg_build lint unittest unlink_brotli pg_integration_test
+ 
+ pg_build: $(CMD_FILES) $(PKG_FILES)
+-	(cd $(MAIN_PG_PATH) && go build -o wal-g $(GOTAGS) -ldflags "-s -w -X github.com/wal-g/wal-g/cmd.BuildDate=`date -u +%Y.%m.%d_%H:%M:%S` -X github.com/wal-g/wal-g/cmd.GitRevision=`git rev-parse --short HEAD` -X github.com/wal-g/wal-g/cmd.WalgVersion=`git tag -l --points-at HEAD`")
++	(cd $(MAIN_PG_PATH) && go build -v -o wal-g $(GOTAGS) -ldflags "-s -w -X github.com/wal-g/wal-g/cmd.BuildDate=`date -u +%Y.%m.%d_%H:%M:%S` -X github.com/wal-g/wal-g/cmd.GitRevision=`git rev-parse --short HEAD` -X github.com/wal-g/wal-g/cmd.WalgVersion=`git tag -l --points-at HEAD`")
+ 
+ pg_integration_test:
+ 	docker-compose build $(DOCKER_COMMON) pg pg_tests
+@@ -57,9 +59,7 @@
  	go list ./... | grep -Ev 'vendor|submodules|tmp' | xargs golint
  
--all: build
--
  deps:
 -	git submodule update --init
 -	dep ensure
+ 	./link_brotli.sh
  
  install:
- 	(cd $(MAIN_PATH) && go install)
-@@ -39,4 +37,4 @@
- 	(cd $(MAIN_PATH) && go clean)
- 
- build: $(CMD_FILES) $(PKG_FILES)
--	(cd $(MAIN_PATH) && go build $(GOTAGS) -ldflags "-s -w -X github.com/wal-g/wal-g/cmd.BuildDate=`date -u +%Y.%m.%d_%H:%M:%S` -X github.com/wal-g/wal-g/cmd.GitRevision=`git rev-parse --short HEAD` -X github.com/wal-g/wal-g/cmd.WalgVersion=`git tag -l --points-at HEAD`")
-+	(cd $(MAIN_PATH) && go build -v $(GOTAGS) -ldflags "-X github.com/wal-g/wal-g/cmd.BuildDate=`date -u +%Y.%m.%d_%H:%M:%S` -X github.com/wal-g/wal-g/cmd.GitRevision=`git rev-parse --short HEAD` -X github.com/wal-g/wal-g/cmd.WalgVersion=`git tag -l --points-at HEAD`")
-Index: src/github.com/wal-g/wal-g/build.sh
---- src/github.com/wal-g/wal-g/build.sh.orig	2019-03-24 21:01:23.000000000 +0100
-+++ src/github.com/wal-g/wal-g/build.sh	2019-03-24 21:06:35.357296000 +0100
-@@ -1,12 +1,6 @@
- #!/bin/sh
- set -e -x
- 
--if ! which dep > /dev/null; then
--    go get -u github.com/golang/dep/cmd/dep  # install dependencies management system
--fi
--
--make deps  # install dependencies
--
- test -d tmp  || mkdir tmp
- 
- cp -rf vendor/github.com/google/brotli/* tmp/
-@@ -32,9 +26,3 @@
- cd ${CWD}
- make
- 
--rm -rf vendor/github.com/google/brotli/*
--mv tmp/* vendor/github.com/google/brotli/
--rm -rf tmp/
--
--docker-compose build
--docker-compose up --exit-code-from pg pg
+ 	go get -u github.com/golang/dep/cmd/dep
+@@ -68,4 +68,4 @@
+ unlink_brotli:
+ 	rm -rf vendor/github.com/google/brotli/*
+ 	mv tmp/* vendor/github.com/google/brotli/
+-	rm -rf tmp/
+\ No newline at end of file
++	rm -rf tmp/

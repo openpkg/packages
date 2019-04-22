@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_postgresql_walg_base 0.2.8
-%define       V_postgresql_walg_snap 20190413
+%define       V_postgresql_walg_base 0.2.9
+%define       V_postgresql_walg_snap 20190422
 
 #   package information
 Name:         postgresql-walg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_postgresql_walg_base}.%{V_postgresql_walg_snap}
-Release:      20190413
+Release:      20190422
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postgresql-walg/postgresql-walg-%{V_postgresql_walg_snap}.tar.xz
@@ -68,7 +68,7 @@ PreReq:       postgresql
     #   build program
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/wal-g/wal-g
-    sh build.sh
+    %{l_make} %{l_mflags} all
 
 %install
     #   create directory hierarchy
@@ -77,7 +77,7 @@ PreReq:       postgresql
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/wal-g/wal-g/main/wal-g/wal-g \
+        src/github.com/wal-g/wal-g/main/pg/wal-g \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   determine installation files
