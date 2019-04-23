@@ -133,7 +133,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
           echo "   \$ export VAULT_ADDR=\"https://127.0.0.1:8200\""
           echo "   \$ export VAULT_CACERT=\"$RPM_INSTALL_PREFIX/etc/vault/vault-tls-ca.crt\""
           echo "4. initialize database (remember key and auth token):"
-          echo "   \$ $RPM_INSTALL_PREFIX/bin/vault init -key-shares=1 -key-threshold=1"
+          echo "   \$ $RPM_INSTALL_PREFIX/bin/vault operator init -key-shares=1 -key-threshold=1"
           echo "5. check status:"
           echo "   \$ $RPM_INSTALL_PREFIX/bin/vault status"
           echo "6. unseal database (with remembered key):"
