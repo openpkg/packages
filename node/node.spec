@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  10.15.3
-%define       V_dist  10.15.3
+%define       V_opkg       12.0.0
+%define       V_dist       12.0.0
 
 #   package information
 Name:         node
@@ -36,10 +36,11 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20190305
+Release:      20190423
 
 #   package options
 %option       with_icu   yes
+%option       with_node  no
 
 #   list of sources
 Source0:      https://nodejs.org/download/release/v%{V_dist}/node-v%{V_dist}.tar.xz
@@ -57,15 +58,15 @@ PreReq:       icu
 %endif
 
 %description
-    Node.js (V10, non-LTS) provides an easy way to build scalable network
+    Node.js provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 6.8.275.32.
+    on Google V8 JavaScript virtual machine version 7.4.288.21.
 
 %track
     prog node = {
         version   = %{V_dist}
         url       = https://nodejs.org/download/release/
-        regex     = v(10\.\d+\.\d+)/
+        regex     = v(12\.\d+\.\d+)/
     }
 
 %prep
@@ -75,7 +76,7 @@ PreReq:       icu
 %build
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
-    cflags="-I`pwd`/deps/v8 -I`pwd`/deps/v8/include -I`pwd`/deps/http_parser %{l_cppflags openssl11 .}"
+    cflags="-I`pwd`/deps/v8 -I`pwd`/deps/v8/include -I`pwd`/deps/llhttp/include -I`pwd`/deps/http_parser %{l_cppflags openssl11 .}"
     ldflags="%{l_ldflags openssl11 .}"
     mkdir tool
     for tool in gcc g++ c%{l_nil}c c++; do
