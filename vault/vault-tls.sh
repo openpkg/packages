@@ -12,9 +12,6 @@ cat >vault-tls-ca.json <<EOT
         "size": 4096
     },
     "names": [{
-        "C":  "US",
-        "ST": "California",
-        "L":  "San Francisco",
         "OU": "Certificate Authority",
         "O":  "Example, Inc"
     }]
@@ -31,9 +28,6 @@ cat >vault-tls-sv.json <<EOT
     "CN": "server.example.com",
     "hosts": [ "server.example.com", "127.0.0.1" ],
     "names": [{
-        "C":  "US",
-        "ST": "California",
-        "L":  "San Francisco",
         "OU": "Server Administration",
         "O":  "Example, Inc"
     }]
