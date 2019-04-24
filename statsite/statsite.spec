@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_release  0.8.0
+%define       V_snapshot 20190424
+
 #   package information
 Name:         statsite
 Summary:      Statistics Aggregator
@@ -31,15 +35,16 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      0.8.0
-Release:      20160619
+Version:      %{V_release}.%{V_snapshot}
+Release:      20190424
 
 #   list of sources
-Source0:      https://github.com/armon/statsite/archive/v%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/statsite/statsite-%{V_snapshot}.tar.xz
 Source1:      statsite.ini
 Source2:      statsite-influxdb.ini
 Source3:      fsl.statsite
 Source4:      rc.statsite
+Patch0:       statsite.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf, automake, libtool
@@ -50,18 +55,24 @@ PreReq:       OpenPKG, openpkg >= 20160101
     on the popular StatsD, and is wire compatible with it.
 
 %track
-    prog statsite = {
-        version   = %{version}
+    prog statsite:release = {
+        version   = %{V_release}
         url       = https://github.com/armon/statsite/releases
         regex     = v(__VER__)\.tar\.gz
     }
+    prog statsite:snapshot = {
+        version   = %{V_snapshot}
+        url       = http://download.openpkg.org/components/versioned/statsite/
+        regex     = statsite-(__VER__)\.tar\.xz
+    }
 
 %prep
-    %setup -q
+    %setup -q -n statsite
+    %patch -p0
 
 %build
     #   configure program
-    sh bootstrap.sh
+    sh autogen.sh
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -69,6 +80,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     LIBS="%{l_fsl_libs}" \
     ./configure \
         --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
         --disable-shared
 
     #   build program
