@@ -32,17 +32,17 @@ Class:        EVAL
 Group:        Security
 License:      MIT
 Version:      2.5.0
-Release:      20180925
+Release:      20190424
 
 #   list of sources
 Source0:      http://www.opendnssec.org/files/source/softhsm-%{version}.tar.gz
 Patch0:       softhsm.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  sqlite
-PreReq:       sqlite
+BuildPreReq:  sqlite, openssl, p11kit
+PreReq:       sqlite, openssl, p11kit
 
 %description
     SoftHSM is an implementation of a cryptographic store accessible
@@ -72,7 +72,11 @@ PreReq:       sqlite
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/softhsm \
         --mandir=%{l_prefix}/man \
-        --disable-shared
+        --with-crypto-backend=openssl \
+        --with-openssl=%{l_prefix} \
+        --with-sqlite3=%{l_prefix} \
+        --enable-p11-kit \
+        --enable-shared
     %{l_make} %{l_mflags -O}
 
 %install
