@@ -1,6 +1,6 @@
 Index: arguments.c
---- arguments.c.orig	2017-08-24 08:52:01.000000000 +0200
-+++ arguments.c	2017-10-24 20:49:11.767579000 +0200
+--- arguments.c.orig	2018-11-15 14:50:13.000000000 +0100
++++ arguments.c	2019-04-25 09:09:19.684333000 +0200
 @@ -65,7 +65,9 @@
  
  	args = xcalloc(1, sizeof *args);
@@ -12,8 +12,8 @@ Index: arguments.c
  
  	while ((opt = getopt(argc, argv, template)) != -1) {
 Index: compat.h
---- compat.h.orig	2017-09-10 10:03:16.000000000 +0200
-+++ compat.h	2017-10-24 20:49:11.767754000 +0200
+--- compat.h.orig	2019-04-24 23:34:48.000000000 +0200
++++ compat.h	2019-04-25 09:09:19.684529000 +0200
 @@ -221,6 +221,22 @@
  int		 getdtablecount(void);
  #endif
@@ -38,8 +38,8 @@ Index: compat.h
  /* closefrom.c */
  void		 closefrom(int);
 Index: osdep-freebsd.c
---- osdep-freebsd.c.orig	2017-06-02 21:29:34.000000000 +0200
-+++ osdep-freebsd.c	2017-10-24 20:49:11.767887000 +0200
+--- osdep-freebsd.c.orig	2019-04-02 17:51:09.000000000 +0200
++++ osdep-freebsd.c	2019-04-25 09:09:19.684724000 +0200
 @@ -29,7 +29,9 @@
  #include <stdlib.h>
  #include <string.h>
@@ -48,9 +48,9 @@ Index: osdep-freebsd.c
  #include <libutil.h>
 +#endif
  
- struct kinfo_proc	*cmp_procs(struct kinfo_proc *, struct kinfo_proc *);
- char			*osdep_get_name(int, char *);
-@@ -135,6 +137,7 @@
+ #include "compat.h"
+ 
+@@ -137,6 +139,7 @@
  static char *
  osdep_get_cwd_fallback(int fd)
  {
@@ -58,7 +58,7 @@ Index: osdep-freebsd.c
  	static char		 wd[PATH_MAX];
  	struct kinfo_file	*info = NULL;
  	pid_t			 pgrp;
-@@ -155,6 +158,7 @@
+@@ -157,6 +160,7 @@
  	}
  
  	free(info);
@@ -67,9 +67,9 @@ Index: osdep-freebsd.c
  }
  
 Index: tmux.1
---- tmux.1.orig	2017-09-11 11:08:16.000000000 +0200
-+++ tmux.1	2017-10-24 20:50:51.252537000 +0200
-@@ -534,7 +534,7 @@
+--- tmux.1.orig	2019-04-24 23:34:48.000000000 +0200
++++ tmux.1	2019-04-25 09:10:15.871723000 +0200
+@@ -535,7 +535,7 @@
  .Ql -
  may be followed by an offset, for example:
  .Bd -literal -offset indent
@@ -78,7 +78,7 @@ Index: tmux.1
  .Ed
  .Pp
  In addition,
-@@ -651,13 +651,13 @@
+@@ -652,13 +652,13 @@
  .Nm
  commands include:
  .Bd -literal -offset indent
@@ -96,7 +96,7 @@ Index: tmux.1
  
  bind-key R source-file ~/.tmux.conf \e; \e
  	display-message "source-file done"
-@@ -666,11 +666,11 @@
+@@ -667,11 +667,11 @@
  Or from
  .Xr sh 1 :
  .Bd -literal -offset indent
@@ -111,7 +111,7 @@ Index: tmux.1
  .Ed
  .Sh CLIENTS AND SESSIONS
  The
-@@ -1397,7 +1397,7 @@
+@@ -1484,7 +1484,7 @@
  and the result executed as a command.
  If
  .Ar template
@@ -120,7 +120,7 @@ Index: tmux.1
  .Pp
  .Fl O
  specifies the initial sort order: one of
-@@ -1457,7 +1457,7 @@
+@@ -1548,7 +1548,7 @@
  and the result executed as a command.
  If
  .Ar template
@@ -129,16 +129,16 @@ Index: tmux.1
  .Pp
  .Fl O
  specifies the initial sort order: one of
-@@ -1508,7 +1508,7 @@
+@@ -1603,7 +1603,7 @@
  substituted by the pane ID.
  The default
  .Ar template
 -is "select-pane -t '%%'".
 +is "select-pane \-t '%%'".
- .It Xo Ic find-window
- .Op Fl CNT
- .Op Fl t Ar target-pane
-@@ -1804,7 +1804,7 @@
+ With
+ .Fl b ,
+ other commands are not blocked from running until the indicator is closed.
+@@ -1923,7 +1923,7 @@
  option only opens a new pipe if no previous pipe exists, allowing a pipe to
  be toggled with a single key, for example:
  .Bd -literal -offset indent
@@ -147,7 +147,7 @@ Index: tmux.1
  .Ed
  .It Xo Ic previous-layout
  .Op Fl t Ar target-window
-@@ -1982,7 +1982,7 @@
+@@ -2135,7 +2135,7 @@
  sets the style for a single pane.
  For example, to set the pane 1 background to red:
  .Bd -literal -offset indent
@@ -156,7 +156,7 @@ Index: tmux.1
  .Ed
  .Pp
  .Fl g
-@@ -2339,8 +2339,8 @@
+@@ -2492,8 +2492,8 @@
  and be set to any string.
  For example:
  .Bd -literal -offset indent
@@ -167,7 +167,7 @@ Index: tmux.1
  abc123
  .Ed
  .Pp
-@@ -2861,7 +2861,7 @@
+@@ -2986,7 +2986,7 @@
  Examples are:
  .Bd -literal -offset indent
  #(sysctl vm.loadavg)
@@ -176,7 +176,7 @@ Index: tmux.1
  .Ed
  .Pp
  The default is
-@@ -3044,7 +3044,7 @@
+@@ -3172,7 +3172,7 @@
  or with a terminal escape sequence.
  It may be switched off globally with:
  .Bd -literal -offset indent
@@ -185,7 +185,7 @@ Index: tmux.1
  .Ed
  .Pp
  .It Ic automatic-rename-format Ar format
-@@ -4112,7 +4112,7 @@
+@@ -4484,7 +4484,7 @@
  and the result executed as a command.
  If
  .Ar template
@@ -194,7 +194,7 @@ Index: tmux.1
  .Pp
  .Fl O
  specifies the initial sort order: one of
-@@ -4526,22 +4526,22 @@
+@@ -4901,22 +4901,22 @@
  .Pp
  Changing the default prefix key:
  .Bd -literal -offset indent
