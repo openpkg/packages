@@ -29,7 +29,7 @@
 Name:         kickout
 Summary:      Conventiently Release Git-Versioned NPM Package
 URL:          https://github.com/rse/kickout
-Vendor:       Ralf S. Engelschall
+Vendor:       Dr. Ralf S. Engelschall
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
