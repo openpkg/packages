@@ -29,7 +29,7 @@
 Name:         code2xml
 Summary:      Convert source code to syntax-annotated XML
 URL:          https://github.com/rse/code2xml
-Vendor:       Ralf S. Engelschall
+Vendor:       Dr. Ralf S. Engelschall
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
