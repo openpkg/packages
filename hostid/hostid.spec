@@ -22,21 +22,21 @@
 ##
 
 #   package version
-%define       V_hostid      1.0.17
-%define       V_hostid_snap 20190105
+%define       V_hostid      1.0.18
+%define       V_hostid_snap 20190426
 
 #   package information
 Name:         hostid
 Summary:      Determine UUID of Host
 URL:          https://github.com/rse/hostid
-Vendor:       Ralf S. Engelschall
+Vendor:       Dr. Ralf S. Engelschall
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      MIT
 Version:      %{V_hostid}
-Release:      20190105
+Release:      20190426
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hostid/hostid-%{V_hostid}-%{V_hostid_snap}.tar.gz
