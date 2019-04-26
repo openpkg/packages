@@ -29,7 +29,7 @@
 Name:         upd
 Summary:      Upgrade Package Dependencies
 URL:          https://github.com/rse/upd
-Vendor:       Ralf S. Engelschall
+Vendor:       Dr. Ralf S. Engelschall
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
