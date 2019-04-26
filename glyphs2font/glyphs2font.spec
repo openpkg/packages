@@ -22,21 +22,21 @@
 ##
 
 #   package version
-%define       V_glyphs2font      1.1.11
-%define       V_glyphs2font_snap 20190105
+%define       V_glyphs2font      1.1.12
+%define       V_glyphs2font_snap 20190426
 
 #   package information
 Name:         glyphs2font
 Summary:      SVG Glyph Icons to Web Font Generation
 URL:          https://github.com/rse/glyphs2font
-Vendor:       Ralf S. Engelschall
+Vendor:       Dr. Ralf S. Engelschall
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_glyphs2font}
-Release:      20190105
+Release:      20190426
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/glyphs2font/glyphs2font-%{V_glyphs2font}-%{V_glyphs2font_snap}.tar.xz
