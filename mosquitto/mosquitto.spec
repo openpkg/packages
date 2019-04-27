@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      EPL
-Version:      1.6.0
-Release:      20190419
+Version:      1.6.1
+Release:      20190427
 
 #   list of sources
 Source0:      http://mosquitto.org/files/source/mosquitto-%{version}.tar.gz
@@ -100,7 +100,7 @@ PreReq:       openssl, libwebsockets, ares
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/mosquitto/*
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
-    mv $RPM_BUILD_ROOT%{l_prefix}/share/man $RPM_BUILD_ROOT%{l_prefix}/man
+    mv $RPM_BUILD_ROOT%{l_prefix}/share/pkgconfig $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
     rmdir $RPM_BUILD_ROOT%{l_prefix}/share
 
     #   install default configuration
