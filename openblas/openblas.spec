@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      Open Source
-Version:      0.3.5
-Release:      20190102
+Version:      0.3.6
+Release:      20190430
 
 #   package options
 %option       with_threads no
