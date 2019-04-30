@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      ?
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190429
+Release:      20190430
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/short/short-%{V_dist}.tar.xz
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         regex     = (__VER__)\.tar\.gz
     }
     prog short:snapshot = {
-        version   = %{version}
+        version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/short/
         regex     = short-(__VER__)\.tar\.xz
     }
