@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.1.0
-%define       V_dist  20190414
+%define       V_dist  20190501
 
 #   package information
 Name:         gfile
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190414
+Release:      20190501
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gfile/gfile-%{V_dist}.tar.xz
