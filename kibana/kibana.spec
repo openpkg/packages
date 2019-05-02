@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      Apache
-Version:      7.0.0
-Release:      20190410
+Version:      7.0.1
+Release:      20190502
 
 #   list of sources
 Source0:      https://artifacts.elastic.co/downloads/kibana/kibana-%{version}-linux-x86_64.tar.gz
@@ -65,6 +65,7 @@ PreReq:       elasticsearch-xpack
 
     #   remove problematic files
     rm -rf "node_modules/file-saver/demo 10.23.13"
+    rm -rf "node_modules/vega-lib/build sync recursive"
 
     #   reduce distribution
     rm -f [A-Z]*.txt
