@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Apache
-Version:      3.3.12
-Release:      20190208
+Version:      3.3.13
+Release:      20190503
 
 #   list of sources
 Source0:      https://github.com/etcd-io/etcd/archive/v%{version}/v%{version}.tar.gz
