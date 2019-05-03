@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      1.80
-Release:      20181006
+Version:      1.82
+Release:      20190503
 
 #   list of sources
-Source0:      https://github.com/AlDanial/cloc/releases/download/v%{version}/cloc-%{version}.tar.gz
+Source0:      https://github.com/AlDanial/cloc/releases/download/%{version}/cloc-%{version}.pl
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-crypto, perl-regex
     }
 
 %prep
-    %setup -q
+    %setup -q -T -c
 
 %build
 
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-crypto, perl-regex
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -m 755 \
         -e 's;#!/usr/bin/env perl;#!%{l_prefix}/bin/perl;' \
-        cloc $RPM_BUILD_ROOT%{l_prefix}/bin/
+        %{SOURCE cloc-%{version}.pl} $RPM_BUILD_ROOT%{l_prefix}/bin/cloc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
