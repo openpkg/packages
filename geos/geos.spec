@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      LGPL
-Version:      3.7.1
-Release:      20181130
+Version:      3.7.2
+Release:      20190503
 
 #   list of sources
 Source0:      http://download.osgeo.org/geos/geos-%{version}.tar.bz2
