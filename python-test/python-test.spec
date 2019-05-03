@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        3.7
-%define       V_mock          2.0.0
+%define       V_mock          3.0.3
 
 #   package information
 Name:         python-test
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190204
+Release:      20190503
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/m/mock/mock-%{V_mock}.tar.gz
