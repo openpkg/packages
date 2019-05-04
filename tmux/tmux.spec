@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      BSD
-Version:      2.9
+Version:      2.9a
 Release:      20190504
 
 #   list of sources
