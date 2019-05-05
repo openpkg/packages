@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.0.1
-%define       V_dist  20190420
+%define       V_opkg  1.1.0
+%define       V_dist  20190505
 
 #   package information
 Name:         drone-agent
@@ -36,12 +36,13 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190420
+Release:      20190505
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/drone/drone-agent-%{V_dist}.tar.xz
 Source1:      rc.drone-agent
 Source2:      drone-agent.sh
+Patch0:       drone-agent.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -67,6 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n drone-agent
+    %patch -p0
 
 %build
     #   build program
