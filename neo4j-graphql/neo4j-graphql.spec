@@ -1,6 +1,6 @@
 ##
 ##  neo4j-graphql.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
+##  Copyright (c) 2000-2019 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -25,14 +25,14 @@
 Name:         neo4j-graphql
 Summary:      Neo4J Plugin for GraphQL
 URL:          https://github.com/neo4j-graphql/neo4j-graphql
-Vendor:       ?
+Vendor:       Neo4J-GraphQL Initiative
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
-License:      ?
-Version:      3.4.0.1
-Release:      20181014
+License:      Apache
+Version:      3.5.0.2
+Release:      20190505
 
 #   list of sources
 Source0:      https://github.com/neo4j-graphql/neo4j-graphql/releases/download/%{version}/neo4j-graphql-%{version}.jar
