@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      MIT
-Version:      1.5.1
-Release:      20190504
+Version:      1.6.0
+Release:      20190505
 
 #   list of sources
 Source0:      https://github.com/rse/dotfiles/archive/%{version}.tar.gz
@@ -44,12 +44,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, bash, tmux, vim, vifm, less, git
 %description
     This is a very small collection of really essential Unix "dot-files"
     ~/.xxx, i.e., opinionated configuration files for the shell
-    environment of a Unix user, based on the absolutely essential
-    GNU Bash shell environment, the TMux terminal multiplexer, the
-    file pager Less, the Vim file editor, the Vifm file manager and
-    the Git distributed version control system. The intention is not
-    an extensive feature configuration, but the bare minimum of an
-    opinionated pre-configuration.
+    environment of a Unix user, based on the absolutely essential GNU
+    Bash shell environment, the TMux terminal multiplexer, the file
+    pager Less, the Vim file editor, the Vifm file manager, the Git
+    distributed version control system and the OpenSSH remote access
+    facility. The intention is not an extensive feature configuration,
+    but the bare minimum of an opinionated pre-configuration.
 
 %track
     prog dotfiles = {
