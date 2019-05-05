@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      LGPL
-Version:      1.0.2
-Release:      20170519
+Version:      1.0.5
+Release:      20190505
 
 #   list of sources
 Source0:      https://github.com/ClusterLabs/libqb/releases/download/v%{version}/libqb-%{version}.tar.gz
@@ -65,11 +65,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --disable-shared
+        --enable-shared
     %{l_make} %{l_mflags -O}
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libqb.so*
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libqb.la
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
