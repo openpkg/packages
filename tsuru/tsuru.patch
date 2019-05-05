@@ -1,7 +1,7 @@
 Index: src/github.com/tsuru/tsuru/Makefile
---- src/github.com/tsuru/tsuru/Makefile.orig	2017-02-08 09:30:34.000000000 +0100
-+++ src/github.com/tsuru/tsuru/Makefile	2017-02-08 09:40:34.968226000 +0100
-@@ -118,7 +118,7 @@
+--- src/github.com/tsuru/tsuru/Makefile.orig	2019-05-01 23:42:24.000000000 +0200
++++ src/github.com/tsuru/tsuru/Makefile	2019-05-05 16:58:12.219642000 +0200
+@@ -120,7 +120,7 @@
  tsurud: $(TSR_BIN)
  
  $(TSR_BIN):
@@ -11,8 +11,8 @@ Index: src/github.com/tsuru/tsuru/Makefile
  run-tsurud-api: $(TSR_BIN)
  	$(TSR_BIN) api
 Index: src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/archive/archive_unix.go
---- src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2017-10-20 20:05:58.000000000 +0200
-+++ src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/archive/archive_unix.go	2017-10-22 00:23:24.546644000 +0200
+--- src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2019-05-01 23:42:24.000000000 +0200
++++ src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/archive/archive_unix.go	2019-05-05 16:58:12.219790000 +0200
 @@ -62,7 +62,7 @@
  	s, ok := stat.(*syscall.Stat_t)
  
@@ -23,8 +23,8 @@ Index: src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/archive/ar
  
  	return
 Index: src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/archive/changes_unix.go
---- src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2017-10-20 20:05:57.000000000 +0200
-+++ src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/archive/changes_unix.go	2017-10-22 00:23:24.546764000 +0200
+--- src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2019-05-01 23:42:24.000000000 +0200
++++ src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/archive/changes_unix.go	2019-05-05 16:58:12.219901000 +0200
 @@ -29,7 +29,7 @@
  }
  
@@ -35,8 +35,8 @@ Index: src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/archive/ch
  
  func hasHardlinks(fi os.FileInfo) bool {
 Index: src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go
---- src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go.orig 13:22:33.000000000 +0200
-+++ src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go 13:39:17.643070000 +0200
+--- src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go.orig	2019-05-01 23:42:24.000000000 +0200
++++ src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/mount/mountinfo_freebsd.go	2019-05-05 16:58:12.220017000 +0200
 @@ -37,7 +37,7 @@
  
  		if filter != nil {
@@ -46,3 +46,15 @@ Index: src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/mount/moun
  			if skip {
  				continue
  			}
+Index: src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/system/mknod.go
+--- src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/system/mknod.go.orig	2019-05-01 23:42:24.000000000 +0200
++++ src/github.com/tsuru/tsuru/vendor/github.com/docker/docker/pkg/system/mknod.go	2019-05-05 17:04:17.075425000 +0200
+@@ -9,7 +9,7 @@
+ // Mknod creates a filesystem node (file, device special file or named pipe) named path
+ // with attributes specified by mode and dev.
+ func Mknod(path string, mode uint32, dev int) error {
+-	return unix.Mknod(path, mode, dev)
++	return unix.Mknod(path, mode, uint64(dev))
+ }
+ 
+ // Mkdev is used to build the value of linux devices (in /dev/) which specifies major
