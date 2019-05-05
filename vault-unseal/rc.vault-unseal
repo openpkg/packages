@@ -23,7 +23,7 @@
 %status -u @l_rusr@ -o
     vault_unseal_usable="unknown"
     vault_unseal_active="no"
-    rcService vault_unseal enable yes && \
+    rcService vault-unseal enable yes && \
         vault_unseal_signal 0 && vault_unseal_active="yes"
     echo "vault_unseal_enable=\"$vault_unseal_enable\""
     echo "vault_unseal_usable=\"$vault_unseal_usable\""
@@ -50,7 +50,7 @@
 %restart -u @l_rusr@
     rcService vault-unseal enable yes || exit 0
     rcService vault-unseal active no  && exit 0
-    rc vault_unseal stop start
+    rc vault-unseal stop start
 
 %daily -u @l_susr@
     rcService vault-unseal enable yes || exit 0
@@ -58,6 +58,6 @@
         -n $vault_unseal_log_numfiles -s $vault_unseal_log_minsize -d \
         -z $vault_unseal_log_complevel -m 664 -o @l_rusr@ -g @l_rgrp@ \
         -P "$vault_unseal_log_prolog" \
-        -E "$vault_unseal_log_epilog; rc vault_unseal reload" \
+        -E "$vault_unseal_log_epilog; rc vault-unseal reload" \
         $vault_unseal_logfile
 
