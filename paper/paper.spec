@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_paper   2.0
-%define       V_gnulib  20190422
+%define       V_gnulib  20190505
 
 #   package information
 Name:         paper
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Print
 License:      GPL
 Version:      2.0
-Release:      20190422
+Release:      20190505
 
 #   list of sources
 Source0:      https://github.com/rrthomas/paper/archive/v%{V_paper}.tar.gz
