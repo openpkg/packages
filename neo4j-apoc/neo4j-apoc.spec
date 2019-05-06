@@ -1,6 +1,6 @@
 ##
 ##  neo4j-apoc.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2018 OpenPKG Project <http://openpkg.org/>
+##  Copyright (c) 2000-2019 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
@@ -24,18 +24,18 @@
 #   package information
 Name:         neo4j-apoc
 Summary:      Neo4J Plugin: APOC Procedures
-URL:          https://github.com/neo4j-contrib/neo4j-apoc-procedures
-Vendor:       ?
+URL:          https://r.neo4j.com/apoc
+Vendor:       Neo4J Community
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
-License:      ?
-Version:      3.4.0.3
-Release:      20181014
+License:      Apache
+Version:      3.5.0.3
+Release:      20190506
 
 #   list of sources
-Source0:      https://github.com/neo4j-apoc/neo4j-apoc/releases/download/%{version}/neo4j-apoc-%{version}.jar
+Source0:      https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/%{version}/apoc-%{version}-all.jar
 Source1:      neo4j-apoc.conf
 
 #   build information
