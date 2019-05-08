@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_python 3.7
-%define       V_opkg   0.34.0
+%define       V_opkg   0.3422
 %define       V_dist   0.34.0
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Apache
 Version:      %{V_opkg}
-Release:      20190502
+Release:      20190508
 
 #   list of sources
 Source0:      https://github.com/certbot/certbot/archive/v%{V_dist}.tar.gz
