@@ -31,14 +31,13 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Logging
 License:      Apache
-Version:      1.0.6
-Release:      20190407
+Version:      1.1.0
+Release:      20190509
 
 #   list of sources
 Source0:      https://github.com/fluent/fluent-bit/archive/v%{version}.tar.gz
 Source1:      fluentbit.conf
 Source2:      rc.fluentbit
-Patch0:       fluentbit.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -59,7 +58,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n fluent-bit-%{version}
-    %patch -p0
 
 %build
     #   configure program
