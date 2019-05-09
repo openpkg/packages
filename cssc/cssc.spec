@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      GPL
-Version:      1.4.0
-Release:      20160307
+Version:      1.4.1
+Release:      20190509
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/cssc/CSSC-%{version}.tar.gz
