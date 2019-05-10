@@ -1,6 +1,6 @@
 Index: 3rdparty/libprocess/Makefile.in
---- 3rdparty/libprocess/Makefile.in.orig	2019-01-29 08:15:29.081738000 +0100
-+++ 3rdparty/libprocess/Makefile.in	2019-01-29 08:16:40.267094000 +0100
+--- 3rdparty/libprocess/Makefile.in.orig	2019-04-26 17:43:43.372444442 +0200
++++ 3rdparty/libprocess/Makefile.in	2019-05-10 07:44:45.274297000 +0200
 @@ -130,7 +130,7 @@
  # Protect many of the functions with stack guards
  # (either -fstack-protector-strong or -fstack-protector depending on compiler support).
@@ -11,9 +11,9 @@ Index: 3rdparty/libprocess/Makefile.in
  @WITH_BUNDLED_CONCURRENTQUEUE_TRUE@am__append_3 = $(CONCURRENTQUEUE)-stamp
  @WITH_BUNDLED_ELFIO_TRUE@am__append_4 = $(ELFIO)-stamp
 Index: configure
---- configure.orig	2019-01-16 03:15:03.000000000 +0100
-+++ configure	2019-01-29 08:15:29.084567000 +0100
-@@ -20683,9 +20683,6 @@
+--- configure.orig	2019-04-26 17:43:42.492432373 +0200
++++ configure	2019-05-10 07:44:45.282556000 +0200
+@@ -20863,9 +20863,6 @@
      # _WITH_GETLINE for getline().
      CXXFLAGS="$CXXFLAGS -DGTEST_HAS_PTHREAD -D_WITH_GETLINE"
  
@@ -24,9 +24,9 @@ Index: configure
  esac
  
 Index: src/Makefile.in
---- src/Makefile.in.orig	2019-01-16 03:15:07.000000000 +0100
-+++ src/Makefile.in	2019-01-29 08:15:29.086974000 +0100
-@@ -2392,7 +2392,7 @@
+--- src/Makefile.in.orig	2019-04-26 17:43:44.820464302 +0200
++++ src/Makefile.in	2019-05-10 07:45:33.144141000 +0200
+@@ -2535,7 +2535,7 @@
  # Enable common (and some language specific) warnings.
  # Warn when a comparison is made between signed and unsigned values.
  # Warn about use of format functions that can produce security issues.
@@ -35,19 +35,19 @@ Index: src/Makefile.in
  	$(am__append_4)
  AM_LIBS = $(PTHREAD_LIBS)
  
-@@ -3370,7 +3370,7 @@
+@@ -3569,7 +3569,7 @@
  libmesos_la_LIBADD = libmesos_no_3rdparty.la $(LIB_GLOG) $(LIB_GRPC) \
  	$(LIB_LEVELDB) $(LIB_LIBARCHIVE) $(LIB_PROCESS) \
- 	$(LIB_PROTOBUF) $(LIB_ZOOKEEPER) -lsvn_subr-1 -lsvn_delta-1 \
--	-lapr-1 $(am__append_43)
-+	-lapr $(am__append_43)
+ 	$(LIB_PROTOBUF) $(LIB_LIBSECCOMP) $(LIB_ZOOKEEPER) \
+-	-lsvn_subr-1 -lsvn_delta-1 -lapr-1 $(am__append_44)
++	-lsvn_subr-1 -lsvn_delta-1 -lapr $(am__append_44)
  mesos_agent_SOURCES = slave/main.cpp
  mesos_agent_CPPFLAGS = $(MESOS_CPPFLAGS)
- mesos_agent_LDADD = libmesos.la $(LDADD) $(am__append_36)
+ mesos_agent_LDADD = libmesos.la $(LDADD) $(am__append_37)
 Index: src/common/values.cpp
---- src/common/values.cpp.orig	2019-01-16 03:14:52.000000000 +0100
-+++ src/common/values.cpp	2019-01-29 08:15:29.087213000 +0100
-@@ -54,7 +54,7 @@
+--- src/common/values.cpp.orig	2019-04-26 17:43:32.704298071 +0200
++++ src/common/values.cpp	2019-05-10 07:44:45.412827000 +0200
+@@ -55,7 +55,7 @@
  
  static long long convertToFixed(double floatValue)
  {
@@ -57,8 +57,8 @@ Index: src/common/values.cpp
  
  
 Index: src/slave/containerizer/mesos/provisioner/provisioner.cpp
---- src/slave/containerizer/mesos/provisioner/provisioner.cpp.orig	2019-01-16 03:14:52.000000000 +0100
-+++ src/slave/containerizer/mesos/provisioner/provisioner.cpp	2019-01-29 08:15:29.087400000 +0100
+--- src/slave/containerizer/mesos/provisioner/provisioner.cpp.orig	2019-04-26 17:43:32.768298950 +0200
++++ src/slave/containerizer/mesos/provisioner/provisioner.cpp	2019-05-10 07:44:45.413738000 +0200
 @@ -15,6 +15,7 @@
  // limitations under the License.
  
@@ -68,9 +68,9 @@ Index: src/slave/containerizer/mesos/provisioner/provisioner.cpp
  #endif // __WINDOWS__
  
 Index: src/v1/values.cpp
---- src/v1/values.cpp.orig	2019-01-16 03:14:52.000000000 +0100
-+++ src/v1/values.cpp	2019-01-29 08:15:29.087562000 +0100
-@@ -53,7 +53,7 @@
+--- src/v1/values.cpp.orig	2019-04-26 17:43:32.820299664 +0200
++++ src/v1/values.cpp	2019-05-10 07:44:45.414150000 +0200
+@@ -55,7 +55,7 @@
  
  static long long convertToFixed(double floatValue)
  {
