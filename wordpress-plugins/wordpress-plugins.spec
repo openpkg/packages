@@ -56,7 +56,7 @@
 %define       V_plugin_twittermentions     1.5.6
 %define       V_plugin_posttypesorder      1.9.3.9
 %define       V_plugin_wordpressimporter   0.6.4
-%define       V_plugin_metaslider          3.12.1
+%define       V_plugin_metaslider          3.13.0
 %define       V_plugin_wpseo               11.1.1
 %define       V_plugin_wpsso               4.30.0
 %define       V_plugin_contactform7        5.1.1
