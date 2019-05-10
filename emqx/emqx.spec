@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base  3.1.0
-%define       V_snap  20190426
+%define       V_base  3.1.1
+%define       V_snap  20190510
 
 #   package information
 Name:         emqx
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_base}.%{V_snap}
-Release:      20190426
+Release:      20190510
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/emqx/emqx-%{V_snap}.tar.xz
