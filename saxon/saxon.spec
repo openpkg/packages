@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_here 9.9.1.1
-%define       V_real 9-9-1-1J
+%define       V_here 9.9.1.3
+%define       V_real 9-9-1-3J
 
 #   package information
 Name:         saxon
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        XML
 License:      MPL
 Version:      %{V_here}
-Release:      20190122
+Release:      20190516
 
 #   list of sources
 Source0:      http://download.sourceforge.net/saxon/SaxonHE%{V_real}.zip
