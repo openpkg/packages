@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Graphics
 License:      ImageMagick
 Version:      %{V_opkg}
-Release:      20190516
+Release:      20190517
 
 #   package options
 %option       with_perl   no
@@ -104,6 +104,7 @@ PreReq:       perl
         --mandir=%{l_prefix}/man \
         --without-magick-plus-plus \
         --without-modules \
+        --disable-dependency-tracking \
         --disable-shared \
         --with-zlib \
         --with-bzlib \
