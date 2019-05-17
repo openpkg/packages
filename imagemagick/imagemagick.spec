@@ -87,6 +87,18 @@ PreReq:       perl
     %{l_shtool} subst \
         -e "s;\\(-lMagickCore\\);\\1 `pkg-config fontconfig --libs`;" \
         PerlMagick/Makefile.PL.in
+    %{l_shtool} subst \
+        -e 's;#!/usr/bin/sh;#!/bin/sh;' \
+        config/ar-lib \
+        config/compile \
+        config/config.guess \
+        config/config.sub \
+        config/depcomp \
+        config/install-sh \
+        config/missing \
+        config/mkinstalldirs \
+        config/tap-driver.sh \
+        config/test-driver
     cppflags=""
     case "%{l_platform -t}" in
         amd64-* ) cppflags="-DPNG_NO_ASSEMBLER_CODE" ;;
