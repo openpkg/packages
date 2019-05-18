@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   21.0
-%define       V_real   21.0
-%define       V_subdir 21.0
+%define       V_opkg   22.0
+%define       V_real   22.0
+%define       V_subdir 22.0
 
 #   package information
 Name:         erlang
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Language
 License:      Erlang Public License
 Version:      %{V_opkg}
-Release:      20180619
+Release:      20190519
 
 #   list of sources
 Source0:      http://www.erlang.org/download/otp_src_%{V_real}.tar.gz
@@ -70,7 +70,7 @@ PreReq:       openssl
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="-I`pwd`/erts/emulator/pcre %{l_cppflags}" \
+    CPPFLAGS="-I`pwd`/erts/emulator/pcre -I`pwd`/erts/emulator/beam %{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     JAVAC="false" \
     ./configure \
