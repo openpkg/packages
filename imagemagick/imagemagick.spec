@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Graphics
 License:      ImageMagick
 Version:      %{V_opkg}
-Release:      20190517
+Release:      20190518
 
 #   package options
 %option       with_perl   no
