@@ -29,6 +29,8 @@
 %define       V_lasagne       20190105
 %define       V_pytorch       20180221
 %define       V_gensim        3.7.3
+%define       V_spacy         2.1.4
+%define       V_holmes        2.0.4
 
 #   package information
 Name:         python-ml
@@ -41,7 +43,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190510
+Release:      20190518
 
 #   list of sources
 Source0:      https://github.com/fchollet/keras/archive/%{V_keras}.tar.gz
@@ -50,6 +52,8 @@ Source2:      https://github.com/mila-udem/blocks/archive/%{V_blocks}.tar.gz
 Source3:      http://download.openpkg.org/components/versioned/lasagne/lasagne-%{V_lasagne}.tar.xz
 Source4:      http://download.openpkg.org/components/versioned/pytorch/pytorch-%{V_pytorch}.tar.xz
 Source5:      https://files.pythonhosted.org/packages/source/g/gensim/gensim-%{V_gensim}.tar.gz
+Source6:      https://files.pythonhosted.org/packages/source/s/spacy/spacy-%{V_spacy}.tar.gz
+Source7:      https://files.pythonhosted.org/packages/source/h/holmes-extractor/holmes-extractor-%{V_holmes}.tar.gz
 Patch0:       python-ml.patch
 
 #   build information
@@ -92,6 +96,16 @@ PreReq:       python-math, python-yaml
         url       = https://pypi.python.org/pypi/gensim
         regex     = gensim-(__VER__)\.tar\.gz
     }
+    prog python-ml:spacy = {
+        version   = %{V_spacy}
+        url       = https://pypi.python.org/pypi/spacy
+        regex     = spacy-(__VER__)\.tar\.gz
+    }
+    prog python-ml:holmes-extractor = {
+        version   = %{V_holmes}
+        url       = https://pypi.python.org/pypi/holmes-extractor
+        regex     = holmes-extractor-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -100,6 +114,8 @@ PreReq:       python-math, python-yaml
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
     %setup -q -T -D -a 5
+    %setup -q -T -D -a 6
+    %setup -q -T -D -a 7
     %patch -p0
 
 %build
@@ -138,6 +154,18 @@ PreReq:       python-math, python-yaml
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd gensim-%{V_gensim}
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd spacy-%{V_spacy}
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd holmes-extractor-%{V_holmes}
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
