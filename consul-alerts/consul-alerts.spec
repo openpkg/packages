@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_consul_alerts_base 0.5.0
-%define       V_consul_alerts_snap 20190104
+%define       V_consul_alerts_snap 20190519
 
 #   package information
 Name:         consul-alerts
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_consul_alerts_base}.%{V_consul_alerts_snap}
-Release:      20190104
+Release:      20190519
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-alerts-%{V_consul_alerts_snap}.tar.xz
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, consul
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/AcalephStorage/consul-alerts
-    go build -x -o bin/consul-alerts
+    go build -v -o bin/consul-alerts
 
 %install
     #   create directory hierarchy
