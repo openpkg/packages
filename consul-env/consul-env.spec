@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_consul_env_base 0.7.3
-%define       V_consul_env_snap 20190104
+%define       V_consul_env_snap 20190519
 
 #   package information
 Name:         consul-env
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_consul_env_base}.%{V_consul_env_snap}
-Release:      20190104
+Release:      20190519
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-env-%{V_consul_env_snap}.tar.xz
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, consul
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/hashicorp/envconsul
-    go build -x -o bin/consul-env
+    go build -v -o bin/consul-env
 
 %install
     #   create directory hierarchy
