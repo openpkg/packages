@@ -60,7 +60,7 @@ PreReq:       openssl
     prog erlang = {
         version   = %{V_real}
         url       = http://www.erlang.org/download/
-        regex     = otp_src_(__VER__)\.tar\.gz
+        regex     = otp_src_(\d+\.\d+)\.tar\.gz
     }
 
 %prep
