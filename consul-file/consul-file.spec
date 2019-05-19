@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_consul_file_base 0.1.1
-%define       V_consul_file_snap 20190104
+%define       V_consul_file_snap 20190519
 
 #   package information
 Name:         consul-file
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_consul_file_base}.%{V_consul_file_snap}
-Release:      20190104
+Release:      20190519
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-file-%{V_consul_file_snap}.tar.xz
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, consul
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/foostan/fileconsul
-    go build -x -o bin/consul-file
+    go build -v -o bin/consul-file
 
 %install
     #   create directory hierarchy
