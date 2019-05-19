@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  0.2.0
-%define       V_snap  20190425
+%define       V_snap  20190519
 
 #   package information
 Name:         fasttext
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      BSD
 Version:      %{V_base}.%{V_snap}
-Release:      20190425
+Release:      20190519
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fasttext/fasttext-%{V_snap}.tar.xz
@@ -76,7 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     %{l_make} %{l_mflags -O} \
         CXX=%{l_cxx} \
-        CXXFLAGS="%{l_cxxflags} -O3 -I. -pthread -funroll-loops -std=c++17"
+        CXXFLAGS="%{l_cxxflags} -O3 -I. -pthread -funroll-loops -std=c++17 -Wno-deprecated-declarations"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
