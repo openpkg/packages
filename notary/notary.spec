@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.6.1
-%define       V_dist  20190506
+%define       V_dist  20190519
 
 #   package information
 Name:         notary
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190506
+Release:      20190519
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/notary/notary-%{V_dist}.tar.xz
