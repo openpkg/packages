@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.1
 %define       V_vs  81
-%define       V_pl  1340
+%define       V_pl  1350
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20190517
+Release:      20190519
 
 #   package options
 %option       with_features   normal
@@ -515,7 +515,7 @@ Patch559:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0459
 Patch560:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0460
 Patch561:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0461
 Patch562:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0462
-Patch563:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0464
+Patch563:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0463
 Patch564:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0464
 Patch565:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0465
 Patch566:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0466
@@ -1393,6 +1393,16 @@ Patch1437:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1337
 Patch1438:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1338
 Patch1439:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1339
 Patch1440:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1340
+Patch1441:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1341
+Patch1442:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1342
+Patch1443:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1343
+Patch1444:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1344
+Patch1445:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1345
+Patch1446:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1346
+Patch1447:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1347
+Patch1448:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1348
+Patch1449:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1349
+Patch1450:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1350
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
