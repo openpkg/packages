@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.4.14
-%define       V_dist 3.4.14
+%define       V_opkg 3.5.5
+%define       V_dist 3.5.5
 
 #   package information
 Name:         zookeeper
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}
-Release:      20190402
+Release:      20190521
 
 #   list of sources
-Source0:      http://www.apache.org/dist/zookeeper/stable/zookeeper-%{V_dist}.tar.gz
+Source0:      http://www.apache.org/dist/zookeeper/stable/apache-zookeeper-%{V_dist}-bin.tar.gz
 Source1:      rc.zookeeper
 Source2:      zookeeper.txt
 
@@ -66,11 +66,11 @@ PreReq:       java, JAVA-JDK
     prog zookeeper = {
         version   = %{V_dist}
         url       = http://www.apache.org/dist/zookeeper/stable/
-        regex     = zookeeper-(__VER__)\.tar\.gz
+        regex     = apache-zookeeper-(__VER__)-bin\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n apache-zookeeper-%{V_dist}-bin
 
 %build
     #   remove unnecessary stuff
