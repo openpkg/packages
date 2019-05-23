@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.10.217
-%define       V_dist  20190522
+%define       V_opkg  0.10.220
+%define       V_dist  20190523
 
 #   package information
 Name:         skipper
