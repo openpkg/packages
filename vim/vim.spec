@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.1
 %define       V_vs  81
-%define       V_pl  1390
+%define       V_pl  1397
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20190525
+Release:      20190526
 
 #   package options
 %option       with_features   normal
@@ -1443,6 +1443,13 @@ Patch1487:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1387
 Patch1488:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1388
 Patch1489:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1389
 Patch1490:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1390
+Patch1491:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1391
+Patch1492:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1392
+Patch1493:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1393
+Patch1494:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1394
+Patch1495:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1395
+Patch1496:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1396
+Patch1497:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1397
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
