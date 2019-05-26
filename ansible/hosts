@@ -1,0 +1,9 @@
+##
+##  hosts -- Ansible hosts configuration
+##
+
+all:
+    hosts:
+        localhost:
+            ansible_python_interpreter: @l_prefix@/bin/python
+
