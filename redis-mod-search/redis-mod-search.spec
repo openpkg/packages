@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.4.9
-%define       V_dist 1.4.9
+%define       V_opkg 1.4.10
+%define       V_dist 1.4.10
 
 #   package information
 Name:         redis-mod-search
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      RSAL
 Version:      %{V_opkg}
-Release:      20190519
+Release:      20190529
 
 #   list of sources
 Source0:      https://github.com/RedisLabsModules/RediSearch/archive/v%{V_dist}.tar.gz
