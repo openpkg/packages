@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      GPL
-Version:      9.0.2
-Release:      20190426
+Version:      9.0.3
+Release:      20190530
 
 #   package options
 %option       with_zlib     no
