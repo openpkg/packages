@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg    1.1.1b
-%define       V_openssl 1.1.1b
+%define       V_opkg    1.1.1c
+%define       V_openssl 1.1.1c
 %define       V_zlib    1.2.11
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        SSL
 License:      BSD-style
 Version:      %{V_opkg}
-Release:      20190226
+Release:      20190530
 
 #   package options
 %option       with_zlib     no
