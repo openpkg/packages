@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.7.19
-Release:      20190430
+Version:      0.8.00
+Release:      20190530
 
 #   list of sources
-Source0:      https://code.launchpad.net/duplicity/0.7-series/%{version}/+download/duplicity-%{version}.tar.gz
+Source0:      https://code.launchpad.net/duplicity/0.8-series/%{version}/+download/duplicity-%{version}.tar.gz
 Patch0:       duplicity.patch
 
 #   build information
