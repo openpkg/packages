@@ -34,7 +34,7 @@ Vendor:       Jonas Borgström, The Borg Collective
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
-Group:        Backup
+Group:        Filesystem
 License:      BSD
 Version:      %{V_borg_base}.%{V_borg_snap}
 Release:      20190530
