@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_yq_base  2.1.2
-%define       V_yq_snap  20190513
+%define       V_yq_base  2.4.0
+%define       V_yq_snap  20190531
 
 #   package information
 Name:         yq
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      %{V_yq_base}.%{V_yq_snap}
-Release:      20190513
+Release:      20190531
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yq/yq-%{V_yq_snap}.tar.xz
@@ -49,7 +49,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
     This is a Go YAML tool.
 
 %track
-    prog yq = {
+    prog yq:base = {
+        version   = %{V_yq_base}
+        url       = https://github.com/mikefarah/yq/releases
+        regex     = (__VER__)\.tar\.gz
+    }
+    prog yq:snap = {
         version   = %{V_yq_snap}
         url       = http://download.openpkg.org/components/versioned/yq/
         regex     = yq-(__VER__)\.tar\.xz
