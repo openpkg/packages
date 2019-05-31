@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      BSD
 Version:      %{V_borg_base}.%{V_borg_snap}
-Release:      20190530
+Release:      20190531
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/borg/borg-%{V_borg_snap}.tar.xz
@@ -57,7 +57,7 @@ PreReq:       python, python-setup
     prog borg:base = {
         version   = %{V_borg_base}
         url       = https://github.com/borgbackup/borg/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
     prog borg:snap = {
         version   = %{V_borg_snap}
