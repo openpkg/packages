@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.1
 %define       V_vs  81
-%define       V_pl  1408
+%define       V_pl  1432
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20190527
+Release:      20190531
 
 #   package options
 %option       with_features   normal
@@ -1461,6 +1461,30 @@ Patch1505:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1405
 Patch1506:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1406
 Patch1507:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1407
 Patch1508:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1408
+Patch1509:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1409
+Patch1510:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1410
+Patch1511:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1411
+Patch1512:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1412
+Patch1513:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1413
+Patch1514:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1414
+Patch1515:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1415
+Patch1516:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1416
+Patch1517:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1417
+Patch1518:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1418
+Patch1519:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1419
+Patch1520:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1420
+Patch1521:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1421
+Patch1522:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1422
+Patch1523:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1423
+Patch1524:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1424
+Patch1525:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1425
+Patch1526:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1426
+Patch1527:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1427
+Patch1528:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1428
+Patch1529:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1429
+Patch1530:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1430
+Patch1531:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1431
+Patch1532:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1432
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
