@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_minio_opkg  2019.03.25
-%define       V_minio_snap  20190325
+%define       V_minio_opkg  2019.05.31
+%define       V_minio_snap  20190531
 
 #   package information
 Name:         minio
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_minio_opkg}
-Release:      20190325
+Release:      20190531
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/minio/minio-%{V_minio_snap}.tar.xz
@@ -68,14 +68,32 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %build
     #   build program
-    (   export GOPATH=`pwd`
+    (   %{l_shtool} subst \
+            -e 's;github.com/coreos/etcd/clientv3;go.etcd.io/etcd/clientv3;g' \
+            src/github.com/minio/minio/cmd/iam.go \
+            src/github.com/minio/minio/cmd/config-common.go \
+            src/github.com/minio/minio/cmd/globals.go \
+            src/github.com/minio/minio/cmd/common-main.go \
+            src/github.com/minio/minio/pkg/quick/encoding.go \
+            src/github.com/minio/minio/pkg/quick/quick.go \
+            src/github.com/minio/minio/pkg/dns/etcd_dns.go
+        export GOPATH=`pwd`
         cd $GOPATH/src/github.com/minio/minio
-        go build -v .
+        go build -v
     ) || exit $?
     (   cd mc
+        %{l_shtool} subst \
+            -e 's;github.com/coreos/etcd/clientv3;go.etcd.io/etcd/clientv3;g' \
+            src/github.com/minio/minio/cmd/iam.go \
+            src/github.com/minio/minio/cmd/config-common.go \
+            src/github.com/minio/minio/cmd/globals.go \
+            src/github.com/minio/minio/cmd/common-main.go \
+            src/github.com/minio/minio/pkg/quick/encoding.go \
+            src/github.com/minio/minio/pkg/quick/quick.go \
+            src/github.com/minio/minio/pkg/dns/etcd_dns.go
         export GOPATH=`pwd`
         cd $GOPATH/src/github.com/minio/mc
-        go build -v .
+        go build -v
     ) || exit $?
 
 %install
