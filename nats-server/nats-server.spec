@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_server_base  2.0.0rc14
-%define       V_nats_server_snap  20190530
+%define       V_nats_server_snap  20190531
 
 #   package information
 Name:         nats-server
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_nats_server_base}.%{V_nats_server_snap}
-Release:      20190530
+Release:      20190531
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-server-%{V_nats_server_snap}.tar.xz
@@ -61,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
 %track
     prog nats-server:base = {
         version   = %{V_nats_server_base}
-        url       = https://github.com/nats-io/gnatsd/releases
+        url       = https://github.com/nats-io/nats-server/releases
         regex     = v(\d+\.\d+\.\d+)
     }
     prog nats-server:snap = {
@@ -76,7 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
 %build
     #   build program
     (   export GOPATH=`pwd`
-        cd $GOPATH/src/github.com/nats-io/gnatsd
+        cd $GOPATH/src/github.com/nats-io/nats-server
         go build -v
         go build -v -o mkpasswd util/mkpasswd/mkpasswd.go
     ) || exit $?
@@ -93,10 +93,10 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/nats-io/gnatsd/gnatsd \
+        src/github.com/nats-io/nats-server/nats-server \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/nats-server
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/nats-io/gnatsd/mkpasswd \
+        src/github.com/nats-io/nats-server/mkpasswd \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/nats-mkpasswd
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e 's;@l_bash@;%{l_bash};g' \
