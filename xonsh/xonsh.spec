@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      BSD
-Version:      0.9.3
-Release:      20190518
+Version:      0.9.5
+Release:      20190602
 
 #   list of sources
-Source0:      https://github.com/xonsh/xonsh/releases/download/%{version}/%{version}.tar.gz
+Source0:      https://github.com/xonsh/xonsh/releases/download/%{version}/xonsh-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python
@@ -55,22 +55,16 @@ PreReq:       OpenPKG, openpkg >= 20160101, python
     }
 
 %prep
-    %setup -q -n xonsh
+    %setup -q
 
 %build
     rm -rf ply/test ply/example
 
 %install
-    libdir=`python -c 'import sys; print(sys.path[2])'`
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT$libdir/xonsh
-    cp -rp * $RPM_BUILD_ROOT$libdir/xonsh/
-    (   echo "#!/bin/sh"
-        echo "exec %{l_prefix}/bin/python -m xonsh \${1+\"\$@\"}"
-    ) >xonsh
-    %{l_shtool} install -c -m 755 \
-        xonsh $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_prefix}/bin/python \
+        setup.py install \
+        --root=$RPM_BUILD_ROOT \
+        --prefix=%{l_prefix}
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
