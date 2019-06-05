@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      2.5.2
-Release:      20190312
+Release:      20190605
 
 #   list of sources
 Source0:      http://download.osgeo.org/postgis/source/postgis-%{version}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       postgresql, libiconv, libxml, libxslt, geos, proj
     prog postgresql-postgis = {
         version   = %{version}
         url       = http://postgis.net/source/
-        regex     = postgis-(__VER__)\.tar\.gz
+        regex     = postgis-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
