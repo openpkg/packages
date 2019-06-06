@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_nats_streaming_server_base  0.15.0
-%define       V_nats_streaming_server_snap  20190605
+%define       V_nats_streaming_server_base  0.15.1
+%define       V_nats_streaming_server_snap  20190606
 
 #   package information
 Name:         nats-streaming-server
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_nats_streaming_server_base}.%{V_nats_streaming_server_snap}
-Release:      20190605
+Release:      20190606
 
 #   package options
 %option       with_pgsql  no
@@ -66,7 +66,7 @@ PreReq:       postgresql
     prog nats-streaming-server:base = {
         version   = %{V_nats_streaming_server_base}
         url       = https://github.com/nats-io/nats-streaming-server/releases
-        regex     = v(\d+\.\d+\.\d+)
+        regex     = nats-streaming-server-v(\d+\.\d+\.\d+)
     }
     prog nats-streaming-server:snap = {
         version   = %{V_nats_streaming_server_snap}
