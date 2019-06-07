@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      19.1.0
-Release:      20190430
+Version:      19.1.1
+Release:      20190607
 
 #   list of sources
 Source0:      https://binaries.cockroachdb.com/cockroach-v%{version}.src.tgz
@@ -47,7 +47,7 @@ Source8:      cockroach.conf
 Patch0:       cockroach.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, go, pkgconfig, cmake
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go, pkgconfig, cmake, gcc8
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  lzo, zlib
 PreReq:       lzo, zlib
@@ -84,7 +84,7 @@ PreReq:       lzo, zlib
     platform=`$go_env_cc -dumpmachine`
     native="`pwd`/native/$platform"
     cdeps=`cd src/github.com/cockroachdb/cockroach/c-deps && pwd`
-    cppflags="-I$cdeps/crypropp -I$cdeps/jemalloc/include -I$cdeps/protobuf/src -I$cdeps/rocksdb/include -I$cdeps"
+    cppflags="-I$cdeps/crypropp -I$cdeps/jemalloc/include -I$cdeps/protobuf/src -I$cdeps/rocksdb/include -I$cdeps/rocksdb/include/rocksdb -I$cdeps"
     ldflags="-L$native/cryptopp -L$native/jemalloc/src -L$native/protobuf -L$native/rocksdb"
     export HOME=`pwd`
     export GOPATH=`pwd`
@@ -92,8 +92,8 @@ PreReq:       lzo, zlib
     export CGO_CXXFLAGS="$cppflags %{l_cxxflags} %{l_cppflags} -Wno-deprecated-declarations"
     export CGO_LDFLAGS="$ldflags %{l_ldflags} -lstdc++ -lm"
     export GOFLAGS="-x"
-    export CC="%{l_cc}"
-    export CXX="%{l_cxx}"
+    export CC="gcc8"
+    export CXX="g++8"
     export CFLAGS="%{l_cflags -O}"
     export CXXFLAGS="%{l_cxxflags -O}"
     export CPPFLAGS="$cppflags %{l_cppflags}"
