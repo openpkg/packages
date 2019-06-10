@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      MIT
-Version:      2.179
-Release:      20190527
+Version:      2.180
+Release:      20190611
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/jenkins/jenkins-%{version}.war
+Source0:      http://repo.jenkins-ci.org/public/org/jenkins-ci/main/jenkins-war/%{version}/jenkins-war-%{version}.war
 Source1:      jenkins-cli.sh
 Source2:      rc.jenkins
 
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 %track
     prog jenkins = {
         version   = %{version}
-        url       = http://mirrors.jenkins-ci.org/war/
+        url       = http://repo.jenkins-ci.org/public/org/jenkins-ci/main/jenkins-war/
         regex     = (2\.\d+)/
     }
 
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
     %setup -q -T -c
 
 %build
-    unzip -q %{SOURCE0} WEB-INF/jenkins-cli.jar
+    unzip -q -x %{SOURCE0} WEB-INF/jenkins-cli.jar
 
 %install
     #   create installation hierarchy
