@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      RSAL
-Version:      1.1.1
-Release:      20190222
+Version:      1.99.0
+Release:      20190615
 
 #   list of sources
 Source0:      https://github.com/RedisLabsModules/rebloom/archive/v%{version}.tar.gz
@@ -57,7 +57,7 @@ PreReq:       redis
     }
 
 %prep
-    %setup -q -n redisbloom-%{version}
+    %setup -q -n RedisBloom-%{version}
     %patch -p0
 
 %build
