@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_fontforge  20190531
-%define       V_gnulib     20190531
+%define       V_fontforge  20190615
+%define       V_gnulib     20190615
 
 #   package information
 Name:         fontforge
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      GPL
 Version:      %{V_fontforge}
-Release:      20190531
+Release:      20190615
 
 #   package options
 %option       with_python no
@@ -117,6 +117,7 @@ PreReq:       python
         --disable-python-scripting \
         --disable-python-extension \
 %endif
+        --without-libuninameslist \
         --without-libreadline \
         --disable-shared
     %{l_make} %{l_mflags -O} SHELL=%{l_bash}
