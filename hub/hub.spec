@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_hub_base  2.11.2
+%define       V_hub_base  2.12.0
 %define       V_hub_snap  20190615
 
 #   package information
