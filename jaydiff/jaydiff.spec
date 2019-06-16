@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.2.0
-%define       V_dist  20190105
+%define       V_dist  20190616
 
 #   package information
 Name:         jaydiff
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      %{V_opkg}
-Release:      20190105
+Release:      20190616
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jaydiff/jaydiff-%{V_dist}.tar.xz
@@ -66,7 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -x -o jaydiff src/github.com/yazgazan/jaydiff/*.go
+    go build -v -o jaydiff src/github.com/yazgazan/jaydiff/*.go
 
 %install
     #   install program
