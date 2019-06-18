@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      1.8.0
-Release:      20180627
+Version:      2.0.0
+Release:      20190618
 
 #   list of sources
 Source0:      https://github.com/cisco/openh264/archive/v%{version}.tar.gz
