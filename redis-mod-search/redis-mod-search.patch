@@ -1,29 +1,14 @@
-Index: src/aggregate/aggregate_exec.c
---- src/aggregate/aggregate_exec.c.orig	2019-01-31 20:10:05.000000000 +0100
-+++ src/aggregate/aggregate_exec.c	2019-02-01 17:14:27.982364000 +0100
-@@ -110,7 +110,11 @@
-     }
-   }
-   req->plan->opts.chunksize = num;
-+#ifdef CLOCK_MONOTONIC_RAW
-   clock_gettime(CLOCK_MONOTONIC_RAW, &req->plan->execCtx.startTime);
-+#else
-+  clock_gettime(CLOCK_MONOTONIC, &req->plan->execCtx.startTime);
-+#endif
- 
-   RedisModule_ReplyWithArray(outputCtx, 2);
-   AggregateRequest_Run(req, outputCtx);
 Index: src/buffer.c
---- src/buffer.c.orig	2019-01-31 20:10:05.000000000 +0100
-+++ src/buffer.c	2019-02-01 17:14:27.982610000 +0100
+--- src/buffer.c.orig	2019-06-19 12:38:46.000000000 +0200
++++ src/buffer.c	2019-06-19 20:27:40.885224000 +0200
 @@ -1,3 +1,4 @@
 +#include <sys/types.h>
  #include "buffer.h"
  #include "rmalloc.h"
  #include <assert.h>
 Index: src/buffer.h
---- src/buffer.h.orig	2019-01-31 20:10:05.000000000 +0100
-+++ src/buffer.h	2019-02-01 17:14:27.982857000 +0100
+--- src/buffer.h.orig	2019-06-19 12:38:46.000000000 +0200
++++ src/buffer.h	2019-06-19 20:27:40.885338000 +0200
 @@ -6,6 +6,8 @@
  #include <string.h>
  #include <stdint.h>
@@ -34,9 +19,9 @@ Index: src/buffer.h
  #define BUFFER_READ 0
  #define BUFFER_WRITE 1
 Index: src/concurrent_ctx.c
---- src/concurrent_ctx.c.orig	2019-01-31 20:10:05.000000000 +0100
-+++ src/concurrent_ctx.c	2019-02-01 17:14:27.983194000 +0100
-@@ -126,7 +126,11 @@
+--- src/concurrent_ctx.c.orig	2019-06-19 12:38:46.000000000 +0200
++++ src/concurrent_ctx.c	2019-06-19 20:27:40.885467000 +0200
+@@ -137,7 +137,11 @@
  /** Check the elapsed timer, and release the lock if enough time has passed */
  int ConcurrentSearch_CheckTimer(ConcurrentSearchCtx *ctx) {
    static struct timespec now;
@@ -48,7 +33,7 @@ Index: src/concurrent_ctx.c
  
    long long durationNS = (long long)1000000000 * (now.tv_sec - ctx->lastTime.tv_sec) +
                           (now.tv_nsec - ctx->lastTime.tv_nsec);
-@@ -148,7 +152,11 @@
+@@ -159,7 +163,11 @@
  }
  
  void ConcurrentSearchCtx_ResetClock(ConcurrentSearchCtx *ctx) {
@@ -61,8 +46,8 @@ Index: src/concurrent_ctx.c
  }
  
 Index: src/cursor.c
---- src/cursor.c.orig	2019-01-31 20:10:05.000000000 +0100
-+++ src/cursor.c	2019-02-01 17:14:27.983543000 +0100
+--- src/cursor.c.orig	2019-06-19 12:38:46.000000000 +0200
++++ src/cursor.c	2019-06-19 20:27:40.885589000 +0200
 @@ -8,7 +8,11 @@
  
  static uint64_t curTimeNs() {
@@ -75,37 +60,10 @@ Index: src/cursor.c
    return tv.tv_nsec + (tv.tv_sec * 1000000000);
  }
  
-Index: src/query_plan.c
---- src/query_plan.c.orig	2019-01-31 20:10:05.000000000 +0100
-+++ src/query_plan.c	2019-02-01 17:14:27.983822000 +0100
-@@ -194,7 +194,11 @@
-   if (RSGlobalConfig.queryTimeoutMS > 0) {
-     // Check the elapsed processing time
-     static struct timespec now;
-+#ifdef CLOCK_MONOTONIC_RAW
-     clock_gettime(CLOCK_MONOTONIC_RAW, &now);
-+#else
-+    clock_gettime(CLOCK_MONOTONIC, &now);
-+#endif
- 
-     long long durationNS = (long long)1000000000 * (now.tv_sec - q->execCtx.startTime.tv_sec) +
-                            (now.tv_nsec - q->execCtx.startTime.tv_nsec);
-@@ -294,7 +298,11 @@
-       .sctx = plan->ctx,
-       .conc = plan->conc,
-   };
-+#ifdef CLOCK_MONOTONIC_RAW
-   clock_gettime(CLOCK_MONOTONIC_RAW, &plan->execCtx.startTime);
-+#else
-+  clock_gettime(CLOCK_MONOTONIC, &plan->execCtx.startTime);
-+#endif
-   if (plan->conc) {
-     ConcurrentSearchCtx_Init(ctx->redisCtx, plan->conc);
-     if (plan->ctx->key) {
 Index: src/rmutil/sdsalloc.h
---- src/rmutil/sdsalloc.h.orig	2019-02-01 17:14:27.984099000 +0100
-+++ src/rmutil/sdsalloc.h	2019-02-01 17:15:59.806779000 +0100
-@@ -36,12 +36,7 @@
+--- src/rmutil/sdsalloc.h.orig	2019-06-19 12:38:46.000000000 +0200
++++ src/rmutil/sdsalloc.h	2019-06-19 20:27:41.836229000 +0200
+@@ -37,12 +37,7 @@
   * the include of your alternate allocator if needed (not needed in order
   * to use the default libc allocator). */
  
@@ -119,8 +77,8 @@ Index: src/rmutil/sdsalloc.h
  #define s_realloc realloc
  #define s_free free
 Index: src/tests/test_quantile.c
---- src/tests/test_quantile.c.orig	2019-01-31 20:10:05.000000000 +0100
-+++ src/tests/test_quantile.c	2019-02-01 17:14:27.984456000 +0100
+--- src/tests/test_quantile.c.orig	2019-06-19 12:38:46.000000000 +0200
++++ src/tests/test_quantile.c	2019-06-19 20:27:41.836343000 +0200
 @@ -5,6 +5,7 @@
  #include <stdint.h>
  #include <assert.h>
