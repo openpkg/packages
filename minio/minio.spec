@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_minio_opkg  2019.05.31
-%define       V_minio_snap  20190531
+%define       V_minio_opkg  2019.06.18
+%define       V_minio_snap  20190618
 
 #   package information
 Name:         minio
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_minio_opkg}
-Release:      20190531
+Release:      20190619
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/minio/minio-%{V_minio_snap}.tar.xz
@@ -68,8 +68,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %build
     #   build program
+    rm -rf src/github.com/coreos/etcd
     (   %{l_shtool} subst \
-            -e 's;github.com/coreos/etcd/clientv3;go.etcd.io/etcd/clientv3;g' \
+            -e 's;github.com/coreos/etcd;go.etcd.io/etcd;g' \
             src/github.com/minio/minio/cmd/iam.go \
             src/github.com/minio/minio/cmd/config-common.go \
             src/github.com/minio/minio/cmd/globals.go \
@@ -83,7 +84,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     ) || exit $?
     (   cd mc
         %{l_shtool} subst \
-            -e 's;github.com/coreos/etcd/clientv3;go.etcd.io/etcd/clientv3;g' \
+            -e 's;github.com/coreos/etcd;go.etcd.io/etcd;g' \
             src/github.com/minio/minio/cmd/iam.go \
             src/github.com/minio/minio/cmd/config-common.go \
             src/github.com/minio/minio/cmd/globals.go \
