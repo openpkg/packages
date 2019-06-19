@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      EPL
 Version:      1.6.3
-Release:      20190618
+Release:      20190619
 
 #   list of sources
 Source0:      http://mosquitto.org/files/source/mosquitto-%{version}.tar.gz
@@ -105,7 +105,8 @@ PreReq:       openssl, libwebsockets, ares
 
     #   install default configuration
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/mosquitto
+        $RPM_BUILD_ROOT%{l_prefix}/etc/mosquitto \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/mosquitto/mosquitto.d
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE mosquitto.conf} \
         %{SOURCE mosquitto-acl.txt} \
