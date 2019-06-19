@@ -62,7 +62,7 @@ PreReq:       redis-libs
 %endif
 %if "%{with_ldap}" == "yes"
 BuildPreReq:  openldap
-PreReq:       opneldap
+PreReq:       openldap
 %endif
 
 %description
