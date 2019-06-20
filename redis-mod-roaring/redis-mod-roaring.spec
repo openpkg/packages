@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MIT
-Version:      20190413
-Release:      20190413
+Version:      20190620
+Release:      20190620
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/redis-roaring/redis-roaring-%{version}.tar.xz
@@ -57,6 +57,9 @@ PreReq:       redis
 
 %build
     #   build extension module
+    (   cd deps/hiredis
+        %{l_make} %{l_mflags -O} libhiredis.a
+    ) || exit $?
     (   cd deps/CRoaring
         mkdir build
         cd build
