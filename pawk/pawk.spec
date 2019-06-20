@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_pawk_base 0.7.0
-%define       V_pawk_snap 20190519
+%define       V_pawk_snap 20190620
 
 #   package information
 Name:         pawk
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      Open Source
 Version:      %{V_pawk_base}.%{V_pawk_snap}
-Release:      20190519
+Release:      20190620
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pawk/pawk-%{V_pawk_snap}.tar.xz
