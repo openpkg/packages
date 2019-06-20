@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_s3git_base  0.9.2
-%define       V_s3git_snap  20190111
+%define       V_s3git_snap  20190620
 
 #   package information
 Name:         s3git
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache
 Version:      %{V_s3git_base}.%{V_s3git_snap}
-Release:      20190111
+Release:      20190620
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/s3git/s3git-%{V_s3git_snap}.tar.xz
