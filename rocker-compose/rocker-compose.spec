@@ -24,7 +24,7 @@
 #   package version
 %define       V_opkg 0.1.6
 %define       V_dist 0.1.6
-%define       V_snap 20190111
+%define       V_snap 20190620
 
 #   package information
 Name:         rocker-compose
@@ -37,10 +37,11 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20190111
+Release:      20190620
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/rocker-compose/rocker-compose-%{V_snap}.tar.xz
+Patch0:       rocker-compose.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -62,12 +63,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n rocker-compose
+    %patch -p0
 
 %build
     #   build program
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/grammarly/rocker-compose
-    go build -x -o rocker-compose main.go
+    go build -v -o rocker-compose main.go
 
 %install
     #   create directory hierarchy
