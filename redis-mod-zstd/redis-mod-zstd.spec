@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Open Source
-Version:      20190421
-Release:      20190421
+Version:      20190620
+Release:      20190620
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/redis-zstd/redis-zstd-%{version}.tar.xz
