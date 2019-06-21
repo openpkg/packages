@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg        6.8.0
-%define       V_dist        6.8.0
+%define       V_opkg        6.8.1
+%define       V_dist        6.8.1
 
 #   package information
 Name:         elasticsearch
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20190521
+Release:      20190621
 
 #   list of sources
 Source0:      https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-%{V_dist}.tar.gz
