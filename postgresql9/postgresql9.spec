@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_postgresql      9.6.13
-%define       V_postgresql_dist 9.6.13
-%define       V_postgresql_dir  9.6.13
+%define       V_postgresql      9.6.14
+%define       V_postgresql_dist 9.6.14
+%define       V_postgresql_dir  9.6.14
 
 #   package information
 Name:         postgresql9
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_postgresql}
-Release:      20190509
+Release:      20190621
 
 #   package options
 %option       with_server       yes
