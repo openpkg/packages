@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      LGPL
-Version:      0.9.63
-Release:      20190212
+Version:      0.9.64
+Release:      20190621
 
 #   package options
 %option       with_ssl  yes
