@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_postgresql      10.8
-%define       V_postgresql_dist 10.8
-%define       V_postgresql_dir  10.8
+%define       V_postgresql      10.9
+%define       V_postgresql_dist 10.9
+%define       V_postgresql_dir  10.9
 
 #   package information
 Name:         postgresql10
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_postgresql}
-Release:      20190510
+Release:      20190621
 
 #   package options
 %option       with_server       yes
