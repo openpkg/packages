@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base  3.4
-%define       V_dist  3.4.17
+%define       V_base  3.6
+%define       V_dist  3.6.8
 
 #   package information
 Name:         gnutls
@@ -36,13 +36,13 @@ Class:        PLUS
 Group:        SSL
 License:      LGPL
 Version:      %{V_dist}
-Release:      20161230
+Release:      20190621
 
 #   package options
 %option       with_cxx   no
 
 #   list of sources
-Source0:      ftp://ftp.gnutls.org/gcrypt/gnutls/v%{V_base}/gnutls-%{version}.tar.xz
+Source0:      https://www.gnupg.org/ftp/gcrypt/gnutls/v%{V_base}/gnutls-%{version}.tar.xz
 Patch0:       gnutls.patch
 
 #   build information
@@ -64,7 +64,7 @@ PreReq:       gcrypt, libtasn1, zlib, nettle, p11kit, libiconv, libidn
 %track
     prog gnutls = {
         version   = %{version}
-        url       = ftp://ftp.gnutls.org/gcrypt/gnutls/v%{V_base}/
+        url       = https://www.gnupg.org/ftp/gcrypt/gnutls/v%{V_base}/
         regex     = gnutls-(\d+(?:\.\d+)+)\.tar\.xz
     }
 
