@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.5.1
-%define       V_dist  20190429
+%define       V_dist  20190620
 
 #   package information
 Name:         short
@@ -34,9 +34,9 @@ Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
-License:      ?
+License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190430
+Release:      20190621
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/short/short-%{V_dist}.tar.xz
