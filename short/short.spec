@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/koki/short
-    go build -v -o short cmd/*.go
+    go build -v -o short .
 
 %install
     #   install program
