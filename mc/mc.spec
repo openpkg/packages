@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      GPL
-Version:      4.8.22
-Release:      20190102
+Version:      4.8.23
+Release:      20190623
 
 #   list of sources
 Source0:      http://www.midnight-commander.org/downloads/mc-%{version}.tar.xz
