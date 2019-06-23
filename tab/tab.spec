@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_tab_base 7.0
-%define       V_tab_snap 20190621
+%define       V_tab_base 7.1
+%define       V_tab_snap 20190623
 
 #   package information
 Name:         tab
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      Boost Software License
 Version:      %{V_tab_base}.%{V_tab_snap}
-Release:      20190621
+Release:      20190623
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tab/tab-%{V_tab_snap}.tar.xz
