@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      0.10.3
-Release:      20181026
+Version:      0.10.4
+Release:      20190625
 
 #   list of sources
 Source0:      https://github.com/chuffed/chuffed/archive/%{version}.tar.gz
