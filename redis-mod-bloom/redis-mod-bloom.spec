@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      RSAL
-Version:      1.99.0
-Release:      20190615
+Version:      1.99.2
+Release:      20190625
 
 #   list of sources
 Source0:      https://github.com/RedisLabsModules/rebloom/archive/v%{version}.tar.gz
@@ -73,7 +73,7 @@ PreReq:       redis
 
     #   install extension module
     %{l_shtool} install -c -m 755 \
-        rebloom.so $RPM_BUILD_ROOT%{l_prefix}/libexec/redis/bloom.so
+        redisbloom.so $RPM_BUILD_ROOT%{l_prefix}/libexec/redis/bloom.so
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
