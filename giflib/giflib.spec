@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      LGPL
-Version:      5.1.9
-Release:      20190330
+Version:      5.2.1
+Release:      20190627
 
 #   package options
 %option       with_tools  no
