@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      Apache Software License 2.0
-Version:      8.5.42
-Release:      20190609
+Version:      9.0.21
+Release:      20190628
 
 #   list of sources
-Source0:      http://www.apache.org/dist/tomcat/tomcat-8/v%{version}/bin/apache-tomcat-%{version}.tar.gz
+Source0:      http://www.apache.org/dist/tomcat/tomcat-9/v%{version}/bin/apache-tomcat-%{version}.tar.gz
 Source1:      rc.tomcat
 Patch0:       tomcat.patch
 
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 %track
     prog tomcat = {
         version   = %{version}
-        url       = http://www.apache.org/dist/tomcat/tomcat-8/
+        url       = http://www.apache.org/dist/tomcat/tomcat-9/
         regex     = v(\d+\.\d+\.\d+)
     }
 
