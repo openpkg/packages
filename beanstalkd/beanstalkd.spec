@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MIT
-Version:      1.10
-Release:      20160529
+Version:      1.11
+Release:      20190629
 
 #   list of sources
 Source0:      https://github.com/kr/beanstalkd/archive/v%{version}.tar.gz
