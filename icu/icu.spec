@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  63.1
-%define       V_dist  63_1
+%define       V_opkg  64.2
+%define       V_dist  64_2
 
 #   package information
 Name:         icu
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Charset
 License:      IBM Open Source
 Version:      %{V_opkg}
-Release:      20190331
+Release:      20190701
 
 #   list of sources
 Source0:      http://download.icu-project.org/files/icu4c/%{V_opkg}/icu4c-%{V_dist}-src.tgz
@@ -78,7 +78,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
           --mandir=%{l_prefix}/man \
           --sysconfdir=%{l_prefix}/etc/icu \
           --includedir=%{l_prefix}/include/icu \
-          --with-data-packaging=files \
+          --with-data-packaging=archive \
           --enable-static \
           --disable-shared \
           --disable-samples \
@@ -90,7 +90,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %install
     ( cd source
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+        %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/icu >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
