@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      BSD
-Version:      1.12.6
-Release:      20190612
+Version:      1.12.7
+Release:      20190709
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
