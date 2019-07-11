@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        PGP
 License:      GPL
-Version:      2.2.16
-Release:      20190529
+Version:      2.2.17
+Release:      20190711
 
 #   package options
 %option       with_setuid yes
