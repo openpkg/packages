@@ -1,6 +1,6 @@
 Index: args.c
---- args.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ args.c	2019-05-21 20:37:00.524350000 +0200
+--- args.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ args.c	2019-07-11 09:36:06.893604000 +0200
 @@ -29,8 +29,8 @@
  #include <signal.h>
  #include <string.h>
@@ -12,8 +12,8 @@ Index: args.c
  #include "signal.h"
  #include "unwind.h"
 Index: arith.c
---- arith.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ arith.c	2019-05-21 20:37:00.524817000 +0200
+--- arith.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ arith.c	2019-07-11 09:36:06.894474000 +0200
 @@ -40,7 +40,6 @@
  #if HAVE_ROUNDING_CTL_H
  #include <fenv.h>
@@ -23,8 +23,8 @@ Index: arith.c
  #include "signal.h"
  #include "unwind.h"
 Index: combi.c
---- combi.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ combi.c	2019-05-21 20:37:00.524959000 +0200
+--- combi.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ combi.c	2019-07-11 09:36:06.894747000 +0200
 @@ -25,6 +25,7 @@
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   */
@@ -34,8 +34,8 @@ Index: combi.c
  #include <wchar.h>
  #include <signal.h>
 Index: configure
---- configure.orig	2019-05-21 06:38:33.000000000 +0200
-+++ configure	2019-05-21 20:37:00.525288000 +0200
+--- configure.orig	2019-07-09 08:30:20.000000000 +0200
++++ configure	2019-07-11 09:36:06.895374000 +0200
 @@ -907,6 +907,7 @@
  #include <sys/wait.h>
  #include <time.h>
@@ -67,8 +67,8 @@ Index: configure
  
  int main(int argc, char **argv)
 Index: eval.c
---- eval.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ eval.c	2019-05-21 20:37:00.525944000 +0200
+--- eval.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ eval.c	2019-07-11 09:36:06.896605000 +0200
 @@ -34,7 +34,6 @@
  #include <time.h>
  #include <assert.h>
@@ -78,8 +78,8 @@ Index: eval.c
  #include "gc.h"
  #include "args.h"
 Index: ffi.c
---- ffi.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ ffi.c	2019-05-21 20:37:00.526460000 +0200
+--- ffi.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ ffi.c	2019-07-11 09:36:06.897595000 +0200
 @@ -43,7 +43,6 @@
  #if HAVE_SYS_TYPES_H
  #include <sys/types.h>
@@ -89,8 +89,8 @@ Index: ffi.c
  #include "stream.h"
  #include "gc.h"
 Index: ftw.c
---- ftw.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ ftw.c	2019-05-21 20:37:00.526564000 +0200
+--- ftw.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ ftw.c	2019-07-11 09:36:06.897809000 +0200
 @@ -32,7 +32,6 @@
  #include <stddef.h>
  #include <ftw.h>
@@ -100,8 +100,8 @@ Index: ftw.c
  #include "gc.h"
  #include "args.h"
 Index: hash.c
---- hash.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ hash.c	2019-05-21 20:37:00.526764000 +0200
+--- hash.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ hash.c	2019-07-11 09:36:06.898206000 +0200
 @@ -32,7 +32,6 @@
  #include <limits.h>
  #include <signal.h>
@@ -111,8 +111,8 @@ Index: hash.c
  #include <unistd.h>
  #endif
 Index: lib.c
---- lib.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ lib.c	2019-05-21 20:37:00.527711000 +0200
+--- lib.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ lib.c	2019-07-11 09:36:06.900010000 +0200
 @@ -40,7 +40,6 @@
  #include <sys/time.h>
  #include <assert.h>
@@ -122,8 +122,8 @@ Index: lib.c
  #define NOMINMAX
  #include <windows.h>
 Index: match.c
---- match.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ match.c	2019-05-21 20:37:00.528171000 +0200
+--- match.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ match.c	2019-07-11 09:36:06.900894000 +0200
 @@ -32,7 +32,6 @@
  #include <wchar.h>
  #include <signal.h>
@@ -133,8 +133,8 @@ Index: match.c
  #include "gc.h"
  #include "args.h"
 Index: parser.c
---- parser.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ parser.c	2019-05-21 20:37:00.528370000 +0200
+--- parser.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ parser.c	2019-07-11 09:36:06.901287000 +0200
 @@ -37,7 +37,6 @@
  #include <wctype.h>
  #include <errno.h>
@@ -144,8 +144,8 @@ Index: parser.c
  #include <sys/utsname.h>
  #endif
 Index: parser.y
---- parser.y.orig	2019-05-21 06:38:33.000000000 +0200
-+++ parser.y	2019-05-21 20:37:00.528610000 +0200
+--- parser.y.orig	2019-07-09 08:30:20.000000000 +0200
++++ parser.y	2019-07-11 09:36:06.901755000 +0200
 @@ -37,8 +37,8 @@
  #include <setjmp.h>
  #include <wchar.h>
@@ -157,8 +157,8 @@ Index: parser.y
  #include "signal.h"
  #include "unwind.h"
 Index: regex.c
---- regex.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ regex.c	2019-05-21 20:37:00.528929000 +0200
+--- regex.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ regex.c	2019-07-11 09:36:06.902372000 +0200
 @@ -34,7 +34,6 @@
  #include <signal.h>
  #include <stdarg.h>
@@ -168,8 +168,8 @@ Index: regex.c
  #include "parser.h"
  #include "signal.h"
 Index: socket.c
---- socket.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ socket.c	2019-05-21 20:37:00.529103000 +0200
+--- socket.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ socket.c	2019-07-11 09:36:06.902707000 +0200
 @@ -35,10 +35,12 @@
  #include <errno.h>
  #include <unistd.h>
@@ -185,8 +185,8 @@ Index: socket.c
  #include <sys/select.h>
  #endif
 Index: stream.c
---- stream.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ stream.c	2019-05-21 20:37:00.529520000 +0200
+--- stream.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ stream.c	2019-07-11 09:36:06.903529000 +0200
 @@ -35,8 +35,13 @@
  #include <ctype.h>
  #include <wchar.h>
@@ -210,8 +210,8 @@ Index: stream.c
  #include "gc.h"
  #include "signal.h"
 Index: struct.c
---- struct.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ struct.c	2019-05-21 20:37:00.529730000 +0200
+--- struct.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ struct.c	2019-07-11 09:36:06.903937000 +0200
 @@ -34,7 +34,6 @@
  #include <signal.h>
  #include <assert.h>
@@ -221,8 +221,8 @@ Index: struct.c
  #include "hash.h"
  #include "eval.h"
 Index: sysif.c
---- sysif.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ sysif.c	2019-05-21 20:37:00.529960000 +0200
+--- sysif.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ sysif.c	2019-07-11 09:38:57.531069000 +0200
 @@ -28,6 +28,7 @@
  #include <stddef.h>
  #include <stdio.h>
@@ -239,9 +239,56 @@ Index: sysif.c
  #include "lib.h"
  #include "stream.h"
  #include "hash.h"
+@@ -1808,18 +1808,26 @@
+   reg_varl(intern(lit("enetunreach"), user_package), num_fast(ENETUNREACH));
+   reg_varl(intern(lit("enfile"), user_package), num_fast(ENFILE));
+   reg_varl(intern(lit("enobufs"), user_package), num_fast(ENOBUFS));
++#ifdef ENODATA
+   reg_varl(intern(lit("enodata"), user_package), num_fast(ENODATA));
++#endif
+   reg_varl(intern(lit("enodev"), user_package), num_fast(ENODEV));
+   reg_varl(intern(lit("enoent"), user_package), num_fast(ENOENT));
+   reg_varl(intern(lit("enoexec"), user_package), num_fast(ENOEXEC));
+   reg_varl(intern(lit("enolck"), user_package), num_fast(ENOLCK));
+   reg_varl(intern(lit("enolink"), user_package), num_fast(ENOLINK));
+   reg_varl(intern(lit("enomem"), user_package), num_fast(ENOMEM));
++#ifdef ENOMSG
+   reg_varl(intern(lit("enomsg"), user_package), num_fast(ENOMSG));
++#endif
+   reg_varl(intern(lit("enoprotoopt"), user_package), num_fast(ENOPROTOOPT));
+   reg_varl(intern(lit("enospc"), user_package), num_fast(ENOSPC));
++#ifdef ENOSR
+   reg_varl(intern(lit("enosr"), user_package), num_fast(ENOSR));
++#endif
++#ifdef ENOSTR
+   reg_varl(intern(lit("enostr"), user_package), num_fast(ENOSTR));
++#endif
+   reg_varl(intern(lit("enosys"), user_package), num_fast(ENOSYS));
+   reg_varl(intern(lit("enotconn"), user_package), num_fast(ENOTCONN));
+   reg_varl(intern(lit("enotdir"), user_package), num_fast(ENOTDIR));
+@@ -1829,7 +1837,9 @@
+ #endif
+   reg_varl(intern(lit("enotsock"), user_package), num_fast(ENOTSOCK));
+   reg_varl(intern(lit("enotsup"), user_package), num_fast(ENOTSUP));
++#ifdef ENOTTY
+   reg_varl(intern(lit("enotty"), user_package), num_fast(ENOTTY));
++#endif
+   reg_varl(intern(lit("enxio"), user_package), num_fast(ENXIO));
+   reg_varl(intern(lit("eopnotsupp"), user_package), num_fast(EOPNOTSUPP));
+   reg_varl(intern(lit("eoverflow"), user_package), num_fast(EOVERFLOW));
+@@ -1846,7 +1856,9 @@
+   reg_varl(intern(lit("espipe"), user_package), num_fast(ESPIPE));
+   reg_varl(intern(lit("esrch"), user_package), num_fast(ESRCH));
+   reg_varl(intern(lit("estale"), user_package), num_fast(ESTALE));
++#ifdef ETIME
+   reg_varl(intern(lit("etime"), user_package), num_fast(ETIME));
++#endif
+   reg_varl(intern(lit("etimedout"), user_package), num_fast(ETIMEDOUT));
+   reg_varl(intern(lit("etxtbsy"), user_package), num_fast(ETXTBSY));
+   reg_varl(intern(lit("ewouldblock"), user_package), num_fast(EWOULDBLOCK));
 Index: syslog.c
---- syslog.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ syslog.c	2019-05-21 20:37:00.530071000 +0200
+--- syslog.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ syslog.c	2019-07-11 09:36:06.904650000 +0200
 @@ -33,7 +33,6 @@
  #include <signal.h>
  #include <syslog.h>
@@ -251,8 +298,8 @@ Index: syslog.c
  #include "stream.h"
  #include "gc.h"
 Index: termios.c
---- termios.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ termios.c	2019-05-21 20:37:00.530216000 +0200
+--- termios.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ termios.c	2019-07-11 09:36:06.904930000 +0200
 @@ -35,7 +35,6 @@
  #include <errno.h>
  #include <termios.h>
@@ -301,8 +348,8 @@ Index: termios.c
    reg_varl(intern(lit("bsdly"), user_package), num_fast(BSDLY));
    reg_varl(intern(lit("bs0"), user_package), num_fast(BS0));
 Index: txr.c
---- txr.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ txr.c	2019-05-21 20:37:00.530387000 +0200
+--- txr.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ txr.c	2019-07-11 09:36:06.905273000 +0200
 @@ -29,6 +29,7 @@
  #include <stdlib.h>
  #include <limits.h>
@@ -322,8 +369,8 @@ Index: txr.c
  }
  #endif
 Index: unwind.c
---- unwind.c.orig	2019-05-21 20:37:00.530632000 +0200
-+++ unwind.c	2019-05-21 20:37:35.206089000 +0200
+--- unwind.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ unwind.c	2019-07-11 09:36:06.905613000 +0200
 @@ -45,7 +45,6 @@
  #include "eval.h"
  #include "struct.h"
@@ -333,8 +380,8 @@ Index: unwind.c
  #include "unwind.h"
  #include "debug.h"
 Index: vm.c
---- vm.c.orig	2019-05-21 06:38:33.000000000 +0200
-+++ vm.c	2019-05-21 20:37:00.530909000 +0200
+--- vm.c.orig	2019-07-09 08:30:20.000000000 +0200
++++ vm.c	2019-07-11 09:36:06.905971000 +0200
 @@ -34,7 +34,6 @@
  #include <signal.h>
  #include <assert.h>
