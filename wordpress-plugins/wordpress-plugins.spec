@@ -36,7 +36,7 @@
 %define       V_plugin_cumulus             1.23
 %define       V_plugin_optimize            2.3.4
 %define       V_plugin_dlmanager           2.9.70
-%define       V_plugin_duplicatepost       3.2.2
+%define       V_plugin_duplicatepost       3.2.3
 %define       V_plugin_tablepress          1.9.2
 %define       V_plugin_breadcrumbnavxt     6.3.0
 %define       V_plugin_externallinks       6.8.1
