@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_release  0.8.0
-%define       V_snapshot 20190424
+%define       V_snapshot 20190712
 
 #   package information
 Name:         statsite
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_release}.%{V_snapshot}
-Release:      20190424
+Release:      20190712
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/statsite/statsite-%{V_snapshot}.tar.xz
