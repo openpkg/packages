@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_postgresql}
-Release:      20190621
+Release:      20190713
 
 #   package options
 %option       with_server       yes
@@ -245,10 +245,8 @@ PreReq:       python
 
     #   adjust default configuration for hourly auto-vacuum operation
     %{l_shtool} subst \
-        -e 's;^# *\(stats_start_collector *=\) *[^#]*\(#.*\);\1 on \2;' \
-        -e 's;^# *\(stats_row_level *=\) *[^#]*\(#.*\);\1 on \2;' \
+        -e 's;^# *\(track_counts *=\) *[^#]*\(#.*\);\1 on \2;' \
         -e 's;^# *\(autovacuum *=\) *[^#]*\(#.*\);\1 on \2;' \
-        -e 's;^# *\(autovacuum_naptime *=\) *[^#]*\(#.*\);\1 1h \2;' \
         $RPM_BUILD_ROOT%{l_prefix}/share/postgresql/postgresql.conf.sample
 
     #   install run-command script
