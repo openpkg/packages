@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_ssss     0.5
-%define       V_xmltoman 0.4
+%define       V_xmltoman 0.6
 
 #   package information
 Name:         ssss
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      %{V_ssss}
-Release:      20080325
+Release:      20190714
 
 #   list of sources
 Source0:      http://point-at-infinity.org/ssss/ssss-%{V_ssss}.tar.gz
@@ -79,7 +79,8 @@ PreReq:       gmp
 
 %prep
     %setup -q
-    %setup -q -T -D -a 1
+    mkdir xmltoman
+    ( cd xmltoman && %{l_gzip} -d -c %{SOURCE1} | %{l_tar} xf - ) || exit $?
     %patch -p0
 
 %build
@@ -90,7 +91,7 @@ PreReq:       gmp
         LDFLAGS="%{l_ldflags}" \
         ssss-split
     %{l_prefix}/bin/perl \
-        xmltoman-%{V_xmltoman}/xmltoman \
+        xmltoman/xmltoman \
         ssss.manpage.xml >ssss.1
 
 %install
