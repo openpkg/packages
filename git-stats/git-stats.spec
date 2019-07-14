@@ -23,11 +23,11 @@
 
 #   package version
 %define       V_git_stats      2.10.11
-%define       V_git_stats_snap 20190103
+%define       V_git_stats_snap 20190714
 
 #   package information
 Name:         git-stats
-Summary:      JavaScript CommonJS to AMD Transpiler
+Summary:      Git Repository Statistics
 URL:          https://github.com/IonicaBizau/git-stats
 Vendor:       Ionică Bizău
 Packager:     OpenPKG Project
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_git_stats}
-Release:      20190103
+Release:      20190714
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/git-stats/git-stats-%{V_git_stats}-%{V_git_stats_snap}.tar.gz
