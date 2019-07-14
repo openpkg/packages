@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      3.5.0
-Release:      20190602
+Release:      20190714
 
 #   list of sources
 Source0:      https://github.com/hairyhenderson/gomplate/archive/v%{version}.tar.gz
@@ -66,7 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     mv src/xxx/gomplate-* src/github.com/hairyhenderson/gomplate
     cd src/github.com/hairyhenderson/gomplate
     go build \
-        -x \
+        -v \
         -ldflags "-X `go list ./version`.GitCommit=000000 -X `go list ./version`.Version=%{version}" \
         -o gomplate \
         .
