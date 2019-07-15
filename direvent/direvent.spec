@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      5.1
-Release:      20160706
+Version:      5.2
+Release:      20190715
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/direvent/direvent-%{version}.tar.gz
