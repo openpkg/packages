@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.1
 %define       V_vs  81
-%define       V_pl  1674
+%define       V_pl  1694
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20190713
+Release:      20190715
 
 #   package options
 %option       with_features   normal
@@ -1727,6 +1727,26 @@ Patch1771:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1671
 Patch1772:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1672
 Patch1773:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1673
 Patch1774:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1674
+Patch1775:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1675
+Patch1776:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1676
+Patch1777:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1677
+Patch1778:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1678
+Patch1779:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1679
+Patch1780:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1680
+Patch1781:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1681
+Patch1782:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1682
+Patch1783:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1683
+Patch1784:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1684
+Patch1785:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1685
+Patch1786:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1686
+Patch1787:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1687
+Patch1788:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1688
+Patch1789:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1689
+Patch1790:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1690
+Patch1791:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1691
+Patch1792:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1692
+Patch1793:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1693
+Patch1794:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1694
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
