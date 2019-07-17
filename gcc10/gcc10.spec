@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         10
 %define       V_comp         10
-%define       V_snap         20190707
+%define       V_snap         20190714
 
 #   package information
 Name:         gcc10
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20190708
+Release:      20190717
 
 #   package options
 %option       with_binutils  yes
