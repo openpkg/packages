@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tyk_base 2.8.2
-%define       V_tyk_snap 20190623
+%define       V_tyk_base 2.8.3
+%define       V_tyk_snap 20190717
 
 #   package information
 Name:         tyk
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_tyk_base}.%{V_tyk_snap}
-Release:      20190623
+Release:      20190717
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tyk/tyk-%{V_tyk_snap}.tar.xz
