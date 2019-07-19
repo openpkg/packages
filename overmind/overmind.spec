@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      MIT
-Version:      2.0.2
-Release:      20190412
+Version:      2.0.3
+Release:      20190719
 
 #   list of sources
 Source0:      https://github.com/DarthSim/overmind/archive/v%{version}.tar.gz
