@@ -1,6 +1,6 @@
 Index: Makefile
---- Makefile.orig	2019-06-15 09:52:53.429747000 +0200
-+++ Makefile	2019-06-15 09:54:13.204221000 +0200
+--- Makefile.orig	2019-07-15 15:30:19.000000000 +0200
++++ Makefile	2019-07-19 10:26:32.495634000 +0200
 @@ -1,24 +1,29 @@
 -DEBUGFLAGS = -g -ggdb -O2
 +DEBUGFLAGS = -O2
@@ -20,11 +20,11 @@ Index: Makefile
  ifeq ($(uname_S),Linux)
 -	SHOBJ_CFLAGS ?=  -fno-common -g -ggdb
 +	SHOBJ_CFLAGS ?=  -fno-common
-+	SHOBJ_LDFLAGS ?= -shared -Bsymbolic -Bsymbolic-functions
++	SHOBJ_LDFLAGS ?= -shared -Wl,-Bsymbolic,-Bsymbolic-functions
 +else
 +ifeq ($(uname_S),FreeBSD)
 +	SHOBJ_CFLAGS ?=  -fno-common
- 	SHOBJ_LDFLAGS ?= -shared -Bsymbolic -Bsymbolic-functions
+ 	SHOBJ_LDFLAGS ?= -shared -Wl,-Bsymbolic,-Bsymbolic-functions
  else
  	CFLAGS += -mmacosx-version-min=10.6
  	SHOBJ_CFLAGS ?= -dynamic -fno-common -g -ggdb
