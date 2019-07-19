@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.11.0
-%define       V_dist  20190714
+%define       V_dist  20190719
 
 #   package information
 Name:         remco
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190714
+Release:      20190719
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/remco/remco-%{V_dist}.tar.xz
