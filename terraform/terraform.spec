@@ -68,9 +68,46 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    cd src/github.com/hashicorp/terraform
-    rm -f config_windows.go signal_windows.go config_test.go
-    go build -v -o terraform.exe *.go
+    (   cd $GOPATH/src/github.com/hashicorp/terraform
+        rm -f config_windows.go signal_windows.go config_test.go
+        go build -v -o terraform.exe *.go
+    ) || exit $?
+
+    #   build plugins
+    libexec=`pwd`/plugins
+    %{l_shtool} mkdir -f -p -m 755 $libexec
+    for plugin in \
+        terraform-providers/terraform-provider-external \
+        terraform-providers/terraform-provider-local \
+        terraform-providers/terraform-provider-template \
+        terraform-providers/terraform-provider-tls \
+        terraform-providers/terraform-provider-http \
+        terraform-providers/terraform-provider-dns \
+        terraform-providers/terraform-provider-archive \
+        terraform-providers/terraform-provider-nomad \
+        terraform-providers/terraform-provider-terraform \
+        terraform-providers/terraform-provider-consul \
+        terraform-providers/terraform-provider-vault \
+        terraform-providers/terraform-provider-docker \
+        terraform-providers/terraform-provider-kubernetes \
+        terraform-providers/terraform-provider-openstack \
+        terraform-providers/terraform-provider-rundeck \
+        terraform-providers/terraform-provider-aws \
+        terraform-providers/terraform-provider-profitbricks \
+        terraform-providers/terraform-provider-google \
+        terraform-providers/terraform-provider-azure \
+        terraform-providers/terraform-provider-cloudflare \
+        terraform-providers/terraform-provider-heroku \
+        terraform-providers/terraform-provider-digitalocean \
+        terraform-providers/terraform-provider-github \
+        terra-farm/terraform-provider-virtualbox \
+    ; do
+        (   cd $GOPATH/src/github.com/$plugin
+            go build -v
+            exe=`echo $plugin | sed -e 's;.*/;;'`
+            mv $exe $libexec/
+        ) || exit $?
+    done
 
 %install
     #   install program
@@ -79,6 +116,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -s -m 755 \
         src/github.com/hashicorp/terraform/terraform.exe \
         $RPM_BUILD_ROOT%{l_prefix}/bin/terraform
+    %{l_shtool} install -c -s -m 755 \
+        plugins/* \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
