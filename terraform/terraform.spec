@@ -101,6 +101,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
         terraform-providers/terraform-provider-digitalocean \
         terraform-providers/terraform-provider-github \
         terra-farm/terraform-provider-virtualbox \
+        Mastercard/terraform-provider-restapi \
+        GSLabDev/terraform-provider-httpfileupload \
+        scottwinkler/terraform-provider-shell \
+        dikhan/terraform-provider-openapi \
     ; do
         (   cd $GOPATH/src/github.com/$plugin
             go build -v
