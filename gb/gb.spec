@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_gb_base}
-Release:      20180903
+Release:      20190720
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gb/gb-%{V_gb_snap}.tar.xz
@@ -63,8 +63,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/constabulary/gb
     rm -f cmd/gb/signal_notunix.go
-    go build -x -o gb cmd/gb/*.go
-    go build -x -o gb-vendor cmd/gb-vendor/*.go
+    go build -v -o gb cmd/gb/*.go
+    go build -v -o gb-vendor cmd/gb-vendor/*.go
 
 %install
     #   create directory hierarchy
