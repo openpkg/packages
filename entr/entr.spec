@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_main   4.1
-%define       V_subdir f4e2cbe57708
+%define       V_main   4.2
+%define       V_subdir 6cd0927b54a6
 
 #   package information
 Name:         entr
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      ISC
 Version:      %{V_main}
-Release:      20180614
+Release:      20190721
 
 #   list of sources
 Source0:      http://entrproject.org/code/entr-%{V_main}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog entr = {
         version   = %{version}
-        url       = http://entrproject.org/
+        url       = http://eradman.com/entrproject/
         regex     = entr-(__VER__)\.tar\.gz
     }
 
