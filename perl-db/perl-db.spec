@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl           5.22
-%define       V_berkeleydb     0.62
+%define       V_berkeleydb     0.63
 %define       V_bdb            1.92
 %define       V_db_file        1.852
 %define       V_db_file_lock   0.05
