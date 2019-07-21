@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.3.2
-%define       V_dist 1.3.2
+%define       V_opkg 1.4.0
+%define       V_dist 1.4.0
 
 #   package information
 Name:         postgresql-timescale
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20190625
+Release:      20190721
 
 #   list of sources
 Source0:      https://github.com/timescale/timescaledb/releases/download/%{V_dist}/timescaledb-%{V_dist}.tar.lzma
