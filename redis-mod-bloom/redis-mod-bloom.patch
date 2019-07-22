@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2019-07-15 15:30:19.000000000 +0200
-+++ Makefile	2019-07-19 10:26:32.495634000 +0200
-@@ -1,24 +1,29 @@
+--- Makefile.orig	2019-07-22 19:06:48.995439000 +0200
++++ Makefile	2019-07-22 19:09:24.645964000 +0200
+@@ -1,18 +1,24 @@
 -DEBUGFLAGS = -g -ggdb -O2
 +DEBUGFLAGS = -O2
  ifeq ($(DEBUG), 1)
@@ -13,20 +13,23 @@ Index: Makefile
 -CPPFLAGS =  -Wall -Wno-unused-function $(DEBUGFLAGS) -fPIC -std=gnu99 -D_GNU_SOURCE
 +CPPFLAGS = -Wno-unused-function $(DEBUGFLAGS) -fPIC -std=gnu99 -D_GNU_SOURCE
  # CC:=$(shell sh -c 'type $(CC) >/dev/null 2>/dev/null && echo $(CC) || echo gcc')
- CC=gcc
- LD=gcc
  
  # Compile flags for linux / osx
  ifeq ($(uname_S),Linux)
+ 	CC=gcc
+ 	LD=gcc
 -	SHOBJ_CFLAGS ?=  -fno-common -g -ggdb
 +	SHOBJ_CFLAGS ?=  -fno-common
 +	SHOBJ_LDFLAGS ?= -shared -Wl,-Bsymbolic,-Bsymbolic-functions
 +else
 +ifeq ($(uname_S),FreeBSD)
++	CC=gcc
++	LD=gcc
 +	SHOBJ_CFLAGS ?=  -fno-common
  	SHOBJ_LDFLAGS ?= -shared -Wl,-Bsymbolic,-Bsymbolic-functions
  else
- 	CFLAGS += -mmacosx-version-min=10.6
+ 	CC=clang
+@@ -20,6 +26,7 @@
  	SHOBJ_CFLAGS ?= -dynamic -fno-common -g -ggdb
  	SHOBJ_LDFLAGS ?= -dylib -exported_symbol _RedisModule_OnLoad -macosx_version_min 10.6
  endif

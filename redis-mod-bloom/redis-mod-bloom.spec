@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      RSAL
-Version:      2.0.2
-Release:      20190719
+Version:      2.0.3
+Release:      20190722
 
 #   list of sources
 Source0:      https://github.com/RedisLabsModules/rebloom/archive/v%{version}.tar.gz
