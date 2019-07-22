@@ -45,12 +45,14 @@ Release:      20190722
 %option       with_zlib yes
 %option       with_lua  yes
 %option       with_pcre yes
+%option       with_cli  yes
 
 #   list of sources
 Source0:      http://www.haproxy.org/download/%{V_major}/src/haproxy-%{V_dist}.tar.gz
-Source1:      haproxy.cfg
-Source2:      fsl.haproxy
-Source3:      rc.haproxy
+Source1:      haproxy-cli.sh
+Source2:      haproxy.cfg
+Source3:      fsl.haproxy
+Source4:      rc.haproxy
 Patch0:       haproxy.patch
 
 #   build information
@@ -75,6 +77,9 @@ PreReq:       lua
 %if "%{with_pcre}" == "yes"
 BuildPreReq:  pcre
 PreReq:       pcre
+%endif
+%if "%{with_cli}" == "yes"
+PreReq:       socat
 %endif
 
 %description
@@ -140,13 +145,20 @@ PreReq:       pcre
         $RPM_BUILD_ROOT%{l_prefix}/etc/fsl \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/haproxy \
-        $RPM_BUILD_ROOT%{l_prefix}/var/haproxy
+        $RPM_BUILD_ROOT%{l_prefix}/var/haproxy/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/haproxy/run
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
         haproxy $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -m 644 \
         doc/configuration.txt $RPM_BUILD_ROOT%{l_prefix}/man/cat1/haproxy.1
+
+    #   install cli
+%if "%{with_cli}" == "yes"
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE haproxy-cli.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/haproxy-cli
+%endif
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
@@ -164,7 +176,8 @@ PreReq:       pcre
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/haproxy/*' \
-        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/haproxy'
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/haproxy' \
+        '%attr(-,%{l_nusr},%{l_ngrp}) %{l_prefix}/var/haproxy/*'
 
 %files -f files
 

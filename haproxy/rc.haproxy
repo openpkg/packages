@@ -13,8 +13,8 @@
 
 %common
     haproxy_cfgfile="@l_prefix@/etc/haproxy/haproxy.cfg"
-    haproxy_logfile="@l_prefix@/var/haproxy/haproxy.log"
-    haproxy_pidfile="@l_prefix@/var/haproxy/haproxy.pid"
+    haproxy_logfile="@l_prefix@/var/haproxy/log/haproxy.log"
+    haproxy_pidfile="@l_prefix@/var/haproxy/run/haproxy.pid"
     haproxy_signal () {
         [ -f $haproxy_pidfile ] && kill -$1 `cat $haproxy_pidfile`
     }
@@ -31,7 +31,7 @@
 %start -u @l_susr@
     rcService haproxy enable yes || exit 0
     rcService haproxy active yes && exit 0
-    @l_prefix@/sbin/haproxy -D -f $haproxy_cfgfile -p $haproxy_pidfile
+    @l_prefix@/sbin/haproxy -f $haproxy_cfgfile
 
 %stop -u @l_susr@
     rcService haproxy enable yes || exit 0
