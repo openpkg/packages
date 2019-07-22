@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Networking
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20190720
+Release:      20190722
 
 #   package options
 %option       with_fsl  yes
@@ -106,8 +106,7 @@ PreReq:       pcre
     esac
     %{l_make} %{l_mflags} \
         TARGET=$target \
-        CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O} -Wno-sign-compare -Wno-unused-parameter" \
+        CC="%{l_cc} %{l_cflags -O}" \
         ADDINC="%{l_cppflags}" \
         LDFLAGS="%{l_ldflags}" \
         ADDLIB="%{l_fsl_ldflags} %{l_fsl_libs}" \
