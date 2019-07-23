@@ -1,6 +1,6 @@
 Index: lib/config/core.js
---- lib/config/core.js.orig	2019-07-11 19:37:53.000000000 +0200
-+++ lib/config/core.js	2019-07-12 07:54:52.482074000 +0200
+--- lib/config/core.js.orig	2019-07-23 18:20:30.000000000 +0200
++++ lib/config/core.js	2019-07-23 20:44:43.467621000 +0200
 @@ -292,7 +292,7 @@
        fs.writeFile(target.path, data, 'utf8', function (er) {
          if (er) return then(er)
@@ -11,8 +11,8 @@ Index: lib/config/core.js
            then()
          }
 Index: lib/npm.js
---- lib/npm.js.orig	2019-07-11 19:37:53.000000000 +0200
-+++ lib/npm.js	2019-07-12 07:54:52.482386000 +0200
+--- lib/npm.js.orig	2019-07-23 18:20:30.000000000 +0200
++++ lib/npm.js	2019-07-23 20:44:43.467836000 +0200
 @@ -404,9 +404,7 @@
    Object.defineProperty(npm, 'globalDir',
      {
@@ -25,8 +25,8 @@ Index: lib/npm.js
        enumerable: true
      })
 Index: lib/search/all-package-metadata.js
---- lib/search/all-package-metadata.js.orig	2019-07-11 19:37:53.000000000 +0200
-+++ lib/search/all-package-metadata.js	2019-07-12 07:54:52.482671000 +0200
+--- lib/search/all-package-metadata.js.orig	2019-07-23 18:20:30.000000000 +0200
++++ lib/search/all-package-metadata.js	2019-07-23 20:48:27.307969000 +0200
 @@ -3,7 +3,6 @@
  const BB = require('bluebird')
  
@@ -35,20 +35,34 @@ Index: lib/search/all-package-metadata.js
  const correctMkdir = BB.promisify(require('../utils/correct-mkdir.js'))
  const figgyPudding = require('figgy-pudding')
  const fs = require('graceful-fs')
-@@ -241,9 +240,7 @@
+@@ -233,13 +232,6 @@
+ 
+     cacheFileStream.on('close', () => {
+       if (!errEmitted) {
+-        if (typeof uid === 'number' &&
+-            typeof gid === 'number' &&
+-            process.getuid &&
+-            process.getgid &&
+-            (process.getuid() !== uid || process.getgid() !== gid)) {
+-          chownr.sync(cacheFile, uid, gid)
+-        }
+         outStream.end()
+       }
+     })
+@@ -253,9 +245,7 @@
    var cacheBase = path.dirname(cacheFile)
    log.silly('all-package-metadata', 'making sure cache dir exists at', cacheBase)
    return correctMkdir(opts.cache).then(st => {
 -    return mkdir(cacheBase).then(made => {
 -      return chownr(made || cacheBase, st.uid, st.gid)
--    })
-+    return mkdir(cacheBase)
+-    }).then(() => ({ uid: st.uid, gid: st.gid }))
++    return mkdir(cacheBase).then(() => ({ uid: st.uid, gid: st.gid }))
    })
  }
  
 Index: lib/unbuild.js
---- lib/unbuild.js.orig	2019-07-12 07:54:52.482968000 +0200
-+++ lib/unbuild.js	2019-07-12 07:56:11.245660000 +0200
+--- lib/unbuild.js.orig	2019-07-23 18:20:30.000000000 +0200
++++ lib/unbuild.js	2019-07-23 20:44:43.468375000 +0200
 @@ -98,7 +98,7 @@
        !npm.config.get('global')) {
      return cb()
@@ -59,26 +73,25 @@ Index: lib/unbuild.js
    asyncMap(pkg.man, function (man, cb) {
      if (Array.isArray(man)) {
 Index: lib/utils/correct-mkdir.js
---- lib/utils/correct-mkdir.js.orig	2019-07-11 19:37:53.000000000 +0200
-+++ lib/utils/correct-mkdir.js	2019-07-12 07:54:52.483368000 +0200
+--- lib/utils/correct-mkdir.js.orig	2019-07-23 20:44:43.468633000 +0200
++++ lib/utils/correct-mkdir.js	2019-07-23 20:49:39.436611000 +0200
 @@ -1,4 +1,3 @@
--var chownr = require('chownr')
- var dezalgo = require('dezalgo')
- var fs = require('graceful-fs')
- var inflight = require('inflight')
-@@ -116,8 +115,5 @@
- }
- 
- function setPermissions (path, st, cb) {
--  chownr(path, st.uid, st.gid, function (er) {
--    if (er && er.code === 'ENOENT') return cb(null, st)
--    return cb(er, st)
--  })
-+  cb(null, st)
- }
+-const chownr = require('chownr')
+ const inflight = require('inflight')
+ const log = require('npmlog')
+ const mkdirp = require('mkdirp')
+@@ -27,7 +26,7 @@
+         log.error('correctMkdir', 'failed to make directory %s', path)
+         return cb(er)
+       }
+-      chownr(made || path, owner.uid, owner.gid, (er) => cb(er, owner))
++      cb(null, owner)
+     })
+   }, er => {
+     log.error('correctMkdir', 'failed to infer path ownership %s', path)
 Index: node_modules/bin-links/index.js
---- node_modules/bin-links/index.js.orig	2019-07-11 19:37:53.000000000 +0200
-+++ node_modules/bin-links/index.js	2019-07-12 07:54:52.483610000 +0200
+--- node_modules/bin-links/index.js.orig	2019-07-23 18:20:30.000000000 +0200
++++ node_modules/bin-links/index.js	2019-07-23 20:44:43.468998000 +0200
 @@ -117,7 +117,7 @@
  function linkMans (pkg, folder, parent, gtop, opts) {
    if (!pkg.man || !gtop || process.platform === 'win32') return
@@ -89,9 +102,9 @@ Index: node_modules/bin-links/index.js
  
    // make sure that the mans are unique.
 Index: node_modules/npm-lifecycle/index.js
---- node_modules/npm-lifecycle/index.js.orig	2019-07-11 19:37:53.000000000 +0200
-+++ node_modules/npm-lifecycle/index.js	2019-07-12 07:54:52.483893000 +0200
-@@ -178,7 +178,6 @@
+--- node_modules/npm-lifecycle/index.js.orig	2019-07-23 18:20:30.000000000 +0200
++++ node_modules/npm-lifecycle/index.js	2019-07-23 20:44:43.469278000 +0200
+@@ -193,7 +193,6 @@
    if (cfgsetting === 'warn-only') {
      if (isDifferentNodeInPath && !shouldPrependCurrentNodeDirToPATH.hasWarned) {
        if (foundExecPath) {
