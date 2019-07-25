@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tsuru_base 1.7.1
-%define       V_tsuru_snap 20190719
+%define       V_tsuru_base 1.7.3
+%define       V_tsuru_snap 20190725
 
 #   package information
 Name:         tsuru
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_tsuru_base}.%{V_tsuru_snap}
-Release:      20190719
+Release:      20190725
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tsuru/tsuru-%{V_tsuru_snap}.tar.xz
