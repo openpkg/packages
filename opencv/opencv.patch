@@ -41,15 +41,3 @@ Index: cmake/OpenCVCompilerOptions.cmake
    if(ENABLE_NOISY_WARNINGS)
      add_extra_compiler_option(-Wcast-align)
      add_extra_compiler_option(-Wstrict-aliasing=2)
-Index: modules/dnn/src/torch/THGeneral.cpp
---- modules/dnn/src/torch/THGeneral.cpp.orig	2018-12-22 08:03:30.000000000 +0100
-+++ modules/dnn/src/torch/THGeneral.cpp	2018-12-29 10:13:23.859370000 +0100
-@@ -2,7 +2,7 @@
- 
- #if defined(TH_DISABLE_HEAP_TRACKING)
- #elif (defined(__unix) || defined(_WIN32))
--#include <malloc.h>
-+#include <stdlib.h>
- #elif defined(__APPLE__)
- #include <malloc/malloc.h>
- #endif
