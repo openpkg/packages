@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      MIT
-Version:      1.0.17
-Release:      20190107
+Version:      1.0.18
+Release:      20190728
 
 #   list of sources
-Source0:      https://github.com/jedisct1/libsodium/releases/download/%{version}/libsodium-%{version}.tar.gz
+Source0:      https://github.com/jedisct1/libsodium/releases/download/%{version}-RELEASE/libsodium-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
