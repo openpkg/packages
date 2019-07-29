@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190721
+Release:      20190729
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vault-unseal/vault-unseal-%{V_dist}.tar.xz
@@ -49,9 +49,9 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    The database of the Vault secret store is encrypted with a
-    master key and hence still "sealed" on daemon startup. For
-    Vault'sn operation it has to be "unsealed" first. For this three
+    The database of the Vault secret store is encrypted with a master
+    key and hence still "sealed" on daemon startup. For Vaults
+    own operation it has to be "unsealed" first. For this three
     approaches exist: (1) auto-unseal with a Cloud provider service,
     (2) auto-unseal with a second Vault "transit" store or (3) manually
     by at least N (of M) people via the "vault operator unseal"
