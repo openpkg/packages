@@ -1,5 +1,5 @@
 ##
-##  vault-unseal.yaml -- vaul-unseal(8) configuration
+##  vault-unseal.yaml -- vault-unseal(8) configuration
 ##
 
 environment:        example
@@ -17,7 +17,7 @@ email:
     hostname:       127.0.0.1
     port:           25
     username:       vault-unseal
-    password:       vault-unseal 
+    password:       vault-unseal
     from_addr:      vault-unseal@example.com
     send_addrs:
         - example@example.com
