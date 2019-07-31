@@ -34,13 +34,13 @@
 %define       V_plugin_stats               1.8.6
 %define       V_plugin_peterantispam       3.2.2
 %define       V_plugin_cumulus             1.23
-%define       V_plugin_optimize            3.0.9
+%define       V_plugin_optimize            3.0.10
 %define       V_plugin_dlmanager           2.9.70
 %define       V_plugin_duplicatepost       3.2.3
 %define       V_plugin_tablepress          1.9.2
 %define       V_plugin_breadcrumbnavxt     6.3.0
 %define       V_plugin_externallinks       6.8.1
-%define       V_plugin_youtube             13.1
+%define       V_plugin_youtube             13.1.1
 %define       V_plugin_youtubeadvanced     5.5
 %define       V_plugin_woocommerce         3.6.5
 %define       V_plugin_buddypress          4.4.0
