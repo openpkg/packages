@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        3.7
-%define       V_pytz          2019.1
+%define       V_pytz          2019.2
 %define       V_pyRFC3339     1.1
 %define       V_parsedatetime 2.4
 %define       V_dateutil      2.8.0
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190410
+Release:      20190731
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pytz/pytz-%{V_pytz}.tar.gz
