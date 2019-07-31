@@ -1,6 +1,6 @@
 Index: make-bsd.mk
---- make-bsd.mk.orig	2018-04-27 22:52:33.000000000 +0200
-+++ make-bsd.mk	2018-04-28 09:48:03.566463000 +0200
+--- make-bsd.mk.orig	2019-07-30 01:11:06.000000000 +0200
++++ make-bsd.mk	2019-07-31 08:39:51.411956000 +0200
 @@ -21,10 +21,10 @@
  	# C25519 in particular is almost UNUSABLE in heavy testing without it.
  node/Salsa20.o node/SHA512.o node/C25519.o node/Poly1305.o: CFLAGS = -Wall -O2 -g -pthread $(INCLUDES) $(DEFS)
@@ -17,9 +17,9 @@ Index: make-bsd.mk
  
  ifeq ($(ZT_TRACE),1)
 Index: make-linux.mk
---- make-linux.mk.orig	2018-04-28 09:46:52.384474000 +0200
-+++ make-linux.mk	2018-04-28 09:47:42.084376000 +0200
-@@ -71,11 +71,11 @@
+--- make-linux.mk.orig	2019-07-30 01:11:06.000000000 +0200
++++ make-linux.mk	2019-07-31 08:39:51.412236000 +0200
+@@ -77,11 +77,11 @@
  	# C25519 in particular is almost UNUSABLE in -O0 even on a 3ghz box!
  node/Salsa20.o node/SHA512.o node/C25519.o node/Poly1305.o: CXXFLAGS=-Wall -O2 -g -pthread $(INCLUDES) $(DEFS)
  else
@@ -37,9 +37,9 @@ Index: make-linux.mk
  	STRIP+=--strip-all
  endif
 Index: osdep/OSUtils.cpp
---- osdep/OSUtils.cpp.orig	2018-04-27 22:52:33.000000000 +0200
-+++ osdep/OSUtils.cpp	2018-04-28 09:46:52.384901000 +0200
-@@ -380,56 +380,7 @@
+--- osdep/OSUtils.cpp.orig	2019-07-31 08:39:51.412740000 +0200
++++ osdep/OSUtils.cpp	2019-07-31 08:47:07.443030000 +0200
+@@ -381,71 +381,7 @@
  
  std::string OSUtils::platformDefaultHomePath()
  {
@@ -61,6 +61,21 @@ Index: osdep/OSUtils.cpp
 -    return homeDir;
 -#endif
 -
+-    // Check for user-defined environment variable before using defaults
+-#ifdef __WINDOWS__
+-	DWORD bufferSize = 65535;
+-	std::string userDefinedPath;
+-	bufferSize = GetEnvironmentVariable("ZEROTIER_HOME", &userDefinedPath[0], bufferSize);
+-	if (bufferSize) {
+-		return userDefinedPath;
+-	}
+-#else
+-	if(const char* userDefinedPath = getenv("ZEROTIER_HOME")) {
+-		return std::string(userDefinedPath);
+-	}
+-#endif
+-
+-	// Finally, resort to using default paths if no user-defined path was provided
 -#ifdef __UNIX_LIKE__
 -
 -#ifdef __APPLE__
@@ -96,4 +111,4 @@ Index: osdep/OSUtils.cpp
 +    return std::string("@l_prefix@/var/zerotier/db");
  }
  
- // Inline these massive JSON operations in one place only to reduce binary footprint and compile time
+ #ifndef OMIT_JSON_SUPPORT
