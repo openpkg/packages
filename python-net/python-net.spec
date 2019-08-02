@@ -43,7 +43,7 @@
 %define       V_priority      1.3.0
 %define       V_hpack         3.0.0
 %define       V_hyperframe    5.2.0
-%define       V_h2            3.1.0
+%define       V_h2            3.1.1
 %define       V_hyperlink     19.0.0
 %define       V_urllib3       1.24
 
