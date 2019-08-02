@@ -29,7 +29,7 @@
 %define       V_lasagne       20190105
 %define       V_pytorch       20180221
 %define       V_gensim        3.8.0
-%define       V_spacy         2.1.6
+%define       V_spacy         2.1.7
 %define       V_holmes        2.0.4
 
 #   package information
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190713
+Release:      20190802
 
 #   list of sources
 Source0:      https://github.com/fchollet/keras/archive/%{V_keras}.tar.gz
