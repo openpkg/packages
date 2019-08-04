@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.7.0
-%define       V_dist  20190513
+%define       V_dist  20190804
 
 #   package information
 Name:         gobetween
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190513
+Release:      20190804
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gobetween/gobetween-%{V_dist}.tar.xz
@@ -75,11 +75,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build \
-        -v \
-        -ldflags '-X main.version=%{V_opkg}' \
-        -o gobetween \
-        src/github.com/yyyar/gobetween/main.go
+    cd src/github.com/yyyar/gobetween
+    %{l_make} %{l_mflags} build
 
 %install
     #   create installation hierarchy
@@ -92,7 +89,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        gobetween $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        src/github.com/yyyar/gobetween/bin/gobetween \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
