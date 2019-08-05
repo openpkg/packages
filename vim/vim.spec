@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.1
 %define       V_vs  81
-%define       V_pl  1812
+%define       V_pl  1817
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20190804
+Release:      20190805
 
 #   package options
 %option       with_features   normal
@@ -1865,6 +1865,11 @@ Patch1909:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1809
 Patch1910:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1810
 Patch1911:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1811
 Patch1912:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1812
+Patch1913:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1813
+Patch1914:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1814
+Patch1915:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1815
+Patch1916:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1816
+Patch1917:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1817
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
