@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        AntiVirus
 License:      GPL
-Version:      0.101.2
-Release:      20190327
+Version:      0.101.3
+Release:      20190806
 
 #   package options
 %option       with_milter  no
