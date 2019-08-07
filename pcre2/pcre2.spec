@@ -32,13 +32,13 @@ Class:        EVAL
 Group:        RegExp
 License:      BSD
 Version:      10.33
-Release:      20190416
+Release:      20190807
 
 #   package options
 %option       with_utf8  yes
 
 #   list of sources
-Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre2-%{version}.tar.gz
+Source0:      https://ftp.pcre.org/pub/pcre/pcre2-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog pcre2 = {
         version   = %{version}
-        url       = ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/
+        url       = https://ftp.pcre.org/pub/pcre/
         regex     = pcre2-(__VER__)\.tar\.gz
     }
 
