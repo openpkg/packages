@@ -32,14 +32,14 @@ Class:        BASE
 Group:        RegExp
 License:      BSD
 Version:      8.43
-Release:      20190223
+Release:      20190807
 
 #   package options
 %option       with_utf8  yes
 %option       with_cxx   no
 
 #   list of sources
-Source0:      ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/pcre-%{version}.tar.gz
+Source0:      https://ftp.pcre.org/pub/pcre/pcre-%{version}.tar.gz
 Patch0:       pcre.patch
 
 #   build information
@@ -55,7 +55,7 @@ BuildPreReq:  gcc, gcc::with_cxx = yes
 %track
     prog pcre = {
         version   = %{version}
-        url       = ftp://ftp.csx.cam.ac.uk/pub/software/programming/pcre/
+        url       = https://ftp.pcre.org/pub/pcre/
         regex     = pcre-(__VER__)\.tar\.gz
     }
 
