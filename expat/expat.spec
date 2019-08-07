@@ -21,21 +21,25 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_expat      2.2.7
+%define       V_expat_tag  2_2_7
+
 #   package information
 Name:         expat
 Summary:      XML Parsing Library
-URL:          http://expat.sourceforge.net/
+URL:          https://libexpat.github.io/
 Vendor:       James Clark
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT/X11-style
-Version:      2.2.7
-Release:      20190619
+Version:      %{V_expat}
+Release:      20190807
 
 #   list of sources
-Source0:      http://download.sourceforge.net/expat/expat-%{version}.tar.bz2
+Source0:      https://github.com/libexpat/libexpat/releases/download/R_%{V_expat_tag}/expat-%{V_expat}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make
@@ -49,9 +53,9 @@ PreReq:       zlib
 
 %track
     prog expat = {
-        version   = %{version}
-        url       = http://sourceforge.net/projects/expat/files/
-        regex     = expat-(__VER__)\.tar\.bz2
+        version   = %{V_expat}
+        url       = https://github.com/libexpat/libexpat/releases
+        regex     = expat-(__VER__)\.tar\.xz
     }
 
 %prep
