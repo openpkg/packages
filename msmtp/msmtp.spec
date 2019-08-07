@@ -24,18 +24,18 @@
 #   package information
 Name:         msmtp
 Summary:      Command-Line SMTP Client
-URL:          http://msmtp.sourceforge.net/
+URL:          https://marlam.de/msmtp/
 Vendor:       Martin Lambers
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      1.6.6
-Release:      20180111
+Version:      1.8.5
+Release:      20190807
 
 #   list of sources
-Source0:      http://download.sourceforge.net/msmtp/msmtp-%{version}.tar.xz
+Source0:      https://marlam.de/msmtp/releases/msmtp-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
@@ -57,7 +57,7 @@ PreReq:       openssl, libiconv, libidn, libgsasl, gcrypt
 %track
     prog msmtp = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/msmtp/files/
+        url       = https://marlam.de/msmtp/download/
         regex     = msmtp-(__VER__)\.tar\.xz
     }
 
