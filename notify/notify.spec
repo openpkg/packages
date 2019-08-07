@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  1.0.3
-%define       V_dist  20190721
+%define       V_dist  20190807
 
 #   package information
 Name:         notify
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190721
+Release:      20190807
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/notify/notify-%{V_dist}.tar.xz
