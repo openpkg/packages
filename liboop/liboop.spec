@@ -24,18 +24,18 @@
 #   package information
 Name:         liboop
 Summary:      Event Loop Management Library
-URL:          http://www.liboop.org/
+URL:          https://www.lysator.liu.se/liboop/
 Vendor:       Dan Egnor
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Networking
 License:      LGPL
-Version:      1.0
-Release:      20080101
+Version:      1.0.1
+Release:      20190807
 
 #   list of sources
-Source0:      http://download.ofb.net/liboop/liboop-%{version}.tar.gz
+Source0:      http://ftp.lysator.liu.se/pub/liboop/liboop-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -50,9 +50,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog liboop = {
-        comment   = "rse: website partly broken"
         version   = %{version}
-        url       = http://download.ofb.net/liboop/
+        url       = https://www.lysator.liu.se/liboop/
         regex     = liboop-(__VER__)\.tar\.gz
     }
 
