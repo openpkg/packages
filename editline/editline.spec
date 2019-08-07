@@ -24,7 +24,7 @@
 #   package information
 Name:         editline
 Summary:      Line Editing Library
-URL:          http://troglobit.com/project/editline/
+URL:          https://troglobit.com/projects/editline/
 Vendor:       Simmule Turner, Rich Salz
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Terminal
 License:      BSD
 Version:      1.15.3
-Release:      20171221
+Release:      20190807
 
 #   list of sources
 Source0:      ftp://ftp.troglobit.com/editline/editline-%{version}.tar.xz
@@ -50,7 +50,7 @@ Conflicts:    libedit
 %track
     prog editline = {
         version   = %{version}
-        url       = http://troglobit.com/project/editline/
+        url       = https://troglobit.com/projects/editline/
         regex     = editline-(__VER__)\.tar\.xz
     }
 
