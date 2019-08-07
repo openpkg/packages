@@ -24,18 +24,18 @@
 #   package information
 Name:         lsof
 Summary:      List Open Files
-URL:          ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/
+URL:          https://github.com/lsof-org/lsof
 Vendor:       Victor A. Abell
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Debugging
 License:      BSD
-Version:      4.91
-Release:      20180810
+Version:      4.93.2
+Release:      20190807
 
 #   list of sources
-Source0:      ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/lsof_%{version}.tar.gz
+Source0:      https://github.com/lsof-org/lsof/archive/%{version}.tar.gz
 Patch0:       lsof.patch
 
 #   build information
@@ -49,18 +49,15 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog lsof = {
         version   = %{version}
-        url       = ftp://lsof.itap.purdue.edu/pub/tools/unix/lsof/
-        regex     = lsof_(__VER__)\.tar\.gz
+        url       = https://github.com/lsof-org/lsof/releases
+        regex     = (__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q -n lsof_%{version}
-    %{l_tar} xf lsof_%{version}_src.tar
-    cd lsof_%{version}_src
+    %setup -q
     %patch -p0
 
 %build
-    cd lsof_%{version}_src
     export PATH="/bin:/usr/bin:$PATH"
     export LSOF_CC="%{l_cc}"
     export LSOF_MAKE="%{l_make} %{l_mflags}"
@@ -77,13 +74,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
     eval $LSOF_MAKE
 
 %install
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/bin
-    %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/man/man8
-    ( cd lsof_%{version}_src
-      %{l_shtool} install -c lsof $RPM_BUILD_ROOT%{l_prefix}/bin/
-      %{l_shtool} install -c lsof.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/
-    ) || exit $?
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/lsof >/dev/null 2>&1 || true
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man8
+    %{l_shtool} install -c -s -m 755 \
+        lsof $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 644 \
+        Lsof.8 $RPM_BUILD_ROOT%{l_prefix}/man/man8/lsof.8
     setgid=""
     case "%{l_platform -t}" in
         *-freebsd* ) setgid="kmem" ;;
