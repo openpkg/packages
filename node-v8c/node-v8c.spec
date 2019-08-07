@@ -22,12 +22,12 @@
 ##
 
 #   package version
-%define       V_base     12.0.0
-%define       V_snap     20190412
+%define       V_base     13.0.0
+%define       V_snap     20190807
 
 #   package information
 Name:         node-v8c
-Summary:      Node JavaScript Run-Time (V12, V8-Canary)
+Summary:      Node JavaScript Run-Time (V13, V8-Canary)
 URL:          http://nodejs.org/
 Vendor:       Node Foundation
 Packager:     OpenPKG Project
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_base}.%{V_snap}
-Release:      20190412
+Release:      20190807
 
 #   package options
 %option       with_icu   yes
@@ -48,7 +48,7 @@ Source1:      node.c
 Patch0:       node-v8c.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc >= 5.2, gcc::with_cxx = yes, python2, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, python2, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl11, libexecinfo, zlib, ares, libuv, nghttp2
 PreReq:       openssl11, libexecinfo, zlib, ares, libuv, nghttp2
@@ -61,9 +61,9 @@ Provides:     node = %{version}
 %endif
 
 %description
-    Node.js (V12, V8-Canary) provides an easy way to build scalable
+    Node.js (V13, V8-Canary) provides an easy way to build scalable
     network servers in JavaScript. It is an event-driven I/O environment
-    based on Google V8 JavaScript virtual machine version 7.5.225. This
+    based on Google V8 JavaScript virtual machine version 7.8.50. This
     is the V8-Canary flavor of Node.js which always closely tracks the
     latest version of the V8 JavaScript virtual machine. It exists
     for testing purposes only and should not be used in production
@@ -83,7 +83,14 @@ Provides:     node = %{version}
 %build
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
-    cflags="-I`pwd`/deps/v8 -I`pwd`/deps/v8/include -I`pwd`/deps/llhttp/include -I`pwd`/deps/http_parser %{l_cppflags openssl11 .}"
+    cflags="-I`pwd`/deps/v8"
+    cflags="$cflags -I`pwd`/deps/v8/include"
+%if "%{with_icu}" != "yes"
+    cflags="$cflags -I`pwd`/deps/icu-small/source/common"
+%endif
+    cflags="$cflags -I`pwd`/deps/llhttp/include"
+    cflags="$cflags -I`pwd`/deps/http_parser"
+    cflags="$cflags %{l_cppflags openssl11 .}"
     ldflags="%{l_ldflags openssl11 .}"
     mkdir tool
     for tool in gcc g++ c%{l_nil}c c++; do
@@ -133,8 +140,9 @@ Provides:     node = %{version}
 %else
         --with-intl=small-icu \
 %endif
-        --without-snapshot \
-        --without-npm
+        --with-snapshot \
+        --without-npm \
+        --download=none
 
     #   build program
     %{l_make} %{l_mflags -O}
@@ -145,7 +153,9 @@ Provides:     node = %{version}
 
 %install
     #   install program
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    (   PATH="`pwd`/tool:$PATH"
+        %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
 
     #   install wrapper
     %{l_shtool} mkdir -f -p -m 755 \
