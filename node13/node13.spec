@@ -24,8 +24,8 @@
 #   package version
 %define       V_snap_base  13.0.0
 %define       V_snap_type  nightly
-%define       V_snap_date  20190531
-%define       V_snap_hash  1279d513b8
+%define       V_snap_date  20190807
+%define       V_snap_hash  0b5b81c82a
 %define       V_opkg       %{V_snap_base}.%{V_snap_date}
 %define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
 
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20190531
+Release:      20190807
 
 #   package options
 %option       with_icu   yes
@@ -52,7 +52,7 @@ Source1:      node.c
 Patch0:       node13.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc >= 5.2, gcc::with_cxx = yes, python2, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc::with_cxx = yes, python2, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl11, libexecinfo, zlib, ares, libuv, nghttp2
 PreReq:       openssl11, libexecinfo, zlib, ares, libuv, nghttp2
@@ -65,9 +65,9 @@ Provides:     node = %{version}
 %endif
 
 %description
-    Node.js (V10) provides an easy way to build scalable network
+    Node.js (V13) provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 7.4.288.21.
+    on Google V8 JavaScript virtual machine version 7.6.303.28.
 
 %track
     prog node13:base = {
@@ -93,7 +93,14 @@ Provides:     node = %{version}
 %build
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
-    cflags="-I`pwd`/deps/v8 -I`pwd`/deps/v8/include -I`pwd`/deps/llhttp/include -I`pwd`/deps/http_parser %{l_cppflags openssl11 .}"
+    cflags="-I`pwd`/deps/v8"
+    cflags="$cflags -I`pwd`/deps/v8/include"
+%if "%{with_icu}" != "yes"
+    cflags="$cflags -I`pwd`/deps/icu-small/source/common"
+%endif
+    cflags="$cflags -I`pwd`/deps/llhttp/include"
+    cflags="$cflags -I`pwd`/deps/http_parser"
+    cflags="$cflags %{l_cppflags openssl11 .}"
     ldflags="%{l_ldflags openssl11 .}"
     mkdir tool
     for tool in gcc g++ c%{l_nil}c c++; do
@@ -143,7 +150,7 @@ Provides:     node = %{version}
 %else
         --with-intl=small-icu \
 %endif
-        --without-snapshot \
+        --with-snapshot \
         --without-npm \
         --download=none
 
@@ -156,7 +163,9 @@ Provides:     node = %{version}
 
 %install
     #   install program
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    (   PATH="`pwd`/tool:$PATH"
+        %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
 
     #   install wrapper
     %{l_shtool} mkdir -f -p -m 755 \
