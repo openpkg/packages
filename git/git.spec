@@ -32,7 +32,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      2.22.0
-Release:      20190609
+Release:      20190808
 
 #   package options
 %option       with_doc     no
@@ -51,8 +51,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gcc, make, perl-openpkg
 BuildPreReq:  bash, perl, diffutils
 PreReq:       bash, perl, diffutils
-BuildPreReq:  zlib, openssl, curl, expat, libiconv, pcre
-PreReq:       zlib, openssl, curl, expat, libiconv, pcre
+BuildPreReq:  zlib, openssl, curl, expat, libiconv, pcre2
+PreReq:       zlib, openssl, curl, expat, libiconv, pcre2
 BuildPreReq:  python
 PreReq:       python
 %if "%{with_doc}" == "yes"
@@ -110,7 +110,7 @@ PreReq:       subversion-perl, perl-sys
         --with-gitconfig=%{l_prefix}/etc/git/gitconfig \
         --with-gitattributes=%{l_prefix}/etc/git/gitattributes \
         --with-openssl=%{l_prefix} \
-        --with-libpcre=%{l_prefix} \
+        --with-libpcre2=%{l_prefix} \
         --with-curl=%{l_prefix} \
         --with-expat=%{l_prefix} \
         --with-iconv=%{l_prefix} \
