@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       12.4.0
-%define       V_dist       12.4.0
+%define       V_opkg       12.8.0
+%define       V_dist       12.8.0
 
 #   package information
 Name:         node
@@ -36,11 +36,10 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20190729
+Release:      20190807
 
 #   package options
 %option       with_icu   yes
-%option       with_node  no
 
 #   list of sources
 Source0:      https://nodejs.org/download/release/v%{V_dist}/node-v%{V_dist}.tar.xz
@@ -60,7 +59,7 @@ PreReq:       icu
 %description
     Node.js provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 7.4.288.21.
+    on Google V8 JavaScript virtual machine version 7.5.288.22.
 
 %track
     prog node = {
@@ -76,7 +75,14 @@ PreReq:       icu
 %build
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
-    cflags="-I`pwd`/deps/v8 -I`pwd`/deps/v8/include -I`pwd`/deps/llhttp/include -I`pwd`/deps/http_parser %{l_cppflags openssl11 .}"
+    cflags="-I`pwd`/deps/v8"
+    cflags="$cflags -I`pwd`/deps/v8/include"
+%if "%{with_icu}" != "yes"
+    cflags="$cflags -I`pwd`/deps/icu-small/source/common"
+%endif
+    cflags="$cflags -I`pwd`/deps/llhttp/include"
+    cflags="$cflags -I`pwd`/deps/http_parser"
+    cflags="$cflags %{l_cppflags openssl11 .}"
     ldflags="%{l_ldflags openssl11 .}"
     mkdir tool
     for tool in gcc g++ c%{l_nil}c c++; do
@@ -126,7 +132,7 @@ PreReq:       icu
 %else
         --with-intl=small-icu \
 %endif
-        --without-snapshot \
+        --with-snapshot \
         --without-npm \
         --download=none
 
@@ -139,7 +145,9 @@ PreReq:       icu
 
 %install
     #   install program
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    (   PATH="`pwd`/tool:$PATH"
+        %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
 
     #   install wrapper
     %{l_shtool} mkdir -f -p -m 755 \
