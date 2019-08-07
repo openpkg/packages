@@ -24,18 +24,18 @@
 #   package information
 Name:         mpop
 Summary:      Command-Line POP3 Client
-URL:          http://mpop.sourceforge.net/
+URL:          https://marlam.de/mpop/
 Vendor:       Martin Lambers
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      1.2.6
-Release:      20161115
+Version:      1.4.5
+Release:      20190807
 
 #   list of sources
-Source0:      http://download.sourceforge.net/mpop/mpop-%{version}.tar.xz
+Source0:      https://marlam.de/mpop/releases/mpop-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -57,7 +57,7 @@ PreReq:       openssl, libiconv, libidn, libgsasl
 %track
     prog mpop = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/mpop/files/
+        url       = https://marlam.de/mpop/download/
         regex     = mpop-(__VER__)\.tar\.xz
     }
 
