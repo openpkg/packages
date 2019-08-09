@@ -24,8 +24,8 @@
 #   package version
 %define       V_snap_base  13.0.0
 %define       V_snap_type  nightly
-%define       V_snap_date  20190808
-%define       V_snap_hash  0e03c449e3
+%define       V_snap_date  20190809
+%define       V_snap_hash  44f228c2cc
 %define       V_opkg       %{V_snap_base}.%{V_snap_date}
 %define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
 
