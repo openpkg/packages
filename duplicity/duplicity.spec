@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.8.02
-Release:      20190726
+Version:      0.8.03
+Release:      20190809
 
 #   list of sources
 Source0:      https://code.launchpad.net/duplicity/0.8-series/%{version}/+download/duplicity-%{version}.tar.gz
