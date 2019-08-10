@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_influxdb_relay_base  20190105
-%define       V_influxdb_relay_snap  20190105
+%define       V_influxdb_relay_base  20190811
+%define       V_influxdb_relay_snap  20190811
 
 #   package information
 Name:         influxdb-relay
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_influxdb_relay_base}
-Release:      20190105
+Release:      20190811
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/influxdb/influxdb-relay-%{V_influxdb_relay_snap}.tar.xz
@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/influxdata/influxdb-relay
-        go build -x -o influxdb-relay main.go
+        go build -v -o influxdb-relay main.go
     ) || exit $?
 
 %install
