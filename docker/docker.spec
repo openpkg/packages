@@ -23,8 +23,7 @@
 
 #   package version
 %define       V_opkg 19.03.1
-%define       V_dist 19.03.1-ce
-%define       V_snap 20190803
+%define       V_snap 20190810
 
 #   package information
 Name:         docker
@@ -37,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20190803
+Release:      20190810
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker/docker-%{V_snap}.tar.xz
@@ -54,9 +53,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog docker = {
-        version   = %{V_dist}
+        version   = %{V_opkg}
         url       = https://github.com/docker/docker-ce/releases
-        regex     = v(__VER__-ce(?:-rc\d+)?)\.tar\.gz
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
@@ -74,7 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         -v \
         -ldflags "-X 'github.com/docker/cli/cli.GitCommit=000000' \
             -X 'github.com/docker/cli/cli.BuildTime=$date' \
-            -X 'github.com/docker/cli/cli.Version=%{V_dist}'" \
+            -X 'github.com/docker/cli/cli.Version=%{V_opkg}'" \
         -o docker \
         github.com/docker/cli/cmd/docker
 
