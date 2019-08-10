@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 1.3
+%define       V_snap 20190810
+
 #   package information
 Name:         yaml2json
 Summary:      YAML to JSON Conversion
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
 License:      MIT
-Version:      20190721
-Release:      20190721
+Version:      %{V_opkg}.%{V_snap}
+Release:      20190810
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/yaml2json/yaml2json-%{version}.tar.xz
+Source0:      http://download.openpkg.org/components/versioned/yaml2json/yaml2json-%{V_snap}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -47,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog yaml2json = {
-        version   = %{version}
+        version   = %{V_opkg}
         url       = https://github.com/bronze1man/yaml2json/releases
         regex     = (__VER__)\.tar\.gz
     }
