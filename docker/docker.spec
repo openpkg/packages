@@ -71,9 +71,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
     date=`date "+%%a %%b %%d %%H:%%M:%%S %%Y"`
     go build \
         -v \
-        -ldflags "-X 'github.com/docker/cli/cli.GitCommit=000000' \
-            -X 'github.com/docker/cli/cli.BuildTime=$date' \
-            -X 'github.com/docker/cli/cli.Version=%{V_opkg}'" \
+        -ldflags "-X 'github.com/docker/cli/cli/version.GitCommit=000000' \
+            -X 'github.com/docker/cli/cli/version.BuildTime=$date' \
+            -X 'github.com/docker/cli/cli/version.Version=%{V_opkg}'" \
         -o docker \
         github.com/docker/cli/cmd/docker
 
