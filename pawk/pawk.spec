@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      Open Source
 Version:      %{V_pawk_base}.%{V_pawk_snap}
-Release:      20190720
+Release:      20190810
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pawk/pawk-%{V_pawk_snap}.tar.xz
