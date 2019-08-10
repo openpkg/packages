@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      PHP
 Version:      7.3.8
-Release:      20190801
+Release:      20190810
 
 #   package options
 %option       with_bc                   no
@@ -123,7 +123,7 @@ Release:      20190801
 %endif
 
 #   list of sources
-Source0:      http://static.php.net/www.php.net/distributions/php-%{version}.tar.bz2
+Source0:      https://www.php.net/distributions/php-%{version}.tar.xz
 Source1:      php-fpm.conf
 Source2:      php-fpm.ini
 Source3:      rc.php-fpm
@@ -271,8 +271,8 @@ PreReq:       gmp
 %track
     prog php-fpm = {
         version   = %{version}
-        url       = http://www.php.net/downloads.php
-        regex     = php-(\d+\.\d+\.\d+)\.tar\.(bz2|gz)
+        url       = https://www.php.net/downloads.php
+        regex     = php-(\d+\.\d+\.\d+)\.tar\.xz
     }
 
 %prep
