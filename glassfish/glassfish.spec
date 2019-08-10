@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 5.1.0rc1
-%define       V_dist 5.1.0-RC1
+%define       V_opkg 5.1.0
+%define       V_dist 5.1.0
 
 #   package information
 Name:         glassfish
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      CDDL/GPL
 Version:      %{V_opkg}
-Release:      20181102
+Release:      20190810
 
 #   list of sources
 Source0:      https://repo1.maven.org/maven2/org/glassfish/main/distributions/glassfish/%{V_dist}/glassfish-%{V_dist}.zip
