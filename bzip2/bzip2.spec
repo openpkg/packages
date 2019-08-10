@@ -24,18 +24,18 @@
 #   package information
 Name:         bzip2
 Summary:      De-/Compression with BZIP2 Algorithm
-URL:          http://www.bzip.org/
+URL:          https://www.sourceware.org/bzip2/
 Vendor:       Julian Seward
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        CORE
 Group:        Compression
 License:      MIT
-Version:      1.0.6
-Release:      20141105
+Version:      1.0.8
+Release:      20190810
 
 #   list of sources
-Source0:      http://www.bzip.org/%{version}/bzip2-%{version}.tar.gz
+Source0:      https://sourceware.org/pub/bzip2/bzip2-%{version}.tar.gz
 Patch0:       bzip2.patch
 
 #   build information
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog bzip2 = {
         version   = %{version}
-        url       = http://www.bzip.org/downloads.html
+        url       = https://sourceware.org/pub/bzip2/
         regex     = bzip2-(__VER__)\.tar\.gz
     }
 
