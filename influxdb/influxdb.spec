@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_influxdb_base  1.7.2
-%define       V_influxdb_snap  20190105
+%define       V_influxdb_base  1.7.8rc1
+%define       V_influxdb_snap  20190811
 
 #   package information
 Name:         influxdb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_influxdb_base}.%{V_influxdb_snap}
-Release:      20190105
+Release:      20190811
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/influxdb/influxdb-%{V_influxdb_snap}.tar.xz
@@ -65,8 +65,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     (   rm -f src/github.com/influxdata/influxdb/cmd/influxd/profile.go
         export GOPATH=`pwd`
         cd $GOPATH/src/github.com/influxdata/influxdb
-        go build -x -o influxd cmd/influxd/*.go
-        go build -x -o influx  cmd/influx/*.go
+        go build -v -o influxd ./cmd/influxd
+        go build -v -o influx  ./cmd/influx
     ) || exit $?
 
 %install
