@@ -34,11 +34,11 @@
 %define       V_nginx_digest       20180103
 %define       V_nginx_fancyindex   0.4.3
 %define       V_nginx_geoip2       3.2
-%define       V_nginx_njs          74776ba6a1a2
-%define       V_nginx_brotli       20190106
+%define       V_nginx_njs          239f3511397b
+%define       V_nginx_brotli       20190810
 %define       V_nginx_rtmp         1.2.1
 %define       V_nginx_ts           0.1.1
-%define       V_nginx_ldap         20190602
+%define       V_nginx_ldap         20190810
 
 #   package information
 Name:         nginx
@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20190723
+Release:      20190810
 
 #   package options
 %option       with_ajp        no
@@ -290,8 +290,12 @@ PreReq:       openldap
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags openssl .}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS=""
 %if "%{with_davext}" == "yes"
-    LIBS="`pkg-config libxslt --libs`" \
+    LIBS="$LIBS `pkg-config libxslt --libs`" \
+%endif
+%if "%{with_njs}" == "yes"
+    LIBS="$LIBS `pkg-config readline --libs`" \
 %endif
 %if "%{with_lua}" == "yes"
     LUAJIT_INC=%{l_prefix}/include/luajit \
