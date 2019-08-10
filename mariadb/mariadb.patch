@@ -1,7 +1,7 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2019-03-11 23:31:38.576459000 +0100
-+++ CMakeLists.txt	2019-03-11 23:32:02.975809000 +0100
-@@ -402,22 +402,16 @@
+--- CMakeLists.txt.orig	2019-07-30 13:32:14.000000000 +0200
++++ CMakeLists.txt	2019-08-10 11:03:34.371079000 +0200
+@@ -424,22 +424,16 @@
  ADD_SUBDIRECTORY(sql/share)
  
  IF(NOT WITHOUT_SERVER)
@@ -25,8 +25,8 @@ Index: CMakeLists.txt
      ADD_SUBDIRECTORY(win/upgrade_wizard)
      ADD_SUBDIRECTORY(win/packaging)
 Index: include/CMakeLists.txt
---- include/CMakeLists.txt.orig	2019-02-24 16:00:59.000000000 +0100
-+++ include/CMakeLists.txt	2019-03-11 23:31:38.576681000 +0100
+--- include/CMakeLists.txt.orig	2019-07-30 13:32:14.000000000 +0200
++++ include/CMakeLists.txt	2019-08-10 11:03:34.371231000 +0200
 @@ -22,6 +22,7 @@
  )
  
@@ -36,8 +36,8 @@ Index: include/CMakeLists.txt
    mysql_com.h
    mysql_com_server.h
 Index: include/my_compare.h
---- include/my_compare.h.orig	2019-02-24 16:00:59.000000000 +0100
-+++ include/my_compare.h	2019-03-11 23:31:38.576799000 +0100
+--- include/my_compare.h.orig	2019-07-30 13:32:14.000000000 +0200
++++ include/my_compare.h	2019-08-10 11:03:34.371367000 +0200
 @@ -40,7 +40,7 @@
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and HA_MAX_KEY_LENGTH.
  */
@@ -48,8 +48,8 @@ Index: include/my_compare.h
  
  #define HA_MAX_POSSIBLE_KEY_BUFF    (HA_MAX_KEY_LENGTH + 24+ 6+6)
 Index: include/myisam.h
---- include/myisam.h.orig	2019-02-24 16:00:59.000000000 +0100
-+++ include/myisam.h	2019-03-11 23:31:38.576934000 +0100
+--- include/myisam.h.orig	2019-07-30 13:32:14.000000000 +0200
++++ include/myisam.h	2019-08-10 11:03:34.371517000 +0200
 @@ -45,7 +45,7 @@
    The following defines can be increased if necessary.
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and MI_MAX_KEY_LENGTH.
@@ -60,8 +60,8 @@ Index: include/myisam.h
  
  #define MI_NAME_IEXT	".MYI"
 Index: include/mysql/service_encryption.h
---- include/mysql/service_encryption.h.orig	2019-02-24 16:00:59.000000000 +0100
-+++ include/mysql/service_encryption.h	2019-03-11 23:31:38.577060000 +0100
+--- include/mysql/service_encryption.h.orig	2019-07-30 13:32:14.000000000 +0200
++++ include/mysql/service_encryption.h	2019-08-10 11:03:34.371659000 +0200
 @@ -37,7 +37,7 @@
  #elif defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__) || defined(__DragonFly__)
  #include <stdlib.h>
@@ -72,22 +72,23 @@ Index: include/mysql/service_encryption.h
  #endif
  
 Index: libmariadb/mariadb_config/libmariadb.pc.in
---- libmariadb/mariadb_config/libmariadb.pc.in.orig	2019-02-24 16:00:58.000000000 +0100
-+++ libmariadb/mariadb_config/libmariadb.pc.in	2019-03-11 23:31:38.577190000 +0100
-@@ -13,7 +13,7 @@
+--- libmariadb/mariadb_config/libmariadb.pc.in.orig	2019-08-10 11:03:34.371829000 +0200
++++ libmariadb/mariadb_config/libmariadb.pc.in	2019-08-10 11:04:18.162783000 +0200
+@@ -13,8 +13,7 @@
  Name: libmariadb
  Version: @CPACK_PACKAGE_VERSION@
  Description: MariaDB Connector/C dynamic library
 -Cflags: -I${includedir}
--Libs: -L${libdir} -lmariadb @extra_dynamic_LDFLAGS@
+-Libs: -L${libdir} -lmariadb
 +Cflags: -pthreads -I${includedir}
-+Libs: -pthreads -L${libdir} -lmariadb -lstdc++ @extra_dynamic_LDFLAGS@
++Libs: -pthreads -L${libdir} -lmariadb -lstdc++
+ Libs.private: @extra_dynamic_LDFLAGS@
  
- 
+-
 Index: mysys/CMakeLists.txt
---- mysys/CMakeLists.txt.orig	2019-02-24 16:01:02.000000000 +0100
-+++ mysys/CMakeLists.txt	2019-03-11 23:31:38.577314000 +0100
-@@ -91,18 +91,6 @@
+--- mysys/CMakeLists.txt.orig	2019-07-30 13:32:15.000000000 +0200
++++ mysys/CMakeLists.txt	2019-08-10 11:03:34.372023000 +0200
+@@ -85,18 +85,6 @@
    TARGET_LINK_LIBRARIES(mysys pthread)
  ENDIF()
  
@@ -107,8 +108,8 @@ Index: mysys/CMakeLists.txt
     INSTALL_DEBUG_TARGET(mysys DESTINATION ${INSTALL_LIBDIR}/debug)
  ENDIF()
 Index: scripts/mysql_config.sh
---- scripts/mysql_config.sh.orig	2019-02-24 16:01:02.000000000 +0100
-+++ scripts/mysql_config.sh	2019-03-11 23:31:38.577429000 +0100
+--- scripts/mysql_config.sh.orig	2019-07-30 13:32:16.000000000 +0200
++++ scripts/mysql_config.sh	2019-08-10 11:03:34.372140000 +0200
 @@ -86,14 +86,14 @@
  fi
  
@@ -127,9 +128,9 @@ Index: scripts/mysql_config.sh
  mariadb_config="$basedir/bin/mariadb_config"
  if test -x "$basedir/bin/mariadb_config"; then
 Index: scripts/mysql_install_db.sh
---- scripts/mysql_install_db.sh.orig	2019-02-24 16:01:02.000000000 +0100
-+++ scripts/mysql_install_db.sh	2019-03-11 23:31:38.577586000 +0100
-@@ -361,7 +361,7 @@
+--- scripts/mysql_install_db.sh.orig	2019-07-30 13:32:16.000000000 +0200
++++ scripts/mysql_install_db.sh	2019-08-10 11:03:34.372317000 +0200
+@@ -374,7 +374,7 @@
  else
    basedir="@prefix@"
    bindir="@bindir@"
@@ -139,9 +140,9 @@ Index: scripts/mysql_install_db.sh
    srcpkgdatadir="@pkgdatadir@"
    buildpkgdatadir="@pkgdatadir@"
 Index: sql/CMakeLists.txt
---- sql/CMakeLists.txt.orig	2019-02-24 16:01:02.000000000 +0100
-+++ sql/CMakeLists.txt	2019-03-11 23:31:38.577744000 +0100
-@@ -421,10 +421,6 @@
+--- sql/CMakeLists.txt.orig	2019-07-30 13:32:16.000000000 +0200
++++ sql/CMakeLists.txt	2019-08-10 11:03:34.372475000 +0200
+@@ -425,10 +425,6 @@
  
  IF(INSTALL_LAYOUT STREQUAL "STANDALONE")
  
@@ -153,10 +154,10 @@ Index: sql/CMakeLists.txt
  IF(WIN32 AND TARGET mysqld AND NOT CMAKE_CROSSCOMPILING)
  
 Index: sql/share/CMakeLists.txt
---- sql/share/CMakeLists.txt.orig	2019-02-24 16:01:05.000000000 +0100
-+++ sql/share/CMakeLists.txt	2019-03-11 23:31:38.577875000 +0100
+--- sql/share/CMakeLists.txt.orig	2019-07-30 13:32:16.000000000 +0200
++++ sql/share/CMakeLists.txt	2019-08-10 11:03:34.372604000 +0200
 @@ -15,30 +15,7 @@
- # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301 USA
+ # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1335 USA
  
  SET (dirs 
 -danish
@@ -187,8 +188,8 @@ Index: sql/share/CMakeLists.txt
  
  SET(files 
 Index: support-files/mariadb.pc.in
---- support-files/mariadb.pc.in.orig	2019-02-24 16:01:07.000000000 +0100
-+++ support-files/mariadb.pc.in	2019-03-11 23:31:38.577981000 +0100
+--- support-files/mariadb.pc.in.orig	2019-07-30 13:32:17.000000000 +0200
++++ support-files/mariadb.pc.in	2019-08-10 11:03:34.372711000 +0200
 @@ -19,5 +19,5 @@
  Description: @CPACK_PACKAGE_DESCRIPTION_SUMMARY@
  URL: @CPACK_PACKAGE_URL@
