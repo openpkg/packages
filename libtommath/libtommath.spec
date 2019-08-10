@@ -24,19 +24,18 @@
 #   package information
 Name:         libtommath
 Summary:      Math Library
-URL:          http://www.libtom.org/
+URL:          https://www.libtom.net/LibTomMath/
 Vendor:       Tom St Denis
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      WTFPL
-Version:      1.0
-Release:      20160220
+Version:      1.1.0
+Release:      20190810
 
 #   list of sources
 Source0:      https://github.com/libtom/libtommath/releases/download/v%{version}/ltm-%{version}.tar.xz
-Patch0:       libtommath.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
@@ -49,13 +48,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog libtommath = {
         version   = %{version}
-        url       = http://www.libtom.org/
-        regex     = ltm-(__VER__)\.tar\.xz
+        url       = https://github.com/libtom/libtommath/releases
+        regex     = ltm-(\d+\.\d+\.\d+)\.tar\.xz
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     %{l_make} %{l_mflags -O} \
