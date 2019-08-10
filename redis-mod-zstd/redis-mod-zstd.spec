@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Open Source
-Version:      20190620
-Release:      20190620
+Version:      20190810
+Release:      20190810
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/redis-zstd/redis-zstd-%{version}.tar.xz
@@ -41,6 +41,8 @@ Patch0:       redis-mod-zstd.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  zstd
+PreReq:       zstd
 PreReq:       redis
 
 %description
