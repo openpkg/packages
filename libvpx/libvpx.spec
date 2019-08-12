@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_release   1.8.1
-%define       V_snapshot  20190718
+%define       V_snapshot  20190812
 
 #   package information
 Name:         libvpx
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      BSD
 Version:      %{V_release}.%{V_snapshot}
-Release:      20190718
+Release:      20190812
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/libvpx/libvpx-%{V_snapshot}.tar.xz
