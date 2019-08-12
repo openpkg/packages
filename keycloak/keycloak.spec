@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      6.0.1
-Release:      20190424
+Release:      20190812
 
 #   list of sources
 Source0:      http://downloads.jboss.org/keycloak/%{version}/keycloak-%{version}.tar.gz
@@ -64,7 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
     rm -f LICENSE.txt License.html
     rm -rf domain
     rm -rf docs
-    rm -f standalone/configuration/standlone-ha.xml
+    rm -f standalone/configuration/standalone-ha.xml
 
     #   remove problematic files
     rm -f "themes/keycloak/common/resources/node_modules/rcue/dist/img/Logo_Horizontal_Reversed.svg alias"
