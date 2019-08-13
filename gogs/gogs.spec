@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_gogs_base}.%{V_gogs_snap}
-Release:      20190812
+Release:      20190813
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gogs/gogs-%{V_gogs_snap}.tar.xz
@@ -58,7 +58,7 @@ PreReq:       git
     prog gogs = {
         version   = %{V_gogs_base}
         url       = https://github.com/gogs/gogs/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
