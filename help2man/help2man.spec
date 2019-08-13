@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        ShellUtils
 License:      GPL
-Version:      1.47.10
-Release:      20190324
+Version:      1.47.11
+Release:      20190813
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/help2man/help2man-%{version}.tar.xz
