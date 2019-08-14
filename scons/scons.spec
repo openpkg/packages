@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Building
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20190808
+Release:      20190814
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/scons/scons-%{V_dist}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, python2
-PreReq:       OpenPKG, openpkg >= 20160101, python2
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python
+PreReq:       OpenPKG, openpkg >= 20160101, python
 
 %description
     The scons utility builds software (or other files) by determining
@@ -64,7 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python2
 
 %install
     %{l_shtool} subst \
-        -e 's;#! /usr/bin/env python;#!%{l_prefix}/bin/python2;g' \
+        -e 's;#! /usr/bin/env python;#!%{l_prefix}/bin/python;g' \
         script/scons
     %{l_prefix}/bin/python setup.py install \
         --root=$RPM_BUILD_ROOT \
