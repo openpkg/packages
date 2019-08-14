@@ -22,9 +22,8 @@
 ##
 
 #   package version
-%define       V_mongodb       4.0.10
-%define       V_mongodb_scons 20190531
-%define       V_python        2.7
+%define       V_mongodb       4.2.0
+%define       V_python        3.7
 
 #   package information
 Name:         mongodb
@@ -37,23 +36,22 @@ Class:        PLUS
 Group:        Database
 License:      SSPL
 Version:      %{V_mongodb}
-Release:      20190531
+Release:      20190814
 
 #   package options
 %option       with_ssl  no
 
 #   list of sources
 Source0:      http://downloads.mongodb.org/src/mongodb-src-r%{V_mongodb}.tar.gz
-Source1:      http://download.openpkg.org/components/versioned/mongodb/mongodb-scons-%{V_mongodb_scons}.tar.xz
-Source4:      rc.mongodb
-Source5:      mongodb.conf
+Source1:      rc.mongodb
+Source2:      mongodb.conf
 Patch0:       mongodb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, python2
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, python
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy, curl
-PreReq:       libpcap, libexecinfo, pcre, pcre::with_cxx = yes, snappy, curl
+BuildPreReq:  libpcap, libexecinfo, curl
+PreReq:       libpcap, libexecinfo, curl
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl, x509
 PreReq:       openssl, x509
@@ -81,37 +79,12 @@ PreReq:       openssl, x509
     %patch -p0
 
 %build
-    #   provide Python 2 based SCons environment, because SCons works
-    #   with Python 3, but as MongoDB still works with Python 2 only,
-    #   we have to provide a Python 2 based SCons environment plus the
-    #   necessary Python modules MongoDB's Python scripts require.
-    (   echo "#!/bin/sh"
-        echo "PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages"
-        echo "export PYTHONPATH"
-        echo "exec %{l_prefix}/bin/python2 \${1+\"\$@\"}"
-    ) >python
-    chmod a+x python
-    PATH=`pwd`:$PATH
-    (   cd mongodb-scons
-        HOME=`pwd`
-        python -m pip install \
-            --root=$RPM_BUILD_ROOT \
-            --prefix=%{l_prefix} \
-            --isolated \
-            --ignore-installed \
-            --no-warn-script-location \
-            --no-cache-dir \
-            *
-    ) || exit $?
-
     #   patch paths
     %{l_shtool} subst \
         -e 's;/data/db;%{l_prefix}/var/mongo/db;g' \
         buildscripts/resmokelib/config.py \
         debian/mongod.1 \
         etc/evergreen.yml \
-        jstests/disk/filesize.js \
-        jstests/dur/diskfull.js \
         src/mongo/db/storage/storage_options.cpp \
         src/mongo/shell/replsettest.js \
         src/mongo/shell/servers.js \
@@ -123,15 +96,13 @@ PreReq:       openssl, x509
     %{l_shtool} mkdir -f -p -m 755 \
         `pwd`/scons-cache
     TERM=vt100 \
-    PYTHON=`pwd`/python \
-    python $RPM_BUILD_ROOT%{l_prefix}/bin/scons \
+    PYTHON=%{l_prefix}/bin/python \
+    python src/third_party/scons-*/scons.py \
         -Q -j 4 \
         --prefix=%{l_prefix} \
         --cache-dir=`pwd`/scons-cache \
         --release \
         --allocator=system \
-        --use-system-pcre \
-        --use-system-snappy \
         --disable-warnings-as-errors \
         --dbg=off \
         --opt=on \
@@ -141,7 +112,7 @@ PreReq:       openssl, x509
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
         CXX="%{l_cxx}" \
-        CXXFLAGS="%{l_cxxflags -O} -std=c++14" \
+        CXXFLAGS="%{l_cxxflags -O} -std=c++14 -I`pwd`" \
         CPPDEFINES="-D_GLIBCXX_USE_C99" \
         CPPPATH=%{l_prefix}/include \
         LINKFLAGS="%{l_ldflags}" \
