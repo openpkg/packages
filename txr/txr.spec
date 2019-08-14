@@ -65,7 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     ./configure \
         --prefix=%{l_prefix} \
         --install_prefix=$RPM_BUILD_ROOT \
-        --mandir=%{l_prefix}/man
+        --mandir=man
     export TXR_INST_PATH=`pwd`/txr
     %{l_make} %{l_mflags}
 
