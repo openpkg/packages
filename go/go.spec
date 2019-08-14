@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      BSD
-Version:      1.12.7
-Release:      20190709
+Version:      1.12.8
+Release:      20190814
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
@@ -118,6 +118,7 @@ PreReq:       go-cc
     #   cleanup source tree
     rm -rf bin-tmp
     rm -f favicon.ico
+    rm -rf [0-9][0-9] [0-9][a-f] [a-f][0-9] [a-f][a-f]
     rm -rf [A-R]* doc misc test
 
     #   create installation hierarchy
