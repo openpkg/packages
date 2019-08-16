@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       10.16.2
-%define       V_dist       10.16.2
+%define       V_opkg       10.16.3
+%define       V_dist       10.16.3
 
 #   package information
 Name:         node10
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20190807
+Release:      20190816
 
 #   package options
 %option       with_icu   yes
