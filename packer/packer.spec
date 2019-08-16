@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_packer_base 1.4.2
-%define       V_packer_snap 20190710
+%define       V_packer_base 1.4.3
+%define       V_packer_snap 20190816
 
 #   package information
 Name:         packer
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MPL
 Version:      %{V_packer_base}.%{V_packer_snap}
-Release:      20190710
+Release:      20190816
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/packer/packer-%{V_packer_snap}.tar.xz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog packer:release = {
         version   = %{V_packer_base}
-        url       = https://github.com/mitchellh/packer/releases
+        url       = https://github.com/hashicorp/packer/releases
         regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog packer:snapshot = {
@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    cd src/github.com/mitchellh/packer
+    cd src/github.com/hashicorp/packer
     go build -v -o bin/packer
 
 %install
@@ -80,7 +80,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/mitchellh/packer/bin/packer \
+        src/github.com/hashicorp/packer/bin/packer \
         $RPM_BUILD_ROOT%{l_prefix}/bin/packer
 
     #   determine installation files
