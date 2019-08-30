@@ -1,7 +1,7 @@
 Index: Documentation/Makefile
---- Documentation/Makefile.orig	2018-12-09 05:51:13.000000000 +0100
-+++ Documentation/Makefile	2018-12-09 14:38:13.263604000 +0100
-@@ -125,12 +125,12 @@
+--- Documentation/Makefile.orig	2019-08-16 22:03:03.000000000 +0200
++++ Documentation/Makefile	2019-08-31 00:33:09.257674000 +0200
+@@ -136,12 +136,12 @@
  
  MAKEINFO = makeinfo
  INSTALL_INFO = install-info
@@ -17,9 +17,9 @@ Index: Documentation/Makefile
  
  -include ../config.mak.autogen
 Index: Makefile
---- Makefile.orig	2018-12-09 05:51:13.000000000 +0100
-+++ Makefile	2018-12-09 14:38:13.264091000 +0100
-@@ -523,15 +523,15 @@
+--- Makefile.orig	2019-08-16 22:03:03.000000000 +0200
++++ Makefile	2019-08-31 00:34:11.966546000 +0200
+@@ -529,15 +529,15 @@
  
  prefix = $(HOME)
  bindir = $(prefix)/bin
@@ -38,7 +38,7 @@ Index: Makefile
  htmldir = $(prefix)/share/doc/git-doc
  ETC_GITCONFIG = $(sysconfdir)/gitconfig
  ETC_GITATTRIBUTES = $(sysconfdir)/gitattributes
-@@ -2788,6 +2788,12 @@
+@@ -2863,6 +2863,12 @@
  	$(INSTALL) $(ALL_PROGRAMS) '$(DESTDIR_SQ)$(gitexec_instdir_SQ)'
  	$(INSTALL) -m 644 $(SCRIPT_LIB) '$(DESTDIR_SQ)$(gitexec_instdir_SQ)'
  	$(INSTALL) $(install_bindir_programs) '$(DESTDIR_SQ)$(bindir_SQ)'
@@ -48,12 +48,12 @@ Index: Makefile
 +	$(INSTALL) -m 644 $(VCSSVN_LIB) '$(DESTDIR_SQ)$(prefix)/lib/libgit-vcssvn.a'
 +	$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(prefix)/include/git'
 +	for h in $(LIB_H); do b=`echo $$h | sed -e 's;/*[^/][^/]*$$;;'`; $(INSTALL) -d -m 755 $(DESTDIR_SQ)$(prefix)/include/git/$$b; $(INSTALL) -m 644 $$h $(DESTDIR_SQ)$(prefix)/include/git/$$h; done
- 	$(MAKE) -C templates DESTDIR='$(DESTDIR_SQ)' install
- 	$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(mergetools_instdir_SQ)'
- 	$(INSTALL) -m 644 mergetools/* '$(DESTDIR_SQ)$(mergetools_instdir_SQ)'
+ ifdef MSVC
+ 	# We DO NOT install the individual foo.o.pdb files because they
+ 	# have already been rolled up into the exe's pdb file.
 Index: config.mak.in
---- config.mak.in.orig	2018-12-09 05:51:13.000000000 +0100
-+++ config.mak.in	2018-12-09 14:38:19.079111000 +0100
+--- config.mak.in.orig	2019-08-16 22:03:03.000000000 +0200
++++ config.mak.in	2019-08-31 00:33:09.258617000 +0200
 @@ -14,9 +14,9 @@
  prefix = @prefix@
  exec_prefix = @exec_prefix@
@@ -67,8 +67,8 @@ Index: config.mak.in
  docdir = @docdir@
  
 Index: templates/Makefile
---- templates/Makefile.orig	2018-12-09 05:51:13.000000000 +0100
-+++ templates/Makefile	2018-12-09 14:38:19.079222000 +0100
+--- templates/Makefile.orig	2019-08-16 22:03:03.000000000 +0200
++++ templates/Makefile	2019-08-31 00:33:09.258776000 +0200
 @@ -8,7 +8,7 @@
  TAR ?= tar
  RM ?= rm -f
