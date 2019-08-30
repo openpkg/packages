@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20190814
+Release:      20190831
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker/docker-%{V_snap}.tar.xz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog docker = {
         version   = %{V_opkg}
         url       = https://github.com/docker/docker-ce/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
