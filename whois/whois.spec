@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        WHOIS
 License:      GPL
-Version:      5.4.3
-Release:      20190614
+Version:      5.5.1
+Release:      20190831
 
 #   list of sources
 Source0:      http://ftp.debian.org/debian/pool/main/w/whois/whois_%{version}.tar.xz
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     }
 
 %prep
-    %setup -q
+    %setup -q -n whois
 
 %build
     %{l_shtool} subst -e "s;perl;%{l_prefix}/bin/perl;" Makefile
