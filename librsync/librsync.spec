@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      LGPL
-Version:      2.0.2
-Release:      20190102
+Version:      2.1.0
+Release:      20190831
 
 #   package options
 %option       with_compression  no

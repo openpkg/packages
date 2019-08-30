@@ -1,12 +1,12 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2018-02-27 11:08:36.000000000 +0100
-+++ CMakeLists.txt	2019-01-02 10:22:49.945312000 +0100
+--- CMakeLists.txt.orig	2019-08-31 00:40:19.802598000 +0200
++++ CMakeLists.txt	2019-08-31 00:43:38.554002000 +0200
 @@ -339,7 +339,7 @@
      src/whole.c
      ${blake2_SRCS})
  
 -add_library(rsync SHARED ${rsync_LIB_SRCS})
 +add_library(rsync STATIC ${rsync_LIB_SRCS})
- target_link_libraries(rsync ${blake2_LIBS})
- 
- # Optionally link zlib and bzip2 if
+ # TODO: Enable this when GenerateExportHeader works more widely.
+ # include(GenerateExportHeader)
+ # generate_export_header(rsync BASE_NAME librsync
