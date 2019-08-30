@@ -66,19 +66,6 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  
  #undef MAP_TYPE
  
-Index: deps/v8/src/log-utils.cc
---- deps/v8/src/log-utils.cc.orig	2019-08-06 22:46:24.000000000 +0200
-+++ deps/v8/src/log-utils.cc	2019-08-07 11:49:37.349350000 +0200
-@@ -2,6 +2,9 @@
- // Use of this source code is governed by a BSD-style license that can be
- // found in the LICENSE file.
- 
-+#include <stdio.h>
-+#include <stdlib.h>
-+
- #include "src/log-utils.h"
- 
- #include "src/assert-scope.h"
 Index: deps/v8/src/wasm/wasm-result.cc
 --- deps/v8/src/wasm/wasm-result.cc.orig	2019-08-06 22:46:24.000000000 +0200
 +++ deps/v8/src/wasm/wasm-result.cc	2019-08-07 11:49:37.349486000 +0200
