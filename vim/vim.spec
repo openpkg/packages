@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.1
 %define       V_vs  81
-%define       V_pl  1856
+%define       V_pl  1946
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20190816
+Release:      20190830
 
 #   package options
 %option       with_features   normal
@@ -1909,6 +1909,96 @@ Patch1953:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1853
 Patch1954:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1854
 Patch1955:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1855
 Patch1956:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1856
+Patch1957:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1857
+Patch1958:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1858
+Patch1959:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1859
+Patch1960:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1860
+Patch1961:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1861
+Patch1962:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1862
+Patch1963:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1863
+Patch1964:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1864
+Patch1965:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1865
+Patch1966:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1866
+Patch1967:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1867
+Patch1968:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1868
+Patch1969:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1869
+Patch1970:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1870
+Patch1971:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1871
+Patch1972:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1872
+Patch1973:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1873
+Patch1974:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1874
+Patch1975:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1875
+Patch1976:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1876
+Patch1977:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1877
+Patch1978:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1878
+Patch1979:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1879
+Patch1980:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1880
+Patch1981:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1881
+Patch1982:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1882
+Patch1983:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1883
+Patch1984:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1884
+Patch1985:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1885
+Patch1986:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1886
+Patch1987:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1887
+Patch1988:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1888
+Patch1989:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1889
+Patch1990:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1890
+Patch1991:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1891
+Patch1992:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1892
+Patch1993:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1893
+Patch1994:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1894
+Patch1995:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1895
+Patch1996:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1896
+Patch1997:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1897
+Patch1998:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1898
+Patch1999:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1899
+Patch2000:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1900
+Patch2001:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1901
+Patch2002:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1902
+Patch2003:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1903
+Patch2004:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1904
+Patch2005:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1905
+Patch2006:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1906
+Patch2007:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1907
+Patch2008:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1908
+Patch2009:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1909
+Patch2010:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1910
+Patch2011:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1911
+Patch2012:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1912
+Patch2013:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1913
+Patch2014:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1914
+Patch2015:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1915
+Patch2016:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1916
+Patch2017:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1917
+Patch2018:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1918
+Patch2019:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1919
+Patch2020:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1920
+Patch2021:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1921
+Patch2022:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1922
+Patch2023:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1923
+Patch2024:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1924
+Patch2025:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1925
+Patch2026:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1926
+Patch2027:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1927
+Patch2028:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1928
+Patch2029:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1929
+Patch2030:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1930
+Patch2031:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1931
+Patch2032:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1932
+Patch2033:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1933
+Patch2034:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1934
+Patch2035:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1935
+Patch2036:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1936
+Patch2037:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1937
+Patch2038:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1938
+Patch2039:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1939
+Patch2040:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1940
+Patch2041:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1941
+Patch2042:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1942
+Patch2043:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1943
+Patch2044:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1944
+Patch2045:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1945
+Patch2046:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1946
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
