@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg 19.03.1
-%define       V_snap 20190814
+%define       V_snap 20190831
 
 #   package information
 Name:         docker
