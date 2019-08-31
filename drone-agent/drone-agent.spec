@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  1.3.1
-%define       V_dist  20190830
+%define       V_dist  20190831
 
 #   package information
 Name:         drone-agent
