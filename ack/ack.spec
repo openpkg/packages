@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.0.2
-%define       V_dist 3.0.2
+%define       V_opkg 3.1.0
+%define       V_dist 3.1.0
 
 #   package information
 Name:         ack
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20190814
+Release:      20190831
 
 #   list of sources
 Source0:      https://beyondgrep.com/ack-v%{V_dist}
