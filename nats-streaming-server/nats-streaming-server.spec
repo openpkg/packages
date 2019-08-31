@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_streaming_server_base  0.16.0
-%define       V_nats_streaming_server_snap  20190816
+%define       V_nats_streaming_server_snap  20190831
 
 #   package information
 Name:         nats-streaming-server
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_nats_streaming_server_base}.%{V_nats_streaming_server_snap}
-Release:      20190816
+Release:      20190831
 
 #   package options
 %option       with_pgsql  no
