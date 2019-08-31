@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  1.1.4
-%define       V_dist  20190830
+%define       V_dist  20190831
 
 #   package information
 Name:         drone-cli
