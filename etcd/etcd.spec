@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_base 3.4.0
+%define       V_snap 20190831
+
 #   package information
 Name:         etcd
 Summary:      High-Availability Distributed Key/Value Store
@@ -31,14 +35,13 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      Apache
-Version:      3.3.13
-Release:      20190503
+Version:      %{V_base}.%{V_snap}
+Release:      20190831
 
 #   list of sources
-Source0:      https://github.com/etcd-io/etcd/archive/v%{version}/v%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/etcd/etcd-%{V_snap}.tar.xz
 Source1:      etcd.conf
 Source2:      rc.etcd
-Patch0:       etcd.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -51,19 +54,26 @@ PreReq:       OpenPKG, openpkg >= 20160101
     usually used as the cluster manager for distributed applications.
 
 %track
-    prog etcd = {
-        version   = %{version}
+    prog etcd:base = {
+        version   = %{V_base}
+        url       = https://github.com/etcd-io/etcd/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
+    prog etcd:snap = {
+        version   = %{V_snap}
         url       = https://github.com/etcd-io/etcd/releases
         regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
-    %patch -p0
+    %setup -q -n etcd
 
 %build
     #   build program
-    GO_BUILD_FLAGS="-v" %{l_bash} ./build
+    export GOPATH=`pwd`
+    cd src/go.etcd.io/etcd
+    go build -v -o bin/etcd .
+    go build -v -o bin/etcdctl etcdctl/*.go
 
 %install
     #   create directory hierarchy
@@ -78,7 +88,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        bin/etcd bin/etcdctl \
+        src/go.etcd.io/etcd/bin/etcd \
+        src/go.etcd.io/etcd/bin/etcdctl \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install default configutation
