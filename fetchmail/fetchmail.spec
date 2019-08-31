@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      GPL
-Version:      6.3.26
-Release:      20140719
+Version:      6.4.0.rc3
+Release:      20190831
 
 #   package options
 %option       with_conf  no
 
 #   list of sources
-Source0:      http://sourceforge.net/projects/fetchmail/files/branch_6.3/fetchmail-%{version}.tar.xz
+Source0:      http://sourceforge.net/projects/fetchmail/files/branch_6.4/fetchmail-%{version}.tar.xz
 Source1:      rc.fetchmail
 Source2:      fetchmail.master
 Source3:      fetchmail.users
@@ -64,7 +64,7 @@ PreReq:       python
 %track
     prog fetchmail = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/fetchmail/files/branch_6.3/
+        url       = http://sourceforge.net/projects/fetchmail/files/branch_6.4/
         regex     = fetchmail-(__VER__(-rc\d+)?)\.tar\.(gz|bz2|xz)
     }
 
