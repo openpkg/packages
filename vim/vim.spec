@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.1
 %define       V_vs  81
-%define       V_pl  1949
+%define       V_pl  1951
 
 #   package information
 Name:         vim
@@ -2002,6 +2002,8 @@ Patch2046:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1946
 Patch2047:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1947
 Patch2048:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1948
 Patch2049:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1949
+Patch2050:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1950
+Patch2051:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1951
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
