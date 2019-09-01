@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      MIT/Apache
-Version:      20190618
-Release:      20190618
+Version:      20190901
+Release:      20190901
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/libbrotli/libbrotli-%{version}.tar.xz
