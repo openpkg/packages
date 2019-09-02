@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Monitoring
 License:      GPL
-Version:      1.2.5
-Release:      20190717
+Version:      1.2.6
+Release:      20190902
 
 #   list of sources
 Source0:      http://www.cacti.net/downloads/cacti-%{version}.tar.gz
