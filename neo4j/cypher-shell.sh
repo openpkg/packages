@@ -5,6 +5,6 @@
 
 exec @l_prefix@/bin/java \
     -Vsun-jdk -Xms1024m -Xmx2048m -cp "$cp" \
-    -jar @l_prefix@/lib/neo4j/client/cypher-shell.jar \
+    -jar @l_prefix@/lib/neo4j/client/cypher-shell-all.jar \
     ${1+"$@"}
 
