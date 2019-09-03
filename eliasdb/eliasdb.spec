@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.0
-%define       V_dist  20190615
+%define       V_opkg  1.0.0
+%define       V_dist  20190903
 
 #   package information
 Name:         eliasdb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MPL
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190615
+Release:      20190903
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/eliasdb/eliasdb-%{V_dist}.tar.xz
@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -v -o eliasdb devt.de/eliasdb
+    go build -v -o eliasdb devt.de/eliasdb/cli
 
 %install
     #   create installation hierarchy
