@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      3.5.0
-Release:      20190714
+Release:      20190907
 
 #   list of sources
 Source0:      https://github.com/hairyhenderson/gomplate/archive/v%{version}.tar.gz
@@ -69,7 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         -v \
         -ldflags "-X `go list ./version`.GitCommit=000000 -X `go list ./version`.Version=%{version}" \
         -o gomplate \
-        .
+        cmd/gomplate/main.go
 
 %install
     #   create directory hierarchy
