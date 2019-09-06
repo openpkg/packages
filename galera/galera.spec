@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RDBMS
 License:      GPL
-Version:      25.3.27
-Release:      20190723
+Version:      25.3.28
+Release:      20190906
 
 #   list of sources
 Source0:      http://releases.galeracluster.com/galera-3/source/galera-3-%{version}.tar.gz
