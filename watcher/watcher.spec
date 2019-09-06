@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  1.0.7
-%define       V_dist  20190831
+%define       V_dist  20190906
 
 #   package information
 Name:         watcher
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      BSD
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190831
+Release:      20190906
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/watcher/watcher-%{V_dist}.tar.xz
