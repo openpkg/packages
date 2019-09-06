@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python       3.7
-%define       V_ldap3        2.5.2
+%define       V_ldap3        2.6.1
 
 #   package information
 Name:         python-ldap
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190204
+Release:      20190906
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/l/ldap3/ldap3-%{V_ldap3}.tar.gz
