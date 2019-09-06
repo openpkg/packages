@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.5.1
-%define       V_dist  20190620
+%define       V_dist  20190906
 
 #   package information
 Name:         short
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190621
+Release:      20190906
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/short/short-%{V_dist}.tar.xz
