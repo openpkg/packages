@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.1
 %define       V_vs  81
-%define       V_pl  1996
+%define       V_pl  2004
 
 #   package information
 Name:         vim
@@ -2049,6 +2049,14 @@ Patch2093:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1993
 Patch2094:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1994
 Patch2095:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1995
 Patch2096:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1996
+Patch2097:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1997
+Patch2098:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1998
+Patch2099:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1999
+Patch2100:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2000
+Patch2101:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2001
+Patch2102:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2002
+Patch2103:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2003
+Patch2104:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2004
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
