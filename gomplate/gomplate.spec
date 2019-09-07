@@ -36,6 +36,7 @@ Release:      20190907
 
 #   list of sources
 Source0:      https://github.com/hairyhenderson/gomplate/archive/v%{version}.tar.gz
+Source1:      gomplate-generate.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -80,6 +81,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -s -m 755 \
         src/github.com/hairyhenderson/gomplate/gomplate \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE gomplate-generate.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/gomplate-generate
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
