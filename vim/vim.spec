@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.1
 %define       V_vs  81
-%define       V_pl  1987
+%define       V_pl  1996
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20190905
+Release:      20190907
 
 #   package options
 %option       with_features   normal
@@ -2040,6 +2040,15 @@ Patch2084:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1984
 Patch2085:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1985
 Patch2086:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1986
 Patch2087:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1987
+Patch2088:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1988
+Patch2089:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1989
+Patch2090:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1990
+Patch2091:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1991
+Patch2092:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1992
+Patch2093:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1993
+Patch2094:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1994
+Patch2095:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1995
+Patch2096:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1996
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
