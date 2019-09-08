@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.1
 %define       V_vs  81
-%define       V_pl  2006
+%define       V_pl  2011
 
 #   package information
 Name:         vim
@@ -2059,6 +2059,11 @@ Patch2103:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2003
 Patch2104:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2004
 Patch2105:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2005
 Patch2106:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2006
+Patch2107:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2007
+Patch2108:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2008
+Patch2109:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2009
+Patch2110:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2010
+Patch2111:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2011
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
