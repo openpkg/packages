@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      3.5.0
-Release:      20190907
+Release:      20190909
 
 #   list of sources
 Source0:      https://github.com/hairyhenderson/gomplate/archive/v%{version}.tar.gz
