@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  2.0.0a3
-%define       V_dist  20190904
+%define       V_dist  20190909
 
 #   package information
 Name:         psu
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190904
+Release:      20190909
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/psu/psu-%{V_dist}.tar.xz
