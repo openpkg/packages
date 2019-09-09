@@ -43,7 +43,7 @@ Source0:      http://download.openpkg.org/components/versioned/kubecfg/kubecfg-%
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
-PreReq:       OpenPKG, openpkg >= 20160101, jsonnet
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     kubecfg(1) is a tool for managing Kubernetes resources as code. It
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, jsonnet
     manage those templates as files in version control. The more complex
     your infrastructure is, the more you will gain from using kubecfg.
     It supports JSON, YAML or Jsonnet files. kubecfg(1) relies heavily
-    on jsonnet(1) to describe Kubernetes resources, and is really just a
+    on Jsonnet to describe Kubernetes resources, and is really just a
     thin Kubernetes-specific wrapper around jsonnet evaluation.
 
 %track
