@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tslint      5.19.0
-%define       V_tslint_snap 20190831
+%define       V_tslint      5.20.0
+%define       V_tslint_snap 20190910
 
 #   package information
 Name:         tslint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_tslint}.%{V_tslint_snap}
-Release:      20190831
+Release:      20190910
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tslint/tslint-%{V_tslint}-%{V_tslint_snap}.tar.gz
