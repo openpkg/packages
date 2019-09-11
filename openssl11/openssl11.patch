@@ -1,7 +1,7 @@
 Index: Configurations/unix-Makefile.tmpl
---- Configurations/unix-Makefile.tmpl.orig	2018-06-20 16:48:09.000000000 +0200
-+++ Configurations/unix-Makefile.tmpl	2018-08-11 17:07:43.889163000 +0200
-@@ -166,14 +166,14 @@
+--- Configurations/unix-Makefile.tmpl.orig	2019-09-10 15:13:07.000000000 +0200
++++ Configurations/unix-Makefile.tmpl	2019-09-11 07:48:48.831842000 +0200
+@@ -191,7 +191,7 @@
  # $(libdir) is chosen to be compatible with the GNU coding standards
  libdir={- file_name_is_absolute($libdir)
            ? $libdir : '$(INSTALLTOP)/$(LIBDIR)' -}
@@ -10,7 +10,9 @@ Index: Configurations/unix-Makefile.tmpl
  
  # Convenience variable for those who want to set the rpath in shared
  # libraries and applications
- LIBRPATH=$(libdir)
+@@ -274,8 +274,8 @@
+           ? $libdir : '$(INSTALLTOP)/$(LIBDIR)' -}
+ {- output_on() if $config{target} !~ /^mingw/; "" -}
  
 -MANDIR=$(INSTALLTOP)/share/man
 -DOCDIR=$(INSTALLTOP)/share/doc/$(BASENAME)
@@ -19,7 +21,7 @@ Index: Configurations/unix-Makefile.tmpl
  HTMLDIR=$(DOCDIR)/html
  
  # MANSUFFIX is for the benefit of anyone who may want to have a suffix
-@@ -437,7 +437,7 @@
+@@ -544,7 +544,7 @@
  
  uninstall_sw: uninstall_runtime uninstall_engines uninstall_dev
  
@@ -27,8 +29,8 @@ Index: Configurations/unix-Makefile.tmpl
 +install_docs: install_man_docs
  
  uninstall_docs: uninstall_man_docs uninstall_html_docs
- 	$(RM) -r -v $(DESTDIR)$(DOCDIR)
-@@ -846,7 +846,7 @@
+ 	$(RM) -r $(DESTDIR)$(DOCDIR)
+@@ -960,7 +960,7 @@
  	        echo 'libdir=$(libdir)'; \
  	    fi; \
  	    echo 'includedir=$${prefix}/include'; \
@@ -38,8 +40,8 @@ Index: Configurations/unix-Makefile.tmpl
  	    echo 'Name: OpenSSL-libcrypto'; \
  	    echo 'Description: OpenSSL cryptography library'; \
 Index: util/process_docs.pl
---- util/process_docs.pl.orig	2018-06-20 16:48:15.000000000 +0200
-+++ util/process_docs.pl	2018-08-11 17:05:55.704625000 +0200
+--- util/process_docs.pl.orig	2019-09-10 15:13:07.000000000 +0200
++++ util/process_docs.pl	2019-09-11 07:47:32.047435000 +0200
 @@ -78,7 +78,7 @@
          if defined $options{"dry-run"};
  }
