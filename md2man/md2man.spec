@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base  1.0.10
-%define       V_snap  20190315
+%define       V_base  2.0.0
+%define       V_snap  20190918
 
 #   package information
 Name:         md2man
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_base}
-Release:      20190315
+Release:      20190918
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/md2man/md2man-%{V_snap}.tar.xz
