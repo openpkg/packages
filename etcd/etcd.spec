@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base 3.4.0
-%define       V_snap 20190831
+%define       V_base 3.4.1
+%define       V_snap 20190918
 
 #   package information
 Name:         etcd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_base}.%{V_snap}
-Release:      20190831
+Release:      20190918
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/etcd/etcd-%{V_snap}.tar.xz
