@@ -1,8 +1,8 @@
 Index: src/github.com/go-gitea/gitea/models/repo.go
---- src/github.com/go-gitea/gitea/models/repo.go.orig	2018-05-01 12:52:43.041450000 +0200
-+++ src/github.com/go-gitea/gitea/models/repo.go	2018-05-01 13:56:41.640295000 +0200
-@@ -867,11 +867,23 @@
- 	repo.Owner = repo.MustOwner()
+--- src/github.com/go-gitea/gitea/models/repo.go.orig	2019-09-20 17:27:29.000000000 +0200
++++ src/github.com/go-gitea/gitea/models/repo.go	2019-09-20 17:32:46.389750000 +0200
+@@ -830,11 +830,23 @@
+ 	repo.Owner = repo.mustOwner(e)
  	cl := new(CloneLink)
  	if setting.SSH.Port != 22 {
 -		cl.SSH = fmt.Sprintf("ssh://%s@%s:%d/%s/%s.git", sshUser, setting.SSH.Domain, setting.SSH.Port, repo.Owner.Name, repoName)
@@ -29,23 +29,23 @@ Index: src/github.com/go-gitea/gitea/models/repo.go
  	cl.HTTPS = ComposeHTTPSCloneURL(repo.Owner.Name, repoName)
  	return cl
 Index: src/github.com/go-gitea/gitea/models/ssh_key.go
---- src/github.com/go-gitea/gitea/models/ssh_key.go.orig	2018-05-01 12:50:35.000000000 +0200
-+++ src/github.com/go-gitea/gitea/models/ssh_key.go	2018-05-01 12:52:43.041853000 +0200
-@@ -30,7 +30,7 @@
+--- src/github.com/go-gitea/gitea/models/ssh_key.go.orig	2019-09-20 17:32:46.390065000 +0200
++++ src/github.com/go-gitea/gitea/models/ssh_key.go	2019-09-20 17:39:15.030573000 +0200
+@@ -36,7 +36,7 @@
  
  const (
  	tplCommentPrefix = `# gitea public key`
--	tplPublicKey     = tplCommentPrefix + "\n" + `command="%s serv key-%d --config='%s'",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty %s` + "\n"
-+	tplPublicKey     = tplCommentPrefix + "\n" + `command="%s key-%d --config='%s'",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty %s` + "\n"
+-	tplPublicKey     = tplCommentPrefix + "\n" + `command="%s --config='%s' serv key-%d",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty %s` + "\n"
++	tplPublicKey     = tplCommentPrefix + "\n" + `command="%s --config='%s' key-%d",no-port-forwarding,no-X11-forwarding,no-agent-forwarding,no-pty %s` + "\n"
  )
  
  var sshOpLocker sync.Mutex
-@@ -74,7 +74,7 @@
+@@ -81,7 +81,7 @@
  
  // AuthorizedString returns formatted public key string for authorized_keys file.
  func (key *PublicKey) AuthorizedString() string {
--	return fmt.Sprintf(tplPublicKey, setting.AppPath, key.ID, setting.CustomConf, key.Content)
-+ 	return fmt.Sprintf(tplPublicKey, "@l_prefix@/sbin/gitea-serv", key.ID, setting.CustomConf, key.Content)
+-	return fmt.Sprintf(tplPublicKey, setting.AppPath, setting.CustomConf, key.ID, key.Content)
++	return fmt.Sprintf(tplPublicKey, "@l_prefix@/sbin/gitea-serv", setting.CustomConf, key.ID, key.Content)
  }
  
  func extractTypeFromBase64Key(key string) (string, error) {
