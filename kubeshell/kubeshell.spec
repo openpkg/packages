@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_kubeshell_base  0.0.21
-%define       V_kubeshell_snap  20190831
+%define       V_kubeshell_snap  20190920
 
 #   package information
 Name:         kubeshell
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      Apache
 Version:      %{V_kubeshell_base}.%{V_kubeshell_snap}
-Release:      20190831
+Release:      20190920
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kubeshell/kubeshell-%{V_kubeshell_snap}.tar.xz
