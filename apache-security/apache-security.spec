@@ -24,7 +24,7 @@
 #   package version
 %define       V_major  2.8
 %define       V_minor  0
-%define       V_rules  3.1.1
+%define       V_rules  3.2.0
 
 #   package information
 Name:         apache-security
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Open Source
 Version:      %{V_major}.%{V_minor}
-Release:      20190627
+Release:      20190924
 
 #   list of sources
 Source0:      https://github.com/SpiderLabs/ModSecurity/releases/download/v%{V_major}.%{V_minor}/modsecurity-%{V_major}.%{V_minor}.tar.gz
