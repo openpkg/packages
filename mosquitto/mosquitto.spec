@@ -50,7 +50,7 @@ PreReq:       openssl, libwebsockets, ares
 
 %description
     Mosquitto is a message broker that implements the MQ Telemetry
-    Transport (MQTT) protocol versions 3.1 and 3.1.1. MQTT provides
+    Transport (MQTT) protocol versions 3.1.1 and 5.0. MQTT provides
     a lightweight method of carrying out messaging using a
     publish/subscribe model. This makes it suitable for "machine to
     machine" messaging such as with low power sensors or mobile devices
@@ -86,6 +86,7 @@ PreReq:       openssl, libwebsockets, ares
         -DWITH_WEBSOCKETS=ON \
         -DWITH_TLS=ON \
         -DWITH_TLS_PSK=ON \
+        -DWITH_EC=ON \
         -DWITH_SRV=ON \
         .
 
