@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_main   4.2
-%define       V_subdir 6cd0927b54a6
-
 #   package information
 Name:         entr
 Summary:      Run Arbitrary Commands When Files Change
@@ -35,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      ISC
-Version:      %{V_main}
-Release:      20190721
+Version:      4.3
+Release:      20190926
 
 #   list of sources
-Source0:      http://entrproject.org/code/entr-%{V_main}.tar.gz
+Source0:      http://entrproject.org/code/entr-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -58,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     }
 
 %prep
-    %setup -q -n eradman-entr-%{V_subdir}
+    %setup -q
 
 %build
     ./configure
