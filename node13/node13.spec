@@ -24,8 +24,8 @@
 #   package version
 %define       V_snap_base  13.0.0
 %define       V_snap_type  nightly
-%define       V_snap_date  20190816
-%define       V_snap_hash  71b5ce5885
+%define       V_snap_date  20190926
+%define       V_snap_hash  4d2856ed5a
 %define       V_opkg       %{V_snap_base}.%{V_snap_date}
 %define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
 
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20190816
+Release:      20190926
 
 #   package options
 %option       with_icu   yes
@@ -52,7 +52,7 @@ Source1:      node.c
 Patch0:       node13.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc::with_cxx = yes, python2, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, python2, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl11, libexecinfo, zlib, ares, libuv, nghttp2
 PreReq:       openssl11, libexecinfo, zlib, ares, libuv, nghttp2
