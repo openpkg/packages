@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Logfile
 License:      MIT
 Version:      1.8
-Release:      20160305
+Release:      20190928
 
 #   list of sources
 Source0:      http://www.crypt.gen.nz/logsurfer/logsurfer-%{version}.tar.gz
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} -Wno-pointer-to-int-cast -Wno-int-to-pointer-cast" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-etcdir=%{l_prefix}/etc/logsurfer
@@ -78,7 +78,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
         man/logsurfer.conf.4 $RPM_BUILD_ROOT%{l_prefix}/man/man4/
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE logsurfer.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/logsurfer/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/logsurfer/logsurfer.conf'
 
 %files -f files
 
