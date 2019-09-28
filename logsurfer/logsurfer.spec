@@ -44,6 +44,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
+    Logsurfer is a program for monitoring system logs in real-time,
+    and reporting on the occurrence of events. Logsurfer is capable of
+    grouping related log entries together -– for instance, when a
+    system boots, it usually creates a high number of log messages.
 
 %track
     prog logsurfer = {
