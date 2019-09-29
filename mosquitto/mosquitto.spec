@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      EPL
 Version:      1.6.7
-Release:      20190925
+Release:      20190929
 
 #   list of sources
 Source0:      http://mosquitto.org/files/source/mosquitto-%{version}.tar.gz
@@ -103,6 +103,12 @@ PreReq:       openssl, libwebsockets, ares
     strip $RPM_BUILD_ROOT%{l_prefix}/sbin/* >/dev/null 2>&1 || true
     mv $RPM_BUILD_ROOT%{l_prefix}/share/pkgconfig $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
     rmdir $RPM_BUILD_ROOT%{l_prefix}/share
+
+    #   post-adjust installation
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/libmosquitto_static.a \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libmosquitto.a
+    mv  $RPM_BUILD_ROOT%{l_prefix}/lib/libmosquittopp_static.a \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/libmosquittopp.a
 
     #   install default configuration
     %{l_shtool} mkdir -f -p -m 755 \
