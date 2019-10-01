@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      20190930
-Release:      20190930
+Version:      20191001
+Release:      20191001
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-websocket-gw-%{version}.tar.xz
