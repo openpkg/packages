@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      MPL/GPL
-Version:      1.14.2
-Release:      20190807
+Version:      1.14.4
+Release:      20191002
 
 #   list of sources
 Source0:      https://software.verapdf.org/releases/1.14/verapdf-pdfbox-%{version}-installer.zip
