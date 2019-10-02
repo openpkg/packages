@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Logging
 License:      Apache
-Version:      1.2.2
-Release:      20190721
+Version:      1.3.0
+Release:      20191002
 
 #   list of sources
 Source0:      https://github.com/fluent/fluent-bit/archive/v%{version}.tar.gz
