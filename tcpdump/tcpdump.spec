@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 4.9.2
-%define       V_subdir  4.9.2
+%define       V_tarball 4.9.3
+%define       V_subdir  4.9.3
 
 #   package information
 Name:         tcpdump
@@ -36,11 +36,10 @@ Class:        BASE
 Group:        Capturing
 License:      GPL
 Version:      %{V_tarball}
-Release:      20170908
+Release:      20191003
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{V_tarball}.tar.gz
-Patch0:       tcpdump.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf
@@ -62,7 +61,6 @@ PreReq:       libpcap, openssl
 
 %prep
     %setup -q -n tcpdump-%{V_subdir}
-    %patch -p0
 
 %build
     options=""
