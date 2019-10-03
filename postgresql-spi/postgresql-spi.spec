@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      11.5
-Release:      20190808
+Version:      12.0
+Release:      20191003
 
 #   list of sources
 Source0:      https://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.gz
@@ -66,7 +66,7 @@ PreReq:       postgresql >= %{version}
         CFLAGS="%{l_cflags -O}" \
         CPPFLAGS="%{l_cppflags}" \
         LDFLAGS="%{l_ldflags}" \
-        autoinc.so insert_username.so moddatetime.so refint.so timetravel.so
+        autoinc.so insert_username.so moddatetime.so refint.so
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
