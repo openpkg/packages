@@ -1,6 +1,6 @@
 Index: clamav-milter/clamav-milter.c
---- clamav-milter/clamav-milter.c.orig	2018-11-29 14:52:31.000000000 +0100
-+++ clamav-milter/clamav-milter.c	2018-12-04 07:38:02.287329000 +0100
+--- clamav-milter/clamav-milter.c.orig	2019-10-01 19:24:08.000000000 +0200
++++ clamav-milter/clamav-milter.c	2019-10-03 07:45:12.050836000 +0200
 @@ -35,7 +35,7 @@
  #include <syslog.h>
  #endif
@@ -11,8 +11,8 @@ Index: clamav-milter/clamav-milter.c
  #include "clamav.h"
  
 Index: clamav-milter/clamfi.c
---- clamav-milter/clamfi.c.orig	2018-11-29 14:52:31.000000000 +0100
-+++ clamav-milter/clamfi.c	2018-12-04 07:38:02.287539000 +0100
+--- clamav-milter/clamfi.c.orig	2019-10-01 19:24:08.000000000 +0200
++++ clamav-milter/clamfi.c	2019-10-03 07:45:12.051026000 +0200
 @@ -32,7 +32,7 @@
  #include <ctype.h>
  #include <errno.h>
@@ -23,8 +23,8 @@ Index: clamav-milter/clamfi.c
  #include "libclamav/clamav.h"
  #include "shared/optparser.h"
 Index: clamav-milter/clamfi.h
---- clamav-milter/clamfi.h.orig	2018-11-29 14:52:31.000000000 +0100
-+++ clamav-milter/clamfi.h	2018-12-04 07:38:02.287653000 +0100
+--- clamav-milter/clamfi.h.orig	2019-10-01 19:24:08.000000000 +0200
++++ clamav-milter/clamfi.h	2019-10-03 07:45:12.051134000 +0200
 @@ -23,7 +23,7 @@
  #define _CLAMFI_H
  
@@ -35,9 +35,9 @@ Index: clamav-milter/clamfi.h
  extern uint64_t maxfilesize;
  extern int addxvirus;
 Index: configure
---- configure.orig	2018-11-29 14:52:31.000000000 +0100
-+++ configure	2018-12-04 07:40:45.594548000 +0100
-@@ -25205,9 +25205,6 @@
+--- configure.orig	2019-10-01 19:24:08.000000000 +0200
++++ configure	2019-10-03 07:45:12.054330000 +0200
+@@ -24694,9 +24694,6 @@
  
          save_LIBS="$LIBS"
      CLAMAV_MILTER_LIBS="$CLAMAV_MILTER_LIBS $THREAD_LIBS"
@@ -47,7 +47,7 @@ Index: configure
      LIBS="$LIBS -lmilter $CLAMAV_MILTER_LIBS"
      { $as_echo "$as_me:${as_lineno-$LINENO}: checking for mi_stop in -lmilter" >&5
  $as_echo_n "checking for mi_stop in -lmilter... " >&6; }
-@@ -25355,7 +25352,7 @@
+@@ -24844,7 +24841,7 @@
  fi
  
      LIBS="$save_LIBS"
@@ -57,16 +57,17 @@ Index: configure
    ac_fn_c_check_header_mongrel "$LINENO" "libmilter/mfapi.h" "ac_cv_header_libmilter_mfapi_h" "$ac_includes_default"
  if test "x$ac_cv_header_libmilter_mfapi_h" = xyes; then :
 Index: libclamav/others.c
---- libclamav/others.c.orig	2018-11-29 14:52:32.000000000 +0100
-+++ libclamav/others.c	2018-12-04 07:38:02.292723000 +0100
-@@ -180,8 +180,10 @@
+--- libclamav/others.c.orig	2019-10-03 07:45:12.054672000 +0200
++++ libclamav/others.c	2019-10-03 07:45:45.215470000 +0200
+@@ -175,9 +175,11 @@
  
-     if(have_rar) return;
+     if (have_rar) return;
  
 +#if 0
      rhandle = lt_dlfind("libclamunrar_iface", "unrar");
      if (!rhandle)
+         return;
 +#endif
- 	return;
  
      if (!(cli_unrar_open = (cl_unrar_error_t(*)(const char *, void **, char **, uint32_t *, uint8_t))lt_dlsym(rhandle, "libclamunrar_iface_LTX_unrar_open")) ||
+         !(cli_unrar_peek_file_header = (cl_unrar_error_t(*)(void *, unrar_metadata_t *))lt_dlsym(rhandle, "libclamunrar_iface_LTX_unrar_peek_file_header")) ||

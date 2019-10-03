@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        AntiVirus
 License:      GPL
-Version:      0.101.4
-Release:      20190831
+Version:      0.102.0
+Release:      20191003
 
 #   package options
 %option       with_milter  no
@@ -79,6 +79,7 @@ PreReq:       milter
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="`pkg-config libcurl --libs`" \
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
