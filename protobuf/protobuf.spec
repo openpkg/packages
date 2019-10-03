@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_protobuf   3.5.2
+%define       V_protobuf   3.10.0
 %define       V_googletest 1.8.1
 
 #   package information
@@ -36,11 +36,12 @@ Class:        EVAL
 Group:        RPC
 License:      BSD
 Version:      %{V_protobuf}
-Release:      20180831
+Release:      20191003
 
 #   list of sources
-Source0:      https://github.com/google/protobuf/archive/v%{version}.tar.gz
+Source0:      https://github.com/protocolbuffers/protobuf/releases/download/v%{version}/protobuf-all-%{version}.tar.gz
 Source1:      https://github.com/google/googletest/archive/release-%{V_googletest}.tar.gz
+Patch0:       protobuf.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, autoconf, automake, libtool
@@ -69,15 +70,15 @@ PreReq:       zlib
 %prep
     %setup -q
     %setup -q -T -D -a 1
+    %patch -p0
     mkdir gmock
     mv googletest-release-%{V_googletest}/googlemock gmock
     mv googletest-release-%{V_googletest}/googletest gmock/gtest
 
 %build
-    sh autogen.sh
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} -D_THREAD_SAFE -DGOOGLE_PROTOBUF_NO_RTTI" \
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
