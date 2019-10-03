@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 1.9.0
-%define       V_subdir  1.9.0
+%define       V_tarball 1.9.1
+%define       V_subdir  1.9.1
 
 #   package information
 Name:         libpcap
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Capturing
 License:      GPL
 Version:      %{V_tarball}
-Release:      20180722
+Release:      20191003
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/libpcap-%{V_tarball}.tar.gz
