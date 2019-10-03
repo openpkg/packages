@@ -1,18 +1,17 @@
 Index: Makefile
---- Makefile.orig	2019-07-10 17:59:43.309256000 +0200
-+++ Makefile	2019-07-10 18:00:25.329688000 +0200
-@@ -9,14 +9,15 @@
+--- Makefile.orig	2019-10-03 23:30:22.133521000 +0200
++++ Makefile	2019-10-03 23:30:52.038937000 +0200
+@@ -16,13 +16,14 @@
    src/hll_sketch_pg_functions.o src/hll_sketch_c_adapter.o
  
  # assume a copy or link datasketches-cpp in the current dir
 -CORE = datasketches-cpp
 +CORE = sketches-core-cpp
+ 
  CPC = $(CORE)/cpc/src
  OBJS += $(CPC)/cpc_sketch.o $(CPC)/fm85.o $(CPC)/fm85Compression.o $(CPC)/fm85Confidence.o $(CPC)/fm85Merging.o $(CPC)/fm85Util.o $(CPC)/iconEstimator.o $(CPC)/u32Table.o
  
- DATA = sql/datasketches_cpc_sketch.sql sql/datasketches_kll_float_sketch.sql sql/datasketches_theta_sketch.sql sql/datasketches_frequent_strings_sketch.sql sql/datasketches_hll_sketch.sql
- 
--PG_CPPFLAGS = -std=c++11 -I/usr/local/include -I$(CORE)/kll/include -I$(CORE)/common/include -I$(CORE)/cpc/include -I$(CORE)/theta/include -I$(CORE)/fi/include -I$(CORE)/hll/include
+-PG_CPPFLAGS = -std=c++11 -fPIC -I/usr/local/include -I$(CORE)/kll/include -I$(CORE)/common/include -I$(CORE)/cpc/include -I$(CORE)/theta/include -I$(CORE)/fi/include -I$(CORE)/hll/include
 -SHLIB_LINK = -lstdc++ -L/usr/local/lib
 +CXX = g++
 +PG_CPPFLAGS = -I$(CORE)/kll/include -I$(CORE)/hll/include -I$(CORE)/common/include -I$(CORE)/cpc/include -I$(CORE)/theta/include -I$(CORE)/fi/include
