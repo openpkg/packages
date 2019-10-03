@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.9.0
-%define       V_dist  20190810
+%define       V_dist  20191003
 
 #   package information
 Name:         openrdap
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190810
+Release:      20191003
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/openrdap/openrdap-%{V_dist}.tar.xz
