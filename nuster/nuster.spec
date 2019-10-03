@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg  3.0.0.19
-%define       V_dist  3.0.0.19
-%define       V_major 3.0
+%define       V_opkg  3.1.0.19
+%define       V_dist  3.1.0.19
+%define       V_major 3.1
 
 #   package information
 Name:         nuster
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Networking
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20190730
+Release:      20191003
 
 #   package options
 %option       with_fsl  yes
