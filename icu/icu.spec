@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg  64.2
-%define       V_dist  64_2
+%define       V_opkg  65.1
+%define       V_dist  65_1
+%define       V_tag   65-1
 
 #   package information
 Name:         icu
@@ -36,10 +37,10 @@ Class:        PLUS
 Group:        Charset
 License:      IBM Open Source
 Version:      %{V_opkg}
-Release:      20190701
+Release:      20191006
 
 #   list of sources
-Source0:      http://download.icu-project.org/files/icu4c/%{V_opkg}/icu4c-%{V_dist}-src.tgz
+Source0:      https://github.com/unicode-org/icu/releases/download/release-%{V_tag}/icu4c-%{V_dist}-src.tgz
 Patch0:       icu.patch
 
 #   build information
@@ -56,9 +57,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog icu = {
-        version   = %{V_opkg}
-        url       = http://site.icu-project.org/download
-        regex     = >(\d+\.\d+(?:\.\d+)?)<
+        version   = %{V_dist}
+        url       = https://github.com/unicode-org/icu/releases
+        regex     = icu4c-(\d+\_\d+)-src\.tgz
     }
 
 %prep
