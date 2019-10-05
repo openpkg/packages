@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opa_base 0.14.1
-%define       V_opa_snap 20190920
+%define       V_opa_base 0.14.2
+%define       V_opa_snap 20191005
 
 #   package information
 Name:         opa
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opa_base}.%{V_opa_snap}
-Release:      20190920
+Release:      20191005
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/opa/opa-%{V_opa_snap}.tar.xz
@@ -78,7 +78,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
     export GOPATH=`pwd`
     PATH=$GOPATH/bin:$PATH
     cd src/github.com/open-policy-agent/opa
-    %{l_make} %{l_mflags} deps build
+    %{l_make} %{l_mflags} build
 
 %install
     #   create directory hierarchy
