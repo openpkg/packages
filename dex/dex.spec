@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_dex_base 2.19.0
-%define       V_dex_snap 20191001
+%define       V_dex_snap 20191009
 
 #   package information
 Name:         dex
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_dex_base}.%{V_dex_snap}
-Release:      20191001
+Release:      20191009
 
 #   package options
 %option       with_pgsql  no
