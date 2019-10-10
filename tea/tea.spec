@@ -22,9 +22,9 @@
 ##
 
 #   package information
-%define       V_tea_base  20191001
-%define       V_tea_dist  20191001
-%define       V_tea_snap  20191001
+%define       V_tea_base  20191010
+%define       V_tea_dist  20191010
+%define       V_tea_snap  20191010
 
 #   package information
 Name:         tea
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_tea_base}
-Release:      20191001
+Release:      20191010
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gitea/tea-%{V_tea_snap}.tar.xz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog tea:snapshot = {
         version   = %{V_tea_snap}
         url       = http://download.openpkg.org/components/versioned/gitea/
-        regex     = tea-(__VER__)\.tar\.xz
+        regex     = \btea-(__VER__)\.tar\.xz
     }
 
 %prep
