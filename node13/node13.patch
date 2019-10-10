@@ -1,6 +1,6 @@
 Index: common.gypi
---- common.gypi.orig	2019-09-26 08:26:41.000000000 +0200
-+++ common.gypi	2019-09-26 22:26:23.137750000 +0200
+--- common.gypi.orig	2019-10-10 08:24:02.000000000 +0200
++++ common.gypi	2019-10-10 11:20:26.999520000 +0200
 @@ -190,7 +190,7 @@
              }],
            ],
@@ -32,8 +32,8 @@ Index: common.gypi
          },
          'target_conditions': [
 Index: deps/uv/common.gypi
---- deps/uv/common.gypi.orig	2019-09-26 08:26:43.000000000 +0200
-+++ deps/uv/common.gypi	2019-09-26 22:26:23.137904000 +0200
+--- deps/uv/common.gypi.orig	2019-10-10 08:24:03.000000000 +0200
++++ deps/uv/common.gypi	2019-10-10 11:20:26.999682000 +0200
 @@ -46,7 +46,7 @@
        'Release': {
          'defines': [ 'NDEBUG' ],
@@ -44,8 +44,8 @@ Index: deps/uv/common.gypi
          'msvs_settings': {
            'VCCLCompilerTool': {
 Index: deps/uv/uv.gyp
---- deps/uv/uv.gyp.orig	2019-09-26 08:26:43.000000000 +0200
-+++ deps/uv/uv.gyp	2019-09-26 22:26:23.138052000 +0200
+--- deps/uv/uv.gyp.orig	2019-10-10 08:24:03.000000000 +0200
++++ deps/uv/uv.gyp	2019-10-10 11:20:26.999831000 +0200
 @@ -176,7 +176,7 @@
              'src/unix/udp.c',
            ],
@@ -56,8 +56,8 @@ Index: deps/uv/uv.gyp
                ['OS=="solaris"', {
                  'ldflags': [ '-pthreads' ],
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2019-09-26 08:26:43.000000000 +0200
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2019-09-26 22:26:23.138188000 +0200
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2019-10-10 08:24:03.000000000 +0200
++++ deps/v8/src/base/platform/platform-freebsd.cc	2019-10-10 11:20:26.999967000 +0200
 @@ -25,6 +25,7 @@
  #include <strings.h>    // index
  
@@ -66,31 +66,10 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  
  #undef MAP_TYPE
  
-Index: deps/v8/src/builtins/array.tq
---- deps/v8/src/builtins/array.tq.orig	2019-09-26 08:26:43.000000000 +0200
-+++ deps/v8/src/builtins/array.tq	2019-09-26 22:26:23.138323000 +0200
-@@ -32,17 +32,6 @@
-     assert(array.elements.map != kCOWMap);
-   }
- 
--  macro IsJSArray(implicit context: Context)(o: Object): bool {
--    typeswitch (o) {
--      case (JSArray): {
--        return true;
--      }
--      case (Object): {
--        return false;
--      }
--    }
--  }
--
-   macro LoadElementOrUndefined(a: FixedArray, i: Smi): Object {
-     const e: Object = a.objects[i];
-     return e == TheHole ? Undefined : e;
 Index: deps/v8/src/builtins/base.tq
---- deps/v8/src/builtins/base.tq.orig	2019-09-26 08:26:43.000000000 +0200
-+++ deps/v8/src/builtins/base.tq	2019-09-26 22:27:40.975397000 +0200
-@@ -443,9 +443,6 @@
+--- deps/v8/src/builtins/base.tq.orig	2019-10-10 08:24:03.000000000 +0200
++++ deps/v8/src/builtins/base.tq	2019-10-10 11:20:27.000638000 +0200
+@@ -477,9 +477,6 @@
  }
  
  extern class JSArray extends JSObject {
@@ -100,7 +79,7 @@ Index: deps/v8/src/builtins/base.tq
    length: Number;
  }
  
-@@ -459,15 +456,6 @@
+@@ -493,15 +490,6 @@
    };
  }
  
@@ -116,7 +95,7 @@ Index: deps/v8/src/builtins/base.tq
  // A HeapObject with a JSArray map, and either fast packed elements, or fast
  // holey elements when the global NoElementsProtector is not invalidated.
  transient type FastJSArray extends JSArray;
-@@ -2584,10 +2572,6 @@
+@@ -2969,10 +2957,6 @@
    return UnsafeCast<Map>(
        LoadNativeContext(context)[JS_ARRAY_PACKED_ELEMENTS_MAP_INDEX]);
  }
@@ -127,7 +106,7 @@ Index: deps/v8/src/builtins/base.tq
  macro GetProxyRevocableResultMap(implicit context: Context)(): Map {
    return UnsafeCast<Map>(
        LoadNativeContext(context)[PROXY_REVOCABLE_RESULT_MAP_INDEX]);
-@@ -3118,11 +3102,6 @@
+@@ -3508,11 +3492,6 @@
    unreachable;
  }
  
@@ -140,8 +119,8 @@ Index: deps/v8/src/builtins/base.tq
    if (value == V8_INFINITY) {
      return true;
 Index: deps/v8/src/wasm/wasm-result.cc
---- deps/v8/src/wasm/wasm-result.cc.orig	2019-09-26 08:26:44.000000000 +0200
-+++ deps/v8/src/wasm/wasm-result.cc	2019-09-26 22:26:23.139022000 +0200
+--- deps/v8/src/wasm/wasm-result.cc.orig	2019-10-10 08:24:04.000000000 +0200
++++ deps/v8/src/wasm/wasm-result.cc	2019-10-10 11:20:27.000761000 +0200
 @@ -2,6 +2,8 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -152,8 +131,8 @@ Index: deps/v8/src/wasm/wasm-result.cc
  
  #include "src/execution/isolate-inl.h"
 Index: lib/dns.js
---- lib/dns.js.orig	2019-09-26 08:26:45.000000000 +0200
-+++ lib/dns.js	2019-09-26 22:26:23.139167000 +0200
+--- lib/dns.js.orig	2019-10-10 08:24:05.000000000 +0200
++++ lib/dns.js	2019-10-10 11:20:27.000892000 +0200
 @@ -142,6 +142,10 @@
    req.hostname = hostname;
    req.oncomplete = all ? onlookupall : onlookup;
@@ -166,9 +145,9 @@ Index: lib/dns.js
      req, toASCII(hostname), family, hints, verbatim
    );
 Index: lib/internal/modules/cjs/loader.js
---- lib/internal/modules/cjs/loader.js.orig	2019-09-26 08:26:45.000000000 +0200
-+++ lib/internal/modules/cjs/loader.js	2019-09-26 22:26:23.139459000 +0200
-@@ -1082,7 +1082,10 @@
+--- lib/internal/modules/cjs/loader.js.orig	2019-10-10 08:24:05.000000000 +0200
++++ lib/internal/modules/cjs/loader.js	2019-10-10 11:20:27.001112000 +0200
+@@ -1092,7 +1092,10 @@
    } else {
      prefixDir = path.resolve(process.execPath, '..', '..');
    }
@@ -181,8 +160,8 @@ Index: lib/internal/modules/cjs/loader.js
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: src/inspector_socket_server.cc
---- src/inspector_socket_server.cc.orig	2019-09-26 08:26:45.000000000 +0200
-+++ src/inspector_socket_server.cc	2019-09-26 22:26:23.139624000 +0200
+--- src/inspector_socket_server.cc.orig	2019-10-10 08:24:05.000000000 +0200
++++ src/inspector_socket_server.cc	2019-10-10 11:20:27.001264000 +0200
 @@ -20,7 +20,7 @@
                              bool include_protocol);
  namespace {
@@ -193,8 +172,8 @@ Index: src/inspector_socket_server.cc
  };
  
 Index: src/node_constants.cc
---- src/node_constants.cc.orig	2019-09-26 08:26:45.000000000 +0200
-+++ src/node_constants.cc	2019-09-26 22:26:23.139840000 +0200
+--- src/node_constants.cc.orig	2019-10-10 08:24:05.000000000 +0200
++++ src/node_constants.cc	2019-10-10 11:20:27.001523000 +0200
 @@ -36,10 +36,10 @@
  
  
@@ -210,8 +189,8 @@ Index: src/node_constants.cc
  #endif  // HAVE_OPENSSL
  
 Index: src/node_crypto.cc
---- src/node_crypto.cc.orig	2019-09-26 08:26:45.000000000 +0200
-+++ src/node_crypto.cc	2019-09-26 22:26:23.140580000 +0200
+--- src/node_crypto.cc.orig	2019-10-10 08:24:05.000000000 +0200
++++ src/node_crypto.cc	2019-10-10 11:20:27.002228000 +0200
 @@ -38,17 +38,17 @@
  #include "util-inl.h"
  #include "v8.h"
@@ -240,8 +219,8 @@ Index: src/node_crypto.cc
  #include <cerrno>
  #include <climits>  // INT_MAX
 Index: src/node_crypto.h
---- src/node_crypto.h.orig	2019-09-26 08:26:45.000000000 +0200
-+++ src/node_crypto.h	2019-09-26 22:26:23.140781000 +0200
+--- src/node_crypto.h.orig	2019-10-10 08:24:05.000000000 +0200
++++ src/node_crypto.h	2019-10-10 11:20:27.002405000 +0200
 @@ -33,8 +33,8 @@
  
  #include "v8.h"
@@ -254,8 +233,8 @@ Index: src/node_crypto.h
  namespace node {
  namespace crypto {
 Index: src/tls_wrap.h
---- src/tls_wrap.h.orig	2019-09-26 08:26:45.000000000 +0200
-+++ src/tls_wrap.h	2019-09-26 22:26:23.140917000 +0200
+--- src/tls_wrap.h.orig	2019-10-10 08:24:05.000000000 +0200
++++ src/tls_wrap.h	2019-10-10 11:20:27.002528000 +0200
 @@ -31,7 +31,7 @@
  #include "stream_wrap.h"
  #include "v8.h"
@@ -266,8 +245,8 @@ Index: src/tls_wrap.h
  #include <string>
  
 Index: src/util.h
---- src/util.h.orig	2019-09-26 08:26:45.000000000 +0200
-+++ src/util.h	2019-09-26 22:26:23.141087000 +0200
+--- src/util.h.orig	2019-10-10 08:24:05.000000000 +0200
++++ src/util.h	2019-10-10 11:20:27.002686000 +0200
 @@ -146,14 +146,23 @@
      }                                                                         \
    } while (0)
@@ -301,8 +280,8 @@ Index: src/util.h
    ERROR_AND_ABORT("Unreachable code reached" __VA_OPT__(": ") __VA_ARGS__)
  
 Index: tools/install.py
---- tools/install.py.orig	2019-09-26 08:26:46.000000000 +0200
-+++ tools/install.py	2019-09-26 22:26:23.141222000 +0200
+--- tools/install.py.orig	2019-10-10 08:24:06.000000000 +0200
++++ tools/install.py	2019-10-10 11:20:27.002803000 +0200
 @@ -151,10 +151,7 @@
    action(['deps/v8/tools/gdbinit'], 'share/doc/node/')
    action(['deps/v8/tools/lldb_commands.py'], 'share/doc/node/')
@@ -316,8 +295,8 @@ Index: tools/install.py
    if 'true' == variables.get('node_install_npm'): npm_files(action)
  
 Index: tools/v8_gypfiles/toolchain.gypi
---- tools/v8_gypfiles/toolchain.gypi.orig	2019-09-26 08:26:46.000000000 +0200
-+++ tools/v8_gypfiles/toolchain.gypi	2019-09-26 22:26:23.141463000 +0200
+--- tools/v8_gypfiles/toolchain.gypi.orig	2019-10-10 08:24:06.000000000 +0200
++++ tools/v8_gypfiles/toolchain.gypi	2019-10-10 11:20:27.003028000 +0200
 @@ -1123,12 +1123,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
@@ -354,9 +333,9 @@ Index: tools/v8_gypfiles/toolchain.gypi
                  'cflags': ['-O2'],
                  'cflags!': ['-O3'],
 Index: tools/v8_gypfiles/v8.gyp
---- tools/v8_gypfiles/v8.gyp.orig	2019-09-26 08:26:46.000000000 +0200
-+++ tools/v8_gypfiles/v8.gyp	2019-09-26 22:26:23.141695000 +0200
-@@ -81,8 +81,7 @@
+--- tools/v8_gypfiles/v8.gyp.orig	2019-10-10 08:24:06.000000000 +0200
++++ tools/v8_gypfiles/v8.gyp	2019-10-10 11:20:27.003252000 +0200
+@@ -86,8 +86,7 @@
        "<(V8_ROOT)/src/builtins/typed-array-some.tq",
        "<(V8_ROOT)/src/builtins/typed-array-subarray.tq",
        "<(V8_ROOT)/src/builtins/typed-array.tq",
