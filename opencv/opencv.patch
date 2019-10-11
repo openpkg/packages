@@ -1,7 +1,7 @@
 Index: cmake/OpenCVCompilerOptions.cmake
---- cmake/OpenCVCompilerOptions.cmake.orig	2018-12-22 08:03:30.000000000 +0100
-+++ cmake/OpenCVCompilerOptions.cmake	2018-12-29 10:13:20.145291000 +0100
-@@ -84,39 +84,6 @@
+--- cmake/OpenCVCompilerOptions.cmake.orig	2019-10-11 20:16:55.517572000 +0200
++++ cmake/OpenCVCompilerOptions.cmake	2019-10-11 20:18:47.256009000 +0200
+@@ -98,41 +98,6 @@
  endif()
  
  if(CV_GCC OR CV_CLANG)
@@ -30,6 +30,9 @@ Index: cmake/OpenCVCompilerOptions.cmake
 -  add_extra_compiler_option(-Wsign-promo)
 -  add_extra_compiler_option(-Wuninitialized)
 -  add_extra_compiler_option(-Winit-self)
+-  if(CV_GCC AND (CMAKE_CXX_COMPILER_VERSION VERSION_GREATER 6.0) AND (CMAKE_CXX_COMPILER_VERSION VERSION_LESS 7.0))
+-    add_extra_compiler_option(-Wno-psabi)
+-  endif()
 -  if(HAVE_CXX11)
 -    if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND NOT ENABLE_PRECOMPILED_HEADERS)
 -      add_extra_compiler_option(-Wsuggest-override)
@@ -37,7 +40,6 @@ Index: cmake/OpenCVCompilerOptions.cmake
 -      add_extra_compiler_option(-Winconsistent-missing-override)
 -    endif()
 -  endif()
--
+ 
    if(ENABLE_NOISY_WARNINGS)
      add_extra_compiler_option(-Wcast-align)
-     add_extra_compiler_option(-Wstrict-aliasing=2)
