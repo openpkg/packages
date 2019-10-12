@@ -31,15 +31,14 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Filesystem
 License:      LGPL
-Version:      2.1.0
-Release:      20190831
+Version:      2.2.0
+Release:      20191012
 
 #   package options
 %option       with_compression  no
 
 #   list of sources
 Source0:      https://github.com/librsync/librsync/archive/v%{version}.tar.gz
-Patch0:       librsync.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
@@ -69,7 +68,6 @@ PreReq:       zlib, bzip2
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     mkdir build
@@ -91,6 +89,7 @@ PreReq:       zlib, bzip2
 %else
         -DENABLE_COMPRESSION=OFF \
 %endif
+        -DBUILD_SHARED_LIBS=OFF \
         ..
     %{l_make} %{l_mflags}
 
