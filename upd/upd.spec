@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_upd      2.6.0
-%define       V_upd_snap 20190802
+%define       V_upd      2.6.1
+%define       V_upd_snap 20191013
 
 #   package information
 Name:         upd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Development
 License:      MIT
 Version:      %{V_upd}
-Release:      20190802
+Release:      20191013
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/upd/upd-%{V_upd}-%{V_upd_snap}.tar.gz
