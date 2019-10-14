@@ -67,7 +67,7 @@ Provides:     node = %{version}
 %description
     Node.js (V13) provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 7.8.279.14.
+    on Google V8 JavaScript virtual machine version 7.8.279.15.
 
 %track
     prog node13:base = {
