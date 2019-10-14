@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      3.9.1
-Release:      20150516
+Version:      3.9.3
+Release:      20191014
 
 #   list of sources
-Source0:      http://downloads.sourceforge.net/sourceforge/regina-rexx/Regina-REXX-%{version}.tar.gz
+Source0:      http://downloads.sourceforge.net/regina-rexx/regina-rexx-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
@@ -52,11 +52,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog regina = {
         version   = %{version}
         url       = http://sourceforge.net/projects/regina-rexx/files/
-        regex     = Regina-REXX-(\d+\.\d+(\.\d+)*)\.tar\.gz
+        regex     = regina-rexx-(\d+\.\d+(\.\d+)*)\.tar\.gz
     }
 
 %prep
-    %setup -q -n Regina-REXX-%{version}
+    %setup -q -n regina-rexx-%{version}
 
 %build
     CC="gcc %{l_cflags -O} %{l_cppflags}" \
