@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_real       9.27
-%define       V_comp       927
+%define       V_real       9.50
+%define       V_comp       950
 %define       V_font_std   8.11
 %define       V_font_other 6.0
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_real}
-Release:      20190404
+Release:      20191015
 
 #   package options
 %option       with_a4      yes
