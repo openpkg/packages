@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT
-Version:      1.2.28
-Release:      20190416
+Version:      1.2.29
+Release:      20191016
 
 #   list of sources
 Source0:      http://www.aleksey.com/xmlsec/download/xmlsec1-%{version}.tar.gz
