@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_postgresql_walg_base 0.2.12
-%define       V_postgresql_walg_snap 20191003
+%define       V_postgresql_walg_base 0.2.13
+%define       V_postgresql_walg_snap 20191017
 
 #   package information
 Name:         postgresql-walg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_postgresql_walg_base}.%{V_postgresql_walg_snap}
-Release:      20191003
+Release:      20191017
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postgresql-walg/postgresql-walg-%{V_postgresql_walg_snap}.tar.xz
