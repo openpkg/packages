@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_acmetool_base  0.0.67
-%define       V_acmetool_snap  20190930
+%define       V_acmetool_base  0.2.1
+%define       V_acmetool_snap  20191018
 
 #   package information
 Name:         acmetool
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT
 Version:      %{V_acmetool_base}.%{V_acmetool_snap}
-Release:      20190930
+Release:      20191018
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/acmetool/acmetool-%{V_acmetool_snap}.tar.xz
@@ -85,20 +85,16 @@ PreReq:       OpenPKG, openpkg >= 20160101, sudo, x509
 
     #   build program
     %{l_shtool} subst %{l_value -s -a} \
-        src/github.com/hlandau/acme/cmd/acmetool/main.go
+        src/github.com/hlandau/acmetool/cli/main.go
     export GOPATH=`pwd`
-    cd $GOPATH/src/github.com/hlandau/acme
+    cd $GOPATH/src/github.com/hlandau/acmetool
     go build -v \
-        -ldflags "-X github.com/hlandau/acme/hooks.DefaultPath=%{l_prefix}/libexec/acmetool/hook \
-                  -X github.com/hlandau/acme/hooks.RecommendedPath=%{l_prefix}/libexec/acmetool/hook \
-                  -X github.com/hlandau/acme/storage.RecommendedPath=%{l_prefix}/var/acmetool/state \
-                  -X github.com/hlandau/acme/responder.StandardWebrootPath=%{l_prefix}/var/acmetool/root \
+        -ldflags "-X github.com/hlandau/acmetool/hooks.DefaultPath=%{l_prefix}/libexec/acmetool/hook \
+                  -X github.com/hlandau/acmetool/hooks.RecommendedPath=%{l_prefix}/libexec/acmetool/hook \
+                  -X github.com/hlandau/acmetool/storage.RecommendedPath=%{l_prefix}/var/acmetool/state \
+                  -X github.com/hlandau/acmetool/responder.StandardWebrootPath=%{l_prefix}/var/acmetool/root \
                   -X github.com/hlandau/degoutils/buildinfo.RawBuildInfo=XX" \
-        -o acmetool \
-        cmd/acmetool/main.go \
-        cmd/acmetool/quickstart-nlinux.go \
-        cmd/acmetool/quickstart.go \
-        cmd/acmetool/le-import.go
+        .
 
 %install
     #   create directory hierarchy
@@ -115,7 +111,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, sudo, x509
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/hlandau/acme/acmetool \
+        src/github.com/hlandau/acmetool/acmetool \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/acmetool/
 
     #   install setuid wrapper script

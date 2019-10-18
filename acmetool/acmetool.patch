@@ -1,16 +1,16 @@
-Index: src/github.com/hlandau/acme/cmd/acmetool/main.go
---- src/github.com/hlandau/acme/cmd/acmetool/main.go.orig	2017-01-07 10:46:51.000000000 +0100
-+++ src/github.com/hlandau/acme/cmd/acmetool/main.go	2017-01-07 12:32:30.819982000 +0100
-@@ -46,7 +45,7 @@
+Index: src/github.com/hlandau/acmetool/cli/main.go
+--- src/github.com/hlandau/acmetool/cli/main.go.orig	2019-10-18 16:36:54.000000000 +0200
++++ src/github.com/hlandau/acmetool/cli/main.go	2019-10-18 16:40:19.486354000 +0200
+@@ -47,7 +47,7 @@
  
  	stdioFlag = kingpin.Flag("stdio", "Don't attempt to use console dialogs; fall back to stdio prompts").Bool()
  
 -	responseFileFlag = kingpin.Flag("response-file", "Read dialog responses from the given file (default: $ACME_STATE_DIR/conf/responses)").ExistingFile()
 +	responseFileFlag = kingpin.Flag("response-file", "Read dialog responses from the given file").Default("@l_prefix@/etc/acmetool/responses.yaml").ExistingFile()
  
- 	reconcileCmd = kingpin.Command("reconcile", reconcileHelp).Default()
- 
-@@ -128,13 +127,6 @@
+ 	reconcileCmd     = kingpin.Command("reconcile", reconcileHelp).Default()
+ 	reconcileSpecArg = reconcileCmd.Arg("target-filenames", "optionally, specify one or more target file paths or filenames to reconcile only those targets").Strings()
+@@ -139,13 +139,6 @@
  		interaction.NoDialog = true
  	}
  
@@ -24,10 +24,10 @@ Index: src/github.com/hlandau/acme/cmd/acmetool/main.go
  	if *responseFileFlag != "" {
  		err := loadResponseFile(*responseFileFlag)
  		log.Errore(err, "cannot load response file, continuing anyway")
-Index: src/github.com/hlandau/acme/cmd/acmetool/quickstart.go
---- src/github.com/hlandau/acme/cmd/acmetool/quickstart.go.orig	2017-01-07 10:46:51.000000000 +0100
-+++ src/github.com/hlandau/acme/cmd/acmetool/quickstart.go	2017-01-07 12:32:08.756448000 +0100
-@@ -83,12 +83,6 @@
+Index: src/github.com/hlandau/acmetool/cli/quickstart.go
+--- src/github.com/hlandau/acmetool/cli/quickstart.go.orig	2019-10-18 16:36:54.000000000 +0200
++++ src/github.com/hlandau/acmetool/cli/quickstart.go	2019-10-18 16:40:19.486541000 +0200
+@@ -84,12 +84,6 @@
  		promptSystemd()
  	}
  
@@ -40,26 +40,21 @@ Index: src/github.com/hlandau/acme/cmd/acmetool/quickstart.go
  	promptGettingStarted()
  }
  
-Index: src/github.com/hlandau/acme/hooks/hooks.go
---- src/github.com/hlandau/acme/hooks/hooks.go.orig	2017-01-07 10:46:51.000000000 +0100
-+++ src/github.com/hlandau/acme/hooks/hooks.go	2017-01-07 12:32:08.756604000 +0100
-@@ -39,13 +39,6 @@
- func init() {
- 	// Allow overriding at build time.
- 	p := DefaultPath
--	if p == "" {
--		p = "/usr/lib/acme/hooks"
--	}
--
--	if _, err := os.Stat("/usr/libexec"); strings.HasPrefix(p, "/usr/lib/") && err == nil {
--		p = "/usr/libexec" + p[8:]
--	}
+Index: src/github.com/hlandau/acmetool/hooks/hooks.go
+--- src/github.com/hlandau/acmetool/hooks/hooks.go.orig	2019-10-18 16:40:19.486713000 +0200
++++ src/github.com/hlandau/acmetool/hooks/hooks.go	2019-10-18 16:41:21.794026000 +0200
+@@ -49,7 +49,7 @@
+ 		return
+ 	}
  
- 	DefaultPath = p
- 	RecommendedPath = p
+-	DefaultPaths = []string{"/usr/libexec/acme/hooks", "/usr/lib/acme/hooks"}
++	DefaultPaths = []string{}
+ 
+ 	// Put the preferred directory first.
+ 	prefDir, err := preferredHookDir(DefaultPaths)
 Index: src/gopkg.in/hlandau/svcutils.v1/caps/caps-linuxc.go
---- src/gopkg.in/hlandau/svcutils.v1/caps/caps-linuxc.go.orig	2017-01-07 10:47:17.000000000 +0100
-+++ src/gopkg.in/hlandau/svcutils.v1/caps/caps-linuxc.go	2017-01-07 12:32:08.756735000 +0100
+--- src/gopkg.in/hlandau/svcutils.v1/caps/caps-linuxc.go.orig	2019-10-18 16:37:31.000000000 +0200
++++ src/gopkg.in/hlandau/svcutils.v1/caps/caps-linuxc.go	2019-10-18 16:40:19.486925000 +0200
 @@ -1,4 +1,4 @@
 -// +build linux,cgo
 +// +build foo
@@ -67,8 +62,8 @@ Index: src/gopkg.in/hlandau/svcutils.v1/caps/caps-linuxc.go
  package caps
  
 Index: src/gopkg.in/hlandau/svcutils.v1/caps/caps-other.go
---- src/gopkg.in/hlandau/svcutils.v1/caps/caps-other.go.orig	2017-01-07 10:47:17.000000000 +0100
-+++ src/gopkg.in/hlandau/svcutils.v1/caps/caps-other.go	2017-01-07 12:32:08.756848000 +0100
+--- src/gopkg.in/hlandau/svcutils.v1/caps/caps-other.go.orig	2019-10-18 16:37:31.000000000 +0200
++++ src/gopkg.in/hlandau/svcutils.v1/caps/caps-other.go	2019-10-18 16:40:19.487026000 +0200
 @@ -1,4 +1,4 @@
 -// +build !linux linux,!cgo
 +// +build !foo
