@@ -32,7 +32,7 @@ Class:        BASE
 Group:        ShellUtils
 License:      BSD
 Version:      1.8.28p1
-Release:      20191017
+Release:      20191018
 
 #   package options
 %option       with_fsl    yes
@@ -90,9 +90,6 @@ PreReq:       openldap
 %prep
     %setup -q
     %patch -p0
-    %{l_shtool} subst \
-        -e '/LINENO: error: C[+]* preprocessor/{N;N;N;N;s/.*/:/;}' \
-        configure
     case "%{l_platform -t}" in
         *-darwin* )
             %{l_shtool} subst \
