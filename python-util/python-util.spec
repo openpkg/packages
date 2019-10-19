@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python         3.7
+%define       V_python         3.8
 %define       V_utils          0.9.0
 %define       V_zope_component 4.5
 %define       V_zope_interface 4.6.0
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20191015
+Release:      20191019
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/u/utils/utils-%{V_utils}.tar.gz
