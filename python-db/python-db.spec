@@ -24,7 +24,7 @@
 #   FIXME: rse: Oracle module was blindly packaged
 
 #   package version
-%define       V_python         3.7
+%define       V_python         3.8
 %define       V_lmdb           0.97
 %define       V_psycopg2       2.8.3
 %define       V_mysql_python   1.2.5
@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190813
+Release:      20191019
 
 #   package options
 %option       with_lmdb       yes
