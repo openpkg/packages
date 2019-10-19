@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_mongodb       4.2.0
-%define       V_python        3.7
-
 #   package information
 Name:         mongodb
 Summary:      MongoDB Document Database
@@ -35,20 +31,20 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      SSPL
-Version:      %{V_mongodb}
-Release:      20190814
+Version:      4.2.1
+Release:      20191019
 
 #   package options
 %option       with_ssl  no
 
 #   list of sources
-Source0:      http://downloads.mongodb.org/src/mongodb-src-r%{V_mongodb}.tar.gz
+Source0:      http://fastdl.mongodb.org/src/mongodb-src-r%{version}.tar.gz
 Source1:      rc.mongodb
 Source2:      mongodb.conf
 Patch0:       mongodb.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, python, python-yaml, python-www
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libpcap, libexecinfo, curl
 PreReq:       libpcap, libexecinfo, curl
@@ -69,13 +65,12 @@ PreReq:       openssl, x509
 %track
     prog mongodb = {
         version   = %{version}
-        url       = http://www.mongodb.org/downloads
+        url       = https://www.mongodb.com/download-center/community
         regex     = mongodb-src-r(\d+\.[02468]\.\d+)\.tar\.gz
     }
 
 %prep
     %setup -q -n mongodb-src-r%{version}
-    %setup -q -n mongodb-src-r%{version} -T -D -a 1
     %patch -p0
 
 %build
