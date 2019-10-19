@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python         3.7
+%define       V_python         3.8
 %define       V_psutil         5.6.3
 %define       V_setproctitle   1.1.10
 %define       V_cffi           1.13.0
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20191015
+Release:      20191019
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/psutil/psutil-%{V_psutil}.tar.gz
