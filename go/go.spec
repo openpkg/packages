@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      1.13.3
-Release:      20191018
+Release:      20191019
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz

@@ -1,6 +1,19 @@
+Index: src/cmd/go/internal/modfetch/fetch.go
+--- src/cmd/go/internal/modfetch/fetch.go.orig	2019-10-18 00:02:09.000000000 +0200
++++ src/cmd/go/internal/modfetch/fetch.go	2019-10-19 19:38:05.215862000 +0200
+@@ -124,9 +124,6 @@
+ 		return err
+ 	}
+ 
+-	// Make dir read-only only *after* renaming it.
+-	// os.Rename was observed to fail for read-only directories on macOS.
+-	makeDirsReadOnly(dir)
+ 	return nil
+ }
+ 
 Index: src/crypto/x509/root_unix.go
---- src/crypto/x509/root_unix.go.orig	2019-02-26 20:15:37.972644000 +0100
-+++ src/crypto/x509/root_unix.go	2019-02-26 20:16:00.760083000 +0100
+--- src/crypto/x509/root_unix.go.orig	2019-10-18 00:02:09.000000000 +0200
++++ src/crypto/x509/root_unix.go	2019-10-19 19:37:58.515876000 +0200
 @@ -14,12 +14,7 @@
  // Possible directories with certificate files; stop after successfully
  // reading at least one file from a directory.
