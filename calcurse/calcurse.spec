@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Calendar
 License:      GPL
-Version:      4.3.0
-Release:      20171105
+Version:      4.5.1
+Release:      20191019
 
 #   list of sources
-Source0:      http://calcurse.org/files/calcurse-%{version}.tar.gz
+Source0:      https://calcurse.org/files/calcurse-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -53,7 +53,7 @@ PreReq:       ncurses
 %track
     prog calcurse = {
         version   = %{version}
-        url       = http://calcurse.org/
+        url       = https://calcurse.org/
         regex     = calcurse-(__VER__)\.tar\.gz
     }
 
