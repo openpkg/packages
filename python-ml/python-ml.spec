@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        3.7
+%define       V_python        3.8
 %define       V_keras         2.3.1
 %define       V_elektronn     0.6.0
 %define       V_blocks        0.2
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20191008
+Release:      20191019
 
 #   list of sources
 Source0:      https://github.com/fchollet/keras/archive/%{V_keras}.tar.gz
