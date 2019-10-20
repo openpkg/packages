@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_api_c   0.10
+%define       V_api_c   0.13.1-20180305
 %define       V_api_c2  1.1.0
 %define       V_api_c3  0.8
 %define       V_api_pl1 2.90
@@ -44,10 +44,10 @@ Class:        PLUS
 Group:        Language
 License:      Open Source
 Version:      %{V_api_js2}
-Release:      20190224
+Release:      20191020
 
 #   list of sources
-Source0:      http://github.com/downloads/json-c/json-c/json-c-%{V_api_c}.tar.gz
+Source0:      http://github.com/json-c/json-c/archive/json-c-%{V_api_c}.tar.gz
 Source1:      http://download.sourceforge.net/zzjson/zzjson-%{V_api_c2}.tar.gz
 Source2:      http://projects.snarc.org/libjson/download/libjson-%{V_api_c3}.tar.bz2
 Source3:      http://www.cpan.org/authors/id/M/MA/MAKAMAKA/JSON-%{V_api_pl1}.tar.gz
@@ -140,7 +140,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, perl
     %patch -p0
 
 %build
-    ( cd json-c-%{V_api_c}
+    ( cd json-c-json-c-%{V_api_c}
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
       ./configure \
@@ -166,7 +166,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, perl
     %{l_prefix}/bin/perl-openpkg -d JavaScript-Dumper-%{V_api_pl5} configure build
 
 %install
-    ( cd json-c-%{V_api_c}
+    ( cd json-c-json-c-%{V_api_c}
       %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     ) || exit $?
     ( cd zzjson-%{V_api_c2}
