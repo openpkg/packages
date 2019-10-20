@@ -43,7 +43,7 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      Open Source
-Version:      %{V_api_js2}
+Version:      20191020
 Release:      20191020
 
 #   list of sources
