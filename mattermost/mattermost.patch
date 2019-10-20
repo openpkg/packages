@@ -1,6 +1,6 @@
-Index: mattermost-server-5.15.1/Makefile
---- mattermost-server-5.15.1/Makefile.orig	2019-08-21 13:02:46.000000000 +0200
-+++ mattermost-server-5.15.1/Makefile	2019-08-31 08:59:27.715967000 +0200
+Index: mattermost-server-5.16.0/Makefile
+--- mattermost-server-5.16.0/Makefile.orig	2019-10-16 18:25:22.000000000 +0200
++++ mattermost-server-5.16.0/Makefile	2019-10-20 10:57:31.720667000 +0200
 @@ -6,13 +6,13 @@
  # Build Flags
  BUILD_NUMBER ?= $(BUILD_NUMBER:)
@@ -17,9 +17,9 @@ Index: mattermost-server-5.15.1/Makefile
  BUILD_ENTERPRISE_READY = false
  BUILD_TYPE_NAME = team
  BUILD_HASH_ENTERPRISE = none
-Index: mattermost-server-5.15.1/build/release.mk
---- mattermost-server-5.15.1/build/release.mk.orig	2019-08-21 13:02:46.000000000 +0200
-+++ mattermost-server-5.15.1/build/release.mk	2019-08-31 08:59:27.716115000 +0200
+Index: mattermost-server-5.16.0/build/release.mk
+--- mattermost-server-5.16.0/build/release.mk.orig	2019-10-16 18:25:22.000000000 +0200
++++ mattermost-server-5.16.0/build/release.mk	2019-10-20 10:57:31.720824000 +0200
 @@ -13,7 +13,8 @@
  	@echo Build Windows amd64
  	env GOOS=windows GOARCH=amd64 $(GO) install -i $(GOFLAGS) -ldflags '$(LDFLAGS)' ./...
@@ -31,8 +31,8 @@ Index: mattermost-server-5.15.1/build/release.mk
  build-client:
  	@echo Building mattermost web app
 Index: mattermost/config/config.json
---- mattermost/config/config.json.orig	2019-08-31 08:59:27.716448000 +0200
-+++ mattermost/config/config.json	2019-08-31 09:01:48.883286000 +0200
+--- mattermost/config/config.json.orig	2019-10-17 01:08:43.000000000 +0200
++++ mattermost/config/config.json	2019-10-20 10:58:38.806270000 +0200
 @@ -1,9 +1,9 @@
  {
    "ServiceSettings": {
@@ -50,7 +50,7 @@ Index: mattermost/config/config.json
    },
    "SqlSettings": {
 -    "DriverName": "mysql",
--    "DataSource": "mmuser:mostest@tcp(dockerhost:3306)/mattermost_test?charset=utf8mb4,utf8\u0026readTimeout=30s\u0026writeTimeout=30s",
+-    "DataSource": "mmuser:mostest@tcp(localhost:3306)/mattermost_test?charset=utf8mb4,utf8\u0026readTimeout=30s\u0026writeTimeout=30s",
 +    "DriverName": "postgres",
 +    "DataSource": "postgresql://mattermost:mattermost@127.0.0.1:5432/mattermost?sslmode=disable&connect_timeout=10",
      "DataSourceReplicas": [],
@@ -81,7 +81,7 @@ Index: mattermost/config/config.json
      "SMTPUsername": "",
      "SMTPPassword": "",
 -    "SMTPServer": "",
--    "SMTPPort": "",
+-    "SMTPPort": "10025",
 +    "SMTPServer": "127.0.0.1",
 +    "SMTPPort": "25",
      "ConnectionSecurity": "",
@@ -109,7 +109,7 @@ Index: mattermost/config/config.json
      "MaxUsersForStatistics": 2500
    },
    "ElasticsearchSettings": {
--    "ConnectionUrl": "http://dockerhost:9200",
+-    "ConnectionUrl": "http://localhost:9200",
 +    "ConnectionUrl": "http://127.0.0.1:9200",
      "Username": "elastic",
 -    "Password": "changeme",
@@ -128,7 +128,7 @@ Index: mattermost/config/config.json
      "Plugins": {},
      "PluginStates": {
        "com.mattermost.nps": {
-@@ -454,4 +454,4 @@
+@@ -462,4 +462,4 @@
      "RemoteImageProxyURL": "",
      "RemoteImageProxyOptions": ""
    }
