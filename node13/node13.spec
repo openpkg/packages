@@ -22,12 +22,8 @@
 ##
 
 #   package version
-%define       V_snap_base  13.0.0
-%define       V_snap_type  nightly
-%define       V_snap_date  20191017
-%define       V_snap_hash  c8df5cf74a
-%define       V_opkg       %{V_snap_base}.%{V_snap_date}
-%define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
+%define       V_opkg       13.0.0
+%define       V_dist       13.0.0
 
 #   package information
 Name:         node13
@@ -40,14 +36,14 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20191017
+Release:      20191022
 
 #   package options
 %option       with_icu   yes
 %option       with_node  no
 
 #   list of sources
-Source0:      https://nodejs.org/download/%{V_snap_type}/v%{V_dist}/node-v%{V_dist}.tar.gz
+Source0:      https://nodejs.org/download/release/v%{V_dist}/node-v%{V_dist}.tar.xz
 Source1:      node.c
 Patch0:       node13.patch
 
@@ -70,20 +66,10 @@ Provides:     node = %{version}
     on Google V8 JavaScript virtual machine version 7.8.279.17.
 
 %track
-    prog node13:base = {
-        version   = %{V_snap_base}
-        url       = https://nodejs.org/download/%{V_snap_type}/
-        regex     = v(\d+\.\d+\.\d+)-%{V_snap_type}\d{8}[\da-f]{10}/
-    }
-    prog node13:date = {
-        version   = %{V_snap_date}
-        url       = https://nodejs.org/download/%{V_snap_type}/
-        regex     = v\d+\.\d+\.\d+-%{V_snap_type}(\d{8})[\da-f]{10}/
-    }
-    prog node13:hash = {
-        version   = %{V_snap_hash}
-        url       = https://nodejs.org/download/%{V_snap_type}/
-        regex     = v\d+\.\d+\.\d+-%{V_snap_type}(\d{8}[\da-f]{10})/
+    prog node13 = {
+        version   = %{V_dist}
+        url       = https://nodejs.org/download/release/
+        regex     = v(13\.\d+\.\d+)/
     }
 
 %prep
