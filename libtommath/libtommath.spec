@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      WTFPL
-Version:      1.1.0
-Release:      20190810
+Version:      1.2.0
+Release:      20191022
 
 #   list of sources
 Source0:      https://github.com/libtom/libtommath/releases/download/v%{version}/ltm-%{version}.tar.xz
