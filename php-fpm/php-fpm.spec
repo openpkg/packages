@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      PHP
-Version:      7.3.10
-Release:      20190926
+Version:      7.3.11
+Release:      20191024
 
 #   package options
 %option       with_bc                   no
