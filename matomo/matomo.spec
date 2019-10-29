@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      3.11.0
-Release:      20190724
+Version:      3.12.0
+Release:      20191029
 
 #   list of sources
 Source0:      http://builds.matomo.org/piwik-%{version}.zip
@@ -76,13 +76,13 @@ PreReq:       mysql
     }
 
 %prep
-    %setup -q -n piwik
-    %patch -p0
+    %setup -q -T -c
+    unzip -q -x %{SOURCE0}
+    %patch -p0 -d piwik
 
 %build
     #   rename problematic files
-    mv  "libs/bower_components/html5shiv/MIT and GPL2 licenses.md" \
-        "libs/bower_components/html5shiv/MIT-and-GPL2-licenses.md"
+    cd piwik
     mv  "plugins/Morpheus/icons/dist/brand/China Mobile.png" \
         "plugins/Morpheus/icons/dist/brand/China_Mobile.png"
     mv  "misc/How to install Matomo.html" \
@@ -90,6 +90,7 @@ PreReq:       mysql
 
 %install
     #   create installation hierarchy
+    cd piwik
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
@@ -137,7 +138,7 @@ PreReq:       mysql
         $RPM_BUILD_ROOT%{l_prefix}/etc/matomo/
 
     #   determine installation files
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+    %{l_rpmtool} files -v -o../files -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/matomo' \
         '%config %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/matomo/*' \
