@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_dgraph_base  1.0.16
-%define       V_dgraph_snap  20190816
+%define       V_dgraph_base  1.1.0
+%define       V_dgraph_snap  20191030
 
 #   package information
 Name:         dgraph
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_dgraph_base}.%{V_dgraph_snap}
-Release:      20190816
+Release:      20191030
 
 #   package options
 %option       with_zero    yes
@@ -47,7 +47,6 @@ Source0:      http://download.openpkg.org/components/versioned/dgraph/dgraph-%{V
 Source1:      dgraph-zero.yaml
 Source2:      dgraph-server.yaml
 Source3:      rc.dgraph
-Patch0:       dgraph.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -72,7 +71,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n dgraph
-    %patch -p0
 
 %build
     #   build program
