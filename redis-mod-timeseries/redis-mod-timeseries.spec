@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      20190810
-Release:      20190810
+Version:      20191030
+Release:      20191030
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/redis-timeseries/redis-timeseries-%{version}.tar.xz
