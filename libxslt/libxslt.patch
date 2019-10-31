@@ -1,6 +1,6 @@
 Index: libexslt/exslt.c
 --- libexslt/exslt.c.orig	2015-05-10 16:11:29.000000000 +0200
-+++ libexslt/exslt.c	2017-09-05 11:43:07.765930000 +0200
++++ libexslt/exslt.c	2019-10-31 07:12:32.698204000 +0100
 @@ -36,5 +36,8 @@
      exsltDateRegister();
      exsltSaxonRegister();
@@ -12,7 +12,7 @@ Index: libexslt/exslt.c
  
 Index: libexslt/exslt.h
 --- libexslt/exslt.h.orig	2012-09-04 16:26:23.000000000 +0200
-+++ libexslt/exslt.h	2017-09-05 11:43:07.766053000 +0200
++++ libexslt/exslt.h	2019-10-31 07:12:32.698331000 +0100
 @@ -83,6 +83,7 @@
  EXSLTPUBFUN void EXSLTCALL exsltDateRegister (void);
  EXSLTPUBFUN void EXSLTCALL exsltSaxonRegister (void);
@@ -22,8 +22,8 @@ Index: libexslt/exslt.h
  EXSLTPUBFUN void EXSLTCALL exsltRegisterAll (void);
  
 Index: libexslt/regexp.c
---- libexslt/regexp.c.orig	2017-09-05 11:43:07.766222000 +0200
-+++ libexslt/regexp.c	2017-09-05 11:43:07.766208000 +0200
+--- libexslt/regexp.c.orig	2019-10-31 07:12:32.698502000 +0100
++++ libexslt/regexp.c	2019-10-31 07:12:32.698489000 +0100
 @@ -0,0 +1,376 @@
 +/*
 + * regexp.c: Implementation of the EXSLT Regular Expressions module
@@ -402,8 +402,8 @@ Index: libexslt/regexp.c
 +}
 +
 Index: libexslt/strings.c
---- libexslt/strings.c.orig	2017-08-29 13:20:04.000000000 +0200
-+++ libexslt/strings.c	2017-09-05 11:43:07.766383000 +0200
+--- libexslt/strings.c.orig	2017-10-30 08:49:55.000000000 +0100
++++ libexslt/strings.c	2019-10-31 07:12:32.698662000 +0100
 @@ -889,3 +889,8 @@
      }
      return -1;
@@ -413,17 +413,3 @@ Index: libexslt/strings.c
 +#include "regexp.c"
 +#endif
 +
-Index: libxslt/xsltconfig.h.in
---- libxslt/xsltconfig.h.in.orig	2016-04-10 14:01:03.000000000 +0200
-+++ libxslt/xsltconfig.h.in	2017-09-05 11:43:07.766733000 +0200
-@@ -143,8 +143,10 @@
-  */
- #ifdef __GNUC__
- #ifdef HAVE_ANSIDECL_H
-+#ifndef __FreeBSD__
- #include <ansidecl.h>
- #endif
-+#endif
- #ifndef ATTRIBUTE_UNUSED
- #define ATTRIBUTE_UNUSED __attribute__((unused))
- #endif
