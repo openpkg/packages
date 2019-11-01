@@ -22,9 +22,9 @@
 ##
 
 #   package information
-%define       V_gitea_base  1.9.4
-%define       V_gitea_dist  1.9.4
-%define       V_gitea_snap  20191009
+%define       V_gitea_base  1.9.5
+%define       V_gitea_dist  1.9.5
+%define       V_gitea_snap  20191101
 
 #   package information
 Name:         gitea
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_gitea_base}.%{V_gitea_snap}
-Release:      20191017
+Release:      20191101
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gitea/gitea-%{V_gitea_snap}.tar.xz
@@ -69,11 +69,11 @@ PreReq:       git
 %build
     #   patch sources
     %{l_shtool} subst %{l_value -s -a} \
-        src/github.com/go-gitea/gitea/models/ssh_key.go
+        src/code.gitea.io/gitea/models/ssh_key.go
 
     #   build program
     (   export GOPATH=`pwd`
-        cd $GOPATH/src/github.com/go-gitea/gitea
+        cd $GOPATH/src/code.gitea.io/gitea
         go build -tags "sqlite" -v -o gitea main.go
     ) || exit $?
 
@@ -105,7 +105,7 @@ PreReq:       git
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/go-gitea/gitea/gitea \
+        src/code.gitea.io/gitea/gitea \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install setuid wrapper script
@@ -113,7 +113,7 @@ PreReq:       git
         gitea-serv $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install run-time files
-    (   cd src/github.com/go-gitea/gitea
+    (   cd src/code.gitea.io/gitea
         cp -r options public templates \
             $RPM_BUILD_ROOT%{l_prefix}/share/gitea/
     ) || exit $?

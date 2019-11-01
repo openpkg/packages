@@ -1,6 +1,6 @@
-Index: src/github.com/go-gitea/gitea/models/repo.go
---- src/github.com/go-gitea/gitea/models/repo.go.orig	2019-09-20 17:27:29.000000000 +0200
-+++ src/github.com/go-gitea/gitea/models/repo.go	2019-09-20 17:32:46.389750000 +0200
+Index: src/code.gitea.io/gitea/models/repo.go
+--- src/code.gitea.io/gitea/models/repo.go.orig	2019-09-20 17:27:29.000000000 +0200
++++ src/code.gitea.io/gitea/models/repo.go	2019-09-20 17:32:46.389750000 +0200
 @@ -830,11 +830,23 @@
  	repo.Owner = repo.mustOwner(e)
  	cl := new(CloneLink)
@@ -28,9 +28,9 @@ Index: src/github.com/go-gitea/gitea/models/repo.go
  	}
  	cl.HTTPS = ComposeHTTPSCloneURL(repo.Owner.Name, repoName)
  	return cl
-Index: src/github.com/go-gitea/gitea/models/ssh_key.go
---- src/github.com/go-gitea/gitea/models/ssh_key.go.orig	2019-09-20 17:32:46.390065000 +0200
-+++ src/github.com/go-gitea/gitea/models/ssh_key.go	2019-09-20 17:39:15.030573000 +0200
+Index: src/code.gitea.io/gitea/models/ssh_key.go
+--- src/code.gitea.io/gitea/models/ssh_key.go.orig	2019-09-20 17:32:46.390065000 +0200
++++ src/code.gitea.io/gitea/models/ssh_key.go	2019-09-20 17:39:15.030573000 +0200
 @@ -36,7 +36,7 @@
  
  const (
