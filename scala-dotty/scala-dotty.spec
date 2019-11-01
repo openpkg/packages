@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.18.1rc1
-%define       V_dist 0.18.1-RC1
+%define       V_opkg 0.19.0
+%define       V_dist 0.19.0
 
 #   package information
 Name:         scala-dotty
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20190920
+Release:      20191101
 
 #   list of sources
 Source0:      https://github.com/lampepfl/dotty/releases/download/%{V_dist}/dotty-%{V_dist}.tar.gz
