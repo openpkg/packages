@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_uglifyjs      3.6.6
-%define       V_uglifyjs_snap 20191101
+%define       V_uglifyjs      3.6.7
+%define       V_uglifyjs_snap 20191102
 
 #   package information
 Name:         uglifyjs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_uglifyjs}
-Release:      20191101
+Release:      20191102
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/uglifyjs/uglifyjs-%{V_uglifyjs}-%{V_uglifyjs_snap}.tar.gz
