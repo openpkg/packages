@@ -60,7 +60,7 @@ PreReq:       libtool
     prog cfssl:release = {
         version   = %{V_opkg}
         url       = https://github.com/cloudflare/cfssl/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
     prog cfssl:snapshot = {
         version   = %{V_dist}
