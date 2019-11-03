@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_geoipupdate   3.1.1
-%define       V_libmaxminddb  1.3.2
+%define       V_libmaxminddb  1.4.2
 
 #   package information
 Name:         geoip2
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Mapping
 License:      CC-BY-SA/GPL/Apache
 Version:      %{V_libmaxminddb}
-Release:      20180911
+Release:      20191103
 
 #   list of sources
 Source0:      https://github.com/maxmind/geoipupdate/releases/download/v%{V_geoipupdate}/geoipupdate-%{V_geoipupdate}.tar.gz
