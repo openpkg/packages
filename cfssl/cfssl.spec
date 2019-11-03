@@ -93,6 +93,11 @@ PreReq:       libtool
     go build -v -o cfssl src/github.com/cloudflare/cfssl/cmd/cfssl/cfssl.go
     go build -v -o cfssl-mkbundle src/github.com/cloudflare/cfssl/cmd/mkbundle/mkbundle.go
     go build -v -o cfssl-json src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go
+    go build -v -o cfssl-newkey src/github.com/cloudflare/cfssl/cmd/cfssl-newkey/cfssl-newkey.go
+    go build -v -o cfssl-certinfo src/github.com/cloudflare/cfssl/cmd/cfssl-certinfo/cfssl-certinfo.go
+    go build -v -o cfssl-scan src/github.com/cloudflare/cfssl/cmd/cfssl-scan/cfssl-scan.go
+    go build -v -o cfssl-bundle src/github.com/cloudflare/cfssl/cmd/cfssl-bundle/cfssl-bundle.go
+    go build -v -o cfssl-multirootca src/github.com/cloudflare/cfssl/cmd/multirootca/*.go
 
 %install
     #   create directory hierarchy
@@ -106,7 +111,7 @@ PreReq:       libtool
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        cfssl cfssl-mkbundle cfssl-json \
+        cfssl cfssl-mkbundle cfssl-json cfssl-newkey cfssl-certinfo cfssl-scan cfssl-bundle cfssl-multirootca \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE cfssl-initca.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/cfssl-initca
