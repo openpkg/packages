@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Archiver
 License:      GPL
-Version:      2.12
-Release:      20151101
+Version:      2.13
+Release:      20191106
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/cpio/cpio-%{version}.tar.gz
