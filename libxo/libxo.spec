@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD
-Version:      1.3.0
+Version:      1.3.1
 Release:      20191107
 
 #   list of sources
