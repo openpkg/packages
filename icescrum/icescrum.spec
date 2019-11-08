@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   7.39
-%define       V_dist   7.39
-%define       V_subdir 7-39
+%define       V_opkg   7.40
+%define       V_dist   7.40
+%define       V_subdir 7-40
 
 #   package information
 Name:         icescrum
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20190918
+Release:      20191108
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/icescrum/icescrum-%{V_dist}.jar
