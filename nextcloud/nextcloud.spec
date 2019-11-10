@@ -118,6 +118,7 @@ PreReq:       apache-php::with_openldap = yes
 
     #   remove nasty files (containing whitespaces)
     rm -f "nextcloud/core/skeleton/Nextcloud Manual.pdf"
+    rm -f "nextcloud/core/skeleton/Nextcloud intro.mp4"
     rm -f "nextcloud/3rdparty/LICENSE INFO"
     rm -f "nextcloud/3rdparty/rackspace/php-opencloud/docs/changelog/Upgrading to 1.7.0.md"
     rm -rf "nextcloud/apps/gallery/build/documentation/reports/code coverage"
