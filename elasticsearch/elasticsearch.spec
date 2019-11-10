@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg        6.8.4
-%define       V_dist        6.8.4
+%define       V_opkg        7.4.2
+%define       V_dist        7.4.2
 
 #   package information
 Name:         elasticsearch
@@ -36,10 +36,10 @@ Class:        PLUS
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20191024
+Release:      20191110
 
 #   list of sources
-Source0:      https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-%{V_dist}.tar.gz
+Source0:      https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-%{V_dist}-no-jdk-linux-x86_64.tar.gz
 Source1:      rc.elasticsearch
 Source2:      elasticsearch.yml
 Patch0:       elasticsearch.patch
@@ -55,8 +55,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, apg, curl, jna
 %track
     prog elasticsearch = {
         version   = %{V_dist}
-        url       = https://www.elastic.co/downloads/elasticsearch
-        regex     = elasticsearch-(\d+\.\d+\.\d+)\.tar\.gz
+        url       = https://www.elastic.co/downloads/elasticsearch-no-jdk
+        regex     = elasticsearch-(\d+\.\d+\.\d+)-no-jdk-linux-x86_64\.tar\.gz
     }
 
 %prep
