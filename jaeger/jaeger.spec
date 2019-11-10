@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_jaeger_base 1.14.0
-%define       V_jaeger_snap 20190902
+%define       V_jaeger_base 1.15.1
+%define       V_jaeger_snap 20191110
 
 #   package information
 Name:         jaeger
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_jaeger_base}.%{V_jaeger_snap}
-Release:      20190902
+Release:      20191110
 
 #   package options
 %option       with_agent     yes
