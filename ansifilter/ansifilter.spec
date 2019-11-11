@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      2.14
-Release:      20190425
+Version:      2.15
+Release:      20191111
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/ansifilter-%{version}.tar.bz2
@@ -59,7 +59,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %build
     %{l_make} %{l_mflags}
-    %{l_gzip} -d man/ansifilter.1.gz
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
