@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      0.4.0
-Release:      20190527
+Version:      0.4.1
+Release:      20191112
 
 #   list of sources
 Source0:      https://github.com/ChenHuajun/pg_roaringbitmap/archive/v%{version}.tar.gz
