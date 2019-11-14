@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.12.0.1
-%define       V_dist 1.12.0-1
+%define       V_opkg 1.13.0.1
+%define       V_dist 1.13.0-1
 
 #   package information
 Name:         unit
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}
-Release:      20191005
+Release:      20191114
 
 #   list of sources
 Source0:      https://github.com/nginx/unit/archive/%{V_dist}.tar.gz
