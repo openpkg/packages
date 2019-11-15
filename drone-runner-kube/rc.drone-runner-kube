@@ -1,0 +1,68 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.drone-runner-kube -- Run-Commands
+##
+
+%config
+    drone_runner_kube_enable="$openpkg_rc_def"
+    drone_runner_kube_flags=""
+    drone_runner_kube_log_prolog="true"
+    drone_runner_kube_log_epilog="true"
+    drone_runner_kube_log_numfiles="10"
+    drone_runner_kube_log_minsize="1M"
+    drone_runner_kube_log_complevel="9"
+
+%common
+    drone_runner_kube_cfgfile="@l_prefix@/etc/drone-runner-kube/drone-runner-kube.sh"
+    drone_runner_kube_pidfile="@l_prefix@/var/drone-runner-kube/run/drone-runner-kube.pid"
+    drone_runner_kube_tmpfile="@l_prefix@/var/drone-runner-kube/run/drone-runner-kube.tmp"
+    drone_runner_kube_logfile="@l_prefix@/var/drone-runner-kube/log/drone-runner-kube.log"
+    drone_runner_kube_signal () {
+        [ -f $drone_runner_kube_pidfile ] && kill -$1 `cat $drone_runner_kube_pidfile`
+    }
+
+%status -u @l_rusr@ -o
+    drone_runner_kube_usable="unknown"
+    drone_runner_kube_active="no"
+    rcService drone_runner_kube enable yes && \
+        drone_runner_kube_signal 0 && drone_runner_kube_active="yes"
+    echo "drone_runner_kube_enable=\"$drone_runner_kube_enable\""
+    echo "drone_runner_kube_usable=\"$drone_runner_kube_usable\""
+    echo "drone_runner_kube_active=\"$drone_runner_kube_active\""
+
+%start -u @l_rusr@
+    rcService drone-runner-kube enable yes || exit 0
+    rcService drone-runner-kube active yes && exit 0
+    (   GOMAXPROCS=32
+        export GOMAXPROCS
+        sed -e 's/^\([A-Z][^=]*\)=\(.*\)$/\1=\2; export \1/' \
+            <@l_prefix@/etc/drone-runner-kube/drone-runner-kube.sh >$drone_runner_kube_tmpfile
+        . $drone_runner_kube_tmpfile
+        rm -f $drone_runner_kube_tmpfile
+        nohup @l_prefix@/sbin/drone-runner-kube \
+            $drone_runner_kube_flags \
+        </dev/null >>$drone_runner_kube_logfile 2>&1 &
+        echo $! >$drone_runner_kube_pidfile
+    ) >/dev/null 2>&1
+
+%stop -u @l_rusr@
+    rcService drone-runner-kube enable yes || exit 0
+    rcService drone-runner-kube active no  && exit 0
+    drone_runner_kube_signal TERM
+    sleep 2
+    rm -f $drone_runner_kube_pidfile >/dev/null 2>&1 || true
+
+%restart -u @l_rusr@
+    rcService drone-runner-kube enable yes || exit 0
+    rcService drone-runner-kube active no  && exit 0
+    rc drone_runner_kube stop start
+
+%daily -u @l_susr@
+    rcService drone-runner-kube enable yes || exit 0
+    shtool rotate -f \
+        -n ${drone_runner_kube_log_numfiles} -s ${drone_runner_kube_log_minsize} -d \
+        -z ${drone_runner_kube_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
+        -P "${drone_runner_kube_log_prolog}" \
+        -E "${drone_runner_kube_log_epilog}; rc drone-runner-kube restart" \
+        $drone_runner_kube_logfile
+
