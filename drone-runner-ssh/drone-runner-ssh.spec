@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg    1.0.0b8
-%define       V_release 1.0.0-beta.8
+%define       V_opkg    1.0.1
+%define       V_release 1.0.1
 %define       V_dist    20191115
 
 #   package information
