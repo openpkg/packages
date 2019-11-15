@@ -1,0 +1,68 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.drone-runner-ssh -- Run-Commands
+##
+
+%config
+    drone_runner_ssh_enable="$openpkg_rc_def"
+    drone_runner_ssh_flags=""
+    drone_runner_ssh_log_prolog="true"
+    drone_runner_ssh_log_epilog="true"
+    drone_runner_ssh_log_numfiles="10"
+    drone_runner_ssh_log_minsize="1M"
+    drone_runner_ssh_log_complevel="9"
+
+%common
+    drone_runner_ssh_cfgfile="@l_prefix@/etc/drone-runner-ssh/drone-runner-ssh.sh"
+    drone_runner_ssh_pidfile="@l_prefix@/var/drone-runner-ssh/run/drone-runner-ssh.pid"
+    drone_runner_ssh_tmpfile="@l_prefix@/var/drone-runner-ssh/run/drone-runner-ssh.tmp"
+    drone_runner_ssh_logfile="@l_prefix@/var/drone-runner-ssh/log/drone-runner-ssh.log"
+    drone_runner_ssh_signal () {
+        [ -f $drone_runner_ssh_pidfile ] && kill -$1 `cat $drone_runner_ssh_pidfile`
+    }
+
+%status -u @l_rusr@ -o
+    drone_runner_ssh_usable="unknown"
+    drone_runner_ssh_active="no"
+    rcService drone_runner_ssh enable yes && \
+        drone_runner_ssh_signal 0 && drone_runner_ssh_active="yes"
+    echo "drone_runner_ssh_enable=\"$drone_runner_ssh_enable\""
+    echo "drone_runner_ssh_usable=\"$drone_runner_ssh_usable\""
+    echo "drone_runner_ssh_active=\"$drone_runner_ssh_active\""
+
+%start -u @l_rusr@
+    rcService drone-runner-ssh enable yes || exit 0
+    rcService drone-runner-ssh active yes && exit 0
+    (   GOMAXPROCS=32
+        export GOMAXPROCS
+        sed -e 's/^\([A-Z][^=]*\)=\(.*\)$/\1=\2; export \1/' \
+            <@l_prefix@/etc/drone-runner-ssh/drone-runner-ssh.sh >$drone_runner_ssh_tmpfile
+        . $drone_runner_ssh_tmpfile
+        rm -f $drone_runner_ssh_tmpfile
+        nohup @l_prefix@/sbin/drone-runner-ssh \
+            $drone_runner_ssh_flags \
+        </dev/null >>$drone_runner_ssh_logfile 2>&1 &
+        echo $! >$drone_runner_ssh_pidfile
+    ) >/dev/null 2>&1
+
+%stop -u @l_rusr@
+    rcService drone-runner-ssh enable yes || exit 0
+    rcService drone-runner-ssh active no  && exit 0
+    drone_runner_ssh_signal TERM
+    sleep 2
+    rm -f $drone_runner_ssh_pidfile >/dev/null 2>&1 || true
+
+%restart -u @l_rusr@
+    rcService drone-runner-ssh enable yes || exit 0
+    rcService drone-runner-ssh active no  && exit 0
+    rc drone_runner_ssh stop start
+
+%daily -u @l_susr@
+    rcService drone-runner-ssh enable yes || exit 0
+    shtool rotate -f \
+        -n ${drone_runner_ssh_log_numfiles} -s ${drone_runner_ssh_log_minsize} -d \
+        -z ${drone_runner_ssh_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
+        -P "${drone_runner_ssh_log_prolog}" \
+        -E "${drone_runner_ssh_log_epilog}; rc drone-runner-ssh restart" \
+        $drone_runner_ssh_logfile
+
