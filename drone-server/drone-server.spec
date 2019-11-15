@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  1.6.2
-%define       V_dist  20191108
+%define       V_dist  20191115
 
 #   package information
 Name:         drone-server
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20191108
+Release:      20191115
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/drone/drone-server-%{V_dist}.tar.xz
+Source0:      http://download.openpkg.org/components/versioned/drone/drone-%{V_dist}.tar.xz
 Source1:      rc.drone-server
 Source2:      drone-server.sh
 Patch0:       drone-server.patch
@@ -63,11 +63,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog drone-server:snapshot = {
         version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/drone/
-        regex     = drone-server-(__VER__)\.tar\.xz
+        regex     = drone-(__VER__)\.tar\.xz
     }
 
 %prep
-    %setup -q -n drone-server
+    %setup -q -n drone
     %patch -p0
 
 %build
