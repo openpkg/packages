@@ -36,7 +36,7 @@
 %define       V_html_email_obfuscate    1.00
 %define       V_html_prototype          1.48
 %define       V_html_prototype_useful   0.05
-%define       V_html_selector_xpath     0.07
+%define       V_html_selector_xpath     0.08
 %define       V_html_element_extended   1.18
 %define       V_html_tableextract       2.15
 %define       V_html_tableparser        0.43
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20190927
+Release:      20191120
 
 #   package options
 %option       with_libxml            no
