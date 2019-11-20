@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg  19.2.0a20190805
-%define       V_dist  19.2.0-alpha.20190805
-%define       V_track 19.2.0.alpha.20190805
+%define       V_opkg  20.1.0a20191118
+%define       V_dist  20.1.0-alpha.20191118
+%define       V_track 20.1.0.alpha.20191118
 
 #   package information
 Name:         cockroach-ng
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20191001
+Release:      20191120
 
 #   list of sources
 Source0:      https://binaries.cockroachdb.com/cockroach-v%{V_dist}.src.tgz
