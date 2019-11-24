@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_helm_base 3.0.0b4
-%define       V_helm_snap 20191020
+%define       V_helm_base 3.0.0
+%define       V_helm_snap 20191124
 
 #   package information
 Name:         helm
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_helm_base}.%{V_helm_snap}
-Release:      20191020
+Release:      20191124
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/helm/helm-%{V_helm_snap}.tar.xz
@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/k8s.io/helm
-    %{l_make} %{l_mflags} build
+    %{l_make} %{l_mflags} build SHELL=bash
 
 %install
     #   create directory hierarchy
@@ -82,10 +82,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -s -m 755 \
         src/k8s.io/helm/bin/helm \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -s -m 755 \
-        src/k8s.io/helm/bin/rudder \
-        src/k8s.io/helm/bin/tiller \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
