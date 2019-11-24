@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Apache
 Version:      9.1.0
-Release:      20191118
+Release:      20191124
 
 #   list of sources
 Source0:      https://github.com/qpdf/qpdf/releases/download/release-qpdf-%{version}/qpdf-%{version}.tar.gz
@@ -88,6 +88,7 @@ PreReq:       jpeg, zlib
         --disable-html-doc \
         --disable-pdf-doc \
         --disable-validate-doc \
+        --disable-crypto-gnutls \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
