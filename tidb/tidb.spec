@@ -22,9 +22,9 @@
 ##
 
 #   package information
-%define       V_tidb_opkg  3.0.0
-%define       V_tidb_base  3.0.0
-%define       V_tidb_snap  20190119
+%define       V_tidb_opkg  3.0.5
+%define       V_tidb_base  3.0.5
+%define       V_tidb_snap  20191124
 
 #   package information
 Name:         tidb
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_tidb_opkg}.%{V_tidb_snap}
-Release:      20190119
+Release:      20191124
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tidb/tidb-%{V_tidb_snap}.tar.xz
@@ -82,6 +82,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         go build -v -o golex *.go
     ) || exit $?
     PATH=$GOPATH/src/github.com/pingcap/goyacc:$GOPATH/src/github.com/qiuyesuifeng/golex:$PATH
+    rm -rf $GOPATH/src/go.etcd.io/etcd/clientv3
     (   cd $GOPATH/src/github.com/pingcap/tidb
         %{l_make} %{l_mflags} BUILD_FLAG=-v
         %{l_make} %{l_mflags} BUILD_FLAG=-v server
