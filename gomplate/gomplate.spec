@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
 License:      MIT
-Version:      3.5.0
-Release:      20190909
+Version:      3.6.0
+Release:      20191124
 
 #   list of sources
 Source0:      https://github.com/hairyhenderson/gomplate/archive/v%{version}.tar.gz
@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         -v \
         -ldflags "-X `go list ./version`.GitCommit=000000 -X `go list ./version`.Version=%{version}" \
         -o gomplate \
-        cmd/gomplate/main.go
+        ./cmd/gomplate
 
 %install
     #   create directory hierarchy
