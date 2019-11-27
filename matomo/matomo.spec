@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      3.12.0
-Release:      20191029
+Version:      3.13.0
+Release:      20191127
 
 #   list of sources
 Source0:      http://builds.matomo.org/piwik-%{version}.zip
