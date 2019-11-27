@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      2.4.0
-Release:      20190729
+Version:      2.5.0
+Release:      20191127
 
 #   list of sources
 Source0:      http://duktape.org/duktape-%{version}.tar.xz
