@@ -444,12 +444,12 @@ PreReq:       gmp
         --enable-xml \
         --enable-xmlreader \
         --enable-xmlwriter \
-        --with-libxml=%{l_prefix} \
+        --with-libxml \
 %else
         --disable-xml \
 %endif
 %if "%{with_xslt}" == "yes"
-        --with-xsl=%{l_prefix} \
+        --with-xsl \
 %else
         --without-xsl \
 %endif
