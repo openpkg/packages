@@ -349,7 +349,7 @@ PreReq:       gmp
         --disable-all \
         --enable-pdo \
         --enable-filter \
-        --with-pcre-regex=%{l_prefix} \
+        --with-external-pcre \
 %if "%{with_fileinfo}" == "yes"
         --enable-fileinfo \
 %endif
@@ -448,8 +448,7 @@ PreReq:       gmp
         --enable-xml \
         --enable-xmlreader \
         --enable-xmlwriter \
-        --enable-libxml \
-        --with-libxml-dir=%{l_prefix} \
+        --with-libxml=%{l_prefix} \
 %else
         --disable-xml \
 %endif
@@ -505,7 +504,7 @@ PreReq:       gmp
 %endif
 %if "%{with_simplexml}" == "yes"
         --enable-simplexml \
-        --enable-libxml \
+        --with-libxml \
         --with-libxml-dir=%{l_prefix} \
 %else
         --disable-simplexml \
@@ -536,9 +535,9 @@ PreReq:       gmp
         --without-tidy \
 %endif
 %if "%{with_zip}" == "yes"
-        --enable-zip \
+        --with-zip \
 %else
-        --disable-zip \
+        --without-zip \
 %endif
 %if "%{with_opcache}" == "yes"
         --enable-opcache \
