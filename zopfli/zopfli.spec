@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      Apache
-Version:      1.0.2
-Release:      20180518
+Version:      1.0.3
+Release:      20191128
 
 #   package options
 %option       with_png  no
@@ -69,7 +69,7 @@ BuildPreReq:  gcc::with_cxx = yes
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O} -lm" \
-        libzopfli zopfli
+        libzopfli.a zopfli
 %if "%{with_png}" == "yes"
     %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
