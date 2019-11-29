@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2019.03.1
-%define       V_dist  2019.03.1
+%define       V_opkg  2019.11
+%define       V_dist  2019.11
 
 #   package information
 Name:         rakudo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20190317
+Release:      20191129
 
 #   list of sources
 Source0:      http://rakudo.org/downloads/rakudo/rakudo-%{V_dist}.tar.gz
@@ -72,6 +72,8 @@ AutoReqProv:  no
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/raku
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/raku-debug
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
