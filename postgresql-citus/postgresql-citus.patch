@@ -10,17 +10,6 @@ Index: src/backend/distributed/Makefile
  
  # generate each version's file installation file by concatenating
  # previous upgrade scripts
-Index: src/backend/distributed/executor/multi_real_time_executor.c
---- src/backend/distributed/executor/multi_real_time_executor.c.orig	2018-11-28 08:42:05.000000000 +0100
-+++ src/backend/distributed/executor/multi_real_time_executor.c	2018-11-29 19:11:45.280398000 +0100
-@@ -19,6 +19,7 @@
- #include "postgres.h"
- #include "miscadmin.h"
- 
-+#include <sys/types.h>
- #include <sys/stat.h>
- #include <unistd.h>
- 
 Index: src/backend/distributed/executor/multi_task_tracker_executor.c
 --- src/backend/distributed/executor/multi_task_tracker_executor.c.orig	2018-11-28 08:42:05.000000000 +0100
 +++ src/backend/distributed/executor/multi_task_tracker_executor.c	2018-11-29 19:11:45.281763000 +0100
