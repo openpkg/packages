@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.29.4
-%define       V_dist  20191123
+%define       V_opkg  0.29.5
+%define       V_dist  20191209
 
 #   package information
 Name:         hyperledger-burrow
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        P2P
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20191123
+Release:      20191209
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hyperledger-burrow/hyperledger-burrow-%{V_dist}.tar.xz
