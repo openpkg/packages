@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      Apache
-Version:      3.2.0
-Release:      20190527
+Version:      3.2.1
+Release:      20191210
 
 #   list of sources
 Source0:      https://github.com/msgpack/msgpack-c/releases/download/cpp-%{version}/msgpack-%{version}.tar.gz
