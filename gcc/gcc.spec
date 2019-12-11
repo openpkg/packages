@@ -36,13 +36,14 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20190504
+Release:      20191211
 
 #   package options
 %option       with_binutils  yes
 %option       with_cxx       yes
 %option       with_objc      no
 %option       with_go        no
+%option       with_d         no
 %option       with_fortran   no
 %option       with_optimize  no
 %option       with_profile   no
@@ -72,7 +73,7 @@ PreReq:       libiconv
 %description
     The GNU Compiler Collection (GCC) provides standard conforming and
     highly portable compilers for the ISO C, ISO C++, Objective-C,
-    Fortran, Java and Go languages.
+    Fortran, Go and D languages.
 
 %track
     prog gcc = {
@@ -143,6 +144,9 @@ PreReq:       libiconv
 %endif
 %if "%{with_go}" == "yes"
     l_enable_languages="${l_enable_languages},go"
+%endif
+%if "%{with_d}" == "yes"
+    l_enable_languages="${l_enable_languages},d"
 %endif
 %if "%{with_fortran}" == "yes"
     l_enable_languages="${l_enable_languages},fortran"
