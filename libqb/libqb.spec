@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      LGPL
-Version:      1.0.5
-Release:      20190505
+Version:      1.9.0
+Release:      20191212
 
 #   list of sources
-Source0:      https://github.com/ClusterLabs/libqb/releases/download/v%{version}/libqb-%{version}.tar.gz
+Source0:      https://github.com/ClusterLabs/libqb/releases/download/%{version}/libqb-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
