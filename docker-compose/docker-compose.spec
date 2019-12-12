@@ -21,6 +21,11 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package versions
+%define       V_docker_compose_base  1.25.0
+%define       V_docker_compose_snap  20191212
+%define       V_python               3.8
+
 #   package information
 Name:         docker-compose
 Summary:      Docker Container Composition
@@ -31,11 +36,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      Apache
-Version:      1.25.0
+Version:      %{V_docker_compose_base}.%{V_docker_compose_snap}
 Release:      20191212
 
 #   list of sources
-Source0:      docker-compose.bash
+Source0:      http://download.openpkg.org/components/versioned/docker-compose/docker-compose-%{V_docker_compose_snap}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -55,21 +60,37 @@ PreReq:       OpenPKG, openpkg >= 20160101, docker
     }
 
 %prep
-    %setup -q -T -c
+    %setup -q -n docker-compose
 
 %build
 
 %install
-    #   create directory hierarchy
+    #   install package
+    export HOME=`pwd`
+    %{l_prefix}/bin/python -m pip \
+        install \
+        --root=$RPM_BUILD_ROOT \
+        --prefix=%{l_prefix}/lib/docker-compose \
+        --isolated \
+        --ignore-installed \
+        --no-warn-script-location \
+        *
+
+    #   provide executable wrapper
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
+    (   echo "#!/bin/sh"
+        echo "PATH=\"%{l_prefix}/bin:\$PATH\""
+        echo "export PATH"
+        echo "PYTHONPATH=\"%{l_prefix}/lib/docker-compose/lib/python%{V_python}/site-packages:%{l_prefix}/lib/python/site-packages\""
+        echo "export PYTHONPATH"
+        echo "exec %{l_prefix}/lib/docker-compose/bin/docker-compose \${1+\"\$@\"}"
+    ) >$RPM_BUILD_ROOT%{l_prefix}/bin/docker-compose
+    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/bin/docker-compose
 
-    #   install program
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        -e 's;@bash@;%{l_bash};g' \
-        -e 's;@version@;%{version};g' \
-        %{SOURCE docker-compose.bash} \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/docker-compose
+    #   remove problematic files
+    rm -f "$RPM_BUILD_ROOT%{l_prefix}/lib/docker-compose/lib/python3.8/site-packages/setuptools/script (dev).tmpl"
+    rm -f "$RPM_BUILD_ROOT%{l_prefix}/lib/docker-compose/lib/python3.8/site-packages/setuptools/command/launcher manifest.xml"
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
