@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      1.25.0
-Release:      20191120
+Release:      20191212
 
 #   list of sources
 Source0:      docker-compose.bash

@@ -12,7 +12,13 @@ fi
 if [ -S "$DOCKER_HOST" ]; then
     DOCKER_ADDR="-v $DOCKER_HOST:$DOCKER_HOST -e DOCKER_HOST"
 else
-    DOCKER_ADDR="-e DOCKER_HOST -e DOCKER_TLS_VERIFY -e DOCKER_CERT_PATH"
+    DOCKER_ADDR="-e DOCKER_HOST"
+    if [ ! -z "$DOCKER_TLS_VERIFY" ]; then
+        DOCKER_ADDR="$DOCKER_ADDR -e DOCKER_TLS_VERIFY"
+    fi
+    if [ ! -z "$DOCKER_CERT_PATH" ]; then
+        DOCKER_ADDR="$DOCKER_ADDR -e DOCKER_CERT_PATH"
+    fi
 fi
 
 #   setup volume mounts for compose config and context
