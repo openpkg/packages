@@ -43,8 +43,8 @@ Release:      20191212
 Source0:      http://download.openpkg.org/components/versioned/docker-compose/docker-compose-%{V_docker_compose_snap}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
-PreReq:       OpenPKG, openpkg >= 20160101, docker
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python, python-setup
+PreReq:       OpenPKG, openpkg >= 20160101, python, docker
 
 %description
     Docker Compose is a tool for defining and running multi-container
