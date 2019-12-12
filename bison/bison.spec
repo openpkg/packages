@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_new       3.4.2
+%define       V_new       3.5
 %define       V_old1      2.7.1
 %define       V_old2      1.35
 
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_new}
-Release:      20190912
+Release:      20191212
 
 #   package options
 %option       with_old   no
