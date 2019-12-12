@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_major       2.3
-%define       V_minor       8
-%define       V_pigeonhole  0.5.8
+%define       V_minor       9
+%define       V_pigeonhole  0.5.9
 
 #   package information
 Name:         dovecot
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20191008
+Release:      20191212
 
 #   package options
 %option       with_fsl          yes
@@ -119,8 +119,7 @@ PreReq:       sqlite
     #   build Dovecot
     %{l_shtool} subst \
         -e 's;/usr/sbin/sendmail;%{l_prefix}/sbin/sendmail;g' \
-        src/config/all-settings.c \
-        src/lib-lda/lda-settings.c
+        src/lib-smtp/smtp-submit-settings.c
     cppflags="%{l_cppflags}"
     ldflags="%{l_ldflags} %{l_fsl_ldflags}"
     libs="%{l_fsl_libs}"
@@ -185,7 +184,6 @@ PreReq:       sqlite
 %else
         --without-pam \
 %endif
-        --without-gc \
         --without-gssapi \
         --without-lucene \
         --without-vpopmail \
