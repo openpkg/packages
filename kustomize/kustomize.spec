@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_kustomize_base 3.4.0
-%define       V_kustomize_snap 20191124
+%define       V_kustomize_snap 20191213
 
 #   package information
 Name:         kustomize
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_kustomize_base}.%{V_kustomize_snap}
-Release:      20191124
+Release:      20191213
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kustomize/kustomize-%{V_kustomize_snap}.tar.xz
@@ -71,8 +71,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    cd src/sigs.k8s.io/kustomize
-    go build -v -o kustomize.exe kustomize/main.go
+    cd src/sigs.k8s.io/kustomize/kustomize
+    go build -v -o kustomize.exe main.go
 
 %install
     #   create directory hierarchy
@@ -81,7 +81,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/sigs.k8s.io/kustomize/kustomize.exe \
+        src/sigs.k8s.io/kustomize/kustomize/kustomize.exe \
         $RPM_BUILD_ROOT%{l_prefix}/bin/kustomize
 
     #   determine installation files
