@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  1
+%define       V_pl  0002
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20191213
+Release:      20191214
 
 #   package options
 %option       with_features   normal
@@ -53,7 +53,8 @@ Source0:      ftp://ftp.vim.org/pub/vim/unix/vim-%{V_vl}.tar.bz2
 Source2:      rc.vim
 Source3:      vimrc
 Patch0:       vim.patch
-Patch101:     ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0001
+Patch0001:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0001
+Patch0002:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0002
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
@@ -116,8 +117,8 @@ PreReq:       ruby
 
     #   adjust paths to global configuration files
     %{l_shtool} subst \
-        -e 's;^/\* \(#define SYS_VIMRC_FILE\).*$;\1 "%{l_prefix}/etc/vim/vimrc";' \
-        -e 's;^/\* \(#define SYS_GVIMRC_FILE\).*$;\1 "%{l_prefix}/etc/vim/gvimrc";' \
+        -e 's;^/\/\/ \(#define SYS_VIMRC_FILE\).*$;\1 "%{l_prefix}/etc/vim/vimrc";' \
+        -e 's;^/\/\/ \(#define SYS_GVIMRC_FILE\).*$;\1 "%{l_prefix}/etc/vim/gvimrc";' \
         vim%{V_vs}/src/feature.h
 
 %if "%{with_python}" == "yes"
