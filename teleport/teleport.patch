@@ -1,16 +1,16 @@
 Index: src/github.com/gravitational/teleport/Makefile
---- src/github.com/gravitational/teleport/Makefile.orig	2018-10-02 20:26:16.000000000 +0200
-+++ src/github.com/gravitational/teleport/Makefile	2018-10-02 20:37:14.659605000 +0200
-@@ -16,7 +16,7 @@
+--- src/github.com/gravitational/teleport/Makefile.orig	2019-12-14 09:59:06.000000000 +0100
++++ src/github.com/gravitational/teleport/Makefile	2019-12-14 10:55:11.391334000 +0100
+@@ -18,7 +18,7 @@
  BUILDDIR ?= build
  BINDIR ?= /usr/local/bin
  DATADIR ?= /usr/local/share/teleport
 -ADDFLAGS ?=
 +ADDFLAGS ?= -v
  PWD ?= `pwd`
- GOCACHEDIR ?= `go env GOCACHE`
+ GOPKGDIR ?= `go env GOPATH`/pkg/`go env GOHOSTOS`_`go env GOARCH`/github.com/gravitational/teleport*
  TELEPORT_DEBUG ?= no
-@@ -123,20 +123,7 @@
+@@ -141,20 +141,7 @@
  # tctl, and tsh.
  #
  .PHONY:
@@ -32,8 +32,9 @@ Index: src/github.com/gravitational/teleport/Makefile
  
  #
  # make release-windows - Produces a binary release tarball containing teleport,
---- src/github.com/gravitational/teleport/lib/pam/pam.go.orig	2018-10-02 20:26:17.000000000 +0200
-+++ src/github.com/gravitational/teleport/lib/pam/pam.go	2018-10-02 20:35:30.582012000 +0200
+Index: src/github.com/gravitational/teleport/lib/pam/pam.go
+--- src/github.com/gravitational/teleport/lib/pam/pam.go.orig	2019-12-14 09:59:06.000000000 +0100
++++ src/github.com/gravitational/teleport/lib/pam/pam.go	2019-12-14 10:55:11.391722000 +0100
 @@ -18,7 +18,7 @@
  
  package pam
@@ -43,17 +44,18 @@ Index: src/github.com/gravitational/teleport/Makefile
  // #include <stdio.h>
  // #include <stdlib.h>
  // #include <string.h>
---- src/github.com/gravitational/teleport/lib/srv/exec.go.orig	2018-10-02 20:26:17.000000000 +0200
-+++ src/github.com/gravitational/teleport/lib/srv/exec.go	2018-10-02 20:35:30.582309000 +0200
+Index: src/github.com/gravitational/teleport/lib/srv/exec.go
+--- src/github.com/gravitational/teleport/lib/srv/exec.go.orig	2019-12-14 09:59:06.000000000 +0100
++++ src/github.com/gravitational/teleport/lib/srv/exec.go	2019-12-14 10:55:46.511327000 +0100
 @@ -17,7 +17,6 @@
  package srv
  
  import (
 -	"bufio"
- 	"fmt"
- 	"io"
- 	"net"
-@@ -43,7 +42,7 @@
+ 	"bytes"
+ 	"context"
+ 	"encoding/json"
+@@ -50,7 +49,7 @@
  )
  
  const (
@@ -62,7 +64,7 @@ Index: src/github.com/gravitational/teleport/Makefile
  	defaultEnvPath       = "PATH=" + defaultPath
  	defaultTerm          = "xterm"
  	defaultLoginDefsPath = "/etc/login.defs"
-@@ -531,53 +530,6 @@
+@@ -853,53 +852,6 @@
  // looks like "PATH=/usr/bin:/bin"
  func getDefaultEnvPath(uid string, loginDefsPath string) string {
  	envPath := defaultEnvPath
@@ -116,8 +118,9 @@ Index: src/github.com/gravitational/teleport/Makefile
  	return envPath
  }
  
---- src/github.com/gravitational/teleport/version.mk.orig	2018-10-02 20:26:17.000000000 +0200
-+++ src/github.com/gravitational/teleport/version.mk	2018-10-02 20:35:30.582476000 +0200
+Index: src/github.com/gravitational/teleport/version.mk
+--- src/github.com/gravitational/teleport/version.mk.orig	2019-12-14 09:59:06.000000000 +0100
++++ src/github.com/gravitational/teleport/version.mk	2019-12-14 10:55:11.392623000 +0100
 @@ -1,4 +1,4 @@
 -GITREF=`git describe --dirty --long --tags`
 +GITREF=0000
