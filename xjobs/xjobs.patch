@@ -1,18 +1,18 @@
 Index: Makefile.in
---- Makefile.in.orig	2012-04-12 18:01:04.000000000 +0200
-+++ Makefile.in	2012-04-13 09:27:38.000000000 +0200
-@@ -25,7 +25,7 @@
+--- Makefile.in.orig	2019-12-17 12:41:05.000000000 +0100
++++ Makefile.in	2019-12-17 20:19:25.605410000 +0100
+@@ -49,7 +49,7 @@
  $(OBJECTS): config.h Makefile
  
  $(TARGET): $(OBJECTS)
 -	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJECTS) $(LIBS) -o $@
 +	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJECTS) -o $@ $(LIBS)
  
- %.o: %.c
- 	$(CC) $(CFLAGS) -c $< -o $@
+ always:
+ 
 Index: tokenizer.l
---- tokenizer.l.orig	2012-04-12 18:01:04.000000000 +0200
-+++ tokenizer.l	2012-04-13 09:27:38.000000000 +0200
+--- tokenizer.l.orig	2019-12-17 20:19:25.605560000 +0100
++++ tokenizer.l	2019-12-17 20:19:48.422003000 +0100
 @@ -1,10 +1,4 @@
  %pointer
 -%e 150
@@ -21,6 +21,6 @@ Index: tokenizer.l
 -%k 80
 -%a 250
 -%o 500
+ %option 8bit
  
  
- %{
