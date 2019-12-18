@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      MIT
-Version:      2.0.3
-Release:      20190719
+Version:      2.1.0
+Release:      20191218
 
 #   list of sources
 Source0:      https://github.com/DarthSim/overmind/archive/v%{version}.tar.gz
@@ -65,7 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     ln -s vendor src
-    mkdir vendor/github.com/DarthSim
+    mkdir -p vendor/github.com/DarthSim
     ln -s ../../.. vendor/github.com/DarthSim/overmind
     rm -f go.mod*
     go build -v -ldflags "-X main.version=%{version}" -a -o overmind .
