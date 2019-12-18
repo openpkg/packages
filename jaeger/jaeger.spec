@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_jaeger_base 1.15.1
-%define       V_jaeger_snap 20191217
+%define       V_jaeger_base 1.16.0
+%define       V_jaeger_snap 20191218
 
 #   package information
 Name:         jaeger
