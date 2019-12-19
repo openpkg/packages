@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CMS
 License:      GPL
-Version:      5.3.1
-Release:      20191213
+Version:      5.3.2
+Release:      20191219
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{version}.tar.gz
