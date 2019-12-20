@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MPL
-Version:      11.29.7
-Release:      20180621
+Version:      11.35.9
+Release:      20191220
 
 #   list of sources
 Source0:      https://www.monetdb.org/downloads/sources/Latest/MonetDB-%{version}.tar.xz
@@ -71,23 +71,19 @@ PreReq:       readline, bzip2, pcre, zlib, openssl, libxml
         --disable-odbc \
         --disable-testing \
         --disable-developer \
-        --enable-console \
-        --disable-jdbc \
         --disable-static-analysis \
         --disable-dependency-tracking \
         --disable-assert \
         --enable-optimize \
-        --disable-profile \
-        --disable-instrument \
         --with-password-backend=SHA512 \
         --with-logdir=%{l_prefix}/var/monetdb/log \
         --with-rundir=%{l_prefix}/var/monetdb/run \
         --with-bz2=%{l_prefix} \
-        --without-perl \
+        --without-snappy \
+        --without-lz4 \
         --without-python2 \
         --without-python3 \
         --without-readline \
-        --without-java \
         --enable-static \
         --disable-shared
     %{l_make} %{l_mflags -O}
