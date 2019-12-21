@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.2
-%define       V_dist  20191124
+%define       V_dist  20191221
 
 #   package information
 Name:         pdftilecut
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      %{V_opkg}.%{V_dist}
-Release:      20191124
+Release:      20191221
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pdftilecut/pdftilecut-%{V_dist}.tar.xz
