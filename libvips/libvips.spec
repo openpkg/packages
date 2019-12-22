@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      8.8.4
-Release:      20191206
+Release:      20191222
 
 #   package options
 %option       with_svg  yes
@@ -61,7 +61,7 @@ PreReq:       librsvg
     prog libvips = {
         version   = %{version}
         url       = https://github.com/libvips/libvips/releases
-        regex     = vips-(__VER__)\.tar\.gz
+        regex     = vips-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
