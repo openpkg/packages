@@ -40,8 +40,8 @@ Source0:      https://github.com/mesonbuild/meson/archive/%{version}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  python, python::with_lzma = yes, ninja
-PreReq:       python, python::with_lzma = yes, ninja
+BuildPreReq:  python, python::with_lzma = yes, python-setup, ninja
+PreReq:       python, python::with_lzma = yes, python-setup, ninja
 
 %description
     Meson is an open source build system meant to be both extremely
