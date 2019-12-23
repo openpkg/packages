@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache
 Version:      0.52.1
-Release:      20191130
+Release:      20191223
 
 #   list of sources
 Source0:      https://github.com/mesonbuild/meson/archive/%{version}.tar.gz
@@ -40,8 +40,8 @@ Source0:      https://github.com/mesonbuild/meson/archive/%{version}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  python, ninja
-PreReq:       python, ninja
+BuildPreReq:  python, python::with_lzma = yes, ninja
+PreReq:       python, python::with_lzma = yes, ninja
 
 %description
     Meson is an open source build system meant to be both extremely
