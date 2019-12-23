@@ -1,7 +1,7 @@
 Index: gio/glib-compile-schemas.c
---- gio/glib-compile-schemas.c.orig	2019-03-04 21:06:13.000000000 +0100
-+++ gio/glib-compile-schemas.c	2019-04-14 10:41:19.003446000 +0200
-@@ -1590,7 +1590,7 @@
+--- gio/glib-compile-schemas.c.orig	2019-12-16 15:00:38.000000000 +0100
++++ gio/glib-compile-schemas.c	2019-12-23 19:36:57.173027000 +0100
+@@ -1589,7 +1589,7 @@
  }
  /* Text {{{2 */
  static void
@@ -10,7 +10,7 @@ Index: gio/glib-compile-schemas.c
        const gchar          *text,
        gsize                 text_len,
        gpointer              user_data,
-@@ -1771,7 +1771,7 @@
+@@ -1770,7 +1770,7 @@
  parse_gschema_files (gchar    **files,
                       gboolean   strict)
  {
@@ -20,16 +20,21 @@ Index: gio/glib-compile-schemas.c
    const gchar *filename;
    GError *error = NULL;
 Index: gio/meson.build
---- gio/meson.build.orig	2019-03-04 21:06:14.000000000 +0100
-+++ gio/meson.build	2019-04-14 10:41:19.003644000 +0200
-@@ -993,4 +993,3 @@
+--- gio/meson.build.orig	2019-12-23 19:36:57.173249000 +0100
++++ gio/meson.build	2019-12-23 19:37:40.425855000 +0100
+@@ -1013,9 +1013,6 @@
  endif
  
  subdir('fam')
--subdir('tests')
+-if build_tests
+-    subdir('tests')
+-endif
+ 
+ # The following is an example for building internal marshallers that are used
+ # by GIO. We cannot guarantee glib-genmarshal availability while building GLib
 Index: gio/tests/gdbus-peer.c
---- gio/tests/gdbus-peer.c.orig	2019-03-04 21:06:14.000000000 +0100
-+++ gio/tests/gdbus-peer.c	2019-04-14 10:41:19.003908000 +0200
+--- gio/tests/gdbus-peer.c.orig	2019-12-16 15:00:38.000000000 +0100
++++ gio/tests/gdbus-peer.c	2019-12-23 19:36:57.173628000 +0100
 @@ -27,6 +27,7 @@
  /* for open(2) */
  #include <sys/types.h>
@@ -41,8 +46,8 @@ Index: gio/tests/gdbus-peer.c
 Index: gio/tests/org.gtk.test.gschema.override
 Index: gio/tests/org.gtk.test.gschema.xml
 Index: gio/xdgmime/xdgmimecache.h
---- gio/xdgmime/xdgmimecache.h.orig	2019-03-04 21:06:14.000000000 +0100
-+++ gio/xdgmime/xdgmimecache.h	2019-04-14 10:41:19.004038000 +0200
+--- gio/xdgmime/xdgmimecache.h.orig	2019-12-16 15:00:38.000000000 +0100
++++ gio/xdgmime/xdgmimecache.h	2019-12-23 19:36:57.173746000 +0100
 @@ -44,6 +44,9 @@
  #define _xdg_mime_cache_get_icon                      XDG_RESERVED_ENTRY(cache_get_icon)
  #define _xdg_mime_cache_get_generic_icon              XDG_RESERVED_ENTRY(cache_get_generic_icon)
@@ -54,8 +59,8 @@ Index: gio/xdgmime/xdgmimecache.h
  
  extern XdgMimeCache **_caches;
 Index: glib/gatomic.c
---- glib/gatomic.c.orig	2019-03-04 21:06:14.000000000 +0100
-+++ glib/gatomic.c	2019-04-14 10:41:19.004209000 +0200
+--- glib/gatomic.c.orig	2019-12-16 15:00:38.000000000 +0100
++++ glib/gatomic.c	2019-12-23 19:36:57.173918000 +0100
 @@ -19,6 +19,7 @@
  
  #include "config.h"
@@ -65,8 +70,8 @@ Index: glib/gatomic.c
  
  /**
 Index: glib/gmem.c
---- glib/gmem.c.orig	2019-03-04 21:06:14.000000000 +0100
-+++ glib/gmem.c	2019-04-14 10:41:19.004348000 +0200
+--- glib/gmem.c.orig	2019-12-16 15:00:38.000000000 +0100
++++ glib/gmem.c	2019-12-23 19:36:57.174056000 +0100
 @@ -38,6 +38,7 @@
  #include "gbacktrace.h"
  #include "gtestutils.h"
@@ -76,9 +81,9 @@ Index: glib/gmem.c
  
  /* notes on macros:
 Index: glib/gthread-posix.c
---- glib/gthread-posix.c.orig	2019-03-04 21:06:14.000000000 +0100
-+++ glib/gthread-posix.c	2019-04-14 10:47:57.195967000 +0200
-@@ -96,7 +96,7 @@
+--- glib/gthread-posix.c.orig	2019-12-16 15:00:38.000000000 +0100
++++ glib/gthread-posix.c	2019-12-23 19:36:57.174285000 +0100
+@@ -99,7 +99,7 @@
    if G_UNLIKELY (mutex == NULL)
      g_thread_abort (errno, "malloc");
  
@@ -87,7 +92,7 @@ Index: glib/gthread-posix.c
    pthread_mutexattr_init (&attr);
    pthread_mutexattr_settype (&attr, PTHREAD_MUTEX_ADAPTIVE_NP);
    pattr = &attr;
-@@ -105,7 +105,7 @@
+@@ -108,7 +108,7 @@
    if G_UNLIKELY ((status = pthread_mutex_init (mutex, pattr)) != 0)
      g_thread_abort (status, "pthread_mutex_init");
  
@@ -96,7 +101,7 @@ Index: glib/gthread-posix.c
    pthread_mutexattr_destroy (&attr);
  #endif
  
-@@ -277,10 +277,14 @@
+@@ -280,10 +280,14 @@
    if G_UNLIKELY (mutex == NULL)
      g_thread_abort (errno, "malloc");
  
@@ -112,9 +117,9 @@ Index: glib/gthread-posix.c
    return mutex;
  }
 Index: glib/meson.build
---- glib/meson.build.orig	2019-03-04 21:06:14.000000000 +0100
-+++ glib/meson.build	2019-04-14 10:41:19.004721000 +0200
-@@ -284,7 +284,7 @@
+--- glib/meson.build.orig	2019-12-16 15:00:38.000000000 +0100
++++ glib/meson.build	2019-12-23 19:37:53.744707000 +0100
+@@ -370,7 +370,7 @@
    include_directories : [configinc, glibinc])
  
  pkg.generate(libglib,
@@ -123,14 +128,16 @@ Index: glib/meson.build
    libraries_private : [osx_ldflags, win32_ldflags],
    subdirs : ['glib-2.0'],
    extra_cflags : ['-I${libdir}/glib-2.0/include'] + win32_cflags,
-@@ -371,4 +371,3 @@
-     install : true)
+@@ -458,6 +458,3 @@
+   )
  endif
  
--subdir('tests')
+-if build_tests
+-  subdir('tests')
+-endif
 Index: gmodule/gmodule-dl.c
---- gmodule/gmodule-dl.c.orig	2019-03-04 21:06:14.000000000 +0100
-+++ gmodule/gmodule-dl.c	2019-04-14 10:41:19.004849000 +0200
+--- gmodule/gmodule-dl.c.orig	2019-12-16 15:00:38.000000000 +0100
++++ gmodule/gmodule-dl.c	2019-12-23 19:36:57.174595000 +0100
 @@ -106,6 +106,7 @@
  static gpointer
  _g_module_self (void)
@@ -150,21 +157,25 @@ Index: gmodule/gmodule-dl.c
  
  static void
 Index: gobject/meson.build
---- gobject/meson.build.orig	2019-03-04 21:06:14.000000000 +0100
-+++ gobject/meson.build	2019-04-14 10:41:19.004970000 +0200
-@@ -166,4 +166,3 @@
-     install : true)
+--- gobject/meson.build.orig	2019-12-23 19:36:57.174726000 +0100
++++ gobject/meson.build	2019-12-23 19:37:59.469896000 +0100
+@@ -165,6 +165,3 @@
+   )
  endif
  
--subdir('tests')
+-if build_tests
+-  subdir('tests')
+-endif
 Index: meson.build
---- meson.build.orig	2019-03-04 21:06:14.000000000 +0100
-+++ meson.build	2019-04-14 10:41:19.005249000 +0200
-@@ -1987,7 +1987,6 @@
+--- meson.build.orig	2019-12-23 19:36:57.175173000 +0100
++++ meson.build	2019-12-23 19:38:15.933198000 +0100
+@@ -2154,9 +2154,6 @@
  subdir('gmodule')
  subdir('gio')
  subdir('fuzzing')
--subdir('tests')
+-if build_tests
+-  subdir('tests')
+-endif
  
  # xgettext is optional (on Windows for instance)
  if find_program('xgettext', required : get_option('nls')).found()

@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major  2.60
-%define       V_minor  7
+%define       V_major  2.63
+%define       V_minor  3
 
 #   package information
 Name:         glib
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20190902
+Release:      20191223
 
 #   package options
 %option       with_threads  yes
@@ -80,7 +80,7 @@ PreReq:       gettext, libiconv, pcre, pcre::with_utf8 = yes, libffi, zlib
         --default-library static \
         --backend ninja \
         -Dxattr=false \
-        -Diconv=gnu \
+        -Diconv=external \
         -Ddtrace=false \
         -Dfam=false \
         -Dlibmount=false \
