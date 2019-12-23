@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      3.8.1
-Release:      20191220
+Release:      20191223
 
 #   package options
 %option       with_readline      no
@@ -41,6 +41,7 @@ Release:      20191220
 %option       with_curses        no
 %option       with_zlib          no
 %option       with_bzip2         no
+%option       with_lzma          no
 %option       with_xml           no
 %option       with_locale        no
 %option       with_ssl           no
@@ -77,6 +78,10 @@ PreReq:       zlib
 %if "%{with_bzip2}" == "yes"
 BuildPreReq:  bzip2
 PreReq:       bzip2
+%endif
+%if "%{with_lzma}" == "yes"
+BuildPreReq:  xz
+PreReq:       xz
 %endif
 %if "%{with_xml}" == "yes"
 BuildPreReq:  expat
@@ -139,7 +144,11 @@ PreReq:       openssl
     ) >>Modules/Setup.local
 %endif
 %if "%{with_bzip2}" == "yes"
-    ( echo "bz2 bz2module.c %{l_cppflags} %{l_ldflags} -lbz2"
+    ( echo "_bz2 _bz2module.c %{l_cppflags} %{l_ldflags} -lbz2"
+    ) >>Modules/Setup.local
+%endif
+%if "%{with_lzma}" == "yes"
+    ( echo "_lzma _lzmamodule.c %{l_cppflags} %{l_ldflags} -llzma"
     ) >>Modules/Setup.local
 %endif
 %if "%{with_xml}" == "yes"
@@ -164,7 +173,6 @@ PreReq:       openssl
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --cache-file=./config.cache \
-        --with-gcc \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man
     %{l_make} %{l_mflags}
