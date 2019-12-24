@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      BSD
-Version:      20190105
-Release:      20190105
+Version:      20191225
+Release:      20191225
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gyp/gyp-%{version}.tar.xz
