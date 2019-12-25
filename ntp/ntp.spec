@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Networking
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}.%{V_micro}
-Release:      20190308
+Release:      20191225
 
 #   package options
 %option       with_fsl     yes
@@ -113,6 +113,7 @@ PreReq:       openssl
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --enable-local-libevent \
 %if "%{with_sntp}" == "yes"
         --with-sntp \
 %endif
