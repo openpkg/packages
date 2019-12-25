@@ -63,7 +63,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20191221
+Release:      20191225
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/F/FL/FLORA/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
@@ -262,6 +262,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
     %setup -q -T -D -a 20
     %setup -q -T -D -a 21
     %setup -q -T -D -a 22
+    find . -type f -print | xargs chmod u+w
     %patch -p0
 
 %build
