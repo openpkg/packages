@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_pgroonga_base 2.2.2
-%define       V_pgroonga_snap 20191114
+%define       V_pgroonga_snap 20191226
 
 #   package information
 Name:         postgresql-groonga
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      PostgreSQL
 Version:      %{V_pgroonga_base}.%{V_pgroonga_snap}
-Release:      20191114
+Release:      20191226
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pgroonga/pgroonga-%{V_pgroonga_snap}.tar.xz
