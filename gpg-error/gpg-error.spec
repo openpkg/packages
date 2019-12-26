@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Cryptography
 License:      LGPL
 Version:      1.36
-Release:      20190320
+Release:      20191226
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libgpg-error/libgpg-error-%{version}.tar.gz
