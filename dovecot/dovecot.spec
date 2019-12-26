@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20191213
+Release:      20191226
 
 #   package options
 %option       with_fsl          yes
@@ -47,6 +47,7 @@ Release:      20191213
 %option       with_mysql        no
 %option       with_pgsql        no
 %option       with_sqlite       no
+%option       with_sodium       no
 
 #   list of sources
 Source0:      https://dovecot.org/releases/%{V_major}/dovecot-%{V_major}.%{V_minor}.tar.gz
@@ -88,6 +89,10 @@ PreReq:       postgresql
 %if "%{with_sqlite}" == "yes"
 BuildPreReq:  sqlite
 PreReq:       sqlite
+%endif
+%if "%{with_sodium}" == "yes"
+BuildPreReq:  libsodium
+PreReq:       libsodium
 %endif
 
 %description
@@ -183,6 +188,11 @@ PreReq:       sqlite
         --with-pam \
 %else
         --without-pam \
+%endif
+%if "%{with_sodium}" == "yes"
+        --with-sodium \
+%else
+        --without-sodium \
 %endif
         --without-gssapi \
         --without-lucene \
