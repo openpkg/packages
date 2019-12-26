@@ -32,14 +32,14 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      1.3.9
-Release:      20170301
+Release:      20191226
 
 #   list of sources
 Source0:      https://archive.apache.org/dist/serf/serf-%{version}.tar.bz2
 Patch0:       serf.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, scons
+BuildPreReq:  OpenPKG, openpkg >= 20160101, scons, python2
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  apr, openssl, zlib
 PreReq:       apr, openssl, zlib
@@ -64,7 +64,7 @@ PreReq:       apr, openssl, zlib
 
 %build
     #   build program
-    TERM=vt100 scons \
+    TERM=vt100 %{l_prefix}/bin/python2 %{l_prefix}/bin/scons \
         PREFIX=%{l_prefix} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
@@ -81,7 +81,7 @@ PreReq:       apr, openssl, zlib
         serf-1.pc
 
 %install
-    TERM=vt100 scons \
+    TERM=vt100 %{l_prefix}/bin/python2 %{l_prefix}/bin/scons \
         install --install-sandbox=$RPM_BUILD_ROOT \
         PREFIX=%{l_prefix}
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libserf*.so* >/dev/null 2>&1 || true
