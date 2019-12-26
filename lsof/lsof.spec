@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Debugging
 License:      BSD
 Version:      4.93.2
-Release:      20190807
+Release:      20191226
 
 #   list of sources
 Source0:      https://github.com/lsof-org/lsof/archive/%{version}.tar.gz

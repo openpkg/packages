@@ -181,3 +181,130 @@ Index: dialects/sun/machine.h
  #include <sys/wait.h>
  #include <sys/types32.h>
  #define	_KERNEL	1
+--- Configure.orig	2019-05-22 14:43:59 UTC
++++ Configure
+@@ -1639,7 +1639,7 @@ kernel generation process.
+     # Clear LSOF_UNSUP message for supported versions of FreeBSD.
+     
+     case $LSOF_VERS in  # {
+-    4090|8020|8030|8040|9000|10000|11000|12000)
++    4090|8020|8030|8040|9000|10000|11000|12000|13000)
+       LSOF_UNSUP=""
+       ;;
+     esac	# }
+--- dialects/freebsd/dlsof.h.orig	2019-05-08 07:32:25 UTC
++++ dialects/freebsd/dlsof.h
+@@ -38,6 +38,7 @@
+ #if	!defined(FREEBSD_LSOF_H)
+ #define	FREEBSD_LSOF_H	1
+ 
++#include <stddef.h>
+ #include <stdlib.h>
+ #include <dirent.h>
+ #include <nlist.h>
+@@ -45,6 +46,12 @@
+ #include <signal.h>
+ #include <unistd.h>
+ 
++#if    FREEBSDV>=13000
++/* This header is a huge mess.  Please don't support EOL FreeBSD releases. */
++#define        _KERNEL 1
++#include <sys/_lock.h>
++#undef _KERNEL
++#endif         /* FREEBSDV>=13000 */
+ # if	FREEBSDV>=4000
+ #  if	FREEBSDV>=5000
+ #   if	FREEBSDV<6020
+@@ -104,6 +111,12 @@ typedef	struct device	*device_t;
+ 
+ 
+ #include <sys/conf.h>
++
++/* 
++ * include <stdbool.h> for refcount(9)
++ */
++#include <stdbool.h>
++ 
+ 
+ #  if	defined(HAS_VM_MEMATTR_T)
+ #undef	vm_memattr_t
+--- dialects/freebsd/dnode.c.orig	2019-12-19 21:29:42 UTC
++++ dialects/freebsd/dnode.c
+@@ -58,9 +58,7 @@ _PROTOTYPE(static int lkup_dev_tty,(dev_t *dr, INODETY
+ 
+ 
+ #if	defined(HAS_TMPFS)
+-#define	_KERNEL
+ #include <fs/tmpfs/tmpfs.h>
+-#undef	_KERNEL
+ #endif	/* defined(HAS_TMPFS) */
+ 
+ _PROTOTYPE(static void get_lock_state,(KA_T f));
+--- dialects/freebsd/dproc.c.orig	2019-05-08 07:32:25 UTC
++++ dialects/freebsd/dproc.c
+@@ -655,7 +655,29 @@ kread(addr, buf, len)
+ 	return((br == len) ? 0 : 1);
+ }
+ 
++static int
++vm_map_reader(void *token, vm_map_entry_t addr, vm_map_entry_t dest)
++{
++	return (kread((KA_T)addr, (char *)dest, sizeof(*dest)));
++}
+ 
++#if	__FreeBSD_version < 1300060
++typedef int vm_map_entry_reader(void *token, vm_map_entry_t addr,
++    vm_map_entry_t dest);
++
++static inline vm_map_entry_t
++vm_map_entry_read_succ(void *token, struct vm_map_entry *const clone,
++     vm_map_entry_reader reader)
++{
++	vm_map_entry_t next;
++
++	next = clone->next;
++	if (!reader(token, next, clone))
++		return (NULL);
++	return (next);
++}
++#endif	/*  __FreeBSD_version < 1300060 */
++
+ /*
+  * process_text() - process text information
+  */
+@@ -682,20 +704,15 @@ process_text(vm)
+ /*
+  * Read the vm_map structure.  Search its vm_map_entry structure list.
+  */
++	vmme = vmsp.vm_map.header;
++	e = &vmme;
+ 	for (i = 0; i < vmsp.vm_map.nentries; i++) {
+ 
+ 	/*
+ 	 * Read the next vm_map_entry.
+ 	 */
+-	    if (i == 0)
+-		e = &vmsp.vm_map.header;
+-	    else {
+-		if (!(ka = (KA_T)e->next))
+-		    return;
+-		e = &vmme;
+-		if (kread(ka, (char *)e, sizeof(vmme)))
+-		    return;
+-	    }
++	    if (!vm_map_entry_read_succ(NULL, e, vm_map_reader))
++		return;
+ 
+ #if	defined(MAP_ENTRY_IS_A_MAP)
+ 	    if (e->eflags & (MAP_ENTRY_IS_A_MAP|MAP_ENTRY_IS_SUB_MAP))
+--- dialects/freebsd/dsock.c.orig	2019-05-08 07:32:25 UTC
++++ dialects/freebsd/dsock.c
+@@ -182,7 +182,7 @@ process_socket(sa)
+ #endif	/* FREEBSDV<4050 */
+ 
+ #if	defined(HASIPv6) && !defined(HASINRIAIPv6)
+-	struct in6pcb in6p;
++	struct inpcb in6p;
+ #endif	/* defined(HASIPv6) && !defined(HASINRIAIPv6) */
+ 
+ 	(void) snpf(Lf->type, sizeof(Lf->type), "sock");
