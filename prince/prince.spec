@@ -22,10 +22,10 @@
 ##
 
 #   package version
-%define       V_openpkg  12.5
-%define       V_freebsd  12.4
-%define       V_linux    12.5
-%define       V_macosx   12.5
+%define       V_openpkg  13.1
+%define       V_freebsd  13.1
+%define       V_linux    13.1
+%define       V_macos    13.1
 
 #   package information
 Name:         prince
@@ -38,12 +38,12 @@ Class:        EVAL
 Group:        Typesetting
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20190531
+Release:      20191226
 
 #   list of sources
-Source0:      http://www.princexml.com/download/prince-%{V_freebsd}-freebsd11.1-amd64.tar.gz
-Source1:      http://www.princexml.com/download/prince-%{V_linux}-debian9.1-amd64.tar.gz
-Source2:      http://www.princexml.com/download/prince-%{V_macosx}-macosx.tar.gz
+Source0:      http://www.princexml.com/download/prince-%{V_freebsd}-freebsd12.0-amd64.tar.gz
+Source1:      http://www.princexml.com/download/prince-%{V_linux}-debian9-amd64.tar.gz
+Source2:      http://www.princexml.com/download/prince-%{V_macos}-macos.tar.gz
 Source3:      prince.sh
 Source4:      prince.txt
 
