@@ -32,15 +32,15 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      0.9.35
-Release:      20150117
+Release:      20191226
 
 #   list of sources
 Source0:      http://darcs.arstecnica.it/tailor-%{version}.tar.gz
 Patch0:       tailor.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, python
-PreReq:       OpenPKG, openpkg >= 20160101, python
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python2
+PreReq:       OpenPKG, openpkg >= 20160101, python2
 
 %description
     Tailor is a tool to migrate changesets between the Version Control
@@ -68,9 +68,9 @@ PreReq:       OpenPKG, openpkg >= 20160101, python
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/cat7
     %{l_shtool} subst \
-        -e 's;#!/usr/bin/env python;#!%{l_prefix}/bin/python;g' \
+        -e 's;#!/usr/bin/env python;#!%{l_prefix}/bin/python2;g' \
         tailor
-    %{l_prefix}/bin/python setup.py install \
+    %{l_prefix}/bin/python2 setup.py install \
         --root=$RPM_BUILD_ROOT \
         --prefix=%{l_prefix} \
         --install-lib=%{l_prefix}/lib/tailor
