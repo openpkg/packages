@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Networking
 License:      GPL
 Version:      %{V_opkg}
-Release:      20191102
+Release:      20191226
 
 #   package options
 %option       with_fsl  yes
@@ -66,8 +66,8 @@ PreReq:       fsl >= 1.3.0
 %track
     prog openvpn = {
         version   = %{V_dist}
-        url       = http://openvpn.net/index.php/open-source/downloads.html
-        regex     = openvpn-(2\.[1-5](?:\.\d+)?)\.tar\.gz
+        url       = https://openvpn.net/community-downloads/
+        regex     = openvpn-(2\.\d+(?:\.\d+)?)\.tar\.gz
     }
 
 %prep
