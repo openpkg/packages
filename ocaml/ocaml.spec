@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_major 4.07
+%define       V_major 4.09
 %define       V_minor 0
 
 #   package information
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      LGPL+QPL
 Version:      %{V_major}.%{V_minor}
-Release:      20181229
+Release:      20191227
 
 #   list of sources
 Source0:      http://caml.inria.fr/pub/distrib/ocaml-%{V_major}/ocaml-%{version}.tar.gz
@@ -61,9 +61,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, gcc
     %setup -q
 
 %build
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
-        -prefix %{l_prefix} \
-        -cc "%{l_cc} %{l_cflags -O}"
+        -prefix %{l_prefix}
     %{l_make} %{l_mflags} world
     %{l_make} %{l_mflags} bootstrap
     %{l_make} %{l_mflags} opt
@@ -71,14 +73,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, gcc
 
 %install
     %{l_shtool} subst \
-        -e "s;^PREFIX=%{l_prefix};PREFIX=$RPM_BUILD_ROOT%{l_prefix};" \
-        config/Makefile
-    %{l_shtool} subst \
-        -e "s;^PREFIX=.*;PREFIX=$RPM_BUILD_ROOT%{l_prefix};" \
-        -e "s;^BINDIR=%{l_prefix};BINDIR=$RPM_BUILD_ROOT%{l_prefix};" \
-        -e "s;^LIBDIR=%{l_prefix};LIBDIR=$RPM_BUILD_ROOT%{l_prefix};" \
-        -e "s;^MANDIR=%{l_prefix};MANDIR=$RPM_BUILD_ROOT%{l_prefix};" \
-        camlp4/config/Makefile
+        -e "s;^prefix=%{l_prefix};prefix=$RPM_BUILD_ROOT%{l_prefix};" \
+        Makefile.config
     %{l_make} %{l_mflags} install
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/*.opt \
           $RPM_BUILD_ROOT%{l_prefix}/bin/ocamlyacc \
