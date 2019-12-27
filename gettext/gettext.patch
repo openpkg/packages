@@ -1,7 +1,7 @@
 Index: gettext-tools/gnulib-lib/execute.c
---- gettext-tools/gnulib-lib/execute.c.orig	2015-07-10 08:38:35.000000000 +0200
-+++ gettext-tools/gnulib-lib/execute.c	2015-07-11 08:38:46.622368094 +0200
-@@ -202,6 +202,9 @@
+--- gettext-tools/gnulib-lib/execute.c.orig	2019-01-06 13:17:03.000000000 +0100
++++ gettext-tools/gnulib-lib/execute.c	2019-12-27 12:27:20.746022000 +0100
+@@ -196,6 +196,9 @@
       subprocess to exit with return code 127.  It is implementation
       dependent which error is reported which way.  We treat both cases as
       equivalent.  */
