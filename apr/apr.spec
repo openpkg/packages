@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_apr       1.6.5
+%define       V_apr       1.7.0
 %define       V_apr_util  1.6.1
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Libraries
 License:      Apache
 Version:      %{V_apr}
-Release:      20180915
+Release:      20191227
 
 #   package options
 %option       with_threads  no
@@ -50,8 +50,8 @@ Release:      20180915
 %option       with_sqlite   no
 
 #   list of sources
-Source0:      http://www.apache.org/dist/apr/apr-%{V_apr}.tar.gz
-Source1:      http://www.apache.org/dist/apr/apr-util-%{V_apr_util}.tar.gz
+Source0:      http://www.apache.org/dist/apr/apr-%{V_apr}.tar.bz2
+Source1:      http://www.apache.org/dist/apr/apr-util-%{V_apr_util}.tar.bz2
 Patch0:       apr.patch
 
 #   build information
@@ -101,12 +101,12 @@ PreReq:       sqlite
     prog apr = {
         version   = %{V_apr}
         url       = http://www.apache.org/dist/apr/
-        regex     = apr-(__VER__)\.tar\.gz
+        regex     = apr-(__VER__)\.tar\.bz2
     }
     prog apr:apr-util = {
         version   = %{V_apr_util}
         url       = http://www.apache.org/dist/apr/
-        regex     = apr-util-(__VER__)\.tar\.gz
+        regex     = apr-util-(__VER__)\.tar\.bz2
     }
 
 %prep
