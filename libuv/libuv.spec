@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Networking
 License:      BSD
 Version:      1.34.0
-Release:      20191204
+Release:      20191227
 
 #   list of sources
 Source0:      http://dist.libuv.org/dist/v%{version}/libuv-v%{version}.tar.gz
+Patch0:       libuv.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, automake, autoconf, libtool
@@ -55,6 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n libuv-v%{version}
+    %patch -p0
 
 %build
     sh autogen.sh
