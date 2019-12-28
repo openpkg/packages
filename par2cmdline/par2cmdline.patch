@@ -1,17 +1,17 @@
-Index: Makefile.am
---- Makefile.am.orig	2017-04-17 21:01:40.000000000 +0200
-+++ Makefile.am	2017-04-18 07:43:42.836793000 +0200
-@@ -49,7 +49,7 @@
- 	src/verificationpacket.cpp src/verificationpacket.h
+Index: Makefile.in
+--- Makefile.in.orig	2019-12-28 11:51:26.000000000 +0100
++++ Makefile.in	2019-12-28 11:52:06.918731000 +0100
+@@ -650,7 +650,7 @@
  
+ par2_LDADD = libpar2.a
  LDADD = -lstdc++
--AM_CXXFLAGS = -Wall $(OPENMP_CXXFLAGS)
-+AM_CXXFLAGS = $(OPENMP_CXXFLAGS)
- 
- EXTRA_DIST = PORTING ROADMAP par2cmdline.sln par2cmdline.vcproj \
+-AM_CXXFLAGS = -Wall -std=c++11 $(OPENMP_CXXFLAGS)
++AM_CXXFLAGS = -std=c++11 $(OPENMP_CXXFLAGS)
+ EXTRA_DIST = PORTING ROADMAP \
  			 man/par2.1 \
-@@ -118,9 +118,9 @@
- 		tests/test24
+ 			 automake.sh \
+@@ -1885,9 +1885,9 @@
+ .DELETE_ON_ERROR:
  
  install-exec-hook :
 -	ln -sf $(bindir)/par2$(EXEEXT) $(DESTDIR)$(bindir)/par2create$(EXEEXT)

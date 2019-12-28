@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_base 0.8.0
+%define       V_snap 20191228
+
 #   package information
 Name:         par2cmdline
 Summary:      Parity Archive Command-Line Tool
@@ -31,15 +35,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      0.8.0
-Release:      20171212
+Version:      %{V_base}.%{V_snap}
+Release:      20191228
 
 #   list of sources
-Source0:      https://github.com/Parchive/par2cmdline/archive/v%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/par2cmdline/par2cmdline-%{V_snap}.tar.xz
 Patch0:       par2cmdline.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, automake, autoconf
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
@@ -49,20 +53,22 @@ PreReq:       OpenPKG, openpkg >= 20160101
     storage of files.
 
 %track
-    prog par2cmdline = {
-        version   = %{version}
+    prog par2cmdline:base = {
+        version   = %{V_base}
         url       = https://github.com/Parchive/par2cmdline/releases
         regex     = v(__VER__)\.tar\.gz
     }
+    prog par2cmdline:snap = {
+        version   = %{V_snap}
+        url       = http://download.openpkg.org/components/versioned/par2cmdline/
+        regex     = par2cmdline-(__VER__)\.tar\.xz
+    }
 
 %prep
-    %setup -q
+    %setup -q -n par2cmdline
     %patch -p0
 
 %build
-    aclocal
-    automake --add-missing
-    autoconf
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
