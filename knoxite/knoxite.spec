@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20180501
-%define       V_dist  20180501
+%define       V_opkg  20191228
+%define       V_dist  20191228
 
 #   package information
 Name:         knoxite
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      AGPL
 Version:      %{V_opkg}.%{V_dist}
-Release:      20180501
+Release:      20191228
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/knoxite/knoxite-%{V_dist}.tar.xz
@@ -75,7 +75,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/knoxite/knoxite
-    go build -x -o knoxite .
+    go build -x -o knoxite
 
 %install
     #   create directory hierarchy
