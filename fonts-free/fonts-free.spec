@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_liberation 2.00.3
-%define       V_texgyre    2.005
+%define       V_liberation 2.00.5
+%define       V_texgyre    2_501
 
 #   package information
 Name:         fonts-free
@@ -35,12 +35,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      Open Source
-Version:      20171202
-Release:      20180919
+Version:      20191228
+Release:      20191228
 
 #   list of sources
-Source0:      https://github.com/liberationfonts/liberation-fonts/files/2012634/liberation-fonts-ttf-%{V_liberation}.tar.gz
-Source1:      http://www.gust.org.pl/projects/e-foundry/tex-gyre/whole/tg-%{V_texgyre}otf.zip
+Source0:      https://github.com/liberationfonts/liberation-fonts/files/2926169/liberation-fonts-ttf-%{V_liberation}.tar.gz
+Source1:      http://www.gust.org.pl/projects/e-foundry/tex-gyre/whole/tg%{V_texgyre}otf.zip
 Source3:      fonts-free.conf
 
 #   build information
@@ -55,13 +55,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, fontconfig
 %track
     prog fonts-free:liberation = {
         version   = %{V_liberation}
-        url       = https://pagure.io/liberation-fonts
+        url       = https://github.com/liberationfonts/liberation-fonts/releases
         regex     = liberation-fonts-ttf-(__VER__)\.tar\.gz
     }
     prog fonts-free:texgyre = {
         version   = %{V_texgyre}
         url       = http://www.gust.org.pl/projects/e-foundry/tex-gyre/whole
-        regex     = tg-(__VER__)otf\.zip
+        regex     = tg(__VER__)otf\.zip
     }
 
 %prep
@@ -84,7 +84,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, fontconfig
     #   install font: TeX Gyre
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/TexGyre
-    cp texgyr*.otf \
+    cp tg*/texgyr*.otf \
         $RPM_BUILD_ROOT%{l_prefix}/share/fonts-free/TexGyre/
 
     #   hook into fontconfig(1)
