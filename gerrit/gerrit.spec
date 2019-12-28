@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_gerrit       2.16.2
+%define       V_gerrit       3.1.2
 %define       V_bouncycastle 164
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Commercial
 Version:      %{V_gerrit}
-Release:      20191008
+Release:      20191228
 
 #   package source
 Source0:      http://gerrit-releases.storage.googleapis.com/gerrit-%{V_gerrit}.war
@@ -63,7 +63,7 @@ PreReq:       java, JAVA-JDK
 %track
     prog gerrit:gerrit = {
         version   = %{V_gerrit}
-        url       = https://www.gerritcodereview.com/
+        url       = https://gerrit-releases.storage.googleapis.com/index.html
         regex     = Gerrit\s+(\d+\.\d+(?:\.\d+)?)
     }
     prog gerrit:bouncycastle = {
