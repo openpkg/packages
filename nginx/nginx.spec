@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20191224
+Release:      20191229
 
 #   package options
 %option       with_ajp        no
@@ -287,19 +287,25 @@ PreReq:       openldap
     %{l_shtool} subst \
         -e 's;/usr/local;%{l_prefix};g' \
         auto/lib/*/conf
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O} %{l_cppflags openssl .}" \
-    LDFLAGS="%{l_ldflags}" \
+    CC="%{l_cc}"
+    export CC
+    CFLAGS="%{l_cflags -O} %{l_cppflags openssl .}"
+    export CFLAGS
+    LDFLAGS="%{l_ldflags}"
+    export LDFLAGS
     LIBS=""
+    export LIBS
 %if "%{with_davext}" == "yes"
-    LIBS="$LIBS `pkg-config libxslt --libs`" \
+    LIBS="$LIBS `pkg-config libxslt --libs`"
 %endif
 %if "%{with_njs}" == "yes"
-    LIBS="$LIBS `pkg-config readline --libs`" \
+    LIBS="$LIBS `pkg-config readline --libs`"
 %endif
 %if "%{with_lua}" == "yes"
-    LUAJIT_INC=%{l_prefix}/include/luajit \
-    LUAJIT_LIB=%{l_prefix}/lib \
+    LUAJIT_INC=%{l_prefix}/include/luajit
+    export LUAJIT_INC
+    LUAJIT_LIB=%{l_prefix}/lib
+    export LUAJIT_LIB
 %endif
     ./configure \
         --prefix=%{l_prefix} \
@@ -313,6 +319,9 @@ PreReq:       openldap
         --http-fastcgi-temp-path=%{l_prefix}/var/nginx/tmp/fastcgi \
         --http-uwsgi-temp-path=%{l_prefix}/var/nginx/tmp/uwsgi \
         --http-scgi-temp-path=%{l_prefix}/var/nginx/tmp/scgi \
+        --with-cc="$CC" \
+        --with-cc-opt="$CFLAGS" \
+        --with-ld-opt="$LDFLAGS $LIBS" \
         --user=%{l_nusr} \
         --group=%{l_ngrp} \
         --add-module=`pwd`/nginx_headers_more_module \
