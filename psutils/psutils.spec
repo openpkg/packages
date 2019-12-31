@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Postscript
 License:      GPL
-Version:      1.90
-Release:      20190308
+Version:      1.92
+Release:      20191231
 
 #   list of sources
 Source0:      https://github.com/rrthomas/psutils/releases/download/v%{version}/psutils-%{version}.tar.gz
@@ -57,10 +57,6 @@ PreReq:       perl, paper
     %setup -q
 
 %build
-    %{l_shtool} subst \
-        -e 's;#!/usr/bin/env perl;#!%{l_prefix}/bin/perl;g' \
-        epsffit.in extractres.in includeres.in psbook.in psjoin.in \
-        psnup.in psresize.in psselect.in pstops.in
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man
@@ -71,7 +67,7 @@ PreReq:       perl, paper
     eval `%{l_prefix}/bin/perl -V:installvendorlib`
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT$installvendorlib
-    mv  $RPM_BUILD_ROOT%{l_prefix}/share/perl/PSUtils.pm \
+    mv  $RPM_BUILD_ROOT%{l_prefix}/share/psutils/PSUtils.pm \
         $RPM_BUILD_ROOT$installvendorlib/
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
