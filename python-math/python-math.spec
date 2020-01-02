@@ -22,10 +22,10 @@
 ##
 
 #   package versions
-%define       V_python        3.7
-%define       V_numpy         1.17.2
-%define       V_scipy         1.3.1
-%define       V_scikit        0.21.3
+%define       V_python        3.8
+%define       V_numpy         1.18.0
+%define       V_scipy         1.4.1
+%define       V_scikit        0.22.1
 %define       V_theano        1.0.4
 %define       V_pandas        0.25.1
 
@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20190907
+Release:      20200103
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/n/numpy/numpy-%{V_numpy}.zip
@@ -48,6 +48,7 @@ Source1:      https://files.pythonhosted.org/packages/source/s/scipy/scipy-%{V_s
 Source2:      https://files.pythonhosted.org/packages/source/s/scikit-learn/scikit-learn-%{V_scikit}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/T/Theano/Theano-%{V_theano}.tar.gz
 Source4:      https://files.pythonhosted.org/packages/source/p/pandas/pandas-%{V_pandas}.tar.gz
+Patch0:       python-math.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}, gcc, gcc::with_fortran = yes
@@ -91,6 +92,7 @@ PreReq:       openblas
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
     %setup -q -T -D -a 4
+    %patch -p0
 
 %build
 
@@ -101,11 +103,13 @@ PreReq:       openblas
     ) >gcc
     chmod a+x gcc
     PATH=`pwd`:$PATH
+    HOME=`pwd`
     ( cd numpy-%{V_numpy}
       ( echo "[openblas]"
         echo "library_dirs = %{l_prefix}/lib"
         echo "include_dirs = %{l_prefix}/include"
         echo "runtime_library_dirs = %{l_prefix}/lib"
+        echo "extra_link_args = -lgfortran -lquadmath -lm"
         echo "search_static_first = true"
       ) >site.cfg
       %{l_prefix}/bin/python \
