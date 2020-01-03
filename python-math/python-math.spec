@@ -27,7 +27,7 @@
 %define       V_scipy         1.4.1
 %define       V_scikit        0.22.1
 %define       V_theano        1.0.4
-%define       V_pandas        0.25.1
+%define       V_pandas        0.25.3
 
 #   package information
 Name:         python-math
@@ -51,8 +51,12 @@ Source4:      https://files.pythonhosted.org/packages/source/p/pandas/pandas-%{V
 Patch0:       python-math.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}, gcc, gcc::with_fortran = yes
-PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}, gcc, gcc::with_fortran = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  gcc, gcc::with_fortran = yes
+PreReq:       gcc, gcc::with_fortran = yes
+BuildPreReq:  python >= %{V_python}, python-sys
+PreReq:       python >= %{V_python}, python-sys
 BuildPreReq:  openblas
 PreReq:       openblas
 
