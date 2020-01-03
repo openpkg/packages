@@ -29,7 +29,7 @@
 %define       V_nginx_lua_stream   0.0.7rc1
 %define       V_nginx_lua_upstream 0.07
 %define       V_nginx_redis        0.15rc1
-%define       V_nginx_echo         0.61rc1
+%define       V_nginx_echo         0.62rc1
 %define       V_nginx_davext       3.0.0
 %define       V_nginx_digest       20180103
 %define       V_nginx_fancyindex   0.4.3
@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20191229
+Release:      20200103
 
 #   package options
 %option       with_ajp        no
