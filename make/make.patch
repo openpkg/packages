@@ -1,6 +1,21 @@
+Index: configure
+--- configure.orig	2016-06-11 01:03:21.000000000 +0200
++++ configure	2020-01-04 10:33:02.705581000 +0100
+@@ -11481,10 +11481,9 @@
+ #include <glob.h>
+ #include <fnmatch.h>
+ 
+-#define GLOB_INTERFACE_VERSION 1
+ #if !defined _LIBC && defined __GNU_LIBRARY__ && __GNU_LIBRARY__ > 1
+ # include <gnu-versions.h>
+-# if _GNU_GLOB_INTERFACE_VERSION == GLOB_INTERFACE_VERSION
++# if _GNU_GLOB_INTERFACE_VERSION == 1 || _GNU_GLOB_INTERFACE_VERSION == 2
+    gnu glob
+ # endif
+ #endif
 Index: glob/glob.c
---- glob/glob.c.orig	2013-10-06 01:12:18.000000000 +0200
-+++ glob/glob.c	2014-10-04 18:45:46.904422293 +0200
+--- glob/glob.c.orig	2013-10-20 19:14:38.000000000 +0200
++++ glob/glob.c	2020-01-04 01:29:39.888868000 +0100
 @@ -217,13 +217,13 @@
  #  ifdef HAVE_ALLOCA_H
  #   include <alloca.h>
@@ -18,8 +33,8 @@ Index: glob/glob.c
  # endif	/* GCC.  */
  
 Index: makeint.h
---- makeint.h.orig	2013-10-09 06:22:40.000000000 +0200
-+++ makeint.h	2014-10-04 18:46:55.144449922 +0200
+--- makeint.h.orig	2016-05-21 22:22:32.000000000 +0200
++++ makeint.h	2020-01-04 01:29:39.889043000 +0100
 @@ -73,7 +73,7 @@
  #include <stdio.h>
  #include <ctype.h>
