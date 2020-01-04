@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_autocannon      4.4.1
-%define       V_autocannon_snap 20191129
+%define       V_autocannon      4.4.2
+%define       V_autocannon_snap 20200104
 
 #   package information
 Name:         autocannon
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_autocannon}
-Release:      20191129
+Release:      20200104
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/autocannon/autocannon-%{V_autocannon}-%{V_autocannon_snap}.tar.gz
