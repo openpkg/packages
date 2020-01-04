@@ -74,7 +74,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_make} %{l_mflags}
 
 %install
-
     #   install package
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
