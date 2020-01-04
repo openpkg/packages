@@ -32,10 +32,11 @@ Class:        CORE
 Group:        MacroProcessor
 License:      GPL
 Version:      1.4.18
-Release:      20170101
+Release:      20200104
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/m4/m4-%{version}.tar.gz
+Patch0:       m4.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make
@@ -57,6 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     #   configure package
