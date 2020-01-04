@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Building
 License:      GPL
 Version:      0.27.1
-Release:      20181109
+Release:      20200104
 
 #   list of sources
 Source0:      http://pkgconfig.freedesktop.org/releases/pkg-config-%{version}.tar.gz
@@ -65,15 +65,12 @@ PreReq:       gettext, libiconv
         configure glib/configure
 
 %build
-    glib_cflags="%{l_cppflags glib .} -I%{l_prefix}/lib/glib/include"
-    glib_libs="%{l_ldflags} -lglib -lintl -liconv -lpcre"
-    glib_libs="$glib_libs `grep '^Libs\.private:' %{l_prefix}/lib/pkgconfig/glib-2.0.pc | sed -e 's;.*:;;'`"
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    GLIB_CFLAGS="$glib_cflags" \
-    GLIB_LIBS="$glib_libs" \
+    GLIB_CFLAGS="%{l_cppflags glib .} -I%{l_prefix}/lib/glib/include" \
+    GLIB_LIBS="%{l_ldflags} -lintl -liconv" \
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
