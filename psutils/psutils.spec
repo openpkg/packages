@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Postscript
 License:      GPL
-Version:      1.92
-Release:      20191231
+Version:      1.93
+Release:      20200105
 
 #   list of sources
 Source0:      https://github.com/rrthomas/psutils/releases/download/v%{version}/psutils-%{version}.tar.gz
