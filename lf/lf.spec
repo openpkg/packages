@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  13
-%define       V_dist  20191124
+%define       V_dist  20200105
 
 #   package information
 Name:         lf
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20191124
+Release:      20200105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/lf/lf-%{V_dist}.tar.xz
