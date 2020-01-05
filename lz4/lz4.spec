@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      BSD
-Version:      131
-Release:      20160327
+Version:      1.9.2
+Release:      20200105
 
 #   list of sources
-Source0:      https://github.com/Cyan4973/lz4/archive/r%{version}.tar.gz
+Source0:      https://github.com/lz4/lz4/archive/v%{version}.tar.gz
 Patch0:       lz4.patch
 
 #   build information
@@ -53,23 +53,28 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog lz4 = {
         version   = %{version}
-        url       = https://github.com/Cyan4973/lz4/releases
-        regex     = r(\d+)\.tar\.gz
+        url       = https://github.com/lz4/lz4/releases
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n lz4-r%{version}
+    %setup -q -n lz4-%{version}
     %patch -p0
 
 %build
-    %{l_make} %{l_mflags} all \
+    %{l_make} %{l_mflags} \
         CC="%{l_cc}" \
-        CFLAGS="%{l_cflags -O}"
+        CFLAGS="%{l_cflags -O}" \
+        BUILD_SHARED=no \
+        BUILD_STATIC=yes \
+        V=1
 
 %install
     %{l_make} %{l_mflags} install \
         DESTDIR=$RPM_BUILD_ROOT \
-        PREFIX=%{l_prefix}
+        PREFIX=%{l_prefix} \
+        BUILD_SHARED=no \
+        BUILD_STATIC=yes
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
