@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      1.16
-Release:      20190408
+Version:      1.17
+Release:      20200105
 
 #   list of sources
-Source0:      http://download.savannah.gnu.org/releases/dvipng/dvipng-%{version}.tar.gz
+Source0:      http://download-mirror.savannah.gnu.org/releases/dvipng/dvipng-%{version}.tar.gz
 Patch0:       dvipng.patch
 
 #   build information
