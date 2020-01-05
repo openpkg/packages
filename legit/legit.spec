@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_legit_base  1.2.0
-%define       V_legit_snap  20191210
+%define       V_legit_snap  20200105
 
 #   package information
 Name:         legit
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      MIT
 Version:      %{V_legit_base}.%{V_legit_snap}
-Release:      20191210
+Release:      20200105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/legit/legit-%{V_legit_snap}.tar.xz
