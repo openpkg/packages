@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_mocha      6.2.2
-%define       V_mocha_snap 20191019
+%define       V_mocha      7.0.0
+%define       V_mocha_snap 20200106
 
 #   package information
 Name:         mocha
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_mocha}
-Release:      20191019
+Release:      20200106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mocha/mocha-%{V_mocha}-%{V_mocha_snap}.tar.gz
