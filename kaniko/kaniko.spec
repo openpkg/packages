@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  20190518
-%define       V_dist  20190518
+%define       V_opkg  20200106
+%define       V_dist  20200106
 
 #   package information
 Name:         kaniko
@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}
-Release:      20190518
+Release:      20200106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kaniko/kaniko-%{V_dist}.tar.xz
+Patch0:       kaniko.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -61,12 +62,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n kaniko
+    %patch -p0
 
 %build
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/GoogleContainerTools/kaniko
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags} SHELL=%{l_bash}
 
 %install
     #   install program
