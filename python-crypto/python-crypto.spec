@@ -68,6 +68,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
 PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 BuildPreReq:  openssl, gmp, libsodium, python-sys, python-parse
 PreReq:       openssl, gmp, libsodium, python-sys, python-parse
+BuildPreReq:  python::with_ctypes = yes
+PreReq:       python::with_ctypes = yes
 
 %description
     This is a set of Python extension modules for cryptography.
