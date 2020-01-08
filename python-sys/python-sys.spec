@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20200103
+Release:      20200108
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/psutil/psutil-%{V_psutil}.tar.gz
@@ -58,8 +58,12 @@ Source7:      https://files.pythonhosted.org/packages/source/p/pathtools/pathtoo
 Source8:      https://files.pythonhosted.org/packages/source/p/pybind11/pybind11-%{V_pybind11}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
-PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  python >= %{V_python}, python-module
+PreReq:       python >= %{V_python}, python-module
+BuildPreReq:  libffi, pkgconfig
+PreReq:       libffi
 
 %description
     This is a set of Python extension modules for utility
