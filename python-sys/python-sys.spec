@@ -60,8 +60,8 @@ Source8:      https://files.pythonhosted.org/packages/source/p/pybind11/pybind11
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  python >= %{V_python}, python-module
-PreReq:       python >= %{V_python}, python-module
+BuildPreReq:  python >= %{V_python}, python-setup
+PreReq:       python >= %{V_python}, python-setup
 BuildPreReq:  libffi, pkgconfig
 PreReq:       libffi
 
