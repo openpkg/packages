@@ -47,7 +47,10 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20200108
+Release:      20200109
+
+#   package options
+%option       with_libnacl      no
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pycrypto/pycrypto-%{V_pycrypto}.tar.gz
@@ -68,8 +71,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
 PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 BuildPreReq:  openssl, gmp, libsodium, python-sys, python-parse
 PreReq:       openssl, gmp, libsodium, python-sys, python-parse
+%if "%{with_libnacl}" == "yes"
 BuildPreReq:  python::with_ctypes = yes
 PreReq:       python::with_ctypes = yes
+%endif
 
 %description
     This is a set of Python extension modules for cryptography.
@@ -200,6 +205,7 @@ PreReq:       python::with_ctypes = yes
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
+%if "%{with_libnacl}" == "yes"
     ( cd libnacl-%{V_libnacl}
       SODIUM_INSTALL=system \
       %{l_prefix}/bin/python setup.py build_ext \
@@ -209,6 +215,7 @@ PreReq:       python::with_ctypes = yes
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
+%endif
     ( cd service_identity-%{V_service_identity}
       %{l_prefix}/bin/python setup.py install \
           --root=$RPM_BUILD_ROOT \
