@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      3.8.1
-Release:      20191223
+Release:      20200109
 
 #   package options
 %option       with_readline      no
@@ -45,6 +45,7 @@ Release:      20191223
 %option       with_xml           no
 %option       with_locale        no
 %option       with_ssl           no
+%option       with_ctypes        no
 
 #   list of sources
 Source0:      http://www.python.org/ftp/python/%{version}/Python-%{version}.tgz
@@ -95,6 +96,10 @@ PreReq:       gettext, libiconv
 BuildPreReq:  openssl
 PreReq:       openssl
 %endif
+%if "%{with_ctypes}" == "yes"
+BuildPreReq:  libffi
+PreReq:       libffi
+%endif
 
 %description
     Python is an interpreted, interactive, object-oriented programming
@@ -127,7 +132,7 @@ PreReq:       openssl
     ) >>Modules/Setup.local
 %endif
 %if "%{with_db}" == "yes"
-    ( echo "_bsddb  _bsddb.c %{l_cppflags} %{l_ldflags} -ldb"
+    ( echo "_bsddb _bsddb.c %{l_cppflags} %{l_ldflags} -ldb"
     ) >>Modules/Setup.local
 %endif
 %if "%{with_dbm}" == "yes"
