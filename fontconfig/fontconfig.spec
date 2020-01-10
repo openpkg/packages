@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XWindow
 License:      GPL
-Version:      2.12.6
-Release:      20170921
+Version:      2.13.92
+Release:      20200110
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       fontconfig.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, grep, pkgconfig, gperf
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  libiconv, freetype, expat, libxml
-PreReq:       libiconv, freetype, expat, libxml
+BuildPreReq:  libiconv, freetype, expat, libxml, libuuid
+PreReq:       libiconv, freetype, expat, libxml, libuuid
 
 %description
     Fontconfig is a library for configuring and customizing font access.
@@ -67,10 +67,11 @@ PreReq:       libiconv, freetype, expat, libxml
     ) >config.cache
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
+    CPPFLAGS="%{l_cppflags e2fs .}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-liconv" \
     GREP="grep" \
+    ITSTOOL="true" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
