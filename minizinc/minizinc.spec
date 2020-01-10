@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      2.2.3
-Release:      20181031
+Version:      2.4.2
+Release:      20200110
 
 #   list of sources
 Source0:      https://github.com/MiniZinc/libminizinc/archive/%{version}.tar.gz
@@ -41,6 +41,8 @@ Patch0:       minizinc.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, flex, bison, cmake
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  mpfr
+PreReq:       mpfr
 PreReq:       gecode, chuffed
 
 %description
@@ -75,9 +77,9 @@ PreReq:       gecode, chuffed
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DCMAKE_C_COMPILER="%{l_cc}" \
         -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
-        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
         -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags} -lmpfr" \
         -DCMAKE_VERBOSE_MAKEFILE=ON \
         -DGECODE_HOME="%{l_prefix}" \
         ..
@@ -100,21 +102,29 @@ PreReq:       gecode, chuffed
     #   provide wrapper scripts for executables
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/minizinc
-    for prog in minizinc mzn2fzn mzn2doc solns2out; do
+    for prog in minizinc mzn2doc; do
         mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$prog \
             $RPM_BUILD_ROOT%{l_prefix}/libexec/minizinc/$prog
-        ( echo "#!/bin/sh"
-          echo "MZN_STDLIB_DIR=\"%{l_prefix}/share/minizinc\""
-          echo "export MZN_STDLIB_DIR"
-          if [ ".$prog" = .minizinc ]; then
-              echo "FLATZINC_CMD=\"%{l_prefix}/bin/flatzinc\""
-              echo "export FLATZINC_CMD"
-          fi
-          echo "exec \"%{l_prefix}/libexec/minizinc/$prog\" \${1+\"\$@\"}"
+        (   echo "#!/bin/sh"
+            echo "MZN_STDLIB_DIR=\"%{l_prefix}/share/minizinc\""
+            echo "export MZN_STDLIB_DIR"
+            if [ ".$prog" = .minizinc ]; then
+                echo "FLATZINC_CMD=\"%{l_prefix}/bin/flatzinc\""
+                echo "export FLATZINC_CMD"
+            fi
+            echo "exec \"%{l_prefix}/libexec/minizinc/$prog\" \${1+\"\$@\"}"
         ) >$prog
         %{l_shtool} install -c -m 755 \
             $prog $RPM_BUILD_ROOT%{l_prefix}/bin/
     done
+    (   echo "#!/bin/sh"
+        echo "exec \"%{l_prefix}/bin/minizinc -c \${1+\"\$@\"}"
+    ) >mzn2fzn
+    %{l_shtool} install -c -m 755 mzn2fzn $RPM_BUILD_ROOT%{l_prefix}/bin/
+    (   echo "#!/bin/sh"
+        echo "exec \"%{l_prefix}/bin/minizinc --ozn-file \${1+\"\$@\"}"
+    ) >solns2out
+    %{l_shtool} install -c -m 755 mzn2fzn $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   provide solver configurations
     %{l_shtool} mkdir -f -p -m 755 \
