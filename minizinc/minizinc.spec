@@ -43,7 +43,6 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, flex, biso
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  mpfr
 PreReq:       mpfr
-BuildPreReq:  gecode
 PreReq:       gecode
 PreReq:       chuffed
 
@@ -83,7 +82,7 @@ PreReq:       chuffed
         -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags}" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags} -lmpfr" \
         -DCMAKE_VERBOSE_MAKEFILE=ON \
-        -DGECODE_HOME="%{l_prefix}" \
+        -DUSE_GECODE=OFF \
         ..
 
     #   build program
