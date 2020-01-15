@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
-Version:      4.2.2
-Release:      20121223
+Version:      4.8
+Release:      20200115
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz
-Patch0:       sed.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, bison
@@ -56,7 +55,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q
-    %patch -p0
     ( echo "am_cv_func_iconv=no"
       echo "am_cv_lib_iconv=no"
       echo "ac_cv_header_libintl_h=no"
