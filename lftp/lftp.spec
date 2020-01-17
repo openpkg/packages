@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
 License:      GPL
-Version:      4.9.0
-Release:      20191222
+Version:      4.9.1
+Release:      20200117
 
 #   list of sources
 Source0:      http://lftp.yar.ru/ftp/lftp-%{version}.tar.xz
@@ -74,7 +74,7 @@ PreReq:       readline, libiconv, openssl, ncurses
         --with-openssl=%{l_prefix} \
         --with-readline=%{l_prefix} \
         --with-readline-inc=%{l_prefix}/include \
-        --with-readline-lib=%{l_prefix}/lib \
+        --with-readline-lib=%{l_prefix}/lib/libreadline.a \
         --without-gnutls
     %{l_shtool} subst \
         -e 's;-I/usr/include.*;;' \
