@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist   6.1.2
-%define       V_subdir 6.1.2
+%define       V_dist   6.2.0
+%define       V_subdir 6.2.0
 
 #   package information
 Name:         gmp
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_dist}
-Release:      20161219
+Release:      20200118
 
 #   package options
 %option       with_cxx  no
