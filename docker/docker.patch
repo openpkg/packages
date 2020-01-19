@@ -1,27 +1,15 @@
 Index: src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go
---- src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go.orig	2019-12-15 12:22:35.000000000 +0100
-+++ src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go	2019-12-15 13:40:22.263683000 +0100
+--- src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go.orig	2020-01-19 00:34:38.000000000 +0100
++++ src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go	2020-01-19 11:21:04.277960000 +0100
 @@ -1,4 +1,4 @@
 -// +build !windows,!darwin,!linux
 +// +build !windows,!darwin,!linux,!freebsd
  
  package credentials
  
-Index: src/github.com/docker/cli/vendor/github.com/containerd/continuity/devices/devices_unix.go
---- src/github.com/docker/cli/vendor/github.com/containerd/continuity/devices/devices_unix.go.orig	2019-12-15 12:23:03.000000000 +0100
-+++ src/github.com/docker/cli/vendor/github.com/containerd/continuity/devices/devices_unix.go	2019-12-15 13:40:22.263846000 +0100
-@@ -55,7 +55,7 @@
- 		m |= unix.S_IFIFO
- 	}
- 
--	return unix.Mknod(p, m, int(dev))
-+	return unix.Mknod(p, m, uint64(dev))
- }
- 
- // syscallMode returns the syscall-specific mode bits from Go's portable mode bits.
 Index: src/github.com/docker/cli/vendor/github.com/containerd/continuity/fs/copy_unix.go
---- src/github.com/docker/cli/vendor/github.com/containerd/continuity/fs/copy_unix.go.orig	2019-12-15 12:23:03.000000000 +0100
-+++ src/github.com/docker/cli/vendor/github.com/containerd/continuity/fs/copy_unix.go	2019-12-15 13:40:22.894824000 +0100
+--- src/github.com/docker/cli/vendor/github.com/containerd/continuity/fs/copy_unix.go.orig	2020-01-19 00:35:09.000000000 +0100
++++ src/github.com/docker/cli/vendor/github.com/containerd/continuity/fs/copy_unix.go	2020-01-19 11:21:07.250158000 +0100
 @@ -108,5 +108,5 @@
  	if !ok {
  		return errors.New("unsupported stat type")
@@ -30,8 +18,8 @@ Index: src/github.com/docker/cli/vendor/github.com/containerd/continuity/fs/copy
 +	return unix.Mknod(dst, uint32(fi.Mode()), uint64(st.Rdev))
  }
 Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go
---- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2019-12-15 12:24:07.000000000 +0100
-+++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go	2019-12-15 13:40:22.894963000 +0100
+--- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2020-01-19 00:36:08.000000000 +0100
++++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go	2020-01-19 11:21:07.250321000 +0100
 @@ -63,7 +63,7 @@
  	s, ok := stat.(*syscall.Stat_t)
  
@@ -42,8 +30,8 @@ Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/arc
  
  	return
 Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go
---- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2019-12-15 12:24:07.000000000 +0100
-+++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go	2019-12-15 13:40:22.895075000 +0100
+--- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2020-01-19 00:36:08.000000000 +0100
++++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go	2020-01-19 11:21:07.250451000 +0100
 @@ -35,7 +35,7 @@
  }
  
@@ -54,8 +42,8 @@ Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/cha
  
  func hasHardlinks(fi os.FileInfo) bool {
 Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/system/mknod.go
---- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/system/mknod.go.orig	2019-12-15 12:24:07.000000000 +0100
-+++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/system/mknod.go	2019-12-15 13:40:22.895195000 +0100
+--- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/system/mknod.go.orig	2020-01-19 00:36:08.000000000 +0100
++++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/system/mknod.go	2020-01-19 11:21:07.250579000 +0100
 @@ -9,7 +9,7 @@
  // Mknod creates a filesystem node (file, device special file or named pipe) named path
  // with attributes specified by mode and dev.
@@ -66,8 +54,8 @@ Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/system/mkno
  
  // Mkdev is used to build the value of linux devices (in /dev/) which specifies major
 Index: src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/diskwriter_unix.go
---- src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/diskwriter_unix.go.orig	2019-12-15 12:23:15.000000000 +0100
-+++ src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/diskwriter_unix.go	2019-12-15 13:40:22.895314000 +0100
+--- src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/diskwriter_unix.go.orig	2020-01-19 00:36:05.000000000 +0100
++++ src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/diskwriter_unix.go	2020-01-19 11:21:07.250718000 +0100
 @@ -45,7 +45,7 @@
  		mode |= syscall.S_IFBLK
  	}
@@ -78,8 +66,8 @@ Index: src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/diskwriter_
  	}
  	return nil
 Index: src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/stat_unix.go
---- src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/stat_unix.go.orig	2019-12-15 12:23:15.000000000 +0100
-+++ src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/stat_unix.go	2019-12-15 13:40:22.895426000 +0100
+--- src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/stat_unix.go.orig	2020-01-19 00:36:05.000000000 +0100
++++ src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/stat_unix.go	2020-01-19 11:21:07.250841000 +0100
 @@ -45,7 +45,7 @@
  			stat.Devminor = int64(minor(uint64(s.Rdev)))
  		}
