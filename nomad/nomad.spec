@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.10.2
-%define       V_dist  20191207
+%define       V_dist  20200119
 
 #   package information
 Name:         nomad
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Process
 License:      MPL/2.0
 Version:      %{V_opkg}.%{V_dist}
-Release:      20191207
+Release:      20200119
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nomad/nomad-%{V_dist}.tar.xz
