@@ -49,7 +49,7 @@
 %define       V_filehandle_rollback 1.06
 %define       V_filehandle_unget    0.1634
 %define       V_spiffy              0.46
-%define       V_io                  1.25
+%define       V_io                  1.42
 %define       V_io_all              0.86
 %define       V_io_multiplex        1.16
 %define       V_io_interface        1.09
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20190831
+Release:      20200120
 
 #   package options
 %option       with_pam   no
@@ -100,7 +100,7 @@ Source15:     http://www.cpan.org/authors/id/T/TO/TODDR/IPC-Run-%{V_ipc_run}.tar
 Source16:     http://www.cpan.org/authors/id/R/RO/ROSCH/IPC-Signal-%{V_ipc_signal}.tar.gz
 Source17:     http://www.cpan.org/authors/id/Z/ZE/ZEFRAM/IPC-Filter-%{V_ipc_filter}.tar.gz
 Source18:     http://www.cpan.org/authors/id/I/IN/INGY/Spiffy-%{V_spiffy}.tar.gz
-Source19:     http://www.cpan.org/authors/id/G/GB/GBARR/IO-%{V_io}.tar.gz
+Source19:     http://www.cpan.org/modules/by-module/IO/IO-%{V_io}.tar.gz
 Source20:     http://www.cpan.org/authors/id/I/IN/INGY/IO-All-%{V_io_all}.tar.gz
 Source21:     http://www.cpan.org/authors/id/B/BB/BBB/IO-Multiplex-%{V_io_multiplex}.tar.gz
 Source22:     http://www.cpan.org/authors/id/L/LD/LDS/IO-Interface-%{V_io_interface}.tar.gz
