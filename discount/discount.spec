@@ -24,7 +24,7 @@
 #   package version
 %define       V_discount               2.2.4
 %define       V_text_markdown          1.000031
-%define       V_text_markdown_discount 0.11
+%define       V_text_markdown_discount 0.12
 
 #   package information
 Name:         discount
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Print
 License:      BSD
 Version:      %{V_discount}
-Release:      20180810
+Release:      20200121
 
 #   package options
 %option       with_perl  no
