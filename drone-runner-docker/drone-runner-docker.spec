@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg    1.1.0
-%define       V_release 1.1.0
-%define       V_dist    20200119
+%define       V_opkg    1.2.0
+%define       V_release 1.2.0
+%define       V_dist    20200122
 
 #   package information
 Name:         drone-runner-docker
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200119
+Release:      20200122
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/drone/drone-runner-docker-%{V_dist}.tar.xz
