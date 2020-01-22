@@ -32,7 +32,7 @@ Class:        BASE
 Group:        XWindow
 License:      GPL
 Version:      2.13.92
-Release:      20200110
+Release:      20200122
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
@@ -79,6 +79,7 @@ PreReq:       libiconv, freetype, expat, libxml, libuuid
         --with-expat=%{l_prefix} \
         --with-baseconfigdir=%{l_prefix}/etc/fontconfig \
         --with-cache-dir=%{l_prefix}/var/fontconfig \
+        --disable-nls \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
