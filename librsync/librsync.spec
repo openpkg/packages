@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      LGPL
 Version:      2.2.1
-Release:      20191017
+Release:      20200124
 
 #   package options
 %option       with_compression  no
@@ -110,6 +110,7 @@ PreReq:       zlib, bzip2
         doc/librsync.3 $RPM_BUILD_ROOT%{l_prefix}/man/man3/
     %{l_shtool} install -c -m 644 \
         src/librsync.h \
+        src/librsync_export.h \
         $RPM_BUILD_ROOT%{l_prefix}/include/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
