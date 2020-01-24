@@ -26,7 +26,7 @@
 %define       V_setuptools     45.1.0
 %define       V_setuptools_git 1.2
 %define       V_setuptools_scm 3.4.3
-%define       V_pip            20.0.1
+%define       V_pip            20.0.2
 %define       V_pbr            5.4.4
 %define       V_cython         0.29.14
 %define       V_wheel          0.33.6
