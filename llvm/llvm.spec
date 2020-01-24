@@ -31,14 +31,17 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Compiler
 License:      University of Illinois Open Source License
-Version:      6.0.1
-Release:      20180626
+Version:      9.0.1
+Release:      20200124
+
+#   package options
+%option       with_z3 no
 
 #   list of sources
-Source0:      http://llvm.org/releases/%{version}/llvm-%{version}.src.tar.xz
-Source1:      http://llvm.org/releases/%{version}/cfe-%{version}.src.tar.xz
-Source2:      http://llvm.org/releases/%{version}/compiler-rt-%{version}.src.tar.xz
-Source3:      http://llvm.org/releases/%{version}/libcxx-%{version}.src.tar.xz
+Source0:      https://github.com/llvm/llvm-project/releases/download/llvmorg-%{version}/llvm-%{version}.src.tar.xz
+Source1:      https://github.com/llvm/llvm-project/releases/download/llvmorg-%{version}/clang-%{version}.src.tar.xz
+Source2:      https://github.com/llvm/llvm-project/releases/download/llvmorg-%{version}/compiler-rt-%{version}.src.tar.xz
+Source3:      https://github.com/llvm/llvm-project/releases/download/llvmorg-%{version}/libcxx-%{version}.src.tar.xz
 Patch0:       llvm.patch
 
 #   build information
@@ -46,6 +49,10 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, perl
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libexecinfo
 PreReq:       libexecinfo
+%if "%{with_z3}" == "yes"
+BuildPreReq:  z3
+PreReq:       z3
+%endif
 
 %description
     Low Level Virtual Machine (LLVM) is a compilation strategy designed
@@ -66,7 +73,7 @@ PreReq:       libexecinfo
 %track
     prog llvm = {
         version   = %{version}
-        url       = http://llvm.org/releases/download.html
+        url       = http://releases.llvm.org/download.html
         regex     = llvm-(__VER__)\.src\.tar\.xz
     }
 
@@ -75,7 +82,7 @@ PreReq:       libexecinfo
     %setup -q -n llvm-%{version}.src -T -D -a 1
     %setup -q -n llvm-%{version}.src -T -D -a 2
     %setup -q -n llvm-%{version}.src -T -D -a 3
-    mv cfe-%{version}.src tools/clang
+    mv clang-%{version}.src tools/clang
     mv compiler-rt-%{version}.src projects/compiler-rt
     mv libcxx-%{version}.src projects/libcxx
     %patch -p0
@@ -96,6 +103,12 @@ PreReq:       libexecinfo
         -DLLVM_BINDINGS_LIST="" \
         -DLLVM_OPTIMIZED_TABLEGEN=ON \
         -DLLVM_ENABLE_ASSERTIONS=OFF \
+%if "%{with_z3}" == "yes"
+        -DLLVM_ENABLE_Z3_SOLVER=ON \
+%else
+        -DLLVM_ENABLE_Z3_SOLVER=OFF \
+%endif
+        -DLLVM_PARALLEL_LINK_JOBS=1 \
         -DBUILD_SHARED_LIBS=OFF \
         ..
     %{l_make} %{l_mflags -O}
