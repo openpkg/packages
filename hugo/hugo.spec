@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_hugo_base  0.63.0
+%define       V_hugo_base  0.63.1
 %define       V_hugo_snap  20200124
 
 #   package information
