@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      MIT
-Version:      2.215
-Release:      20200120
+Version:      2.217
+Release:      20200124
 
 #   list of sources
 Source0:      http://repo.jenkins-ci.org/public/org/jenkins-ci/main/jenkins-war/%{version}/jenkins-war-%{version}.war
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
     %setup -q -T -c
 
 %build
-    unzip -q -x %{SOURCE0} WEB-INF/jenkins-cli.jar
+    unzip -q -x %{SOURCE0} WEB-INF/lib/cli-%{version}.jar
 
 %install
     #   create installation hierarchy
@@ -73,7 +73,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
     %{l_shtool} install -c -m 644 \
         %{SOURCE0} $RPM_BUILD_ROOT%{l_prefix}/lib/jenkins/jenkins.war
     %{l_shtool} install -c -m 644 \
-        WEB-INF/jenkins-cli.jar $RPM_BUILD_ROOT%{l_prefix}/lib/jenkins/
+        WEB-INF/lib/cli-%{version}.jar $RPM_BUILD_ROOT%{l_prefix}/lib/jenkins/jenkins-cli.jar
 
     #   install wrapper script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
