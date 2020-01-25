@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 6.0.1
-%define       V_dist 6.0.1
+%define       V_opkg 6.1.1
+%define       V_dist 6.1.1
 
 #   package information
 Name:         gradle
@@ -36,10 +36,10 @@ Class:        PLUS
 Group:        Building
 License:      Apache
 Version:      %{V_opkg}
-Release:      20191119
+Release:      20200125
 
 #   list of sources
-Source0:      http://services.gradle.org/distributions/gradle-%{V_dist}-bin.zip
+Source0:      https://services.gradle.org/distributions/gradle-%{V_dist}-bin.zip
 Source1:      gradle.sh
 
 #   build information
@@ -60,7 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 %track
     prog gradle = {
         version   = %{V_dist}
-        url       = http://www.gradle.org/downloads
+        url       = https://gradle.org/install/
         regex     = gradle-(__VER__)-bin\.zip
     }
 
