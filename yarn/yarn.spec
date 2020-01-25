@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_yarn      1.21.1
-%define       V_yarn_snap 20191213
+%define       V_yarn_opkg 2.0.0rc27
+%define       V_yarn_base 2.0.0-rc.27
+%define       V_yarn_snap 20200126
 
 #   package information
 Name:         yarn
@@ -35,11 +36,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      MIT
-Version:      %{V_yarn}.%{V_yarn_snap}
-Release:      20191213
+Version:      %{V_yarn_opkg}.%{V_yarn_snap}
+Release:      20200126
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/yarn/yarn-%{V_yarn}-%{V_yarn_snap}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/yarn/yarn-%{V_yarn_base}-%{V_yarn_snap}.tar.gz
 Source1:      yarn.sh
 
 #   build information
@@ -55,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %track
     prog yarn = {
-        version   = %{V_yarn}
+        version   = %{V_yarn_base}
         url       = https://github.com/yarnpkg/yarn/releases
         regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
