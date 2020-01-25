@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_wscat      4.0.0
-%define       V_wscat_snap 20191221
+%define       V_wscat_snap 20200125
 
 #   package information
 Name:         wscat
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_wscat}
-Release:      20191221
+Release:      20200125
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/wscat/wscat-%{V_wscat}-%{V_wscat_snap}.tar.gz
