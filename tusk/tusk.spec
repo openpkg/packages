@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.5.1
-%define       V_dist  20200114
+%define       V_opkg  0.5.2
+%define       V_dist  20200126
 
 #   package information
 Name:         tusk
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200114
+Release:      20200126
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tusk/tusk-%{V_dist}.tar.xz
