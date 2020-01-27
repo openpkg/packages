@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_pdf_personalize      0.9.3
+%define       V_pdf_personalize      1.0.0
 %define       V_pdf_personalize_snap 20200127
 
 #   package information
