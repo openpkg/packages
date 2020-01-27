@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  0.4.1
-%define       V_snap  20190810
+%define       V_snap  20200127
 
 #   package information
 Name:         git-flow
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      MIT
 Version:      %{V_base}.%{V_snap}
-Release:      20190810
+Release:      20200127
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/git-flow/git-flow-%{V_snap}.tar.xz
