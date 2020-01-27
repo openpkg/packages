@@ -24,25 +24,24 @@
 #   package information
 Name:         pdftk
 Summary:      PDF Toolkit
-URL:          http://www.pdfhacks.com/pdftk/
-Vendor:       Sid Steward
+URL:          https://gitlab.com/pdftk-java/
+Vendor:       Sid Steward et al.
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      1.41
-Release:      20080721
+Version:      3.0.9
+Release:      20200127
 
 #   list of sources
-Source0:      http://www.pdfhacks.com/pdftk/pdftk-%{version}.tar.gz
-Patch0:       pdftk.patch
+Source0:      http://download.openpkg.org/components/versioned/pdftk/pdftk-all-%{version}.jar
+Source1:      http://download.openpkg.org/components/versioned/pdftk/pdftk-%{version}.man
+Source2:      pdftk.sh
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_java = yes
-PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  zlib, libiconv
-PreReq:       zlib, libiconv
+BuildPreReq:  OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %description
     PDFTk is a toolkit for manipulating PDF files. It can merge PDF
@@ -50,39 +49,43 @@ PreReq:       zlib, libiconv
     necessary (password required), encrypt output as desired, fill
     PDF forms with FDF data and/or flatten forms, apply a background
     watermark, report on PDF metrics such as metadata, bookmarks, and
-    page labelsm zpdate PDF metadata, attach files to PDF pages or the
-    PDF document, unpack PDF attachments, burst a PDF document into
-    single pages, uncompress and re-compress page streams, and repair
-    corrupted PDF (where possible).
+    page labelsm zpdate PDF metadata, attach files to PDF pages or
+    the PDF document, unpack PDF attachments, burst a PDF document
+    into single pages, uncompress and re-compress page streams, and
+    repair corrupted PDF (where possible). This is the Java port of the
+    original (C++ based) PDFTk.
 
 %track
-    prog pdftk = {
+    prog pdftk:release = {
         version   = %{version}
-        url       = http://www.pdfhacks.com/pdftk/
-        regex     = pdftk-(__VER__)\.tar\.gz
+        url       = https://gitlab.com/pdftk-java/pdftk/-/tags
+        regex     = v(\d+\.\d+\.\d+)
+    }
+    prog pdftk:snapshot = {
+        version   = %{version}
+        url       = http://download.openpkg.org/components/versioned/pdftk/
+        regex     = pdftk-all-(__VER__)\.jar
     }
 
 %prep
-    %setup -q
-    %patch -p0
+    %setup -q -c
 
 %build
-    cd pdftk
-    export CLASSPATH="`echo %{l_prefix}/share/gcc/libgcj*.jar`:."
-    %{l_shtool} subst \
-         -e 's;^\(CPPFLAGS=.*\)$;\1 %{l_cppflags gcc};' \
-         -e 's;^\(CXXFLAGS=.*\)$;\1 -lpthread -lz -liconv;' \
-         Makefile.Generic
-    %{l_make} %{l_mflags} -f Makefile.Generic
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
          $RPM_BUILD_ROOT%{l_prefix}/bin \
+         $RPM_BUILD_ROOT%{l_prefix}/lib/pdftk \
          $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -s -m 755 \
-         pdftk/pdftk $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+         %{SOURCE pdftk.sh} \
+         $RPM_BUILD_ROOT%{l_prefix}/bin/pdftk
     %{l_shtool} install -c -m 644 \
-         debian/pdftk.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+         %{SOURCE pdftk-all-%{version}.jar} \
+         $RPM_BUILD_ROOT%{l_prefix}/lib/pdftk/pdftk-all.jar
+    %{l_shtool} install -c -m 644 \
+         %{SOURCE pdftk-%{version}.man} \
+         $RPM_BUILD_ROOT%{l_prefix}/man/man1/pdftk.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
