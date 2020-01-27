@@ -49,11 +49,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
     necessary (password required), encrypt output as desired, fill
     PDF forms with FDF data and/or flatten forms, apply a background
     watermark, report on PDF metrics such as metadata, bookmarks, and
-    page labelsm zpdate PDF metadata, attach files to PDF pages or
-    the PDF document, unpack PDF attachments, burst a PDF document
-    into single pages, uncompress and re-compress page streams, and
-    repair corrupted PDF (where possible). This is the Java port of the
-    original (C++ based) PDFTk.
+    page labelsm zpdate PDF metadata, attach files to PDF pages or the
+    PDF document, unpack PDF attachments, burst a PDF document into
+    single pages, uncompress and re-compress page streams, and repair
+    corrupted PDF (where possible). This is the plain Java port of the
+    original (C++/Java based) PDFTk.
 
 %track
     prog pdftk:release = {
