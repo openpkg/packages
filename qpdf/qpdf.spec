@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      Apache
-Version:      9.1.0
-Release:      20191124
+Version:      9.1.1
+Release:      20200127
 
 #   list of sources
 Source0:      https://github.com/qpdf/qpdf/releases/download/release-qpdf-%{version}/qpdf-%{version}.tar.gz
