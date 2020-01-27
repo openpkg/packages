@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_pdf_personalize      0.9.1
+%define       V_pdf_personalize      0.9.3
 %define       V_pdf_personalize_snap 20200127
 
 #   package information
@@ -44,9 +44,7 @@ Source1:      pdf-personalize.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
-PreReq:       OpenPKG, openpkg >= 20160101, node
-BuildPreReq:  prince
-PreReq:       prince
+PreReq:       OpenPKG, openpkg >= 20160101, node, java, JAVA-JDK
 
 %description
     This is a small utility for personalizing a PDF document by adding
