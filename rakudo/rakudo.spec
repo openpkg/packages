@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_opkg  2019.11
-%define       V_dist  2019.11
+%define       V_opkg  2020.01
+%define       V_dist  2020.01
 
 #   package information
 Name:         rakudo
 Summary:      Rakudo Perl 6
-URL:          http://rakudo.org/
+URL:          https://rakudo.org/
 Vendor:       Rakudo Development Team
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20191129
+Release:      20200128
 
 #   list of sources
-Source0:      http://rakudo.org/downloads/rakudo/rakudo-%{V_dist}.tar.gz
+Source0:      https://rakudo.org/dl/rakudo/rakudo-%{V_dist}.tar.gz
 
 #   build information
 Prefix:       %{l_prefix}
@@ -58,7 +58,7 @@ AutoReqProv:  no
 %track
     prog rakudo = {
         version   = %{V_dist}
-        url       = http://rakudo.org/downloads/rakudo/
+        url       = https://rakudo.org/downloads/rakudo/
         regex     = rakudo-(__VER__)\.tar\.gz
     }
 
