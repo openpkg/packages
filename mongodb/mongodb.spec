@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      SSPL
-Version:      4.2.2
-Release:      20191210
+Version:      4.2.3
+Release:      20200128
 
 #   package options
 %option       with_ssl  no
@@ -120,7 +120,7 @@ PreReq:       openssl, x509
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        mongo mongobridge mongod mongoed mongos \
+        mongo mongobridge mongod mongos mongotrafficreader \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   install manual pages
