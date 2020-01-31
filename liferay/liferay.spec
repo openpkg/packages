@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 7.1.2
-%define       V_dir  7.1.2%20GA3
-%define       V_zip  7.1.2-ga3-20190107144105508
+%define       V_opkg 7.3.0
+%define       V_dir  7.3.0%20GA1
+%define       V_zip  7.3.0-ga1-20200127150653953
 
 #   package information
 Name:         liferay
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20190122
+Release:      20200131
 
 #   list of sources
 Source0:      http://download.sourceforge.net/project/lportal/Liferay%20Portal/%{V_dir}/liferay-ce-portal-%{V_zip}.war
