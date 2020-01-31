@@ -34,7 +34,7 @@
 %define       V_plugin_stats               1.8.6
 %define       V_plugin_peterantispam       3.2.2
 %define       V_plugin_cumulus             1.23
-%define       V_plugin_optimize            3.0.15
+%define       V_plugin_optimize            3.0.16
 %define       V_plugin_dlmanager           2.9.70
 %define       V_plugin_duplicatepost       3.2.4
 %define       V_plugin_tablepress          1.10
@@ -44,7 +44,7 @@
 %define       V_plugin_youtubeadvanced     5.5
 %define       V_plugin_woocommerce         3.9.1
 %define       V_plugin_buddypress          5.1.2
-%define       V_plugin_bbpress             2.6.3
+%define       V_plugin_bbpress             2.6.4
 %define       V_plugin_jetpack             8.1.1
 %define       V_plugin_jetpackmarkdown     3.9.6
 %define       V_plugin_googlesitemaps      4.1.0
