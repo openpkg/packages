@@ -23,12 +23,12 @@
 
 #   package information
 %define       V_acmetool_base  0.2.1
-%define       V_acmetool_snap  20200125
+%define       V_acmetool_snap  20200201
 
 #   package information
 Name:         acmetool
 Summary:      ACME Client Utility
-URL:          https://github.com/hlandau/acme
+URL:          https://github.com/hlandau/acmetool
 Vendor:       Hugo Landau
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT
 Version:      %{V_acmetool_base}.%{V_acmetool_snap}
-Release:      20200125
+Release:      20200201
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/acmetool/acmetool-%{V_acmetool_snap}.tar.xz
@@ -64,7 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, sudo, x509
 %track
     prog acmetool:base = {
         version   = %{V_acmetool_base}
-        url       = https://github.com/hlandau/acme/releases
+        url       = https://github.com/hlandau/acmetool/releases
         regex     = v(__VER__)\.tar\.gz
     }
     prog acmetool:snap = {
