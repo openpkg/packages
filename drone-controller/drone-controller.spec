@@ -73,7 +73,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    rm -rf $GOPATH/src/github.com/docker/distribution/vendor/github.com/opencontainers/go-digest
     cd $GOPATH/src/github.com/drone/drone
     go build -v -o drone-controller ./cmd/drone-controller
 
