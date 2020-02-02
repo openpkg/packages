@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  1.6.5
-%define       V_dist  20200129
+%define       V_dist  20200202
 
 #   package information
 Name:         drone-server
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200129
+Release:      20200202
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/drone/drone-%{V_dist}.tar.xz
@@ -74,7 +74,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     rm -rf $GOPATH/src/github.com/docker/distribution/vendor/github.com/opencontainers/go-digest
-    go build -v -o drone-server github.com/drone/drone/cmd/drone-server
+    cd $GOPATH/src/github.com/drone/drone
+    go build -v -o drone-server ./cmd/drone-server
 
 %install
     #   create installation hierarchy
@@ -88,7 +89,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        drone-server $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        src/github.com/drone/drone/drone-server \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
