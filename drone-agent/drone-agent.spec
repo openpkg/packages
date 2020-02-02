@@ -42,6 +42,7 @@ Release:      20200202
 Source0:      http://download.openpkg.org/components/versioned/drone/drone-%{V_dist}.tar.xz
 Source1:      rc.drone-agent
 Source2:      drone-agent.sh
+Patch0:       drone-agent.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -67,12 +68,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n drone
+    %patch -p0
 
 %build
     #   build program
     export GOPATH=`pwd`
-    rm -rf $GOPATH/src/github.com/docker/distribution/vendor/github.com/opencontainers/go-digest
-    go build -v -o drone-agent github.com/drone/drone/cmd/drone-agent
+    cd $GOPATH/src/github.com/drone/drone
+    go build -v -o drone-agent ./cmd/drone-agent
 
 %install
     #   create installation hierarchy
@@ -85,7 +87,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        drone-agent $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        src/github.com/drone/drone/drone-agent \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
