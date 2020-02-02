@@ -24,7 +24,7 @@
 #   package version
 %define       V_opkg    1.0.1
 %define       V_release 1.0.1
-%define       V_dist    20191123
+%define       V_dist    20200202
 
 #   package information
 Name:         drone-runner-ssh
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20191123
+Release:      20200202
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/drone/drone-runner-ssh-%{V_dist}.tar.xz
@@ -72,7 +72,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -v -o drone-runner-ssh github.com/drone-runners/drone-runner-ssh/
+    cd $GOPATH/src/github.com/drone-runners/drone-runner-ssh
+    go build -v -o drone-runner-ssh
 
 %install
     #   create installation hierarchy
@@ -85,7 +86,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        drone-runner-ssh $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        src/github.com/drone-runners/drone-runner-ssh/drone-runner-ssh \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
