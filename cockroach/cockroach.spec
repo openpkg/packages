@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      19.2.2
-Release:      20191218
+Version:      19.2.3
+Release:      20200206
 
 #   list of sources
 Source0:      https://binaries.cockroachdb.com/cockroach-v%{version}.src.tgz
@@ -47,7 +47,7 @@ Source8:      cockroach.conf
 Patch0:       cockroach.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, go, pkgconfig, cmake, gcc8
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go, pkgconfig, cmake, gcc
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  lzo, zlib
 PreReq:       lzo, zlib
@@ -92,8 +92,8 @@ PreReq:       lzo, zlib
     export CGO_CXXFLAGS="$cppflags %{l_cxxflags} %{l_cppflags} -Wno-deprecated-declarations"
     export CGO_LDFLAGS="$ldflags %{l_ldflags} -lstdc++ -lm"
     export GOFLAGS="-x"
-    export CC="gcc8"
-    export CXX="g++8"
+    export CC="gcc"
+    export CXX="g++"
     export CFLAGS="%{l_cflags -O}"
     export CXXFLAGS="%{l_cxxflags -O}"
     export CPPFLAGS="$cppflags %{l_cppflags}"
