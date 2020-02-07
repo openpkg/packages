@@ -32,7 +32,7 @@
 %define       V_ghettoq       0.4.5
 %define       V_ipy           1.00
 %define       V_netaddr       0.7.19
-%define       V_autobahn      20.1.3
+%define       V_autobahn      20.2.1
 %define       V_ipaddress     1.0.23
 %define       V_idna          2.8
 %define       V_wsaccel       0.6.2
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20200124
+Release:      20200207
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/py3dns/py3dns-%{V_py3dns}.tar.gz
