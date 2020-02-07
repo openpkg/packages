@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_jira          8.5.1
+%define       V_jira          8.6.1
 %define       V_jdbc_mysql    5.1.48
 %define       V_jdbc_pgsql    42.2.10
 
