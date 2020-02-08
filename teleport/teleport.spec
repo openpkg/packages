@@ -77,6 +77,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
 %build
     #   configure paths
     %{l_shtool} subst \
+        -e 's;/etc/eteleport\.yaml;%{l_prefix}/etc/teleport/teleport.yaml;g' \
         -e 's;/var/lib/teleport;%{l_prefix}/var/teleport/data;g' \
         -e 's;/usr/local/share/teleport;%{l_prefix}/share/teleport;g' \
         src/github.com/gravitational/teleport/Makefile \
@@ -153,6 +154,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
           echo "Teleport listen on an external IP address. For this the TLS"
           echo "certificate/key pair has to be regenerated with for instance:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/teleport-tls www.example.com 192.168.0.1"
+          echo "The next step is to start Teleport and add a user:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc teleport start"
+          echo "    \$ $RPM_INSTALL_PREFIX/bintctl users add <name>"
+          echo "The Web user interface you can find under:"
+          echo "    https://<hostname>:3080/"
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
