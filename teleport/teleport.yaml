@@ -29,7 +29,7 @@ auth_service:
         type:            local
         second_factor:   off
     tokens:
-        -                "node:the-secret-to-add-nodes"
+        -                "node:xxxx-token-xxxx"
 
 ssh_service:
     enabled:             "yes"
