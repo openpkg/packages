@@ -15,8 +15,7 @@ teleport:
         output:          stderr
         severity:        INFO
     storage:
-        type:            bolt
-        path:            @l_prefix@/var/teleport/data
+        type:            dir
     data_dir:            @l_prefix@/var/teleport/data
 
 auth_service:
