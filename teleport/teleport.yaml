@@ -20,16 +20,21 @@ teleport:
 
 auth_service:
     enabled:             "yes"
+    cluster_name:        "example-cluster"
     listen_addr:         127.0.0.1:3025
+    public_addr:         127.0.0.1:3025
     advertise_ip:        127.0.0.1
     oidc_connectors:     []
     authentication:
         type:            local
         second_factor:   off
+    tokens:
+        -                "node:the-secret-to-add-nodes"
 
 ssh_service:
     enabled:             "yes"
     listen_addr:         127.0.0.1:3022
+    public_addr:         127.0.0.1:3022
     labels:
         example:         example
     commands:
@@ -46,8 +51,10 @@ ssh_service:
 proxy_service:
     enabled:             "yes"
     listen_addr:         127.0.0.1:3023
-    web_listen_addr:     127.0.0.1:3080
+    ssh_public_addr:     127.0.0.1:3023
     tunnel_listen_addr:  127.0.0.1:3024
+    web_listen_addr:     127.0.0.1:3080
+    public_addr:         127.0.0.1:3080
     https_cert_file:     @l_prefix@/etc/teleport/server.crt
     https_key_file:      @l_prefix@/etc/teleport/server.key
 
