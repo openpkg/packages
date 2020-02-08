@@ -3,7 +3,7 @@
 ##
 
 teleport:
-    nodename:            host.example.com
+    nodename:            localhost
     pid_file:            @l_prefix@/var/teleport/run/teleport.pid
     auth_token:          xxxx-token-xxxx
     auth_servers:
@@ -48,6 +48,6 @@ proxy_service:
     listen_addr:         127.0.0.1:3023
     web_listen_addr:     127.0.0.1:3080
     tunnel_listen_addr:  127.0.0.1:3024
-    https_cert_file:     @l_prefix@/etc/x509/example-server.crt.pem
-    https_key_file:      @l_prefix@/etc/x509/example-server.key.pem
+    https_cert_file:     @l_prefix@/etc/teleport/server.crt
+    https_key_file:      @l_prefix@/etc/teleport/server.key
 

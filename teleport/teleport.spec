@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_teleport_base  4.2.2
-%define       V_teleport_snap  20200121
+%define       V_teleport_snap  20200208
 
 #   package information
 Name:         teleport
@@ -36,17 +36,18 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_teleport_base}.%{V_teleport_snap}
-Release:      20200121
+Release:      20200208
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/teleport/teleport-%{V_teleport_snap}.tar.xz
 Source1:      rc.teleport
 Source2:      teleport.yaml
+Source3:      teleport-tls.sh
 Patch0:       teleport.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go, infozip
-PreReq:       OpenPKG, openpkg >= 20160101, x509
+PreReq:       OpenPKG, openpkg >= 20160101, cfssl
 
 %description
     Gravitational Teleport is a tool for remotely accessing isolated
@@ -113,6 +114,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
             DATADIR=$RPM_BUILD_ROOT%{l_prefix}/share/teleport
     ) || exit $?
 
+    #   install TLS utility
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e 's;@l_bash@;%{l_bash};g' \
+        %{SOURCE teleport-tls.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/teleport-tls
+
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE rc.teleport} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
@@ -138,7 +144,17 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
 %clean
 
 %post
-    if [ $1 -eq 2 ]; then
+    if [ $1 -eq 1 ]; then
+        #   on initial installation, generate TLS certificate/key pair
+        echo "Generating TLS Certificates/Keys" | %{l_rpmtool} msg -b -t notice
+        $RPM_INSTALL_PREFIX/bin/teleport-tls localhost 127.0.0.1
+        ( echo "Teleport was configured with a standard TLS certificate/key pair."
+          echo "for \"localhost\" and \"127.0.0.1\". For production use, you usually let"
+          echo "Teleport listen on an external IP address. For this the TLS"
+          echo "certificate/key pair has to be regenerated with for instance:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/teleport-tls www.example.com 192.168.0.1"
+        ) | %{l_rpmtool} msg -b -t notice
+    elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} teleport status 2>/dev/null`
         [ ".$teleport_active" = .yes ] && %{l_rc} teleport restart
@@ -149,9 +165,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
     if [ $1 -eq 0 ]; then
         #   before erase, stop service and remove log files
         %{l_rc} teleport stop 2>/dev/null
-        rm -rf $RPM_INSTALL_PREFIX/var/teleport/log/*  >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/teleport/run/*  >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/teleport/data/* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/teleport/ca.*     >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/teleport/server.* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/teleport/log/*    >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/teleport/run/*    >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/teleport/data/*   >/dev/null 2>&1 || true
     fi
     exit 0
 

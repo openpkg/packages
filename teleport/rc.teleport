@@ -13,6 +13,7 @@
     teleport_log_complevel="9"
 
 %common
+    teleport_crtfile="@l_prefix@/etc/teleport/ca.crt"
     teleport_cfgfile="@l_prefix@/etc/teleport/teleport.yaml"
     teleport_pidfile="@l_prefix@/var/teleport/run/teleport.pid"
     teleport_logfile="@l_prefix@/var/teleport/log/teleport.log"
@@ -34,6 +35,8 @@
     rcService teleport active yes && exit 0
     (   GOMAXPROCS=32
         export GOMAXPROCS
+        SSL_CERT_FILE="$teleport_crtfile"
+        export SSL_CERT_FILE
         nohup @l_prefix@/bin/teleport \
            start --config "$teleport_cfgfile" \
            $teleport_flags \
