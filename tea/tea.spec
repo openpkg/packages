@@ -22,9 +22,9 @@
 ##
 
 #   package information
-%define       V_tea_base  20191101
-%define       V_tea_dist  20191101
-%define       V_tea_snap  20191101
+%define       V_tea_base  20200210
+%define       V_tea_dist  20200210
+%define       V_tea_snap  20200210
 
 #   package information
 Name:         tea
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_tea_base}
-Release:      20191101
+Release:      20200210
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gitea/tea-%{V_tea_snap}.tar.xz
