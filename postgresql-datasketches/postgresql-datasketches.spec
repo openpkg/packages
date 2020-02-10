@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base 1.1.0
-%define       V_snap 20191003
+%define       V_snap 20200210
 
 #   package information
 Name:         postgresql-datasketches
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_base}.%{V_snap}
-Release:      20191003
+Release:      20200210
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postgresql-datasketches/postgresql-datasketches-%{V_snap}.tar.xz
