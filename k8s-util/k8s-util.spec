@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      0.9.5
-Release:      20200202
+Version:      0.9.6
+Release:      20200213
 
 #   list of sources
 Source0:      https://github.com/rse/k8s-util/archive/%{version}.tar.gz
