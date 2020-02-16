@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.9b7
-%define       V_dist  20190831
+%define       V_dist  20200216
 
 #   package information
 Name:         dry
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190831
+Release:      20200216
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dry/dry-%{V_dist}.tar.xz
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     chmod -R a+rw .
-    go build -x -o dry src/github.com/moncho/dry/main.go
+    go build -v -o dry src/github.com/moncho/dry/main.go
 
 %install
     #   install program
