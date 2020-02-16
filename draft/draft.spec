@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_draft_base 0.16.0
-%define       V_draft_snap 20191123
+%define       V_draft_snap 20200216
 
 #   package information
 Name:         draft
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_draft_base}.%{V_draft_snap}
-Release:      20191123
+Release:      20200216
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/draft/draft-%{V_draft_snap}.tar.xz
