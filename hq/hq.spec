@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_hq_base  0.0.4
-%define       V_hq_snap  20190831
+%define       V_hq_snap  20200216
 %define       V_python   3.7
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      %{V_hq_base}.%{V_hq_snap}
-Release:      20190831
+Release:      20200216
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hq/hq-%{V_hq_snap}.tar.xz
