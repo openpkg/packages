@@ -1,6 +1,6 @@
-Index: Automat-0.8.0/setup.py
---- Automat-0.8.0/setup.py.orig	2017-02-09 00:11:48.000000000 +0100
-+++ Automat-0.8.0/setup.py	2017-02-18 13:57:53.575493000 +0100
+Index: Automat-20.2.0/setup.py
+--- Automat-20.2.0/setup.py.orig	2017-02-09 00:11:48.000000000 +0100
++++ Automat-20.2.0/setup.py	2017-02-18 13:57:53.575493000 +0100
 @@ -4,14 +4,6 @@
  
  from setuptools import setup, find_packages
