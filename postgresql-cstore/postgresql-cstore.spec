@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      1.6.2
-Release:      20180903
+Version:      1.7.0
+Release:      20200218
 
 #   list of sources
 Source0:      https://github.com/citusdata/cstore_fdw/archive/v%{version}.tar.gz
