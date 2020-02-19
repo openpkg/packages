@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.2.2
-%define       V_dist 2_2_2
+%define       V_opkg 2.3.0
+%define       V_dist 2_3_0
 
 #   package information
 Name:         postgresql-pglogical
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}
-Release:      20190725
+Release:      20200219
 
 #   list of sources
 Source0:      https://github.com/2ndQuadrant/pglogical/archive/REL%{V_dist}.tar.gz
