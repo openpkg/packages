@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_jupyter_base  4.6.2
-%define       V_jupyter_snap  20200211
+%define       V_jupyter_base  4.6.3
+%define       V_jupyter_snap  20200219
 
 #   package information
 Name:         jupyter
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      %{V_jupyter_base}.%{V_jupyter_snap}
-Release:      20200211
+Release:      20200219
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jupyter/jupyter-%{V_jupyter_snap}.tar.xz
