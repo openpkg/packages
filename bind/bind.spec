@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  9.14.10
-%define       V_dist  9.14.10
+%define       V_opkg  9.16.0
+%define       V_dist  9.16.0
 
 #   package information
 Name:         bind
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20200123
+Release:      20200220
 
 #   package options
 %option       with_dnssec    no
@@ -49,7 +49,7 @@ Release:      20200123
 %option       with_readline  no
 
 #   list of sources
-Source0:      ftp://ftp.isc.org/isc/bind9/%{V_dist}/bind-%{V_dist}.tar.gz
+Source0:      ftp://ftp.isc.org/isc/bind9/%{V_dist}/bind-%{V_dist}.tar.xz
 Source1:      bind.txt
 Source2:      rc.bind
 Patch0:       bind.patch

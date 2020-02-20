@@ -1,6 +1,6 @@
 Index: bin/Makefile.in
---- bin/Makefile.in.orig	2019-03-22 20:34:14.260728000 +0100
-+++ bin/Makefile.in	2019-03-22 21:14:45.217087000 +0100
+--- bin/Makefile.in.orig	2020-02-12 21:03:44.000000000 +0100
++++ bin/Makefile.in	2020-02-20 08:36:32.276124000 +0100
 @@ -12,7 +12,7 @@
  top_srcdir =	@top_srcdir@
  
@@ -11,9 +11,9 @@ Index: bin/Makefile.in
  
  @BIND9_MAKE_RULES@
 Index: bin/named/main.c
---- bin/named/main.c.orig	2019-03-20 06:57:56.000000000 +0100
-+++ bin/named/main.c	2019-03-22 21:15:14.120410000 +0100
-@@ -1077,24 +1077,6 @@
+--- bin/named/main.c.orig	2020-02-12 21:03:44.000000000 +0100
++++ bin/named/main.c	2020-02-20 08:36:32.276390000 +0100
+@@ -1163,24 +1163,6 @@
  		      NAMED_LOGMODULE_MAIN, ISC_LOG_NOTICE,
  		      "linked to zlib version: %s", zlibVersion());
  #endif
@@ -39,9 +39,9 @@ Index: bin/named/main.c
  	dump_symboltable();
  
 Index: bin/named/unix/os.c
---- bin/named/unix/os.c.orig	2019-03-20 06:57:56.000000000 +0100
-+++ bin/named/unix/os.c	2019-03-22 21:14:21.819714000 +0100
-@@ -162,6 +162,13 @@
+--- bin/named/unix/os.c.orig	2020-02-12 21:03:44.000000000 +0100
++++ bin/named/unix/os.c	2020-02-20 08:36:32.276566000 +0100
+@@ -170,6 +170,13 @@
  	SET_CAP(CAP_SETGID);
  
  	/*
@@ -56,14 +56,15 @@ Index: bin/named/unix/os.c
  	 * owned by a non-root user and non-world-readable on startup.
  	 */
 Index: bin/rndc/rndc.c
---- bin/rndc/rndc.c.orig	2019-03-20 06:57:56.000000000 +0100
-+++ bin/rndc/rndc.c	2019-03-22 21:14:21.820449000 +0100
-@@ -582,9 +582,11 @@
- 			      admin_conffile, admin_keyfile);
+--- bin/rndc/rndc.c.orig	2020-02-20 08:36:32.276829000 +0100
++++ bin/rndc/rndc.c	2020-02-20 08:37:12.882736000 +0100
+@@ -591,10 +591,12 @@
+ 			      admin_keyfile);
  		key_only = true;
- 	} else if (! c_flag && isc_file_exists(admin_keyfile)) {
+ 	} else if (!c_flag && isc_file_exists(admin_keyfile)) {
 +		/*
- 		fprintf(stderr, "WARNING: key file (%s) exists, but using "
+ 		fprintf(stderr,
+ 			"WARNING: key file (%s) exists, but using "
  			"default configuration file (%s)\n",
  			admin_keyfile, admin_conffile);
 +		*/
