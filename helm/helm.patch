@@ -1,7 +1,7 @@
 Index: src/k8s.io/helm/Makefile
---- src/k8s.io/helm/Makefile.orig	2019-11-24 10:10:17.837633000 +0100
-+++ src/k8s.io/helm/Makefile	2019-11-24 10:11:10.057142000 +0100
-@@ -17,17 +17,17 @@
+--- src/k8s.io/helm/Makefile.orig	2020-02-21 08:37:37.590377000 +0100
++++ src/k8s.io/helm/Makefile	2020-02-21 08:38:04.648125000 +0100
+@@ -19,17 +19,17 @@
  TAGS       :=
  TESTS      := .
  TESTFLAGS  :=
@@ -12,7 +12,7 @@ Index: src/k8s.io/helm/Makefile
  SRC        := $(shell find . -type f -name '*.go' -print)
  
  # Required for globs to work correctly
- SHELL      = /bin/bash
+ SHELL      = /usr/bin/env bash
  
 -GIT_COMMIT = $(shell git rev-parse HEAD)
 -GIT_SHA    = $(shell git rev-parse --short HEAD)
