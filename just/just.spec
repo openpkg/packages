@@ -58,7 +58,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     HOME=`pwd`
     cargo build --release
-    target/release/just man
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
