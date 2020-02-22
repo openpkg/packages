@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT/Apache
 Version:      %{V_opkg}
-Release:      20200131
+Release:      20200222
 
 #   list of sources
 Source0:      https://static.rust-lang.org/dist/rust-%{V_dist}-x86_64-unknown-linux-gnu.tar.gz
@@ -73,10 +73,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
     %{l_bash} ./install.sh \
         --destdir=$RPM_BUILD_ROOT \
         --prefix=%{l_prefix}
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/rust
-    mv  $RPM_BUILD_ROOT%{l_prefix}/bin/* \
-        $RPM_BUILD_ROOT%{l_prefix}/libexec/rust/
     mv  $RPM_BUILD_ROOT%{l_prefix}/share/man \
         $RPM_BUILD_ROOT%{l_prefix}/man
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
@@ -84,12 +80,14 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
         (   echo "#!/bin/sh"
             echo "PATH=%{l_prefix}/bin:\$PATH"
             echo "export PATH"
-            echo "LD_LIBRARY_PATH=%{l_prefix}/lib/rust:%{l_prefix}/lib:/usr/lib:/lib"
+            echo "LD_LIBRARY_PATH=%{l_prefix}/lib/rustlib:%{l_prefix}/lib:/usr/lib:/lib"
             echo "export LD_LIBRARY_PATH"
             echo "SSL_CERT_FILE=%{l_prefix}/etc/x509/public-ca.crt.pem"
             echo "export SSL_CERT_FILE"
-            echo "exec %{l_prefix}/libexec/rust/$prog \${1+\"\$@\"}"
+            echo "exec %{l_prefix}/bin/$prog.exe \${1+\"\$@\"}"
         ) >$prog.sh
+        mv  $RPM_BUILD_ROOT%{l_prefix}/bin/$prog \
+            $RPM_BUILD_ROOT%{l_prefix}/bin/$prog.exe
         %{l_shtool} install -c -m 755 \
             $prog.sh $RPM_BUILD_ROOT%{l_prefix}/bin/$prog
     done
