@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_base  0.8
-%define       V_full  0.8.10
-%define       V_build 1558
+%define       V_full  0.8.11
+%define       V_build 1596
 
 #   package information
 Name:         duplicity
@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      %{V_full}
-Release:      20200124
+Release:      20200225
 
 #   list of sources
-Source0:      https://launchpad.net/duplicity/%{V_base}-series/%{V_full}/+download/duplicity-%{V_full}fin%{V_build}.tar.gz
+Source0:      https://launchpad.net/duplicity/%{V_base}-series/%{V_full}/+download/duplicity-%{V_full}.%{V_build}.tar.gz
 Patch0:       duplicity.patch
 
 #   build information
@@ -66,7 +66,7 @@ PreReq:       python2, librsync
     }
 
 %prep
-    %setup -q -n duplicity-%{V_full}fin%{V_build}
+    %setup -q -n duplicity-%{V_full}.%{V_build}
     %patch -p0
 
 %build
