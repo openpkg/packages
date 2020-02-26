@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.2.0
-%define       V_dist  20200202
+%define       V_dist  20200226
 
 #   package information
 Name:         kubensx
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200202
+Release:      20200226
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kubensx/kubensx-%{V_dist}.tar.xz
