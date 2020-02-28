@@ -45,8 +45,8 @@ Patch0:       mosquitto.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, cmake, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl, libwebsockets, ares
-PreReq:       openssl, libwebsockets, ares
+BuildPreReq:  openssl, libwebsockets, ares, uthash
+PreReq:       openssl, libwebsockets, ares, uthash
 
 %description
     Mosquitto is a message broker that implements the MQ Telemetry
