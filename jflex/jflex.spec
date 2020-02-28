@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      GPL
-Version:      1.6.1
-Release:      20150317
+Version:      1.8.1
+Release:      20200228
 
 #   list of sources
-Source0:      http://jflex.de/jflex-%{version}.tar.gz
+Source0:      https://github.com/jflex-de/jflex/releases/download/v%{version}/jflex-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
