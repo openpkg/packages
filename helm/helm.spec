@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_helm_base 3.1.1
-%define       V_helm_snap 20200221
+%define       V_helm_snap 20200228
 
 #   package information
 Name:         helm
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_helm_base}.%{V_helm_snap}
-Release:      20200221
+Release:      20200228
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/helm/helm-%{V_helm_snap}.tar.xz
