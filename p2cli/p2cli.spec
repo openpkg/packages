@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  5
-%define       V_dist  20200105
+%define       V_opkg  6
+%define       V_dist  20200301
 
 #   package information
 Name:         p2cli
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200105
+Release:      20200301
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/p2cli/p2cli-%{V_dist}.tar.xz
@@ -67,14 +67,16 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -v -o p2cli src/github.com/wrouesnel/p2cli/*.go
+    cd src/github.com/wrouesnel/p2cli
+    go build -v -o p2cli *.go
 
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        p2cli $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/wrouesnel/p2cli/p2cli \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
