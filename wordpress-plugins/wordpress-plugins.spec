@@ -45,7 +45,7 @@
 %define       V_plugin_woocommerce         3.9.2
 %define       V_plugin_buddypress          5.1.2
 %define       V_plugin_bbpress             2.6.4
-%define       V_plugin_jetpack             8.2.3
+%define       V_plugin_jetpack             8.3
 %define       V_plugin_jetpackmarkdown     3.9.6
 %define       V_plugin_googlesitemaps      4.1.0
 %define       V_plugin_twitterwidget       1.3
@@ -57,7 +57,7 @@
 %define       V_plugin_posttypesorder      1.9.4.2
 %define       V_plugin_wordpressimporter   0.7
 %define       V_plugin_metaslider          3.15.3
-%define       V_plugin_wpseo               13.1
+%define       V_plugin_wpseo               13.2
 %define       V_plugin_wpsso               6.22.1
 %define       V_plugin_contactform7        5.1.6
 %define       V_plugin_yarpp               5.1.2
