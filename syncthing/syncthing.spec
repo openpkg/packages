@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_syncthing_base  1.3.4
-%define       V_syncthing_snap  20200203
+%define       V_syncthing_snap  20200305
 
 #   package information
 Name:         syncthing
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MPL
 Version:      %{V_syncthing_base}.%{V_syncthing_snap}
-Release:      20200203
+Release:      20200305
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/syncthing/syncthing-%{V_syncthing_snap}.tar.xz
