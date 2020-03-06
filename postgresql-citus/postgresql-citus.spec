@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      9.2.1
-Release:      20200214
+Version:      9.2.2
+Release:      20200306
 
 #   list of sources
 Source0:      https://github.com/citusdata/citus/archive/v%{version}.tar.gz
