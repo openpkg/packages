@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  1.0.0
-%define       V_dist  20200201
+%define       V_dist  20200306
 
 #   package information
 Name:         knox
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200201
+Release:      20200306
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/knox/knox-%{V_dist}.tar.xz
