@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_kompose_base 1.21.0
-%define       V_kompose_snap 20200225
+%define       V_kompose_snap 20200306
 
 #   package information
 Name:         kompose
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_kompose_base}.%{V_kompose_snap}
-Release:      20200225
+Release:      20200306
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kompose/kompose-%{V_kompose_snap}.tar.xz
