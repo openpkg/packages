@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.12.10
-%define       V_dist  20191008
+%define       V_opkg  0.12.23
+%define       V_dist  20200306
 
 #   package information
 Name:         terraform
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MPL/2.0
 Version:      %{V_opkg}.%{V_dist}
-Release:      20191008
+Release:      20200306
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/terraform/terraform-%{V_dist}.tar.xz
@@ -97,7 +97,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
         terraform-providers/terraform-provider-google \
         terraform-providers/terraform-provider-azure \
         terraform-providers/terraform-provider-heroku \
-        terraform-providers/terraform-provider-digitalocean \
         terraform-providers/terraform-provider-github \
         terra-farm/terraform-provider-virtualbox \
         Mastercard/terraform-provider-restapi \
