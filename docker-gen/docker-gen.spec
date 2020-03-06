@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.7.4
-%define       V_dist  20200122
+%define       V_dist  20200306
 
 #   package information
 Name:         docker-gen
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200122
+Release:      20200306
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker-gen/docker-gen-%{V_dist}.tar.xz
