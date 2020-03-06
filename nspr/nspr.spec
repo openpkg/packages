@@ -31,13 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      MPL
-Version:      4.9.6
-Release:      20140830
+Version:      4.25
+Release:      20200306
 
 #   list of sources
-Source0:      ftp://ftp.mozilla.org/pub/mozilla.org/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz
-Source1:      nspr.pc
-Patch0:       nspr.patch
+Source0:      https://archive.mozilla.org/pub/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
@@ -53,48 +51,30 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog nspr = {
         version   = %{version}
-        url       = ftp://ftp.mozilla.org/pub/mozilla.org/nspr/releases/
-        regex     = v(__VER__)
-        url       = ftp://ftp.mozilla.org/pub/mozilla.org/nspr/releases/v__NEWVER__/src/
-        regex     = nspr-(__VER__)\.tar\.gz
+        url       = https://archive.mozilla.org/pub/nspr/releases/
+        regex     = v(__VER__)/
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
-    cd mozilla/nsprpub
+    mkdir build
+    cd build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    ./configure \
+    ../nspr/configure \
         --prefix=%{l_prefix} \
-        --with-pthreads \
-        --disable-debug
+        --enable-optimize \
+        --disable-debug \
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/include/nspr/obsolete \
-        $RPM_BUILD_ROOT%{l_prefix}/include/nspr/private \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/nspr \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
-    %{l_shtool} install -c -m 644 \
-        mozilla/nsprpub/dist/include/nspr/*.h \
-        $RPM_BUILD_ROOT%{l_prefix}/include/nspr/
-    %{l_shtool} install -c -m 644 \
-        mozilla/nsprpub/dist/include/nspr/obsolete/*.h \
-        $RPM_BUILD_ROOT%{l_prefix}/include/nspr/obsolete/
-    %{l_shtool} install -c -m 644 \
-        mozilla/nsprpub/dist/include/nspr/private/*.h \
-        $RPM_BUILD_ROOT%{l_prefix}/include/nspr/private/
-    %{l_shtool} install -c -m 644 \
-        mozilla/nsprpub/dist/lib/*.a \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/nspr/
-    %{l_shtool} install -c -m 755 %{l_value -s -a} \
-        -e 's;@version@;%{version};g' \
-        %{SOURCE nspr.pc} \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
+    (   cd build
+        %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.so
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
