@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      LGPL
-Version:      3.2.2
-Release:      20200118
+Version:      4.0.0
+Release:      20200306
 
 #   list of sources
 Source0:      https://github.com/warmcat/libwebsockets/archive/v%{version}.tar.gz
@@ -50,7 +50,6 @@ PreReq:       openssl, zlib
 
 %track
     prog libwebsockets = {
-        comment   = "mosquitto required <3.1.0 || >=3.2.1"
         version   = %{version}
         url       = https://github.com/warmcat/libwebsockets/releases
         regex     = v(__VER__)\.tar\.gz

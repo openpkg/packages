@@ -1,19 +1,19 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2019-12-18 15:45:31.000000000 +0100
-+++ CMakeLists.txt	2019-12-19 20:10:15.572693000 +0100
-@@ -1482,9 +1482,9 @@
+--- CMakeLists.txt.orig	2020-03-06 11:18:46.000000000 +0100
++++ CMakeLists.txt	2020-03-06 21:19:25.058087000 +0100
+@@ -1743,9 +1743,9 @@
  	endif()
  
-     if (UNIX AND NOT LWS_WITH_ESP32)
--	    set(CMAKE_C_FLAGS "-Wall -Wsign-compare -Wuninitialized -Werror ${VISIBILITY_FLAG} -Wundef ${GCOV_FLAGS} ${CMAKE_C_FLAGS} ${ASAN_FLAGS}" )
-+	    set(CMAKE_C_FLAGS "${VISIBILITY_FLAG} -Wundef ${GCOV_FLAGS} ${CMAKE_C_FLAGS} ${ASAN_FLAGS}" )
+     if (UNIX AND NOT LWS_PLAT_FREERTOS)
+-	    set(CMAKE_C_FLAGS "-Wall -Wsign-compare -Wstrict-aliasing -Wuninitialized -Werror ${VISIBILITY_FLAG} -Wundef ${GCOV_FLAGS} ${CMAKE_C_FLAGS} ${ASAN_FLAGS}" )
++	    set(CMAKE_C_FLAGS "${VISIBILITY_FLAG} ${GCOV_FLAGS} ${CMAKE_C_FLAGS} ${ASAN_FLAGS}" )
      else()
 -	    set(CMAKE_C_FLAGS "-Wall -Wsign-compare -Wuninitialized -Werror ${VISIBILITY_FLAG} ${GCOV_FLAGS} ${CMAKE_C_FLAGS}" )
 +	    set(CMAKE_C_FLAGS "${VISIBILITY_FLAG} ${GCOV_FLAGS} ${CMAKE_C_FLAGS}" )
      endif()
  endif ()
  
-@@ -2430,7 +2430,7 @@
+@@ -2792,7 +2792,7 @@
  Description: Websockets server and client library
  Version: ${CPACK_PACKAGE_VERSION_MAJOR}.${CPACK_PACKAGE_VERSION_MINOR}.${CPACK_PACKAGE_VERSION_PATCH}
  
@@ -22,7 +22,7 @@ Index: CMakeLists.txt
  Cflags: -I\${includedir}"
  )
  
-@@ -2476,8 +2476,6 @@
+@@ -2838,8 +2838,6 @@
              FILE "${PROJECT_BINARY_DIR}/LibwebsocketsTargets.cmake")
  endif()
  
