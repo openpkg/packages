@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major   2.40
-%define       V_minor   21
+%define       V_major   2.48
+%define       V_minor   0
 
 #   package information
 Name:         librsvg
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20200226
+Release:      20200307
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-%{version}.tar.xz
 Patch0:       librsvg.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, rust
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libxml, cairo, libcroco, glib, pango, popt, gdk-pixbuf
 PreReq:       libxml, cairo, libcroco, glib, pango, popt, gdk-pixbuf
@@ -87,6 +87,8 @@ PreReq:       libxml, cairo, libcroco, glib, pango, popt, gdk-pixbuf
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/mozilla
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/gtk-2.0
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
