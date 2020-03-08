@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.6.7
-%define       V_dist  20200125
+%define       V_dist  20200308
 
 #   package information
 Name:         supervisord-go
@@ -36,12 +36,13 @@ Class:        EVAL
 Group:        System
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200125
+Release:      20200308
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/supervisord/supervisord-%{V_dist}.tar.xz
 Source1:      rc.supervisord
 Source2:      supervisord.conf
+Patch0:       supervisord-go.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -68,6 +69,7 @@ Provides:     supervisord = %{version}
 
 %prep
     %setup -q -n supervisord
+    %patch -p0
 
 %build
     #   build program
