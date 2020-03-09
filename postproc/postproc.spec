@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_postproc      0.9.0
+%define       V_postproc      0.9.2
 %define       V_postproc_snap 20200309
 
 #   package information
