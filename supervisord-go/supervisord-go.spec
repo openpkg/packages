@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        System
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200308
+Release:      20200309
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/supervisord/supervisord-%{V_dist}.tar.xz
@@ -47,7 +47,6 @@ Patch0:       supervisord-go.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
-Provides:     supervisord = %{version}
 
 %description
     Supervisor is a client/server system that allows its users to
