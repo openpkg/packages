@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20200303
+Release:      20200309
 
 #   package options
 %option       with_ajp        no
@@ -102,8 +102,8 @@ BuildPreReq:  perl
 PreReq:       perl
 %endif
 %if "%{with_davext}" == "yes"
-BuildPreReq:  expat
-PreReq:       expat
+BuildPreReq:  libxml, libxslt
+PreReq:       libxml, libxslt
 %endif
 %if "%{with_geoip2}" == "yes"
 BuildPreReq:  geoip2
