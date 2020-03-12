@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      SSPL
-Version:      4.2.3
-Release:      20200128
+Version:      4.2.4
+Release:      20200312
 
 #   package options
 %option       with_ssl  no
