@@ -41,8 +41,8 @@ Patch0:       p11kit.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  libtasn1
-PreReq:       libtasn1
+BuildPreReq:  libtasn1, libffi
+PreReq:       libtasn1, libffi
 
 %description
     Provides a way to load and enumerate PKCS#11 modules. Provides a
@@ -71,7 +71,7 @@ PreReq:       libtasn1
         --enable-shared \
         --enable-static \
         --enable-trust-module \
-        --without-libffi \
+        --with-libffi \
         --without-trust-paths \
         --disable-nls
     %{l_make} %{l_mflags -O}
