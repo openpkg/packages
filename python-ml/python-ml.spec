@@ -29,8 +29,8 @@
 %define       V_lasagne       20190105
 %define       V_pytorch       20180221
 %define       V_gensim        3.8.1
-%define       V_spacy         2.2.2
-%define       V_holmes        2.0.4
+%define       V_spacy         2.2.4
+%define       V_holmes        2.1.0
 
 #   package information
 Name:         python-ml
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20191102
+Release:      20200312
 
 #   list of sources
 Source0:      https://github.com/fchollet/keras/archive/%{V_keras}.tar.gz
