@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_minio_opkg  2019.08.06
-%define       V_minio_snap  20190806
+%define       V_minio_opkg  2020.03.13
+%define       V_minio_snap  20200313
 
 #   package information
 Name:         minio
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_minio_opkg}
-Release:      20190807
+Release:      20200313
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/minio/minio-%{V_minio_snap}.tar.xz
@@ -68,31 +68,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %build
     #   build program
-    rm -rf src/github.com/coreos/etcd
-    (   %{l_shtool} subst \
-            -e 's;github.com/coreos/etcd;go.etcd.io/etcd;g' \
-            src/github.com/minio/minio/cmd/etcd.go \
-            src/github.com/minio/minio/cmd/iam.go \
-            src/github.com/minio/minio/cmd/config-common.go \
-            src/github.com/minio/minio/cmd/globals.go \
-            src/github.com/minio/minio/cmd/common-main.go \
-            src/github.com/minio/minio/pkg/quick/encoding.go \
-            src/github.com/minio/minio/pkg/quick/quick.go \
-            src/github.com/minio/minio/pkg/dns/etcd_dns.go
-        export GOPATH=`pwd`
+    (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/minio/minio
         go build -v
     ) || exit $?
     (   cd mc
-        %{l_shtool} subst \
-            -e 's;github.com/coreos/etcd;go.etcd.io/etcd;g' \
-            src/github.com/minio/minio/cmd/iam.go \
-            src/github.com/minio/minio/cmd/config-common.go \
-            src/github.com/minio/minio/cmd/globals.go \
-            src/github.com/minio/minio/cmd/common-main.go \
-            src/github.com/minio/minio/pkg/quick/encoding.go \
-            src/github.com/minio/minio/pkg/quick/quick.go \
-            src/github.com/minio/minio/pkg/dns/etcd_dns.go
         export GOPATH=`pwd`
         cd $GOPATH/src/github.com/minio/mc
         go build -v
