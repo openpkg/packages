@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.2.0
-%define       V_dist  20191108
+%define       V_opkg  1.2.1
+%define       V_dist  20200313
 
 #   package information
 Name:         drone-cli
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20191108
+Release:      20200313
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/drone/drone-cli-%{V_dist}.tar.xz
@@ -69,8 +69,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    rm -rf $GOPATH/src/github.com/docker/distribution/vendor/github.com/opencontainers/go-digest
-    go build -v -o drone $GOPATH/src/github.com/drone/drone-cli/drone/main.go
+    cd $GOPATH/src/github.com/drone/drone-cli
+    go build -v -o drone drone/main.go
 
 %install
     #   create installation hierarchy
@@ -79,7 +79,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        drone $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/drone/drone-cli/drone \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
