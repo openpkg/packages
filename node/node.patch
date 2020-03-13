@@ -1,7 +1,7 @@
 Index: common.gypi
---- common.gypi.orig	2020-03-05 01:41:42.000000000 +0100
-+++ common.gypi	2020-03-05 20:16:39.746403000 +0100
-@@ -161,7 +161,7 @@
+--- common.gypi.orig	2020-03-12 02:58:58.000000000 +0100
++++ common.gypi	2020-03-13 18:21:02.067160000 +0100
+@@ -164,7 +164,7 @@
              }],
            ],
          },
@@ -10,7 +10,7 @@ Index: common.gypi
          'conditions': [
            ['OS=="solaris"', {
              # pull in V8's postmortem metadata
-@@ -334,7 +334,7 @@
+@@ -337,7 +337,7 @@
          'ldflags': [ '-pthread' ],
        }],
        [ 'OS in "linux freebsd openbsd solaris android aix cloudabi"', {
@@ -19,7 +19,7 @@ Index: common.gypi
          'cflags_cc': [ '-fno-rtti', '-fno-exceptions', '-std=gnu++1y' ],
          'defines': [ '__STDC_FORMAT_MACROS' ],
          'ldflags': [ '-rdynamic' ],
-@@ -433,10 +433,7 @@
+@@ -440,10 +440,7 @@
              '-fno-strict-aliasing',
            ],
            'WARNING_CFLAGS': [
@@ -32,8 +32,8 @@ Index: common.gypi
          },
          'target_conditions': [
 Index: deps/uv/common.gypi
---- deps/uv/common.gypi.orig	2020-03-05 01:41:45.000000000 +0100
-+++ deps/uv/common.gypi	2020-03-05 20:16:39.746564000 +0100
+--- deps/uv/common.gypi.orig	2020-03-12 02:58:59.000000000 +0100
++++ deps/uv/common.gypi	2020-03-13 18:21:02.067326000 +0100
 @@ -46,7 +46,7 @@
        'Release': {
          'defines': [ 'NDEBUG' ],
@@ -44,8 +44,8 @@ Index: deps/uv/common.gypi
          'msvs_settings': {
            'VCCLCompilerTool': {
 Index: deps/uv/uv.gyp
---- deps/uv/uv.gyp.orig	2020-03-05 01:41:45.000000000 +0100
-+++ deps/uv/uv.gyp	2020-03-05 20:16:39.746719000 +0100
+--- deps/uv/uv.gyp.orig	2020-03-12 02:58:59.000000000 +0100
++++ deps/uv/uv.gyp	2020-03-13 18:21:02.067506000 +0100
 @@ -178,7 +178,7 @@
              'src/unix/udp.c',
            ],
@@ -56,8 +56,8 @@ Index: deps/uv/uv.gyp
                ['OS=="solaris"', {
                  'ldflags': [ '-pthreads' ],
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2020-03-05 01:41:45.000000000 +0100
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2020-03-05 20:16:39.746855000 +0100
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2020-03-12 02:58:59.000000000 +0100
++++ deps/v8/src/base/platform/platform-freebsd.cc	2020-03-13 18:21:02.067657000 +0100
 @@ -27,6 +27,7 @@
  #include <strings.h>    // index
  
@@ -67,8 +67,8 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  #undef MAP_TYPE
  
 Index: deps/v8/src/builtins/base.tq
---- deps/v8/src/builtins/base.tq.orig	2020-03-05 01:41:45.000000000 +0100
-+++ deps/v8/src/builtins/base.tq	2020-03-05 20:16:39.747302000 +0100
+--- deps/v8/src/builtins/base.tq.orig	2020-03-12 02:58:59.000000000 +0100
++++ deps/v8/src/builtins/base.tq	2020-03-13 18:21:02.068116000 +0100
 @@ -546,9 +546,6 @@
  }
  
@@ -119,8 +119,8 @@ Index: deps/v8/src/builtins/base.tq
    if (value == V8_INFINITY) {
      return true;
 Index: deps/v8/src/wasm/wasm-result.cc
---- deps/v8/src/wasm/wasm-result.cc.orig	2020-03-05 01:41:45.000000000 +0100
-+++ deps/v8/src/wasm/wasm-result.cc	2020-03-05 20:16:39.747441000 +0100
+--- deps/v8/src/wasm/wasm-result.cc.orig	2020-03-12 02:59:00.000000000 +0100
++++ deps/v8/src/wasm/wasm-result.cc	2020-03-13 18:21:02.068265000 +0100
 @@ -2,6 +2,8 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -130,10 +130,22 @@ Index: deps/v8/src/wasm/wasm-result.cc
  #include "src/wasm/wasm-result.h"
  
  #include "src/execution/isolate-inl.h"
+Index: lib/_tls_wrap.js
+--- lib/_tls_wrap.js.orig	2020-03-12 02:59:01.000000000 +0100
++++ lib/_tls_wrap.js	2020-03-13 18:22:01.629151000 +0100
+@@ -1540,7 +1540,7 @@
+   }
+ }
+ 
+-let warnOnAllowUnauthorized = true;
++let warnOnAllowUnauthorized = false;
+ 
+ // Arguments: [port,] [host,] [options,] [cb]
+ exports.connect = function connect(...args) {
 Index: lib/dns.js
---- lib/dns.js.orig	2020-03-05 01:41:47.000000000 +0100
-+++ lib/dns.js	2020-03-05 20:16:39.747589000 +0100
-@@ -146,6 +146,10 @@
+--- lib/dns.js.orig	2020-03-12 02:59:01.000000000 +0100
++++ lib/dns.js	2020-03-13 18:21:02.068412000 +0100
+@@ -148,6 +148,10 @@
    req.hostname = hostname;
    req.oncomplete = all ? onlookupall : onlookup;
  
@@ -145,8 +157,8 @@ Index: lib/dns.js
      req, toASCII(hostname), family, hints, verbatim
    );
 Index: lib/internal/modules/cjs/loader.js
---- lib/internal/modules/cjs/loader.js.orig	2020-03-05 01:41:47.000000000 +0100
-+++ lib/internal/modules/cjs/loader.js	2020-03-05 20:16:39.747865000 +0100
+--- lib/internal/modules/cjs/loader.js.orig	2020-03-12 02:59:01.000000000 +0100
++++ lib/internal/modules/cjs/loader.js	2020-03-13 18:21:02.068619000 +0100
 @@ -1254,7 +1254,10 @@
      path.resolve(process.execPath, '..') :
      path.resolve(process.execPath, '..', '..');
@@ -160,8 +172,8 @@ Index: lib/internal/modules/cjs/loader.js
    if (homeDir) {
      paths.unshift(path.resolve(homeDir, '.node_libraries'));
 Index: src/inspector_socket_server.cc
---- src/inspector_socket_server.cc.orig	2020-03-05 01:41:47.000000000 +0100
-+++ src/inspector_socket_server.cc	2020-03-05 20:16:39.748032000 +0100
+--- src/inspector_socket_server.cc.orig	2020-03-12 02:59:01.000000000 +0100
++++ src/inspector_socket_server.cc	2020-03-13 18:21:02.068783000 +0100
 @@ -20,7 +20,7 @@
                              bool include_protocol);
  namespace {
@@ -172,8 +184,8 @@ Index: src/inspector_socket_server.cc
  };
  
 Index: src/node_constants.cc
---- src/node_constants.cc.orig	2020-03-05 01:41:47.000000000 +0100
-+++ src/node_constants.cc	2020-03-05 20:16:39.748221000 +0100
+--- src/node_constants.cc.orig	2020-03-12 02:59:01.000000000 +0100
++++ src/node_constants.cc	2020-03-13 18:21:02.068967000 +0100
 @@ -36,10 +36,10 @@
  
  
@@ -189,8 +201,8 @@ Index: src/node_constants.cc
  #endif  // HAVE_OPENSSL
  
 Index: src/node_crypto.cc
---- src/node_crypto.cc.orig	2020-03-05 01:41:47.000000000 +0100
-+++ src/node_crypto.cc	2020-03-05 20:16:39.748880000 +0100
+--- src/node_crypto.cc.orig	2020-03-12 02:59:01.000000000 +0100
++++ src/node_crypto.cc	2020-03-13 18:21:02.069633000 +0100
 @@ -39,17 +39,17 @@
  #include "util-inl.h"
  #include "v8.h"
@@ -219,8 +231,8 @@ Index: src/node_crypto.cc
  #include <cerrno>
  #include <climits>  // INT_MAX
 Index: src/node_crypto.h
---- src/node_crypto.h.orig	2020-03-05 01:41:47.000000000 +0100
-+++ src/node_crypto.h	2020-03-05 20:16:39.749074000 +0100
+--- src/node_crypto.h.orig	2020-03-12 02:59:01.000000000 +0100
++++ src/node_crypto.h	2020-03-13 18:21:02.069799000 +0100
 @@ -33,12 +33,12 @@
  
  #include "v8.h"
@@ -241,8 +253,8 @@ Index: src/node_crypto.h
  namespace node {
  namespace crypto {
 Index: src/tls_wrap.h
---- src/tls_wrap.h.orig	2020-03-05 01:41:47.000000000 +0100
-+++ src/tls_wrap.h	2020-03-05 20:16:39.749210000 +0100
+--- src/tls_wrap.h.orig	2020-03-12 02:59:01.000000000 +0100
++++ src/tls_wrap.h	2020-03-13 18:21:02.069926000 +0100
 @@ -30,7 +30,7 @@
  #include "stream_wrap.h"
  #include "v8.h"
@@ -253,8 +265,8 @@ Index: src/tls_wrap.h
  #include <string>
  
 Index: src/tracing/traced_value.cc
---- src/tracing/traced_value.cc.orig	2020-03-05 01:41:47.000000000 +0100
-+++ src/tracing/traced_value.cc	2020-03-05 20:17:08.979263000 +0100
+--- src/tracing/traced_value.cc.orig	2020-03-12 02:59:01.000000000 +0100
++++ src/tracing/traced_value.cc	2020-03-13 18:21:02.070060000 +0100
 @@ -14,6 +14,8 @@
  #include <sstream>
  #include <string>
@@ -265,8 +277,8 @@ Index: src/tracing/traced_value.cc
  // STLPort doesn't import fpclassify into the std namespace.
  #define FPCLASSIFY_NAMESPACE
 Index: src/util.h
---- src/util.h.orig	2020-03-05 01:41:47.000000000 +0100
-+++ src/util.h	2020-03-05 20:16:39.749384000 +0100
+--- src/util.h.orig	2020-03-12 02:59:01.000000000 +0100
++++ src/util.h	2020-03-13 18:21:02.070230000 +0100
 @@ -159,14 +159,23 @@
      }                                                                         \
    } while (0)
@@ -300,8 +312,8 @@ Index: src/util.h
    ERROR_AND_ABORT("Unreachable code reached" __VA_OPT__(": ") __VA_ARGS__)
  
 Index: tools/install.py
---- tools/install.py.orig	2020-03-05 01:41:48.000000000 +0100
-+++ tools/install.py	2020-03-05 20:16:39.749523000 +0100
+--- tools/install.py.orig	2020-03-12 02:59:02.000000000 +0100
++++ tools/install.py	2020-03-13 18:21:02.070358000 +0100
 @@ -151,10 +151,7 @@
    action(['deps/v8/tools/gdbinit'], 'share/doc/node/')
    action(['deps/v8/tools/lldb_commands.py'], 'share/doc/node/')
@@ -315,8 +327,8 @@ Index: tools/install.py
    if 'true' == variables.get('node_install_npm'): npm_files(action)
  
 Index: tools/v8_gypfiles/toolchain.gypi
---- tools/v8_gypfiles/toolchain.gypi.orig	2020-03-05 01:41:48.000000000 +0100
-+++ tools/v8_gypfiles/toolchain.gypi	2020-03-05 20:16:39.749765000 +0100
+--- tools/v8_gypfiles/toolchain.gypi.orig	2020-03-12 02:59:02.000000000 +0100
++++ tools/v8_gypfiles/toolchain.gypi	2020-03-13 18:21:02.070593000 +0100
 @@ -1123,12 +1123,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
@@ -353,8 +365,8 @@ Index: tools/v8_gypfiles/toolchain.gypi
                  'cflags': ['-O2'],
                  'cflags!': ['-O3'],
 Index: tools/v8_gypfiles/v8.gyp
---- tools/v8_gypfiles/v8.gyp.orig	2020-03-05 01:41:48.000000000 +0100
-+++ tools/v8_gypfiles/v8.gyp	2020-03-05 20:16:39.750007000 +0100
+--- tools/v8_gypfiles/v8.gyp.orig	2020-03-12 02:59:02.000000000 +0100
++++ tools/v8_gypfiles/v8.gyp	2020-03-13 18:21:02.070839000 +0100
 @@ -90,8 +90,7 @@
        "<(V8_ROOT)/src/builtins/typed-array-some.tq",
        "<(V8_ROOT)/src/builtins/typed-array-subarray.tq",
