@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/drone/drone-cli
-    go build -v -o drone drone/main.go
+    go build -v -o drone.exe drone/main.go
 
 %install
     #   create installation hierarchy
@@ -79,8 +79,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/drone/drone-cli/drone \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/drone/drone-cli/drone.exe \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/drone
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
