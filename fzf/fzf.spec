@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_fzf_base  0.21.0
-%define       V_fzf_snap  20200312
+%define       V_fzf_snap  20200313
 
 #   package information
 Name:         fzf
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_fzf_base}.%{V_fzf_snap}
-Release:      20200312
+Release:      20200313
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fzf/fzf-%{V_fzf_snap}.tar.xz
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, rsync
     prog fzf = {
         version   = %{V_fzf_base}
         url       = https://github.com/junegunn/fzf/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
