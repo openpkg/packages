@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      3.5.0.4
-Release:      20190621
+Version:      3.5.15.5
+Release:      20200314
 
 #   list of sources
 Source0:      https://github.com/neo4j-graphql/neo4j-graphql/releases/download/%{version}/neo4j-graphql-%{version}.jar
