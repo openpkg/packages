@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_cau      0.9.4
-%define       V_cau_snap 20200309
+%define       V_cau      0.9.5
+%define       V_cau_snap 20200315
 
 #   package information
 Name:         cau
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT
 Version:      %{V_cau}
-Release:      20200309
+Release:      20200315
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cau/cau-%{V_cau}-%{V_cau_snap}.tar.gz
