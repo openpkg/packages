@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT
 Version:      %{V_vpg}
-Release:      20200315
+Release:      20200316
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vpg/vpg-%{V_vpg}-%{V_vpg_snap}.tar.gz
