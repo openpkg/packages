@@ -1,12 +1,16 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2017-02-06 07:46:13.179760000 +0100
-+++ CMakeLists.txt	2017-02-07 22:54:58.272719000 +0100
-@@ -72,11 +72,11 @@
+--- CMakeLists.txt.orig	2020-03-16 08:06:05.523527000 +0100
++++ CMakeLists.txt	2020-03-16 08:09:16.604189000 +0100
+@@ -69,7 +69,7 @@
      set(CBOR_RESTRICT_SPECIFIER "restrict")
  
      set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} -O0 -Wall -pedantic -g -ggdb -DDEBUG=true")
--    set(CMAKE_C_FLAGS_RELEASE "-O3 -flto -Wall -pedantic -DNDEBUG")
-+    set(CMAKE_C_FLAGS_RELEASE "-O2 -DNDEBUG")
+-    set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -O3 -flto -Wall -pedantic -DNDEBUG")
++    set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -O2 -DNDEBUG")
+ 
+     if(SANITIZE)
+         set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} \
+@@ -79,7 +79,7 @@
  endif()
  
  set(CMAKE_EXE_LINKER_FLAGS_DEBUG "-g")
@@ -15,7 +19,7 @@ Index: CMakeLists.txt
  
  
  include(CheckTypeSize)
-@@ -122,8 +122,3 @@
+@@ -125,10 +125,3 @@
  
  subdirs(src)
  
@@ -23,23 +27,25 @@ Index: CMakeLists.txt
 -    subdirs(test)
 -endif (WITH_TESTS)
 -
--subdirs(examples)
+-if (WITH_EXAMPLES)
+-     subdirs(examples)
+-endif (WITH_EXAMPLES)
 Index: src/CMakeLists.txt
---- src/CMakeLists.txt.orig	2017-02-06 07:46:13.180024000 +0100
-+++ src/CMakeLists.txt	2017-02-07 22:55:26.806695000 +0100
+--- src/CMakeLists.txt.orig	2020-03-16 08:06:05.524099000 +0100
++++ src/CMakeLists.txt	2020-03-16 08:09:48.847350000 +0100
 @@ -12,15 +12,12 @@
  endif()
  
- add_library(cbor ${SOURCES})
+ add_library(cbor STATIC ${SOURCES})
 -add_library(cbor_shared SHARED ${SOURCES})
 -
--set_target_properties(cbor_shared PROPERTIES OUTPUT_NAME cbor VERSION "0.0.0" SOVERSION 0)
+-set_target_properties(cbor_shared PROPERTIES OUTPUT_NAME cbor VERSION ${CBOR_VERSION} SOVERSION ${CBOR_VERSION})
  
  configure_file(libcbor.pc.in libcbor.pc @ONLY)
  
  #http://www.cmake.org/Wiki/CMake:Install_Commands
  
--install(TARGETS cbor  cbor_shared
+-install(TARGETS cbor_shared
 +install(TARGETS cbor
  	ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
  	LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
