@@ -27,7 +27,7 @@
 %define       V_scipy         1.4.1
 %define       V_scikit        0.22.1
 %define       V_theano        1.0.4
-%define       V_pandas        1.0.1
+%define       V_pandas        1.0.2
 
 #   package information
 Name:         python-math
@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20200206
+Release:      20200316
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/n/numpy/numpy-%{V_numpy}.zip
