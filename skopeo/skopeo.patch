@@ -1,6 +1,6 @@
 Index: src/github.com/containers/skopeo/Makefile
---- src/github.com/containers/skopeo/Makefile.orig	2020-02-28 22:36:57.000000000 +0100
-+++ src/github.com/containers/skopeo/Makefile	2020-02-28 23:21:25.439462000 +0100
+--- src/github.com/containers/skopeo/Makefile.orig	2020-03-16 09:47:33.000000000 +0100
++++ src/github.com/containers/skopeo/Makefile	2020-03-16 09:55:17.092301000 +0100
 @@ -30,7 +30,7 @@
  endif
  
@@ -20,8 +20,8 @@ Index: src/github.com/containers/skopeo/Makefile
  binary-local-static:
  	$(GPGME_ENV) $(GO) build $(MOD_VENDOR) -ldflags "-extldflags \"-static\" -X main.gitCommit=${GIT_COMMIT}" -gcflags "$(GOGCFLAGS)" -tags "$(BUILDTAGS)" -o skopeo ./cmd/skopeo
 Index: src/github.com/containers/skopeo/vendor/github.com/containers/storage/drivers/driver_freebsd.go
---- src/github.com/containers/skopeo/vendor/github.com/containers/storage/drivers/driver_freebsd.go.orig	2020-02-28 22:36:57.000000000 +0100
-+++ src/github.com/containers/skopeo/vendor/github.com/containers/storage/drivers/driver_freebsd.go	2020-02-28 23:20:36.646480000 +0100
+--- src/github.com/containers/skopeo/vendor/github.com/containers/storage/drivers/driver_freebsd.go.orig	2020-03-16 09:47:34.000000000 +0100
++++ src/github.com/containers/skopeo/vendor/github.com/containers/storage/drivers/driver_freebsd.go	2020-03-16 09:55:17.092465000 +0100
 @@ -1,8 +1,6 @@
  package graphdriver
  
@@ -40,9 +40,27 @@ Index: src/github.com/containers/skopeo/vendor/github.com/containers/storage/dri
  		return false, err
  	}
  	return FsMagic(buf.Type) == fsType, nil
+Index: src/github.com/containers/skopeo/vendor/github.com/containers/storage/pkg/mount/mounter_unsupported.go
+--- src/github.com/containers/skopeo/vendor/github.com/containers/storage/pkg/mount/mounter_unsupported.go.orig	2020-03-16 09:47:34.000000000 +0100
++++ src/github.com/containers/skopeo/vendor/github.com/containers/storage/pkg/mount/mounter_unsupported.go	2020-03-16 09:55:17.092603000 +0100
+@@ -1,4 +1,4 @@
+-// +build !linux
++// +build !linux,!freebsd
+ 
+ package mount
+ 
+Index: src/github.com/containers/skopeo/vendor/github.com/containers/storage/pkg/mount/mountinfo_unsupported.go
+--- src/github.com/containers/skopeo/vendor/github.com/containers/storage/pkg/mount/mountinfo_unsupported.go.orig	2020-03-16 09:47:34.000000000 +0100
++++ src/github.com/containers/skopeo/vendor/github.com/containers/storage/pkg/mount/mountinfo_unsupported.go	2020-03-16 09:55:39.262143000 +0100
+@@ -1,4 +1,4 @@
+-// +build !linux
++// +build !linux,!freebsd
+ 
+ package mount
+ 
 Index: src/github.com/containers/skopeo/vendor/github.com/containers/storage/pkg/system/mknod.go
---- src/github.com/containers/skopeo/vendor/github.com/containers/storage/pkg/system/mknod.go.orig	2020-02-28 22:36:57.000000000 +0100
-+++ src/github.com/containers/skopeo/vendor/github.com/containers/storage/pkg/system/mknod.go	2020-02-28 23:20:36.646614000 +0100
+--- src/github.com/containers/skopeo/vendor/github.com/containers/storage/pkg/system/mknod.go.orig	2020-03-16 09:47:34.000000000 +0100
++++ src/github.com/containers/skopeo/vendor/github.com/containers/storage/pkg/system/mknod.go	2020-03-16 09:55:17.092731000 +0100
 @@ -9,7 +9,7 @@
  // Mknod creates a filesystem node (file, device special file or named pipe) named path
  // with attributes specified by mode and dev.
