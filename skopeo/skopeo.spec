@@ -75,6 +75,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     export GOPATH=`pwd`
     cd src/github.com/containers/skopeo
     %{l_shtool} subst -e 's;/bin/bash;%{l_bash};g' */*.sh
+    %{l_shtool} subst -e 's;/etc/containers/policy.json;%{l_prefix}/etc/skopeo/policy.json;' \
+        vendor/github.com/containers/image/v5/signature/policy_config.go
     %{l_make} %{l_mflags} SHELL=%{l_bash} binary-local
 
     #   build manpages
@@ -84,6 +86,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/skopeo \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
 
     #   install program
@@ -96,8 +99,15 @@ PreReq:       OpenPKG, openpkg >= 20160101
         src/github.com/containers/skopeo/docs/*.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
+    #   install policy file
+    %{l_shtool} install -c -m 644 \
+        src/github.com/containers/skopeo/default-policy.json \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/skopeo/policy.json
+
     #   determine installation files
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/skopeo/*'
 
 %files -f files
 
