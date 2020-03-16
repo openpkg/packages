@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Neo4J
-Version:      1.3.1
-Release:      20190122
+Version:      1.5.0
+Release:      20200316
 
 #   list of sources
 Source0:      https://github.com/neo4j-contrib/neo4j-etl/releases/download/%{version}/neo4j-etl-cli-%{version}-release.zip
