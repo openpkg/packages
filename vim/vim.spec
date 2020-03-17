@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  0391
+%define       V_pl  0397
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20200316
+Release:      20200317
 
 #   package options
 %option       with_features   normal
@@ -444,6 +444,12 @@ Patch0388:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0388
 Patch0389:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0389
 Patch0390:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0390
 Patch0391:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0391
+Patch0392:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0392
+Patch0393:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0393
+Patch0394:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0394
+Patch0395:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0395
+Patch0396:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0396
+Patch0397:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0397
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
