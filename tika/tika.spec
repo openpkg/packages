@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      ASL
-Version:      1.23
-Release:      20191206
+Version:      1.24
+Release:      20200318
 
 #   list of sources
 Source0:      http://www.apache.org/dist/tika/tika-app-%{version}.jar
