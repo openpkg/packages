@@ -24,7 +24,7 @@
 #   package version
 %define       V_consul_opkg 1.7.2
 %define       V_consul_base 1.7.2
-%define       V_consul_snap 20200317
+%define       V_consul_snap 20200318
 
 #   package information
 Name:         consul
