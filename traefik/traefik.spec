@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_traefik_base 2.1.6
-%define       V_traefik_snap 20200228
+%define       V_traefik_base 2.1.8
+%define       V_traefik_snap 20200320
 
 #   package information
 Name:         traefik
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_traefik_base}.%{V_traefik_snap}
-Release:      20200228
+Release:      20200320
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/traefik/traefik-%{V_traefik_snap}.tar.xz
@@ -75,7 +75,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
     export GOPATH=`pwd`
     sed -i \
         -e 's;github.com/Sirupsen/logrus;github.com/sirupsen/logrus;' \
-        src/github.com/rancher/go-rancher-metadata/tests/metadata_test.go \
         src/github.com/rancher/go-rancher-metadata/metadata/change.go \
         src/github.com/rancher/go-rancher-metadata/main.go
     cd src/github.com/containous/traefik
