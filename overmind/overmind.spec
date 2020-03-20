@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_base 2.1.1
+%define       V_snap 20200320
+
 #   package information
 Name:         overmind
 Summary:      Process Manager
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      MIT
-Version:      2.1.0
-Release:      20191218
+Version:      %{V_base}.%{V_snap}
+Release:      20200320
 
 #   list of sources
-Source0:      https://github.com/DarthSim/overmind/archive/v%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/overmind/overmind-%{V_snap}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -53,21 +57,18 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog overmind = {
-        version   = %{version}
+        version   = %{V_base}
         url       = https://github.com/DarthSim/overmind/releases
         regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n overmind
 
 %build
     #   build program
     export GOPATH=`pwd`
-    ln -s vendor src
-    mkdir -p vendor/github.com/DarthSim
-    ln -s ../../.. vendor/github.com/DarthSim/overmind
-    rm -f go.mod*
+    cd src/github.com/DarthSim/overmind
     go build -v -ldflags "-X main.version=%{version}" -a -o overmind .
 
 %install
@@ -75,7 +76,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        overmind $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/DarthSim/overmind/overmind \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
