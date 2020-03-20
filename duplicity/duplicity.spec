@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_base  0.8
-%define       V_full  0.8.11
-%define       V_build 1596
+%define       V_full  0.8.12
+%define       V_build 1612
 
 #   package information
 Name:         duplicity
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      %{V_full}
-Release:      20200225
+Release:      20200320
 
 #   list of sources
 Source0:      https://launchpad.net/duplicity/%{V_base}-series/%{V_full}/+download/duplicity-%{V_full}.%{V_build}.tar.gz
