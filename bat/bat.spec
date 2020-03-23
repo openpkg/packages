@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      MIT
-Version:      0.12.1
-Release:      20200223
+Version:      0.13.0
+Release:      20200323
 
 #   list of sources
 Source0:      https://github.com/sharkdp/bat/archive/v%{version}.tar.gz
@@ -68,7 +68,8 @@ PreReq:       libgit2
     %{l_shtool} install -c -s -m 755 \
         target/release/bat $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        doc/bat.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        target/release/build/*/out/assets/manual/bat.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
