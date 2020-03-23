@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python         3.8
 %define       V_utils          0.9.0
-%define       V_zope_component 4.6
+%define       V_zope_component 4.6.1
 %define       V_zope_interface 5.0.1
 %define       V_zope_event     4.4
 %define       V_attrs          19.3.0
