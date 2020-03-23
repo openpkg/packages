@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Archiver
 License:      GPL
-Version:      2.6.8
-Release:      20200209
+Version:      2.6.9
+Release:      20200323
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/dar/dar-%{version}.tar.gz
