@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      LGPL
 Version:      0.31.0
-Release:      20200324
+Release:      20200325
 
 #   list of sources
 Source0:      http://www.webdav.org/neon/neon-%{version}.tar.gz
