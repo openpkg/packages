@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      MIT
-Version:      2.9.3
-Release:      20200206
+Version:      2.9.4
+Release:      20200325
 
 #   list of sources
 Source0:      https://github.com/nodejs/http-parser/archive/v%{version}.tar.gz
