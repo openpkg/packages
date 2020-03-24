@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20200324
+Release:      20200325
 
 #   package options
 %option       with_features   normal
@@ -472,7 +472,7 @@ Patch0416:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0416
 Patch0417:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0417
 Patch0418:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0418
 Patch0419:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0419
-Patch0420:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0410
+Patch0420:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0420
 Patch0421:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0421
 Patch0422:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0422
 Patch0423:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0423
