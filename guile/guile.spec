@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      2.2.6
-Release:      20190701
+Version:      3.0.2
+Release:      20200327
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       guile.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, texinfo, gcc
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  gmp, libtool, libiconv
-PreReq:       gmp, libtool, libiconv
+BuildPreReq:  gmp, libtool, libiconv, libunistring
+PreReq:       gmp, libtool, libiconv, libunistring
 
 %description
     Guile is an interpreter for the Scheme programming language,
