@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Calendar
 License:      GPL
-Version:      4.5.1
-Release:      20191019
+Version:      4.6.0
+Release:      20200328
 
 #   list of sources
 Source0:      https://calcurse.org/files/calcurse-%{version}.tar.gz
