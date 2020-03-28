@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_sdkig      0.9.4
+%define       V_sdkig      0.9.5
 %define       V_sdkig_snap 20200328
 
 #   package information
