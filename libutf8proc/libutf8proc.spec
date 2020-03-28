@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Charset
 License:      MIT-style
-Version:      2.4.0
-Release:      20190511
+Version:      2.5.0
+Release:      20200328
 
 #   list of sources
 Source0:      https://github.com/JuliaLang/utf8proc/archive/v%{version}.tar.gz
