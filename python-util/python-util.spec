@@ -25,7 +25,7 @@
 %define       V_python         3.8
 %define       V_utils          0.9.0
 %define       V_zope_component 4.6.1
-%define       V_zope_interface 5.0.1
+%define       V_zope_interface 5.0.2
 %define       V_zope_event     4.4
 %define       V_attrs          19.3.0
 %define       V_constantly     15.1.0
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20200323
+Release:      20200330
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/u/utils/utils-%{V_utils}.tar.gz
