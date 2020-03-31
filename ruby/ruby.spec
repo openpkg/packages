@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_opkg   2.7.0
-%define       V_dist   2.7.0
-%define       V_subdir 2.7.0
+%define       V_opkg   2.7.1
+%define       V_dist   2.7.1
+%define       V_subdir 2.7.1
 %define       V_major  2.7
 
 #   package information
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20191225
+Release:      20200331
 
 #   list of sources
 Source0:      https://cache.ruby-lang.org/pub/ruby/%{V_major}/ruby-%{V_dist}.tar.gz
