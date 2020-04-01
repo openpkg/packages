@@ -24,7 +24,7 @@
 #   package version
 %define       V_jira          8.6.1
 %define       V_jdbc_mysql    5.1.48
-%define       V_jdbc_pgsql    42.2.11
+%define       V_jdbc_pgsql    42.2.12
 
 #   package information
 Name:         jira
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Ticketing
 License:      Commercial
 Version:      %{V_jira}
-Release:      20200311
+Release:      20200401
 
 #   package options
 %option       with_mysql  no
