@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  3.0.2
-%define       V_dist  20200223
+%define       V_dist  20200402
 
 #   package information
 Name:         shfmt
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Shell
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200223
+Release:      20200402
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/shfmt/shfmt-%{V_dist}.tar.xz
