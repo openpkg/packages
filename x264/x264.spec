@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_api    0.157
-%define       V_date   20190906
+%define       V_api    0.159
+%define       V_date   20200403
 
 #   package information
 Name:         x264
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      GPL
 Version:      %{V_api}.%{V_date}
-Release:      20190906
+Release:      20200403
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/x264/x264-%{V_date}.tar.xz

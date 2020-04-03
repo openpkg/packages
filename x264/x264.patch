@@ -1,28 +1,28 @@
 Index: configure
---- configure.orig	2014-07-20 20:20:34.000000000 +0200
-+++ configure	2014-08-24 20:27:43.571374692 +0200
-@@ -293,7 +293,7 @@
- compiler_style="GNU"
+--- configure.orig	2020-04-03 19:36:03.000000000 +0200
++++ configure	2020-04-03 19:37:35.002548000 +0200
+@@ -386,7 +386,7 @@
  opencl="yes"
+ vsx="auto"
  
 -CFLAGS="$CFLAGS -Wall -I. -I\$(SRCPATH)"
 +CFLAGS="$CFLAGS -I. -I\$(SRCPATH)"
+ CFLAGSSO="$CFLAGSSO"
+ CFLAGSCLI="$CFLAGSCLI"
  LDFLAGS="$LDFLAGS"
- LDFLAGSCLI="$LDFLAGSCLI"
- ASFLAGS="$ASFLAGS"
-@@ -623,7 +623,7 @@
-             ASFLAGS="$ASFLAGS -f elf"
+@@ -748,7 +748,7 @@
+             ASFLAGS="$ASFLAGS -f elf32"
          fi
          ;;
 -    x86_64)
 +    x86_64 | amd64 )
          ARCH="X86_64"
-         AS="yasm"
-         ASFLAGS="$ASFLAGS -DARCH_X86_64=1 -I\$(SRCPATH)/common/x86/"
+         AS="${AS-nasm}"
+         AS_EXT=".asm"
 Index: encoder/analyse.c
---- encoder/analyse.c.orig	2014-07-20 20:20:34.000000000 +0200
-+++ encoder/analyse.c	2014-08-24 20:26:04.141362597 +0200
-@@ -34,6 +34,10 @@
+--- encoder/analyse.c.orig	2020-04-03 19:36:03.000000000 +0200
++++ encoder/analyse.c	2020-04-03 19:37:06.622010000 +0200
+@@ -32,6 +32,10 @@
  #include "analyse.h"
  #include "rdo.c"
  
@@ -32,4 +32,4 @@ Index: encoder/analyse.c
 +
  typedef struct
  {
-     /* 16x16 */
+     x264_me_t me16x16;
