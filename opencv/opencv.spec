@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.2.0
-%define       V_dist 4.2.0
+%define       V_opkg 4.3.0
+%define       V_dist 4.3.0
 
 #   package information
 Name:         opencv
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Graphics
 License:      BSD
 Version:      %{V_opkg}
-Release:      20191221
+Release:      20200404
 
 #   package options
 %option       with_contrib  no
