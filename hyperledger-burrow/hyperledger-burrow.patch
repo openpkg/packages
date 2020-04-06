@@ -1,7 +1,7 @@
 Index: src/github.com/hyperledger/burrow/Makefile
---- src/github.com/hyperledger/burrow/Makefile.orig	2018-11-15 20:23:34.000000000 +0100
-+++ src/github.com/hyperledger/burrow/Makefile	2018-11-15 20:25:59.290920000 +0100
-@@ -112,11 +112,11 @@
+--- src/github.com/hyperledger/burrow/Makefile.orig	2020-04-06 09:23:54.373680000 +0200
++++ src/github.com/hyperledger/burrow/Makefile	2020-04-06 09:25:03.459187000 +0200
+@@ -122,11 +122,11 @@
  # Output commit_hash but only if we have the git repo (e.g. not in docker build
  .PHONY: commit_hash
  commit_hash:
@@ -10,17 +10,17 @@ Index: src/github.com/hyperledger/burrow/Makefile
  
  # build all targets in github.com/hyperledger/burrow
  .PHONY: build
--build:	check build_burrow
+-build:	check build_burrow build_burrow_debug
 +build:	build_burrow
  
  # build all targets in github.com/hyperledger/burrow with checks for race conditions
  .PHONY: build_race
-@@ -125,7 +125,7 @@
- # build burrow
+@@ -135,7 +135,7 @@
+ # build burrow and vent
  .PHONY: build_burrow
  build_burrow: commit_hash
--	go build -ldflags "-extldflags '-static' \
-+	go build -v -ldflags "-extldflags '-static' \
+-	go build $(BURROW_BUILD_FLAGS) -ldflags "-extldflags '-static' \
++	go build $(BURROW_BUILD_FLAGS) -v -ldflags "-extldflags '-static' \
  	-X github.com/hyperledger/burrow/project.commit=$(shell cat commit_hash.txt) \
- 	-X github.com/hyperledger/burrow/project.date=$(shell date -I)" \
- 	-o ${REPO}/bin/burrow ./cmd/burrow
+ 	-X github.com/hyperledger/burrow/project.date=$(shell date '+%Y-%m-%d')" \
+ 	-o ${REPO}/bin/burrow$(BURROW_BUILD_SUFFIX) ./cmd/burrow
