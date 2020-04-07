@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
 License:      MIT
-Version:      2.3.2
-Release:      20200406
+Version:      2.3.3
+Release:      20200407
 
 #   list of sources
 Source0:      https://devel.ringlet.net/files/textproc/confget/confget-%{version}.tar.xz
