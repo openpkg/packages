@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      19.2.5
-Release:      20200325
+Version:      19.2.6
+Release:      20200415
 
 #   list of sources
 Source0:      https://binaries.cockroachdb.com/cockroach-v%{version}.src.tgz
