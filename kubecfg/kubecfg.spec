@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.15.3
-%define       V_dist  20200316
+%define       V_opkg  0.16.0
+%define       V_dist  20200416
 
 #   package information
 Name:         kubecfg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200316
+Release:      20200416
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kubecfg/kubecfg-%{V_dist}.tar.xz
