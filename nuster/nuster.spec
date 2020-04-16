@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  5.0.1.21
-%define       V_dist  5.0.1.21
+%define       V_opkg  5.0.2.21
+%define       V_dist  5.0.2.21
 %define       V_major 5.0
 
 #   package information
