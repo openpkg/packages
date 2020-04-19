@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_libsyck             0.70
-%define       V_libyaml             0.2.3
+%define       V_libyaml             0.2.4
 %define       V_perl_yaml           1.30
 %define       V_perl_yaml_syck      1.32
 %define       V_perl_yaml_tiny      1.73
@@ -50,7 +50,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD/Artistic
 Version:      0
-Release:      20200412
+Release:      20200419
 
 #   package options
 %option       with_perl   no
