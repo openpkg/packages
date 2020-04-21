@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        SCM
 License:      GPL
-Version:      2.26.1
-Release:      20200416
+Version:      2.26.2
+Release:      20200421
 
 #   package options
 %option       with_doc     no
