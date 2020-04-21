@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_npm     6.14.4
-%define       V_node13  13.13.0
+%define       V_node14  14.0.0
 %define       V_node12  12.16.2
 %define       V_node10  10.20.1
 %define       V_node8   8.17.0
@@ -39,11 +39,11 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20200417
+Release:      20200421
 
 #   list of sources
 Source0:      https://github.com/npm/cli/archive/v%{V_npm}.tar.gz
-Source1:      http://nodejs.org/download/release/v%{V_node13}/node-v%{V_node13}-headers.tar.gz
+Source1:      http://nodejs.org/download/release/v%{V_node14}/node-v%{V_node14}-headers.tar.gz
 Source2:      http://nodejs.org/download/release/v%{V_node12}/node-v%{V_node12}-headers.tar.gz
 Source3:      http://nodejs.org/download/release/v%{V_node10}/node-v%{V_node10}-headers.tar.gz
 Source4:      http://nodejs.org/download/release/v%{V_node8}/node-v%{V_node8}-headers.tar.gz
@@ -63,8 +63,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python2
         url       = https://github.com/npm/cli/releases
         regex     = v(__VER__)\.tar\.gz
     }
-    prog npm:node13 = {
-        version   = %{V_node13}
+    prog npm:node14 = {
+        version   = %{V_node14}
         url       = https://nodejs.org/download/release/
         regex     = v(\d+\.\d+\.\d+)
     }
@@ -160,7 +160,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python2
     #   provide an unpacked verson of the Node sources
     (   cd $RPM_BUILD_ROOT%{l_prefix}/share/npm/node-gyp
         %{l_gzip} -d -c %{SOURCE1} | %{l_tar} xf -
-        mv node-v%{V_node13} %{V_node13}
+        mv node-v%{V_node14} %{V_node14}
         %{l_gzip} -d -c %{SOURCE2} | %{l_tar} xf -
         mv node-v%{V_node12} %{V_node12}
         %{l_gzip} -d -c %{SOURCE3} | %{l_tar} xf -
