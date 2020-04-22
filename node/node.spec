@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       13.13.0
-%define       V_dist       13.13.0
+%define       V_opkg       14.0.0
+%define       V_dist       14.0.0
 
 #   package information
 Name:         node
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20200416
+Release:      20200422
 
 #   package options
 %option       with_icu   yes
@@ -76,6 +76,7 @@ PreReq:       icu
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
     cflags="-I`pwd`/deps/v8"
+    cflags="$cflags -I`pwd`/deps/uv/include"
     cflags="$cflags -I`pwd`/deps/v8/include"
 %if "%{with_icu}" != "yes"
     cflags="$cflags -I`pwd`/deps/icu-small/source/common"
