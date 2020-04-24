@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      0.7.0
-Release:      20190501
+Version:      0.8.0
+Release:      20200424
 
 #   list of sources
 Source0:      https://capnproto.org/capnproto-c++-%{version}.tar.gz
