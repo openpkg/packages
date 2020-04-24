@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  0613
+%define       V_pl  0628
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20200421
+Release:      20200424
 
 #   package options
 %option       with_features   normal
@@ -665,6 +665,21 @@ Patch0610:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0610
 Patch0611:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0611
 Patch0612:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0612
 Patch0613:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0613
+Patch0614:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0614
+Patch0615:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0615
+Patch0616:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0616
+Patch0617:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0617
+Patch0618:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0618
+Patch0619:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0619
+Patch0620:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0620
+Patch0621:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0621
+Patch0622:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0622
+Patch0623:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0623
+Patch0624:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0624
+Patch0625:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0625
+Patch0626:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0626
+Patch0627:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0627
+Patch0628:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0628
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
