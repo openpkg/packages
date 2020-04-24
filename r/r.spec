@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      3.6.3
-Release:      20200301
+Version:      4.0.0
+Release:      20200424
 
 #   list of sources
-Source0:      http://cran.r-project.org/src/base/R-3/R-%{version}.tar.gz
+Source0:      http://cran.r-project.org/src/base/R-4/R-%{version}.tar.gz
 Patch0:       r.patch
 
 #   build information
@@ -62,7 +62,7 @@ PreReq:       readline, png, jpeg, zlib, bzip2, pcre
 %track
     prog r = {
         version   = %{version}
-        url       = http://cran.r-project.org/src/base/R-3/
+        url       = http://cran.r-project.org/src/base/R-4/
         regex     = R-(__VER__)\.tar\.gz
     }
 
