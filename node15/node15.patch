@@ -1,0 +1,322 @@
+Index: common.gypi
+--- common.gypi.orig	2020-03-26 07:31:00.000000000 +0100
++++ common.gypi	2020-03-27 21:03:47.846361000 +0100
+@@ -160,7 +160,7 @@
+             }],
+           ],
+         },
+-        'cflags': [ '-O3' ],
++        'cflags': [ '-O2' ],
+         'conditions': [
+           ['OS=="solaris"', {
+             # pull in V8's postmortem metadata
+@@ -333,7 +333,7 @@
+         'ldflags': [ '-pthread' ],
+       }],
+       [ 'OS in "linux freebsd openbsd solaris android aix cloudabi"', {
+-        'cflags': [ '-Wall', '-Wextra', '-Wno-unused-parameter', ],
++        'cflags': [ '-Wno-unused-parameter', ],
+         'cflags_cc': [ '-fno-rtti', '-fno-exceptions', '-std=gnu++1y' ],
+         'defines': [ '__STDC_FORMAT_MACROS' ],
+         'ldflags': [ '-rdynamic' ],
+@@ -436,10 +436,7 @@
+             '-fno-strict-aliasing',
+           ],
+           'WARNING_CFLAGS': [
+-            '-Wall',
+-            '-Wendif-labels',
+-            '-W',
+-            '-Wno-unused-parameter',
++            '-Wno-unused-parameter'
+           ],
+         },
+         'target_conditions': [
+Index: deps/uv/common.gypi
+--- deps/uv/common.gypi.orig	2020-03-26 07:31:02.000000000 +0100
++++ deps/uv/common.gypi	2020-03-27 21:03:47.846518000 +0100
+@@ -46,7 +46,7 @@
+       'Release': {
+         'defines': [ 'NDEBUG' ],
+         'cflags': [
+-          '-O3',
++          '-O2',
+         ],
+         'msvs_settings': {
+           'VCCLCompilerTool': {
+Index: deps/uv/uv.gyp
+--- deps/uv/uv.gyp.orig	2020-03-26 07:31:02.000000000 +0100
++++ deps/uv/uv.gyp	2020-03-27 21:03:47.846674000 +0100
+@@ -178,7 +178,7 @@
+             'src/unix/udp.c',
+           ],
+           'link_settings': {
+-            'libraries': [ '-lm' ],
++            'libraries': [ '-lz', '-lm' ],
+             'conditions': [
+               ['OS=="solaris"', {
+                 'ldflags': [ '-pthreads' ],
+Index: deps/v8/src/base/platform/platform-freebsd.cc
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2020-03-26 07:31:02.000000000 +0100
++++ deps/v8/src/base/platform/platform-freebsd.cc	2020-03-27 21:03:47.846825000 +0100
+@@ -27,6 +27,7 @@
+ #include <strings.h>    // index
+ 
+ #include <cmath>
++#include <cstdio>
+ 
+ #undef MAP_TYPE
+ 
+Index: deps/v8/src/builtins/base.tq
+--- deps/v8/src/builtins/base.tq.orig	2020-03-26 07:31:02.000000000 +0100
++++ deps/v8/src/builtins/base.tq	2020-03-27 21:08:14.697990000 +0100
+@@ -999,10 +999,6 @@
+   return UnsafeCast<Map>(LoadNativeContext(
+       context)[NativeContextSlot::JS_ARRAY_PACKED_ELEMENTS_MAP_INDEX]);
+ }
+-macro GetFastPackedSmiElementsJSArrayMap(implicit context: Context)(): Map {
+-  return UnsafeCast<Map>(LoadNativeContext(
+-      context)[NativeContextSlot::JS_ARRAY_PACKED_SMI_ELEMENTS_MAP_INDEX]);
+-}
+ macro GetProxyRevocableResultMap(implicit context: Context)(): Map {
+   return UnsafeCast<Map>(LoadNativeContext(
+       context)[NativeContextSlot::PROXY_REVOCABLE_RESULT_MAP_INDEX]);
+Index: deps/v8/src/objects/js-array.tq
+--- deps/v8/src/objects/js-array.tq.orig	2020-03-26 07:31:02.000000000 +0100
++++ deps/v8/src/objects/js-array.tq	2020-03-27 21:03:47.846982000 +0100
+@@ -9,9 +9,6 @@
+ }
+ 
+ extern class JSArray extends JSObject {
+-  macro IsEmpty(): bool {
+-    return this.length == 0;
+-  }
+   length: Number;
+ }
+ 
+@@ -25,15 +22,6 @@
+   };
+ }
+ 
+-macro NewJSArray(implicit context: Context)(): JSArray {
+-  return new JSArray{
+-    map: GetFastPackedSmiElementsJSArrayMap(),
+-    properties_or_hash: kEmptyFixedArray,
+-    elements: kEmptyFixedArray,
+-    length: 0
+-  };
+-}
+-
+ // A HeapObject with a JSArray map, and either fast packed elements, or fast
+ // holey elements when the global NoElementsProtector is not invalidated.
+ transient type FastJSArray extends JSArray;
+Index: deps/v8/src/wasm/wasm-result.cc
+--- deps/v8/src/wasm/wasm-result.cc.orig	2020-03-26 07:31:02.000000000 +0100
++++ deps/v8/src/wasm/wasm-result.cc	2020-03-27 21:03:47.847111000 +0100
+@@ -2,6 +2,8 @@
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file.
+ 
++#include <cstdarg>
++
+ #include "src/wasm/wasm-result.h"
+ 
+ #include "src/execution/isolate-inl.h"
+Index: lib/dns.js
+--- lib/dns.js.orig	2020-03-26 07:31:04.000000000 +0100
++++ lib/dns.js	2020-03-27 21:03:47.847249000 +0100
+@@ -148,6 +148,10 @@
+   req.hostname = hostname;
+   req.oncomplete = all ? onlookupall : onlookup;
+ 
++  /*  FreeBSD getaddrinfo(3) knows AI_V4MAPPED, but dislikes it  */
++  if (process.platform === "freebsd")
++      hints &= ~(exports.V4MAPPED);
++
+   const err = cares.getaddrinfo(
+     req, toASCII(hostname), family, hints, verbatim
+   );
+Index: lib/internal/modules/cjs/loader.js
+--- lib/internal/modules/cjs/loader.js.orig	2020-03-26 07:31:04.000000000 +0100
++++ lib/internal/modules/cjs/loader.js	2020-03-27 21:03:47.847478000 +0100
+@@ -1309,7 +1309,10 @@
+     path.resolve(process.execPath, '..') :
+     path.resolve(process.execPath, '..', '..');
+ 
+-  let paths = [path.resolve(prefixDir, 'lib', 'node')];
++  var paths = [
++      path.resolve(prefixDir, '..', 'lib', 'node', 'usr'),
++      path.resolve(prefixDir, '..', 'lib', 'node', 'pkg')
++  ];
+ 
+   if (homeDir) {
+     paths.unshift(path.resolve(homeDir, '.node_libraries'));
+Index: src/inspector_socket_server.cc
+--- src/inspector_socket_server.cc.orig	2020-03-26 07:31:04.000000000 +0100
++++ src/inspector_socket_server.cc	2020-03-27 21:03:47.847642000 +0100
+@@ -20,7 +20,7 @@
+                             bool include_protocol);
+ namespace {
+ 
+-static const uint8_t PROTOCOL_JSON[] = {
++static uint8_t PROTOCOL_JSON[] = {
+   #include "v8_inspector_protocol_json.h"  // NOLINT(build/include_order)
+ };
+ 
+Index: src/node_constants.cc
+--- src/node_constants.cc.orig	2020-03-26 07:31:04.000000000 +0100
++++ src/node_constants.cc	2020-03-27 21:03:47.847817000 +0100
+@@ -36,10 +36,10 @@
+ 
+ 
+ #if HAVE_OPENSSL
+-#include <openssl/ec.h>
+-#include <openssl/ssl.h>
++#include "openssl/ec.h"
++#include "openssl/ssl.h"
+ #ifndef OPENSSL_NO_ENGINE
+-#include <openssl/engine.h>
++#include "openssl/engine.h"
+ #endif  // !OPENSSL_NO_ENGINE
+ #endif  // HAVE_OPENSSL
+ 
+Index: src/node_crypto.cc
+--- src/node_crypto.cc.orig	2020-03-26 07:31:04.000000000 +0100
++++ src/node_crypto.cc	2020-03-27 21:03:47.848478000 +0100
+@@ -39,17 +39,17 @@
+ #include "util-inl.h"
+ #include "v8.h"
+ 
+-#include <openssl/ec.h>
+-#include <openssl/ecdh.h>
++#include "openssl/ec.h"
++#include "openssl/ecdh.h"
+ #ifndef OPENSSL_NO_ENGINE
+-# include <openssl/engine.h>
++# include "openssl/engine.h"
+ #endif  // !OPENSSL_NO_ENGINE
+-#include <openssl/evp.h>
+-#include <openssl/pem.h>
+-#include <openssl/x509v3.h>
+-#include <openssl/hmac.h>
+-#include <openssl/rand.h>
+-#include <openssl/pkcs12.h>
++#include "openssl/evp.h"
++#include "openssl/pem.h"
++#include "openssl/x509v3.h"
++#include "openssl/hmac.h"
++#include "openssl/rand.h"
++#include "openssl/pkcs12.h"
+ 
+ #include <cerrno>
+ #include <climits>  // INT_MAX
+Index: src/tls_wrap.h
+--- src/tls_wrap.h.orig	2020-03-26 07:31:04.000000000 +0100
++++ src/tls_wrap.h	2020-03-27 21:03:47.848603000 +0100
+@@ -30,7 +30,7 @@
+ #include "stream_wrap.h"
+ #include "v8.h"
+ 
+-#include <openssl/ssl.h>
++#include "openssl/ssl.h"
+ 
+ #include <string>
+ 
+Index: src/util.h
+--- src/util.h.orig	2020-03-26 07:31:04.000000000 +0100
++++ src/util.h	2020-03-27 21:03:47.848764000 +0100
+@@ -159,14 +159,23 @@
+     }                                                                         \
+   } while (0)
+ 
++#undef  CHECK_EQ
+ #define CHECK_EQ(a, b) CHECK((a) == (b))
++#undef  CHECK_GE
+ #define CHECK_GE(a, b) CHECK((a) >= (b))
++#undef  CHECK_GT
+ #define CHECK_GT(a, b) CHECK((a) > (b))
++#undef  CHECK_LE
+ #define CHECK_LE(a, b) CHECK((a) <= (b))
++#undef  CHECK_LT
+ #define CHECK_LT(a, b) CHECK((a) < (b))
++#undef  CHECK_NE
+ #define CHECK_NE(a, b) CHECK((a) != (b))
++#undef  CHECK_NULL
+ #define CHECK_NULL(val) CHECK((val) == nullptr)
++#undef  CHECK_NOT_NULL
+ #define CHECK_NOT_NULL(val) CHECK((val) != nullptr)
++#undef  CHECK_IMPLIES
+ #define CHECK_IMPLIES(a, b) CHECK(!(a) || (b))
+ 
+ #ifdef DEBUG
+@@ -194,6 +203,7 @@
+ #endif
+ 
+ 
++#undef  UNREACHABLE
+ #define UNREACHABLE(...)                                                      \
+   ERROR_AND_ABORT("Unreachable code reached" __VA_OPT__(": ") __VA_ARGS__)
+ 
+Index: tools/install.py
+--- tools/install.py.orig	2020-03-26 07:31:04.000000000 +0100
++++ tools/install.py	2020-03-27 21:03:47.848902000 +0100
+@@ -151,10 +151,7 @@
+   action(['deps/v8/tools/gdbinit'], 'share/doc/node/')
+   action(['deps/v8/tools/lldb_commands.py'], 'share/doc/node/')
+ 
+-  if 'freebsd' in sys.platform or 'openbsd' in sys.platform:
+-    action(['doc/node.1'], 'man/man1/')
+-  else:
+-    action(['doc/node.1'], 'share/man/man1/')
++  action(['doc/node.1'], 'man/man1/')
+ 
+   if 'true' == variables.get('node_install_npm'): npm_files(action)
+ 
+Index: tools/v8_gypfiles/toolchain.gypi
+--- tools/v8_gypfiles/toolchain.gypi.orig	2020-03-26 07:31:05.000000000 +0100
++++ tools/v8_gypfiles/toolchain.gypi	2020-03-27 21:03:47.849236000 +0100
+@@ -1120,12 +1120,6 @@
+       ['OS=="solaris"', {
+         'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
+       }],
+-      ['OS=="freebsd" or OS=="openbsd"', {
+-        'cflags': [ '-I/usr/local/include' ],
+-      }],
+-      ['OS=="netbsd"', {
+-        'cflags': [ '-I/usr/pkg/include' ],
+-      }],
+       ['OS=="aix"', {
+         'defines': [
+           # Support for malloc(0)
+@@ -1288,8 +1282,8 @@
+                   # Don't use -O3 with sanitizers.
+                   ['asan==0 and msan==0 and lsan==0 \
+                 and tsan==0 and ubsan==0 and ubsan_vptr==0', {
+-                    'cflags': ['-O3'],
+-                    'cflags!': ['-O2'],
++                    'cflags': ['-O2'],
++                    'cflags!': ['-O3'],
+                   }, {
+                      'cflags': ['-O2'],
+                      'cflags!': ['-O3'],
+@@ -1337,8 +1331,8 @@
+               # Don't use -O3 with sanitizers.
+               ['asan==0 and msan==0 and lsan==0 \
+                 and tsan==0 and ubsan==0 and ubsan_vptr==0', {
+-                'cflags': ['-O3'],
+-                'cflags!': ['-O2'],
++                'cflags': ['-O2'],
++                'cflags!': ['-O3'],
+               }, {
+                 'cflags': ['-O2'],
+                 'cflags!': ['-O3'],
+Index: tools/v8_gypfiles/v8.gyp
+--- tools/v8_gypfiles/v8.gyp.orig	2020-03-26 07:31:05.000000000 +0100
++++ tools/v8_gypfiles/v8.gyp	2020-03-27 21:03:47.849467000 +0100
+@@ -167,7 +167,6 @@
+       "<(V8_ROOT)/src/objects/template-objects.tq",
+       "<(V8_ROOT)/src/objects/template.tq",
+       "<(V8_ROOT)/src/wasm/wasm-objects.tq",
+-      "<(V8_ROOT)/test/torque/test-torque.tq",
+       "<(V8_ROOT)/third_party/v8/builtins/array-sort.tq",
+     ],
+     'torque_output_root': '<(SHARED_INTERMEDIATE_DIR)/torque-output-root',
