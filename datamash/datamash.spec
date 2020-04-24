@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      1.6
-Release:      20200224
+Version:      1.7
+Release:      20200424
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/datamash/datamash-%{version}.tar.gz
