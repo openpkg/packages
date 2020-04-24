@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.13.1
-%define       V_dist 2.13.1
+%define       V_opkg 2.13.2
+%define       V_dist 2.13.2
 
 #   package information
 Name:         scala
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      Apache
 Version:      %{V_opkg}
-Release:      20190918
+Release:      20200424
 
 #   list of sources
 Source0:      http://www.scala-lang.org/files/archive/scala-%{V_dist}.tgz
