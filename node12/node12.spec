@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20200410
+Release:      20200424
 
 #   package options
 %option       with_icu   yes
@@ -80,6 +80,7 @@ Provides:     node = %{version}
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
     cflags="-I`pwd`/deps/v8"
+    cflags="$cflags -I`pwd`/deps/uv/include"
     cflags="$cflags -I`pwd`/deps/v8/include"
 %if "%{with_icu}" != "yes"
     cflags="$cflags -I`pwd`/deps/icu-small/source/common"
