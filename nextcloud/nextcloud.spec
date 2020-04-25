@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      AGPL
-Version:      18.0.3
-Release:      20200325
+Version:      18.0.4
+Release:      20200425
 
 #   package options
 %option       with_ldap  no
@@ -123,11 +123,11 @@ PreReq:       apache-php::with_openldap = yes
     rm -f "nextcloud/3rdparty/rackspace/php-opencloud/docs/changelog/Upgrading to 1.7.0.md"
     rm -rf "nextcloud/apps/gallery/build/documentation/reports/code coverage"
     rm -f "nextcloud/apps/files_texteditor/css/DroidSansMono/Google Android License.txt"
-    rm -f "nextcloud/core/skeleton/Documents/Nextcloud Flyer.pdf"
     rm -f "nextcloud/core/skeleton/Nextcloud Community.jpeg"
     rm -f "nextcloud/apps/support/resources/Why the Nextcloud Subscription.pdf"
     rm -f "nextcloud/core/skeleton/Documents/User Data Manifesto.pdf"
-    rm -f "nextcloud/core/skeleton/Photos/Nextcloud Community.jpg"
+    rm -f "nextcloud/core/skeleton/Photos/Nextcloud community.jpg"
+    rm -f "nextcloud/core/skeleton/Documents/Nextcloud flyer.pdf"
 
     #   remove empty directories
     rm -rf nextcloud/config nextcloud/data
