@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      4.0.5
-Release:      20180718
+Version:      5.0.3
+Release:      20200428
 
 #   list of sources
 Source0:      https://www.openinfosecfoundation.org/download/suricata-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, rust
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  pcre, yaml, libpcap, libiconv, zlib, lua, jansson, libhtp
 PreReq:       pcre, yaml, libpcap, libiconv, zlib, lua, jansson, libhtp
