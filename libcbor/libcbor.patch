@@ -1,38 +1,35 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2020-03-26 22:12:22.000000000 +0100
-+++ CMakeLists.txt	2020-03-27 20:52:09.105414000 +0100
-@@ -69,7 +69,7 @@
+--- CMakeLists.txt.orig	2020-04-29 08:14:33.403776000 +0200
++++ CMakeLists.txt	2020-04-29 20:49:30.600909000 +0200
+@@ -70,7 +70,7 @@
      set(CBOR_RESTRICT_SPECIFIER "restrict")
  
      set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} -O0 -Wall -g -ggdb -DDEBUG=true")
--    set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -O3 -flto -Wall -DNDEBUG")
+-    set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -O3 -Wall -DNDEBUG")
 +    set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -O2 -DNDEBUG")
  
      if(SANITIZE)
          set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} \
-@@ -79,7 +79,7 @@
- endif()
- 
- set(CMAKE_EXE_LINKER_FLAGS_DEBUG "-g")
--set(CMAKE_EXE_LINKER_FLAGS_RELEASE "-flto")
-+set(CMAKE_EXE_LINKER_FLAGS_RELEASE "")
- 
- 
- include(CheckTypeSize)
-@@ -125,10 +125,3 @@
- 
- subdirs(src)
+@@ -144,16 +144,3 @@
+     set_property(DIRECTORY src PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
+ endif(use_lto)
  
 -if (WITH_TESTS)
 -    subdirs(test)
+-    if(use_lto)
+-        set_property(DIRECTORY test PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
+-    endif(use_lto)
 -endif (WITH_TESTS)
 -
 -if (WITH_EXAMPLES)
--     subdirs(examples)
+-    subdirs(examples)
+-    if(use_lto)
+-        set_property(DIRECTORY examples PROPERTY INTERPROCEDURAL_OPTIMIZATION TRUE)
+-    endif(use_lto)
 -endif (WITH_EXAMPLES)
 Index: src/CMakeLists.txt
---- src/CMakeLists.txt.orig	2020-03-27 20:44:11.179147000 +0100
-+++ src/CMakeLists.txt	2020-03-27 20:52:51.972396000 +0100
+--- src/CMakeLists.txt.orig	2020-04-25 14:01:23.000000000 +0200
++++ src/CMakeLists.txt	2020-04-29 08:14:33.404166000 +0200
 @@ -12,23 +12,16 @@
  endif()
  
