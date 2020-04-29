@@ -1,6 +1,6 @@
 Index: Makefile
---- Makefile.orig	2019-10-02 02:04:43.000000000 +0200
-+++ Makefile	2019-10-08 20:43:42.727035000 +0200
+--- Makefile.orig	2020-04-17 01:01:15.000000000 +0200
++++ Makefile	2020-04-29 22:30:40.208941000 +0200
 @@ -218,15 +218,7 @@
  $(foreach path, $(missing_make_config_paths), \
  	$(warning Warning: $(path) dont exist))
@@ -17,8 +17,18 @@ Index: Makefile
  
  ifeq ($(PLATFORM), OS_AIX)
  ARFLAGS = -X64 rs
-@@ -708,7 +700,7 @@
- 	blackbox_crash_test_with_atomic_flush whitebox_crash_test_with_atomic_flush
+@@ -347,9 +339,6 @@
+ 	WARNING_FLAGS += -Wno-unused-lambda-capture
+ endif
+ 
+-ifndef DISABLE_WARNING_AS_ERROR
+-	WARNING_FLAGS += -Werror
+-endif
+ 
+ 
+ ifdef LUA_PATH
+@@ -750,7 +739,7 @@
+ 	blackbox_crash_test_with_txn whitebox_crash_test_with_txn
  
  
 -all: $(LIBRARY) $(BENCHMARKS) tools tools_lib test_libs $(TESTS)
@@ -27,9 +37,9 @@ Index: Makefile
  all_but_some_tests: $(LIBRARY) $(BENCHMARKS) tools tools_lib test_libs $(SUBSET)
  
 Index: env/env_posix.cc
---- env/env_posix.cc.orig	2019-10-02 02:04:43.000000000 +0200
-+++ env/env_posix.cc	2019-10-08 20:43:42.727391000 +0200
-@@ -62,6 +62,11 @@
+--- env/env_posix.cc.orig	2020-04-17 01:01:15.000000000 +0200
++++ env/env_posix.cc	2020-04-29 20:54:24.900276000 +0200
+@@ -70,6 +70,11 @@
  #include "util/thread_local.h"
  #include "util/threadpool_imp.h"
  
@@ -42,9 +52,9 @@ Index: env/env_posix.cc
  #define TMPFS_MAGIC 0x01021994
  #endif
 Index: port/port_posix.h
---- port/port_posix.h.orig	2019-10-02 02:04:43.000000000 +0200
-+++ port/port_posix.h	2019-10-08 20:43:42.727555000 +0200
-@@ -28,7 +28,7 @@
+--- port/port_posix.h.orig	2020-04-17 01:01:15.000000000 +0200
++++ port/port_posix.h	2020-04-29 20:54:24.900569000 +0200
+@@ -31,7 +31,7 @@
      #define PLATFORM_IS_LITTLE_ENDIAN \
          (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
    #endif
@@ -53,7 +63,7 @@ Index: port/port_posix.h
    #include <sys/isa_defs.h>
    #ifdef _LITTLE_ENDIAN
      #define PLATFORM_IS_LITTLE_ENDIAN true
-@@ -42,7 +42,7 @@
+@@ -45,7 +45,7 @@
    #define PLATFORM_IS_LITTLE_ENDIAN (BYTE_ORDER == LITTLE_ENDIAN)
    #include <alloca.h>
  #elif defined(OS_FREEBSD) || defined(OS_OPENBSD) || defined(OS_NETBSD) || \
@@ -63,9 +73,9 @@ Index: port/port_posix.h
    #include <sys/types.h>
    #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
 Index: tools/ldb_cmd.cc
---- tools/ldb_cmd.cc.orig	2019-10-02 02:04:43.000000000 +0200
-+++ tools/ldb_cmd.cc	2019-10-08 20:43:42.728072000 +0200
-@@ -478,8 +478,8 @@
+--- tools/ldb_cmd.cc.orig	2020-04-17 01:01:15.000000000 +0200
++++ tools/ldb_cmd.cc	2020-04-29 20:54:24.901327000 +0200
+@@ -548,8 +548,8 @@
        option_map_.find(option);
    if (itr != option_map_.end()) {
      try {
@@ -76,7 +86,7 @@ Index: tools/ldb_cmd.cc
  #else
        value = std::stoi(itr->second);
  #endif
-@@ -1349,8 +1349,8 @@
+@@ -1560,8 +1560,8 @@
    itr = options.find(ARG_MAX_KEYS);
    if (itr != options.end()) {
      try {
@@ -87,7 +97,7 @@ Index: tools/ldb_cmd.cc
  #else
        max_keys_ = std::stoi(itr->second);
  #endif
-@@ -2297,8 +2297,8 @@
+@@ -2512,8 +2512,8 @@
    itr = options.find(ARG_MAX_KEYS);
    if (itr != options.end()) {
      try {
@@ -99,9 +109,9 @@ Index: tools/ldb_cmd.cc
        max_keys_scanned_ = std::stoi(itr->second);
  #endif
 Index: util/string_util.cc
---- util/string_util.cc.orig	2019-10-02 02:04:43.000000000 +0200
-+++ util/string_util.cc	2019-10-08 20:43:42.728294000 +0200
-@@ -286,7 +286,7 @@
+--- util/string_util.cc.orig	2020-04-17 01:01:15.000000000 +0200
++++ util/string_util.cc	2020-04-29 20:54:24.901666000 +0200
+@@ -296,7 +296,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
    size_t endchar;
@@ -110,7 +120,7 @@ Index: util/string_util.cc
    uint64_t num = std::stoull(value.c_str(), &endchar);
  #else
    char* endptr;
-@@ -336,11 +336,11 @@
+@@ -346,11 +346,11 @@
  
  int ParseInt(const std::string& value) {
    size_t endchar;
@@ -124,7 +134,7 @@ Index: util/string_util.cc
    endchar = endptr - value.c_str();
  #endif
  
-@@ -358,7 +358,7 @@
+@@ -368,7 +368,7 @@
  }
  
  double ParseDouble(const std::string& value) {
