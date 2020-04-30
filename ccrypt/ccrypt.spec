@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      GPL
-Version:      1.10
-Release:      20160305
+Version:      1.11
+Release:      20200430
 
 #   list of sources
-Source0:      http://ccrypt.sourceforge.net/download/ccrypt-%{version}.tar.gz
+Source0:      http://ccrypt.sourceforge.net/download/%{version}/ccrypt-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
