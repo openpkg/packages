@@ -1,7 +1,7 @@
 Index: deps/Makefile
---- deps/Makefile.orig	2018-11-22 11:26:38.000000000 +0100
-+++ deps/Makefile	2018-11-23 08:44:12.684882000 +0100
-@@ -58,7 +58,7 @@
+--- deps/Makefile.orig	2020-04-30 15:04:41.000000000 +0200
++++ deps/Makefile	2020-04-30 19:37:17.468276000 +0200
+@@ -62,7 +62,7 @@
  	LUA_CFLAGS= -D__C99FEATURES__=1
  endif
  
@@ -10,21 +10,9 @@ Index: deps/Makefile
  LUA_LDFLAGS+= $(LDFLAGS)
  # lua's Makefile defines AR="ar rcu", which is unusual, and makes it more
  # challenging to cross-compile lua (and redis).  These defines make it easier
-Index: deps/hiredis/net.h
---- deps/hiredis/net.h.orig	2018-11-22 11:26:38.000000000 +0100
-+++ deps/hiredis/net.h	2018-11-23 08:44:12.685261000 +0100
-@@ -37,7 +37,7 @@
- 
- #include "hiredis.h"
- 
--#if defined(__sun)
-+#if defined(__sun) || defined(__FreeBSD__)
- #define AF_LOCAL AF_UNIX
- #endif
- 
 Index: deps/linenoise/Makefile
---- deps/linenoise/Makefile.orig	2018-11-22 11:26:38.000000000 +0100
-+++ deps/linenoise/Makefile	2018-11-23 08:44:12.685597000 +0100
+--- deps/linenoise/Makefile.orig	2020-04-30 15:04:41.000000000 +0200
++++ deps/linenoise/Makefile	2020-04-30 19:37:17.468618000 +0200
 @@ -1,6 +1,6 @@
  STD=
 -WARN= -Wall
@@ -35,14 +23,14 @@ Index: deps/linenoise/Makefile
  R_CFLAGS= $(STD) $(WARN) $(OPT) $(DEBUG) $(CFLAGS)
  R_LDFLAGS= $(LDFLAGS)
 Index: src/Makefile
---- src/Makefile.orig	2018-11-23 08:44:12.685944000 +0100
-+++ src/Makefile	2018-11-23 08:46:07.455418000 +0100
+--- src/Makefile.orig	2020-04-30 19:37:17.468801000 +0200
++++ src/Makefile	2020-04-30 19:38:16.650028000 +0200
 @@ -20,13 +20,13 @@
  NODEPS:=clean distclean
  
  # Default settings
--STD=-std=c99 -pedantic -DREDIS_STATIC=''
-+STD=-std=c99 -DREDIS_STATIC=''
+-STD=-std=c11 -pedantic -DREDIS_STATIC=''
++STD=-std=c11 -DREDIS_STATIC=''
  ifneq (,$(findstring clang,$(CC)))
  ifneq (,$(findstring FreeBSD,$(uname_S)))
    STD+=-Wno-c11-extensions
@@ -54,8 +42,8 @@ Index: src/Makefile
  
  PREFIX?=/usr/local
 Index: src/mkreleasehdr.sh
---- src/mkreleasehdr.sh.orig	2018-11-22 11:26:38.000000000 +0100
-+++ src/mkreleasehdr.sh	2018-11-23 08:44:12.686333000 +0100
+--- src/mkreleasehdr.sh.orig	2020-04-30 15:04:41.000000000 +0200
++++ src/mkreleasehdr.sh	2020-04-30 19:37:17.468964000 +0200
 @@ -1,6 +1,6 @@
  #!/bin/sh
  GIT_SHA1=`(git show-ref --head --hash=8 2> /dev/null || echo 00000000) | head -n1`
@@ -63,4 +51,4 @@ Index: src/mkreleasehdr.sh
 +GIT_DIRTY=`(git diff --no-ext-diff) 2>/dev/null | wc -l`
  BUILD_ID=`uname -n`"-"`date +%s`
  if [ -n "$SOURCE_DATE_EPOCH" ]; then
-   BUILD_ID=$(date -u -d "@$SOURCE_DATE_EPOCH" +%s 2>/dev/null || date -u -r "$SOURCE_DATE_EPOCH" +%s 2>/dev/null || date -u %s)
+   BUILD_ID=$(date -u -d "@$SOURCE_DATE_EPOCH" +%s 2>/dev/null || date -u -r "$SOURCE_DATE_EPOCH" +%s 2>/dev/null || date -u +%s)
