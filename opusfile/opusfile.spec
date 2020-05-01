@@ -48,10 +48,10 @@ PreReq:       opus, vorbis-libs, openssl
     decoding and seeking within .opus files on disk or over http(s).
 
 %track
-    prog opus = {
+    prog opusfile = {
         version   = %{version}
         url       = https://github.com/xiph/opusfile/releases
-        regex     = opusfile-(__VER__)\.tar\.gz
+        regex     = opusfile-(\d+\.\d+)\.tar\.gz
     }
 
 %prep
