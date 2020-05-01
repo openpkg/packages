@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      BSD
-Version:      0.1.10
-Release:      20170620
+Version:      0.2
+Release:      20200501
 
 #   list of sources
 Source0:      http://downloads.xiph.org/releases/opus/opus-tools-%{version}.tar.gz
@@ -40,8 +40,8 @@ Source0:      http://downloads.xiph.org/releases/opus/opus-tools-%{version}.tar.
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  opus, vorbis-libs, flac
-PreReq:       opus, vorbis-libs, flac
+BuildPreReq:  opus, opusfile, opusenc, vorbis-libs, flac
+PreReq:       opus, opusfile, opusenc, vorbis-libs, flac
 
 %description
     Opus is a totally open, royalty-free, highly versatile audio codec.
