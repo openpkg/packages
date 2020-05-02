@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_telegraf_base  1.14.1
-%define       V_telegraf_snap  20200416
+%define       V_telegraf_base  1.14.2
+%define       V_telegraf_snap  20200502
 
 #   package information
 Name:         telegraf
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_telegraf_base}.%{V_telegraf_snap}
-Release:      20200416
+Release:      20200502
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/telegraf/telegraf-%{V_telegraf_snap}.tar.xz
@@ -66,6 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/influxdata/telegraf
+        rm -f cmd/telegraf/telegraf_windows.go
         go build -v -o telegraf cmd/telegraf/*.go
     ) || exit $?
 
