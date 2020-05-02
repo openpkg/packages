@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  1.7.0
-%define       V_dist  20200328
+%define       V_dist  20200502
 
 #   package information
 Name:         drone-controller
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200328
+Release:      20200502
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/drone/drone-%{V_dist}.tar.xz
