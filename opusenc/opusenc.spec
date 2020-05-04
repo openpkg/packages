@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Audio
 License:      BSD
 Version:      0.2.1
-Release:      20200501
+Release:      20200504
 
 #   list of sources
 Source0:      https://github.com/xiph/libopusenc/archive/v%{version}.tar.gz
@@ -48,7 +48,7 @@ PreReq:       opus
     files.
 
 %track
-    prog opus = {
+    prog opusenc = {
         version   = %{version}
         url       = https://github.com/xiph/libopusenc/releases
         regex     = v(__VER__)\.tar\.gz
