@@ -42,7 +42,7 @@
 %define       V_regexp_wildcards         1.05
 %define       V_regexp_compare           0.31
 %define       V_regexp_english           1.01
-%define       V_regexp_grammars          1.054
+%define       V_regexp_grammars          1.055
 
 #   package information
 Name:         perl-regex
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20200506
+Release:      20200508
 
 #   package options
 %option       with_posix  no
