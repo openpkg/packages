@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  0694
+%define       V_pl  0724
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20200504
+Release:      20200510
 
 #   package options
 %option       with_features   normal
@@ -581,7 +581,7 @@ Patch0526:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0526
 Patch0527:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0527
 Patch0528:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0528
 Patch0529:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0529
-Patch0530:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0520
+Patch0530:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0530
 Patch0531:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0531
 Patch0532:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0532
 Patch0533:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0533
@@ -731,7 +731,7 @@ Patch0676:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0676
 Patch0677:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0677
 Patch0678:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0678
 Patch0679:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0679
-Patch0680:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0670
+Patch0680:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0680
 Patch0681:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0681
 Patch0682:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0682
 Patch0683:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0683
@@ -746,6 +746,36 @@ Patch0691:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0691
 Patch0692:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0692
 Patch0693:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0693
 Patch0694:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0694
+Patch0695:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0695
+Patch0696:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0696
+Patch0697:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0697
+Patch0698:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0698
+Patch0699:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0699
+Patch0700:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0700
+Patch0701:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0701
+Patch0702:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0702
+Patch0703:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0703
+Patch0704:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0704
+Patch0705:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0705
+Patch0706:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0706
+Patch0707:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0707
+Patch0708:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0708
+Patch0709:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0709
+Patch0710:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0710
+Patch0711:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0711
+Patch0712:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0712
+Patch0713:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0713
+Patch0714:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0714
+Patch0715:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0715
+Patch0716:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0716
+Patch0717:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0717
+Patch0718:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0718
+Patch0719:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0719
+Patch0720:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0720
+Patch0721:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0721
+Patch0722:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0722
+Patch0723:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0723
+Patch0724:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0724
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
