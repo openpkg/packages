@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major   10.4
-%define       V_minor   12
+%define       V_minor   13
 %define       V_mariadb %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20200129
+Release:      20200514
 
 #   package options
 %option       with_server      yes
@@ -292,12 +292,6 @@ Provides:     mysql = %{version}
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/etc/mariadb/logrotate.d
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/mariadb/mysql-test
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/mariadb/support-files
-
-    #   post-adjusts paths
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/lib
-    mv  $RPM_BUILD_ROOT%{l_prefix}/share/mariadb/pkgconfig \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
 
     #   install global configuration
     %{l_shtool} mkdir -f -p -m 755 \
