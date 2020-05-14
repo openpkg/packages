@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.13.0
-%define       V_opkg      1.13.0
+%define       V_dist      1.12.2
+%define       V_opkg      1.12.2
 
 #   package information
 Name:         subversion
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20191030
+Release:      20200515
 
 #   package options
 %option       with_fsl      yes
