@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.12.2
-%define       V_opkg      1.12.2
+%define       V_dist      1.13.0
+%define       V_opkg      1.13.0
 
 #   package information
 Name:         subversion
