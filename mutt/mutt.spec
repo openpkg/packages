@@ -21,10 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_mutt          1.13.4
-%define       V_mutt_patches  1.12.1
-
 #   package information
 Name:         mutt
 Summary:      Mail User Agent
@@ -35,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      BSD
-Version:      %{V_mutt}
-Release:      20200216
+Version:      1.14.0
+Release:      20200516
 
 #   build options
 %option       with_pop       yes
@@ -46,20 +42,14 @@ Release:      20200216
 %option       with_ssl       yes
 %option       with_ncurses   yes
 %option       with_hcache    no
-%option       with_nntp      no
-%option       with_initials  no
-%option       with_quote     no
 %option       with_sidebar   no
 
 #   list of sources
-Source0:      ftp://ftp.mutt.org/pub/mutt/mutt-%{V_mutt}.tar.gz
+Source0:      ftp://ftp.mutt.org/pub/mutt/mutt-%{version}.tar.gz
 Source1:      mailcap
 Source2:      muttrc
-Patch0:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.nntp.xz
-Patch1:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.initials.xz
-Patch2:       http://mutt.org.ua/download/mutt-%{V_mutt_patches}/patch-%{V_mutt_patches}.vvv.quote.xz
-Patch3:       mutt.patch.sidebar
-Patch4:       mutt.patch
+Patch1:       mutt.patch.sidebar
+Patch2:       mutt.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, perl, pkgconfig
@@ -93,34 +83,17 @@ PreReq:       slang
 
 %track
     prog mutt = {
-        version   = %{V_mutt}
+        version   = %{version}
         url       = http://www.mutt.org/download.html
         regex     = mutt-(__VER__)\.tar\.gz
     }
-    prog mutt:patches = {
-        version   = %{V_mutt_patches}
-        url       = http://mutt.org.ua/download/
-        regex     = mutt-(1\.1\d+(\.\d+)+)
-    }
 
 %prep
-    %setup -q -n mutt-%{V_mutt}
-%if "%{with_nntp}" == "yes"
-    %{l_gzip} -d -c <%{PATCH0} |\
-        sed -e '/^diff.*configure\.in /,/^diff/d' \
-            -e '/^diff.*acconfig\.h /,/^diff/d' |\
-        %{l_patch} -p1
-%endif
-%if "%{with_initials}" == "yes"
+    %setup -q
+%if "%{with_sidebar}" == "yes"
     %patch -p1 -P 1
 %endif
-%if "%{with_quote}" == "yes"
-    %patch -p1 -P 2
-%endif
-%if "%{with_sidebar}" == "yes"
-    %patch -p1 -P 3
-%endif
-    %patch -p0 -P 4
+    %patch -p0 -P 2
     %{l_shtool} subst \
         -e 's;\(Mutt/%%s\);\1 %{l_openpkg_release -F "OpenPKG/%%t"};' \
         sendlib.c
@@ -175,9 +148,6 @@ PreReq:       slang
 %if "%{with_hcache}" == "yes"
         --enable-hcache \
         --with-qdbm=%{l_prefix} \
-%endif
-%if "%{with_nntp}" == "yes"
-        --enable-nntp \
 %endif
         --enable-pgp \
         --enable-smime \
