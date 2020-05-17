@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      BSD
-Version:      R56c
-Release:      20180114
+Version:      R59b
+Release:      20200517
 
 #   list of sources
 Source0:      http://www.mirbsd.org/MirOS/dist/mir/mksh/mksh-%{version}.tgz
