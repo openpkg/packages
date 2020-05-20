@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.4.2
-%define       V_dist 1.4.2
+%define       V_opkg 1.7.1
+%define       V_dist 1.7.1
 
 #   package information
 Name:         postgresql-timescale
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20190911
+Release:      20200520
 
 #   list of sources
 Source0:      https://github.com/timescale/timescaledb/releases/download/%{V_dist}/timescaledb-%{V_dist}.tar.lzma
@@ -72,7 +72,7 @@ PreReq:       postgresql
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_cppflags}" \
-    %{l_bash} bootstrap
+    %{l_bash} bootstrap -DREGRESS_CHECKS=OFF
     ( cd build
       %{l_make} %{l_mflags}
     ) || exit $?
