@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_git2consul_dist 0.12.13
-%define       V_git2consul_snap 20200105
+%define       V_git2consul_snap 20200520
 
 #   package information
 Name:         git2consul
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_git2consul_dist}.%{V_git2consul_snap}
-Release:      20200105
+Release:      20200520
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/git2consul/git2consul-%{V_git2consul_dist}-%{V_git2consul_snap}.tar.xz
