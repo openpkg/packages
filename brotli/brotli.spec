@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base 1.0.7
-%define       V_snap 20200306
+%define       V_snap 20200522
 
 #   package information
 Name:         brotli
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compression
 License:      MIT
 Version:      %{V_base}.%{V_snap}
-Release:      20200306
+Release:      20200522
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/brotli/brotli-%{V_snap}.tar.xz
