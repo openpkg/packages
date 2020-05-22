@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_opkg}
-Release:      20200507
+Release:      20200522
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/libunwind/libunwind-%{V_dist}.tar.gz
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog libunwind = {
         version   = %{V_dist}
         url       = http://download.savannah.gnu.org/releases/libunwind/
-        regex     = libunwind-(__VER__)\.tar\.gz
+        regex     = libunwind-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
