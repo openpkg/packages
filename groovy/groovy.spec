@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      BSD-style
-Version:      3.0.3
-Release:      20200410
+Version:      3.0.4
+Release:      20200522
 
 #   list of sources
 Source0:      http://dl.bintray.com/groovy/maven/apache-groovy-binary-%{version}.zip
