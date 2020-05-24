@@ -1,9 +1,9 @@
 Index: Makefile
---- Makefile.orig	2018-06-28 10:55:26.000000000 +0200
-+++ Makefile	2018-06-28 20:51:29.619336000 +0200
-@@ -121,8 +121,8 @@
+--- Makefile.orig	2020-05-22 07:04:00.000000000 +0200
++++ Makefile	2020-05-24 11:46:31.305094000 +0200
+@@ -176,8 +176,8 @@
  
- .PHONY: install clangtest armtest usan asan uasan
+ .PHONY: install armtest usan asan uasan
  install:
 -	@$(MAKE) -C $(ZSTDDIR) $@
 -	@$(MAKE) -C $(PRGDIR) $@
@@ -13,29 +13,26 @@ Index: Makefile
  .PHONY: uninstall
  uninstall:
 Index: lib/Makefile
---- lib/Makefile.orig	2018-06-28 10:55:26.000000000 +0200
-+++ lib/Makefile	2018-06-28 20:53:22.318543000 +0200
-@@ -96,14 +96,14 @@
+--- lib/Makefile.orig	2020-05-22 07:04:00.000000000 +0200
++++ lib/Makefile	2020-05-24 11:47:06.591021000 +0200
+@@ -182,12 +182,12 @@
  
- .PHONY: default all clean install uninstall
+ .PHONY: default lib-all all clean install uninstall
  
 -default: lib-release
 +default: all
+ 
+ # alias
+ lib-all: all
  
 -all: lib
 +all: libzstd.a libzstd.pc
  
  libzstd.a: ARFLAGS = rcs
  libzstd.a: $(ZSTD_OBJ)
- 	@echo compiling static library
--	@$(AR) $(ARFLAGS) $@ $^
-+	$(AR) $(ARFLAGS) $@ $^
- 
- libzstd.a-mt: CPPFLAGS += -DZSTD_MULTITHREAD
- libzstd.a-mt: libzstd.a
-@@ -168,17 +168,9 @@
- includedir  ?= $(PREFIX)/include
- INCLUDEDIR  ?= $(includedir)
+@@ -287,17 +287,9 @@
+ endif
+ endif
  
 -ifneq (,$(filter $(shell uname),FreeBSD NetBSD DragonFly))
 -PKGCONFIGDIR ?= $(PREFIX)/libdata/pkgconfig
@@ -51,9 +48,9 @@ Index: lib/Makefile
  
  INSTALL_PROGRAM ?= $(INSTALL)
  INSTALL_DATA    ?= $(INSTALL) -m 644
-@@ -193,7 +185,7 @@
-              -e 's|@VERSION@|$(VERSION)|' \
-              $< >$@
+@@ -312,7 +304,7 @@
+           -e 's|@VERSION@|$(VERSION)|' \
+           $< >$@
  
 -install: install-pc install-static install-shared install-includes
 +install: install-pc install-static install-includes
@@ -61,9 +58,9 @@ Index: lib/Makefile
  
  install-pc: libzstd.pc
 Index: programs/Makefile
---- programs/Makefile.orig	2018-06-28 10:55:26.000000000 +0200
-+++ programs/Makefile	2018-06-28 20:51:29.620081000 +0200
-@@ -261,7 +261,7 @@
+--- programs/Makefile.orig	2020-05-22 07:04:00.000000000 +0200
++++ programs/Makefile	2020-05-24 11:46:31.305510000 +0200
+@@ -352,7 +352,7 @@
  bindir      ?= $(exec_prefix)/bin
  BINDIR      ?= $(bindir)
  datarootdir ?= $(PREFIX)/share
