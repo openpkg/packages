@@ -47,7 +47,7 @@
 %define       V_crypt_twofish         2.17
 %define       V_crypt_rot13           0.6
 %define       V_crypt_null            1.02
-%define       V_crypt_ecb             2.21
+%define       V_crypt_ecb             2.22
 %define       V_crypt_cbc             2.33
 %define       V_crypt_openssl_bignum  0.04
 %define       V_crypt_openssl_dsa     0.14
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20200415
+Release:      20200525
 
 #   package options
 %option       with_pari  no
