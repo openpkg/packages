@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        ShellUtils
 License:      GPL
-Version:      20200422
-Release:      20200424
+Version:      20200522
+Release:      20200525
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/parallel/parallel-%{version}.tar.bz2
