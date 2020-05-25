@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_base 0.6.3
+%define       V_base 0.7.0
 %define       V_snap 20200525
 
 #   package information
