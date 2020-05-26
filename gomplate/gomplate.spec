@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
 License:      MIT
-Version:      3.6.0
-Release:      20191124
+Version:      3.7.0
+Release:      20200526
 
 #   list of sources
 Source0:      https://github.com/hairyhenderson/gomplate/archive/v%{version}.tar.gz
@@ -61,7 +61,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} mkdir -f -p -m 755 -p $GOPATH/src/xxx
     (   cd src/xxx
         %{l_gzip} -c -d %{SOURCE0} | %{l_tar} xf -
-        mv gomplate-*/vendor/* ..
     ) || exit $?
     mkdir -p src/github.com/hairyhenderson
     mv src/xxx/gomplate-* src/github.com/hairyhenderson/gomplate
