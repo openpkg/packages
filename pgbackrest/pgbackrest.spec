@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RDBMS
 License:      GPL
-Version:      2.13
-Release:      20190420
+Version:      2.27
+Release:      20200527
 
 #   list of sources
 Source0:      https://github.com/pgbackrest/pgbackrest/archive/release/%{version}.tar.gz
@@ -69,8 +69,16 @@ PreReq:       OpenPKG, openpkg >= 20160101, perl
         -e 's;/var/lib/pgbackrest;%{l_prefix}/var/pgbackrest/log;g' \
         build/lib/pgBackRestBuild/Config/Data.pm
     cd src
-    %{l_make} %{l_mflags -O} \
-         CC="%{l_cc} %{l_cflags -O}"
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="`pkg-config libxml-2.0 --libs`" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --disable-shared \
+        --disable-nls
+    %{l_make} %{l_mflags -O}
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
