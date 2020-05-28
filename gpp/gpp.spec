@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        MacroProcessor
 License:      LGPL
-Version:      2.25
-Release:      20181028
+Version:      2.26
+Release:      20200528
 
 #   list of sources
 Source0:      http://files.nothingisreal.com/software/gpp/gpp-%{version}.tar.bz2
