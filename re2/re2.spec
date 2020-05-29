@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RegExp
 License:      MIT
-Version:      20110305
-Release:      20110305
+Version:      20200529
+Release:      20200529
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/re2/re2-%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/re2/re2-%{version}.tar.xz
+Patch0:       re2.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
@@ -75,6 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n re2
+    %patch -p0
 
 %build
     %{l_make} %{l_mflags} \
@@ -88,7 +90,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -m 644 \
         obj/libre2.a $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_shtool} install -c -m 644 \
-        re2/re2.h re2/stringpiece.h re2/variadic_function.h \
+        re2/re2.h re2/stringpiece.h \
         $RPM_BUILD_ROOT%{l_prefix}/include/re2/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
