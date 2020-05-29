@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_sdkig      0.9.6
-%define       V_sdkig_snap 20200517
+%define       V_sdkig      0.9.7
+%define       V_sdkig_snap 20200529
 
 #   package information
 Name:         sdkig
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      MIT
 Version:      %{V_sdkig}
-Release:      20200517
+Release:      20200529
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/sdkig/sdkig-%{V_sdkig}-%{V_sdkig_snap}.tar.gz
