@@ -63,6 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     cd build
     cmake \
+        -Wno-dev \
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DCMAKE_C_COMPILER="%{l_cc}" \
