@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_dsig      0.9.5
+%define       V_dsig      0.9.6
 %define       V_dsig_snap 20200601
 
 #   package information
@@ -71,10 +71,14 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/dsig
+        $RPM_BUILD_ROOT%{l_prefix}/lib/dsig \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE dsig.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/dsig
+    %{l_shtool} install -c -m 644 \
+        node_modules/dsig/dst/dsig.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_prefix}/bin/node-openpkg install \
         %{l_prefix}/lib/dsig/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
