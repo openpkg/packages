@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   3.22.1
-%define       V_dist   3.22.1-02
-%define       V_subdir 3.22.1-02
+%define       V_opkg   3.23.0
+%define       V_dist   3.23.0-03
+%define       V_subdir 3.23.0-03
 
 #   package information
 Name:         nexus
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20200417
+Release:      20200601
 
 #   list of sources
 Source0:      http://download.sonatype.com/nexus/3/nexus-%{V_dist}-unix.tar.gz
