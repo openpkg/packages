@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg  3.0.0pre4
+%define       V_dist  20200602
+
 #   package information
 Name:         task
 Summary:      Task Runner
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      MIT
-Version:      2.6.0
-Release:      20190816
+Version:      %{V_opkg}
+Release:      20200602
 
 #   list of sources
-Source0:      https://github.com/go-task/task/archive/v%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/task/task-%{V_dist}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -48,28 +52,27 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog task = {
-        version   = %{version}
+        version   = %{V_opkg}
         url       = https://github.com/go-task/task/releases
         regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q
+    %setup -q -n task
 
 %build
     #   build program
     export GOPATH=`pwd`
-    mkdir -p $GOPATH/src/github.com/go-task
-    ln -s ../../.. $GOPATH/src/github.com/go-task/task
-    cd $GOPATH/src/github.com/go-task/task
-    go build -v -o task cmd/task/task.go
+    cd src/github.com/go-task/task
+    go build -v -o task
 
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        task $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/go-task/task/task \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
