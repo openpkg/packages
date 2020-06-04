@@ -1,7 +1,7 @@
 Index: nextcloud/config/config.sample.php
---- nextcloud/config/config.sample.php.orig	2018-12-10 11:21:25.000000000 +0100
-+++ nextcloud/config/config.sample.php	2018-12-21 17:48:51.286451000 +0100
-@@ -79,7 +79,7 @@
+--- nextcloud/config/config.sample.php.orig	2020-05-26 10:08:52.000000000 +0200
++++ nextcloud/config/config.sample.php	2020-06-04 09:24:14.663170000 +0200
+@@ -83,7 +83,7 @@
   *
   * Default to ``data/`` in the Nextcloud directory.
   */
@@ -10,52 +10,52 @@ Index: nextcloud/config/config.sample.php
  
  /**
   * The current version number of your Nextcloud installation. This is set up
-@@ -888,7 +888,7 @@
+@@ -923,7 +923,7 @@
   */
- 'apps_paths' => array(
- 	array(
+ 'apps_paths' => [
+ 	[
 -		'path'=> '/var/www/nextcloud/apps',
 +		'path'=> '@l_prefix@/lib/nextcloud/apps',
  		'url' => '/apps',
  		'writable' => true,
- 	),
-@@ -1180,18 +1180,18 @@
+ 	],
+@@ -1214,18 +1214,18 @@
  /**
   * Server details for one or more memcached servers to use for memory caching.
   */
--'memcached_servers' => array(
-+/* 'memcached_servers' => array(
+-'memcached_servers' => [
++/* 'memcached_servers' => [
  	// hostname, port and optional weight. Also see:
  	// http://www.php.net/manual/en/memcached.addservers.php
  	// http://www.php.net/manual/en/memcached.addserver.php
- 	array('localhost', 11211),
+ 	['localhost', 11211],
  	//array('other.host.local', 11211),
--),
-+), */
+-],
++], */
  
  /**
-  * Connection options for memcached, see http://apprize.info/php/scaling/15.html
+  * Connection options for memcached
   */
--'memcached_options' => array(
-+/* 'memcached_options' => array(
+-'memcached_options' => [
++/* 'memcached_options' => [
  	// Set timeouts to 50ms
  	\Memcached::OPT_CONNECT_TIMEOUT => 50,
  	\Memcached::OPT_RETRY_TIMEOUT =>   50,
-@@ -1210,7 +1210,7 @@
+@@ -1244,7 +1244,7 @@
  
  	// Binary serializer vill be enabled if the igbinary PECL module is available
  	//\Memcached::OPT_SERIALIZER => \Memcached::SERIALIZER_IGBINARY,
--),
-+), */
+-],
++], */
  
  
  /**
-@@ -1349,7 +1349,7 @@
+@@ -1395,7 +1395,7 @@
   * encryption in MySQL or specify a custom wait timeout on a cheap hoster.
   */
- 'dbdriveroptions' => array(
+ 'dbdriveroptions' => [
 -	PDO::MYSQL_ATTR_SSL_CA => '/file/path/to/ca_cert.pem',
 +    /* PDO::MYSQL_ATTR_SSL_CA => '/file/path/to/ca_cert.pem', */
  	PDO::MYSQL_ATTR_INIT_COMMAND => 'SET wait_timeout = 28800'
- ),
+ ],
  
