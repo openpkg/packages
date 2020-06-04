@@ -24,7 +24,7 @@
 #   package version
 %define       V_opkg    1.0.0b9
 %define       V_release 1.0.0-beta.9
-%define       V_dist    20200328
+%define       V_dist    20200604
 
 #   package information
 Name:         drone-runner-exec
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200328
+Release:      20200604
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/drone/drone-runner-exec-%{V_dist}.tar.xz
