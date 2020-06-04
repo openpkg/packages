@@ -128,6 +128,7 @@ PreReq:       apache-php::with_openldap = yes
     rm -f "nextcloud/core/skeleton/Documents/User Data Manifesto.pdf"
     rm -f "nextcloud/core/skeleton/Photos/Nextcloud community.jpg"
     rm -f "nextcloud/core/skeleton/Documents/Nextcloud flyer.pdf"
+    rm -f "nextcloud/core/skeleton/Documents/Welcome to Nextcloud Hub.docx"
 
     #   remove empty directories
     rm -rf nextcloud/config nextcloud/data
