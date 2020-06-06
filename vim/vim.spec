@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  0910
+%define       V_pl  0915
 
 #   package information
 Name:         vim
@@ -962,6 +962,11 @@ Patch0907:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0906
 Patch0908:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0907
 Patch0909:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0909
 Patch0910:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0910
+Patch0911:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0911
+Patch0912:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0912
+Patch0913:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0913
+Patch0914:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0914
+Patch0915:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0915
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
