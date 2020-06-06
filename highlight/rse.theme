@@ -4,23 +4,24 @@
 
 Description   = "rse"
 
-Categories    = { "dark", "vim" }
+Categories    = { "light" }
 
 Default       = { Colour = "#000000" }
 Canvas        = { Colour = "#e0e0ff" }
-Number        = { Colour = "#cc0000" }
-Escape        = { Colour = "#cc0000" }
-String        = { Colour = "#cc0000" }
-BlockComment  = { Colour = "#3333cc" }
+Number        = { Colour = "#904800" }
+Escape        = { Colour = "#904800" }
+String        = { Colour = "#904800" }
 StringPreProc = String
-LineComment   = BlockComment
-Operator      = Default
-LineNum       = { Colour = "#999999" }
+BlockComment  = { Colour = "#666666" }
 PreProcessor  = { Colour = "#669999" }
+LineNum       = { Colour = "#999999" }
+Operator      = Default
+LineComment   = BlockComment
+Interpolation = { Colour = "#224499" }
 Keywords      = {
-    { Colour = "#000000", Bold = true },
-    { Colour = "#000000", Bold = true },
-    { Colour = "#000000" },
-    { Colour = "#000000" },
+    { Colour = "#224499", Bold = true },
+    { Colour = "#224499", Bold = true },
+    { Colour = "#224499" },
+    { Colour = "#224499" },
 }
 
