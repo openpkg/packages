@@ -2,7 +2,9 @@
 --  rse.theme -- GNU Highlight theme resembling RSE's usual discreet syntax highlighting style
 --
 
-Description = "rse"
+Description   = "rse"
+
+Categories    = { "dark", "vim" }
 
 Default       = { Colour = "#000000" }
 Canvas        = { Colour = "#e0e0ff" }
@@ -16,9 +18,9 @@ Operator      = Default
 LineNum       = { Colour = "#999999" }
 PreProcessor  = { Colour = "#669999" }
 Keywords      = {
-                { Colour = "#000000", Bold = true },
-                { Colour = "#000000", Bold = true },
-                { Colour = "#000000" },
-                { Colour = "#000000" } 
-                }
+    { Colour = "#000000", Bold = true },
+    { Colour = "#000000", Bold = true },
+    { Colour = "#000000" },
+    { Colour = "#000000" },
+}
 
