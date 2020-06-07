@@ -1,0 +1,40 @@
+Index: src/github.com/kost/tty2web/js/src/xterm.ts
+--- src/github.com/kost/tty2web/js/src/xterm.ts.orig	2020-06-07 11:54:28.000000000 +0200
++++ src/github.com/kost/tty2web/js/src/xterm.ts	2020-06-07 13:33:36.209303000 +0200
+@@ -18,7 +18,35 @@
+ 
+     constructor(elem: HTMLElement) {
+         this.elem = elem;
+-        this.term = new Terminal();
++        this.term = new Terminal({
++            fontFamily: '"DejaVu Sans Mono", Menlo, Consolas, Terminal, monospace',
++            fontSize:   14,
++            lineHeight: 0.85,
++            drawBoldTextInBrightColors: false,
++            theme: {
++                foreground:    "#000000",
++                background:    "#e5f0ff",
++                cursor:        "#70a0d080",
++                cursorAccent:  "#70a0d080",
++                selection:     "#a0d0ff80",
++                black:         "#000000",
++                red:           "#a88000",
++                green:         "#008040",
++                yellow:        "#b0b000",
++                blue:          "#306599",
++                magenta:       "#a030a0",
++                cyan:          "#209090",
++                white:         "#404040",
++                brightBlack:   "#101010",
++                brightRed:     "#b89010",
++                brightGreen:   "#109050",
++                brightYellow:  "#c0c010",
++                brightBlue:    "#4075a9",
++                brightMagenta: "#b040b0",
++                brightCyan:    "#30a0a0",
++                brightWhite:   "#505050"
++            }
++        });
+         const fitAddon = new FitAddon();
+         this.term.loadAddon(fitAddon);
+ 

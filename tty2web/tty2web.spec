@@ -42,10 +42,11 @@ Release:      20200607
 Source0:      http://download.openpkg.org/components/versioned/tty2web/tty2web-%{V_tty2web_snap}.tar.xz
 Source1:      rc.tty2web
 Source2:      tty2web-ssh.sh
+Patch0:       tty2web.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, go
-PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go, go-bindata, node, npm
+PreReq:       OpenPKG, openpkg >= 20160101, openssh, tmux
 
 %description
     TTY2Web is a GoTTY-based simple command line tool that turns any CLI
@@ -65,11 +66,14 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n tty2web
+    %patch -p0
 
 %build
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/kost/tty2web
+    HOME=`pwd`
+    %{l_make} ${l_mflags} asset
     go build -v .
 
 %install
