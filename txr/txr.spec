@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Searching
 License:      BSD
-Version:      225
-Release:      20190912
+Version:      240
+Release:      20200607
 
 #   list of sources
 Source0:      http://www.kylheku.com/cgit/txr/snapshot/txr-%{version}.tar.bz2
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    ./configure \
+    %{l_bash} ./configure \
         --prefix=%{l_prefix} \
         --install_prefix=$RPM_BUILD_ROOT \
         --mandir=man
