@@ -25,7 +25,7 @@
 %define       V_python           3.8
 %define       V_pytrie           0.3.1
 %define       V_bitstring        3.1.5
-%define       V_sortedcontainers 2.1.0
+%define       V_sortedcontainers 2.2.2
 
 #   package information
 Name:         python-ds
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20191019
+Release:      20200609
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/P/PyTrie/PyTrie-%{V_pytrie}.tar.gz
