@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.1.6
-%define       V_dist  2.1.6
+%define       V_opkg  2.1.7
+%define       V_dist  2.1.7
 %define       V_major 2.1
 
 #   package information
