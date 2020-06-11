@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  1.0.6
-%define       V_dist  20200520
+%define       V_dist  20200612
 
 #   package information
 Name:         kubeless
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200520
+Release:      20200612
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kubeless/kubeless-%{V_dist}.tar.xz
