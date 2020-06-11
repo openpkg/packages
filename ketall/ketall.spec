@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_ketall_base 1.3.2
-%define       V_ketall_snap 20200520
+%define       V_ketall_snap 20200612
 
 #   package information
 Name:         ketall
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_ketall_base}.%{V_ketall_snap}
-Release:      20200520
+Release:      20200612
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/ketall/ketall-%{V_ketall_snap}.tar.xz
