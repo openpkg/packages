@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      MIT
-Version:      1.15
-Release:      20200530
+Version:      1.15.1
+Release:      20200612
 
 #   list of sources
 Source0:      http://dev.yorhel.nl/download/ncdu-%{version}.tar.gz
