@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_etcdtool      3.3.2
-%define       V_etcdtool_snap 20190720
+%define       V_etcdtool_snap 20200614
 
 #   package information
 Name:         etcdtool
@@ -36,13 +36,13 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_etcdtool}
-Release:      20190720
+Release:      20200614
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/etcdtool/etcdtool-%{V_etcdtool_snap}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, go, gb
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
@@ -71,14 +71,14 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     export GOPATH=`pwd`
     (   cd src/github.com/mickep76/etcdtool
-        gb build
+        go build -v
     ) || exit $?
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/mickep76/etcdtool/bin/etcdtool \
+        src/github.com/mickep76/etcdtool/etcdtool \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
