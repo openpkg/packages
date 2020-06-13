@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_autorespond      0.9.1
+%define       V_autorespond      0.9.2
 %define       V_autorespond_snap 20200613
 
 #   package information
@@ -72,15 +72,19 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
         npm-node-gyp clean
         npm-node-gyp rebuild
     ) || exit $?
+    cp node_modules/autorespond/autorespond.1 .
     %{l_prefix}/bin/node-openpkg squeeze -n "default:safe"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/autorespond
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE autorespond.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/autorespond
+    %{l_shtool} install -c -m 644 \
+        autorespond.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_prefix}/bin/node-openpkg install \
         %{l_prefix}/lib/autorespond/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
