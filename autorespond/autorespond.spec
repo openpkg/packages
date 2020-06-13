@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_autorespond      0.9.2
+%define       V_autorespond      0.9.3
 %define       V_autorespond_snap 20200613
 
 #   package information
