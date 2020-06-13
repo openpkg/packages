@@ -51,7 +51,7 @@ PreReq:       postgresql, libsodium
     prog postgresql-pgsodium = {
         version   = %{version}
         url       = https://github.com/michelp/pgsodium/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
