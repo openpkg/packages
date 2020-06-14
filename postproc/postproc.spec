@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_postproc      0.9.2
-%define       V_postproc_snap 20200309
+%define       V_postproc      0.9.4
+%define       V_postproc_snap 20200614
 
 #   package information
 Name:         postproc
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Shell
 License:      MIT
 Version:      %{V_postproc}
-Release:      20200309
+Release:      20200614
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/postproc/postproc-%{V_postproc}-%{V_postproc_snap}.tar.gz
