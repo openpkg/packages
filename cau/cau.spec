@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_cau      0.9.6
+%define       V_cau      0.9.7
 %define       V_cau_snap 20200614
 
 #   package information
@@ -63,15 +63,19 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
+    cp node_modules/cau/cau.1 .
     %{l_prefix}/bin/node-openpkg squeeze -n "default:safe"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/cau
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE cau.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/cau
+    %{l_shtool} install -c -m 644 \
+        cau.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_prefix}/bin/node-openpkg install \
         %{l_prefix}/lib/cau/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
