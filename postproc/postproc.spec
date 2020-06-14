@@ -68,15 +68,19 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %setup -q -c
 
 %build
+    cp node_modules/postproc/postproc.1 .
     %{l_prefix}/bin/node-openpkg squeeze -n "default:safe"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/postproc
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE postproc.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/postproc
+    %{l_shtool} install -c -m 644 \
+        postproc.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_prefix}/bin/node-openpkg install \
         %{l_prefix}/lib/postproc/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
