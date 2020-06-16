@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20200522
+Release:      20200616
 
 #   list of sources
 Source0:      http://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.bz2
@@ -84,6 +84,7 @@ PreReq:       libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp, aom
         --mandir=%{l_prefix}/man \
         --enable-gpl \
         --enable-nonfree \
+        --enable-pthreads \
         --enable-libvorbis \
         --disable-libopenh264 \
         --enable-libx264 \
