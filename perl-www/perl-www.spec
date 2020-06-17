@@ -46,7 +46,7 @@
 %define       V_cgi_application_plugin_stream         3.00_1
 %define       V_cgi_formbuilder                       3.10
 %define       V_cgi_formmagick                        0.89
-%define       V_cgi_minimal                           1.29
+%define       V_cgi_minimal                           1.30
 %define       V_cgi_safe                              1.25
 %define       V_cgi_session                           4.48
 %define       V_cgi_session_id_uuid                   0.03
@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20200609
+Release:      20200617
 
 #   package options
 %option       with_curl  no
