@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      MIT
-Version:      2.00
-Release:      20151228
+Version:      6.0.0
+Release:      20200617
 
 #   list of sources
-Source0:      https://github.com/hashcat/hashcat/archive/%{version}.tar.gz
+Source0:      https://github.com/hashcat/hashcat/archive/v%{version}.tar.gz
 Patch0:       hashcat.patch
 
 #   build information
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog hashcat = {
         version   = %{version}
         url       = https://github.com/hashcat/hashcat/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+)\.tar\.gz
     }
 
 %prep
@@ -62,16 +62,16 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_make} %{l_mflags} \
         CC="%{l_cc} %{l_cflags -O}" \
         PREFIX=%{l_prefix} \
-        posix64
+        PRODUCTION=0
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/share/hashcat
-    %{l_shtool} install -c -s -m 755 \
-        hashcat-cli* $RPM_BUILD_ROOT%{l_prefix}/bin/hashcat
-    cp -rp charsets masks rules salts tables \
-        $RPM_BUILD_ROOT%{l_prefix}/share/hashcat/
+    %{l_make} %{l_mflags} install \
+        PREFIX=%{l_prefix} \
+        DESTDIR=$RPM_BUILD_ROOT
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
