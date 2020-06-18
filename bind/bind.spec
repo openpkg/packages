@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  9.16.3
-%define       V_dist  9.16.3
+%define       V_opkg  9.16.4
+%define       V_dist  9.16.4
 
 #   package information
 Name:         bind
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20200520
+Release:      20200618
 
 #   package options
 %option       with_dnssec    no
@@ -179,12 +179,6 @@ Conflicts:    powerdns
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/man/man3
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/var/bind/run
-
-    #   install BIND9 ARM
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/share/bind
-    %{l_shtool} install -c -m 644 \
-        doc/arm/*ARM*.html $RPM_BUILD_ROOT%{l_prefix}/share/bind/
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
