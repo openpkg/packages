@@ -30,7 +30,7 @@ Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
-License:      GPL
+License:      BSD
 Version:      2.3.0
 Release:      20200620
 
