@@ -1,27 +1,7 @@
-Index: Makefile.in
---- Makefile.in.orig	2015-12-19 01:09:58.000000000 +0100
-+++ Makefile.in	2015-12-22 12:11:34.638953414 +0100
-@@ -23,6 +23,7 @@
- MKDIR_P=@MKDIR_P@
- VPATH=$(srcdir)
- SHELL=/bin/sh
-+PERL=perl
- 
- VERSION=@RSYNC_VERSION@
- 
-@@ -210,7 +211,7 @@
- 	@if test -f proto.h; then :; else cp -p $(srcdir)/proto.h .; fi
- 
- proto.h-tstamp: $(srcdir)/*.c $(srcdir)/lib/compat.c config.h
--	perl $(srcdir)/mkproto.pl $(srcdir)/*.c $(srcdir)/lib/compat.c
-+	$(PERL) $(srcdir)/mkproto.pl $(srcdir)/*.c $(srcdir)/lib/compat.c
- 
- man: rsync.1 rsyncd.conf.5 man-copy
- 
 Index: compat.c
---- compat.c.orig	2015-08-08 21:47:03.000000000 +0200
-+++ compat.c	2015-12-22 11:55:03.058905880 +0100
-@@ -171,19 +171,21 @@
+--- compat.c.orig	2020-06-16 16:46:28.000000000 +0200
++++ compat.c	2020-06-20 09:52:37.279096000 +0200
+@@ -495,19 +495,21 @@
  		rprintf(FINFO, "(%s) Protocol versions: remote=%d, negotiated=%d\n",
  			am_server? "Server" : "Client", remote_protocol, protocol_version);
  	}
@@ -51,9 +31,9 @@ Index: compat.c
  	}
  	if (protocol_version > PROTOCOL_VERSION) {
 Index: rsync.h
---- rsync.h.orig	2015-08-08 21:47:03.000000000 +0200
-+++ rsync.h	2015-12-22 11:55:03.058905880 +0100
-@@ -122,9 +122,12 @@
+--- rsync.h.orig	2020-06-13 20:47:08.000000000 +0200
++++ rsync.h	2020-06-20 09:52:37.279320000 +0200
+@@ -132,9 +132,12 @@
   * unlikely to begin by sending a byte between MIN_PROTOCL_VERSION and
   * MAX_PROTOCOL_VERSION. */
  
@@ -69,3 +49,15 @@ Index: rsync.h
  
  #define MIN_FILECNT_LOOKAHEAD 1000
  #define MAX_FILECNT_LOOKAHEAD 10000
+Index: simd-checksum-x86_64.cpp
+--- simd-checksum-x86_64.cpp.orig	2020-06-18 22:20:44.000000000 +0200
++++ simd-checksum-x86_64.cpp	2020-06-20 10:09:46.916109000 +0200
+@@ -61,7 +61,7 @@
+ #include <immintrin.h>
+ 
+ /* Some clang versions don't like it when you use static with multi-versioned functions: linker errors */
+-#ifdef __clang__
++#if 1
+ #define MVSTATIC
+ #else
+ #define MVSTATIC static

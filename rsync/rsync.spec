@@ -31,32 +31,46 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Filesystem
 License:      GPL
-Version:      3.1.3
-Release:      20180129
+Version:      3.2.0
+Release:      20200620
 
 #   package options
 %option       with_iconv     no
-%option       with_fileflags no
-%option       with_atimes    no
-%option       with_acls      no
+%option       with_xxhash    no
+%option       with_openssl   no
+%option       with_zstd      no
+%option       with_lz4       no
 
 #   list of sources
 Source0:      http://rsync.samba.org/ftp/rsync/rsync-%{version}.tar.gz
-Source1:      http://rsync.samba.org/ftp/rsync/rsync-patches-%{version}.tar.gz
-Source2:      rsync.conf
-Source3:      rc.rsync
+Source1:      rsync.conf
+Source2:      rc.rsync
 Patch0:       rsync.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  zlib
-%if "%{with_fileflags}" == "yes" || "%{with_atimes}" == "yes" || "%{with_acls}" == "yes"
-BuildPreReq:  autoconf
-%endif
+PreReq:       zlib
 %if "%{with_iconv}" == "yes"
 BuildPreReq:  libiconv
 PreReq:       libiconv
+%endif
+%if "%{with_xxhash}" == "yes"
+BuildPreReq:  xxhash
+PreReq:       xxhash
+%endif
+%if "%{with_openssl}" == "yes"
+BuildPreReq:  openssl
+PreReq:       openssl
+%endif
+%if "%{with_zstd}" == "yes"
+BuildPreReq:  zstd
+PreReq:       zstd
+%endif
+%if "%{with_lz4}" == "yes"
+BuildPreReq:  lz4
+PreReq:       lz4
 %endif
 
 %description
@@ -79,23 +93,10 @@ PreReq:       libiconv
 %prep
     #   unpack vendor sources
     %setup -q
-    %setup -q -T -D -b 1
     %patch -p0
-%if "%{with_fileflags}" == "yes"
-    %{l_patch} -p1 -b <patches/fileflags.diff
-%endif
-%if "%{with_atimes}" == "yes"
-    %{l_patch} -p1 -b <patches/atimes.diff
-%endif
-%if "%{with_acls}" == "yes"
-    %{l_patch} -p1 -b <patches/acls.diff
-%endif
 
 %build
     #   configure vendor sources
-%if "%{with_fileflags}" == "yes" || "%{with_atimes}" == "yes" || "%{with_acls}" == "yes"
-    ./prepare-source build
-%endif
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} %{l_cppflags}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -106,13 +107,35 @@ PreReq:       libiconv
         --mandir=%{l_prefix}/man \
         --with-rsync-path="rsync" \
         --with-rsyncd-conf=%{l_prefix}/etc/rsync/rsync.conf \
-        --disable-debug \
-        --disable-locale \
 %if "%{with_iconv}" == "yes"
         --enable-iconv \
 %else
         --disable-iconv \
 %endif
+%if "%{with_openssl}" == "yes"
+        --enable-openssl \
+%else
+        --disable-openssl \
+%endif
+%if "%{with_xxhash}" == "yes"
+        --enable-xxhash \
+%else
+        --disable-xxhash \
+%endif
+%if "%{with_zstd}" == "yes"
+        --enable-zstd \
+%else
+        --disable-zstd \
+%endif
+%if "%{with_lz4}" == "yes"
+        --enable-lz4 \
+%else
+        --disable-lz4 \
+%endif
+        --disable-debug \
+        --disable-locale \
+        --disable-simd \
+        --disable-md2man \
         --with-included-zlib=no \
         --with-included-popt \
         --with-rsh="ssh"
