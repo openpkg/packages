@@ -31,7 +31,7 @@
 %start -p 100 -u @l_rusr@
     rcService janus enable yes || exit 0
     rcService janus active yes && exit 0
-    @l_prefix@/bin/janus
+    @l_prefix@/bin/janus ${janus_flags}
 
 %stop -p 900 -u @l_rusr@
     rcService janus enable yes || exit 0

@@ -15,6 +15,10 @@ general: {
     log_to_stdout      = false
     log_to_file        = "@l_prefix@/var/janus/log/janus.log"
     debug_level        = 4
+    debug_timestamps   = true
+    debug_colors       = false
+
+    server_name        = "Janus WebRTC Server"
 
     token_auth         = true
     token_auth_secret  = "janus"

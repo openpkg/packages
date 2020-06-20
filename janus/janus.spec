@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      0.10.2
-Release:      20200620
+Release:      20200621
 
 #   list of sources
 Source0:      https://github.com/meetecho/janus-gateway/archive/v%{version}.tar.gz
@@ -74,10 +74,11 @@ PreReq:       opus, vorbis-libs, curl, paho, usrsctp, sofia-sip
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lcurl -lssl -lcrypto" \
+    LIBS="-lnice -lcurl -lssl -lcrypto" \
     %{l_bash} ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man
+        --mandir=%{l_prefix}/man \
+        --disable-rabbitmq
 
     #   build program
     %{l_make} %{l_mflags}
