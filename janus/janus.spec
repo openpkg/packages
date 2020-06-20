@@ -45,8 +45,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, automake, autoconf, libtool, pkgconf
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, jansson, openssl, zlib, libnice, libconfig, libsrtp, gengetopt, libmicrohttpd, libwebsockets
 PreReq:       glib, jansson, openssl, zlib, libnice, libconfig, libsrtp, gengetopt, libmicrohttpd, libwebsockets
-BuildPreReq:  opus, vorbis-libs, curl
-PreReq:       opus, vorbis-libs, curl
+BuildPreReq:  opus, vorbis-libs, curl, paho, usrsctp
+PreReq:       opus, vorbis-libs, curl, paho, usrsctp
 
 %description
     Janus is a general purpose WebRTC server/gateway.
@@ -74,7 +74,7 @@ PreReq:       opus, vorbis-libs, curl
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     LIBS="-lcurl -lssl -lcrypto" \
-    ./configure \
+    %{l_bash} ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man
 
