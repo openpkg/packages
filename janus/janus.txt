@@ -76,7 +76,7 @@ general: {
     base_path          = "/janus"
     http               = true
     port               = 8088
-    https              = false
+    https              = true
     secure_port        = 8089
 }
 
@@ -84,7 +84,7 @@ admin: {
     admin_base_path    = "/janus-admin"
     admin_http         = true
     admin_port         = 7088
-    admin_https        = false
+    admin_https        = true
     admin_secure_port  = 7089
 }
 
@@ -102,14 +102,14 @@ certificates: {
 general: {
     ws                 = true
     ws_port            = 8188
-    wss                = false
+    wss                = true
     wss_port           = 8189
 }
 
 admin: {
     admin_ws           = true
     admin_ws_port      = 7188
-    admin_wss          = false
+    admin_wss          = true
     admin_wss_port     = 7189
 }
 
