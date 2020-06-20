@@ -1,0 +1,28 @@
+Index: test/util.c
+--- test/util.c.orig	2019-12-23 10:58:25.000000000 +0100
++++ test/util.c	2020-06-20 17:24:12.042372000 +0200
+@@ -49,7 +49,7 @@
+ #include <stdint.h>
+ 
+ /* include space for null terminator */
+-char bit_string[MAX_PRINT_STRING_LEN + 1];
++char my_bit_string[MAX_PRINT_STRING_LEN + 1];
+ 
+ static inline int hex_char_to_nibble(uint8_t c)
+ {
+@@ -157,11 +157,11 @@
+     }
+ 
+     for (i = 0; i < length; i += 2) {
+-        bit_string[i] = nibble_to_hex_char(*str >> 4);
+-        bit_string[i + 1] = nibble_to_hex_char(*str++ & 0xF);
++        my_bit_string[i] = nibble_to_hex_char(*str >> 4);
++        my_bit_string[i + 1] = nibble_to_hex_char(*str++ & 0xF);
+     }
+-    bit_string[i] = 0; /* null terminate string */
+-    return bit_string;
++    my_bit_string[i] = 0; /* null terminate string */
++    return my_bit_string;
+ }
+ 
+ static const char b64chars[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
