@@ -1,0 +1,40 @@
+Index: Makefile
+--- Makefile.orig	2020-03-05 03:37:01.000000000 +0100
++++ Makefile	2020-06-20 09:50:31.973529000 +0200
+@@ -334,20 +334,12 @@
+ bindir      ?= $(exec_prefix)/bin
+ BINDIR      ?= $(bindir)
+ datarootdir ?= $(PREFIX)/share
+-mandir      ?= $(datarootdir)/man
++mandir      ?= $(PREFIX)/man
+ man1dir     ?= $(mandir)/man1
+ 
+-ifneq (,$(filter $(shell uname),FreeBSD NetBSD DragonFly))
+-PKGCONFIGDIR ?= $(PREFIX)/libdata/pkgconfig
+-else
+ PKGCONFIGDIR ?= $(LIBDIR)/pkgconfig
+-endif
+ 
+-ifneq (,$(filter $(shell uname),OpenBSD FreeBSD NetBSD DragonFly SunOS))
+-MANDIR  ?= $(PREFIX)/man/man1
+-else
+ MANDIR  ?= $(man1dir)
+-endif
+ 
+ ifneq (,$(filter $(shell uname),SunOS))
+ INSTALL ?= ginstall
+@@ -360,13 +352,10 @@
+ 
+ 
+ .PHONY: install
+-install: lib pkgconfig xxhsum  ## install libraries, CLI, links and man page
++install: pkgconfig xxhsum  ## install libraries, CLI, links and man page
+ 	@echo Installing libxxhash
+ 	@$(INSTALL) -d -m 755 $(DESTDIR)$(LIBDIR)
+ 	@$(INSTALL_DATA) libxxhash.a $(DESTDIR)$(LIBDIR)
+-	@$(INSTALL_PROGRAM) $(LIBXXH) $(DESTDIR)$(LIBDIR)
+-	@ln -sf $(LIBXXH) $(DESTDIR)$(LIBDIR)/libxxhash.$(SHARED_EXT_MAJOR)
+-	@ln -sf $(LIBXXH) $(DESTDIR)$(LIBDIR)/libxxhash.$(SHARED_EXT)
+ 	@$(INSTALL) -d -m 755 $(DESTDIR)$(INCLUDEDIR)   # includes
+ 	@$(INSTALL_DATA) xxhash.h $(DESTDIR)$(INCLUDEDIR)
+ 	@$(INSTALL_DATA) xxh3.h $(DESTDIR)$(INCLUDEDIR)
