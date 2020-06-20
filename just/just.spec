@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      CC0
-Version:      0.5.11
-Release:      20200524
+Version:      0.6.0
+Release:      20200620
 
 #   list of sources
 Source0:      https://github.com/casey/just/archive/v%{version}.tar.gz
