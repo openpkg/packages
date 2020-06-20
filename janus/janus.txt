@@ -31,6 +31,7 @@ general: {
 certificates: {
     cert_pem           = "@l_prefix@/etc/janus/janus-tls-sv.crt"
     cert_key           = "@l_prefix@/etc/janus/janus-tls-sv.key"
+    dtls_accept_selfsigned = true
 }
 
 nat: {
