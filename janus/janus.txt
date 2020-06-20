@@ -43,6 +43,25 @@ loggers: {
 }
 
 </file>
+<file name="janus.transport.pfunix.jcfg">
+##
+##  janus.transport.pfunix.jcfg -- Janus Gateway Configuration
+##
+
+eneral: {
+    enabled            = true
+    events             = true
+    path               = "@l_prefix@/var/janus/run/janus.control.socket"
+    type               = "SOCK_SEQPACKET"
+}
+
+admin: {
+    admin_enabled      = true
+    admin_path         = "@l_prefix@/var/janus/run/janus.admin.socket"
+    admin_type         = "SOCK_SEQPACKET"
+}
+
+</file>
 <file name="janus.transport.http.jcfg">
 ##
 ##  janus.transport.http.jcfg -- Janus Gateway Configuration
@@ -82,6 +101,55 @@ admin: {
     admin_ws_port      = 7188
     admin_wss          = false
     admin_wss_port     = 7189
+}
+
+</file>
+<file name="janus.transport.mqtt.jcfg">
+##
+##  janus.transport.mqtt.jcfg -- Janus Gateway Configuration
+##
+
+general: {
+	enabled            = false
+	events             = true
+	url                = "tcp://localhost:1883"
+	mqtt_version       = "5"
+	client_id          = "janus"
+	username           = "janus"					# Username to use to authenticate, if needed
+	password           = "janus"
+	subscribe_topic    = "to-janus"
+	subscribe_qos      = 1
+	publish_topic      = "from-janus"
+	publish_qos        = 1
+}
+
+admin: {
+	admin_enabled      = false
+	subscribe_topic    = "to-janus-admin"
+	subscribe_qos      = 1
+	publish_topic      = "from-janus-admin"
+	publish_qos        = 1
+}
+
+status: {
+	enabled            = false
+	connect_message    = "{ \"online\": true }"
+	disconnect_message = "{ \"online\": false }"
+	topic              = "status"
+	qos                = 1
+	retain             = false
+}
+
+</file>
+<file name="janus.plugin.nosip.jcfg">
+##
+##  janus.plugin.nosip.jcfg -- Janus Gateway Configuration
+##
+
+general: {
+    #local_ip          = "1.2.3.4"
+    #sdp_ip            = "1.2.3.4"
+    rtp_port_range     = "6000-6009"
 }
 
 </file>
@@ -135,43 +203,6 @@ room-1: {
     audiocodec         = "opus,pcmu"
     videocodec         = "vp9,vp8,h264"
     record             = false
-}
-
-</file>
-<file name="janus.transport.mqtt.jcfg">
-##
-##  janus.transport.mqtt.jcfg -- Janus Gateway Configuration
-##
-
-general: {
-	enabled            = false
-	events             = true
-	url                = "tcp://localhost:1883"
-	mqtt_version       = "5"
-	client_id          = "janus"
-	username           = "janus"					# Username to use to authenticate, if needed
-	password           = "janus"
-	subscribe_topic    = "to-janus"
-	subscribe_qos      = 1
-	publish_topic      = "from-janus"
-	publish_qos        = 1
-}
-
-admin: {
-	admin_enabled      = false
-	subscribe_topic    = "to-janus-admin"
-	subscribe_qos      = 1
-	publish_topic      = "from-janus-admin"
-	publish_qos        = 1
-}
-
-status: {
-	enabled            = false
-	connect_message    = "{ \"online\": true }"
-	disconnect_message = "{ \"online\": false }"
-	topic              = "status"
-	qos                = 1
-	retain             = false
 }
 
 </file>
