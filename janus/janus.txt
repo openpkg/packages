@@ -16,10 +16,10 @@ general: {
     log_to_file        = "@l_prefix@/var/janus/log/janus.log"
 	debug_level        = 4
 
-    api_secret         = "janusrocks"
     token_auth         = true
     token_auth_secret  = "janus"
-	admin_secret       = "janusoverlord"
+    api_secret         = "janus"
+	admin_secret       = "janus"
 }
 
 nat: {
@@ -31,11 +31,11 @@ media: {
 }
 
 plugins: {
-    disable            = "libjanus_voicemail.so,libjanus_recordplay.so,libjanus_streaming.so,libjanus_echotest.so,libjanus_videocall.so,libjanus_sip.so,libjanus_nosip.so"
+    disable            = ""
 }
 
 transports: {
-    disable            = "libjanus_rabbitmq.so,libjanus_pfunix.so,libjanus_nanomsg.so"
+    disable            = ""
 }
 
 loggers: {
@@ -48,7 +48,7 @@ loggers: {
 ##  janus.transport.pfunix.jcfg -- Janus Gateway Configuration
 ##
 
-eneral: {
+general: {
     enabled            = true
     events             = true
     path               = "@l_prefix@/var/janus/run/janus.control.socket"
@@ -68,7 +68,7 @@ admin: {
 ##
 
 general: {
-    base_path          = "/com-janus"
+    base_path          = "/janus"
     http               = true
     port               = 8088
     https              = false
@@ -76,7 +76,7 @@ general: {
 }
 
 admin: {
-    admin_base_path    = "/com-janus/admin"
+    admin_base_path    = "/janus-admin"
     admin_http         = true
     admin_port         = 7088
     admin_https        = false
@@ -153,6 +153,61 @@ general: {
 }
 
 </file>
+<file name="janus.plugin.sip.jcfg">
+##
+##  janus.plugin.sip.jcfg -- Janus Gateway Configuration
+##
+
+general: {
+    #local_ip          = "1.2.3.4"
+    #local_media_ip    = "1.2.3.4"
+    #sdp_ip            = "1.2.3.4"
+    behind_nat         = true
+    user_agent         = "Janus WebRTC Gateway"
+    rtp_port_range     = "6000-6009"
+}
+
+</file>
+<file name="janus.plugin.echotest.jcfg">
+##
+##  janus.plugin.echotest.jcfg -- Janus Gateway Configuration
+##
+
+general: {
+}
+
+</file>
+<file name="janus.plugin.recordplay.jcfg">
+##
+##  janus.plugin.recordplay.jcfg -- Janus Gateway Configuration
+##
+
+general: {
+    path               = "@l_prefix@/var/janus/data/recording"
+}
+
+</file>
+<file name="janus.plugin.voicemail.jcfg">
+##
+##  janus.plugin.voicemail.jcfg -- Janus Gateway Configuration
+##
+
+general: {
+    path               = "@l_prefix@/var/janus/data/voicemail"
+    base               = "/voicemail"
+}
+
+</file>
+<file name="janus.plugin.streaming.jcfg">
+##
+##  janus.plugin.streaming.jcfg -- Janus Gateway Configuration
+##
+
+general: {
+    string_ids         = true
+}
+
+</file>
 <file name="janus.plugin.textroom.jcfg">
 ##
 ##  janus.plugin.textroom.jcfg -- Janus Gateway Configuration
@@ -182,6 +237,15 @@ room-1: {
     secret             = "demo"
     sampling_rate      = 16000
     record             = false
+}
+
+</file>
+<file name="janus.plugin.videocall.jcfg">
+##
+##  janus.plugin.videocall.jcfg -- Janus Gateway Configuration
+##
+
+general: {
 }
 
 </file>

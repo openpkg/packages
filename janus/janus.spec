@@ -41,12 +41,12 @@ Source2:      rc.janus
 Patch0:       janus.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, automake, autoconf, libtool, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20160101, automake, autoconf, libtool, pkgconfig, gengetopt
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib, jansson, openssl, zlib, libnice, libconfig, libsrtp, gengetopt, libmicrohttpd, libwebsockets
 PreReq:       glib, jansson, openssl, zlib, libnice, libconfig, libsrtp, gengetopt, libmicrohttpd, libwebsockets
-BuildPreReq:  opus, vorbis-libs, curl, paho, usrsctp
-PreReq:       opus, vorbis-libs, curl, paho, usrsctp
+BuildPreReq:  opus, vorbis-libs, curl, paho, usrsctp, sofia-sip
+PreReq:       opus, vorbis-libs, curl, paho, usrsctp, sofia-sip
 
 %description
     Janus is a general purpose WebRTC server/gateway.
@@ -111,6 +111,8 @@ PreReq:       opus, vorbis-libs, curl, paho, usrsctp
 
     #   create runtime directory
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/janus/data/voicemail \
+        $RPM_BUILD_ROOT%{l_prefix}/var/janus/data/recording \
         $RPM_BUILD_ROOT%{l_prefix}/var/janus/log \
         $RPM_BUILD_ROOT%{l_prefix}/var/janus/run
 
@@ -118,7 +120,8 @@ PreReq:       opus, vorbis-libs, curl, paho, usrsctp
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/janus/*' \
-        '%dir %attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/janus/*'
+        '%dir %attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/janus/*' \
+        '%dir %attr(775,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/janus/*/*'
 
 %files -f files
 
