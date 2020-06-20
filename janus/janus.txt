@@ -4,22 +4,24 @@
 ##
 
 general: {
-	configs_folder     = "@l_prefix@/etc/janus"
-	plugins_folder     = "@l_prefix@/lib/janus/plugins"
-	transports_folder  = "@l_prefix@/lib/janus/transports"
-	events_folder      = "@l_prefix@/lib/janus/events"
-	loggers_folder     = "@l_prefix@/lib/janus/loggers"
+    configs_folder     = "@l_prefix@/etc/janus"
+    plugins_folder     = "@l_prefix@/lib/janus/plugins"
+    transports_folder  = "@l_prefix@/lib/janus/transports"
+    events_folder      = "@l_prefix@/lib/janus/events"
+    loggers_folder     = "@l_prefix@/lib/janus/loggers"
 
-	daemonize          = true
+    daemonize          = true
     pid_file           = "@l_prefix@/var/janus/run/janus.pid"
-	log_to_stdout      = false
+    log_to_stdout      = false
     log_to_file        = "@l_prefix@/var/janus/log/janus.log"
-	debug_level        = 4
+    debug_level        = 4
 
     token_auth         = true
     token_auth_secret  = "janus"
     api_secret         = "janus"
-	admin_secret       = "janus"
+    admin_secret       = "janus"
+
+    hide_dependencies  = true
 }
 
 certificates: {
@@ -29,6 +31,8 @@ certificates: {
 
 nat: {
     full_trickle       = true
+    ice_lite           = true
+    ice_tcp            = true
 }
 
 media: {
@@ -125,34 +129,34 @@ certificates: {
 ##
 
 general: {
-	enabled            = false
-	events             = true
-	url                = "tcp://localhost:1883"
-	mqtt_version       = "5"
-	client_id          = "janus"
-	username           = "janus"					# Username to use to authenticate, if needed
-	password           = "janus"
-	subscribe_topic    = "to-janus"
-	subscribe_qos      = 1
-	publish_topic      = "from-janus"
-	publish_qos        = 1
+    enabled            = false
+    events             = true
+    url                = "tcp://localhost:1883"
+    mqtt_version       = "5"
+    client_id          = "janus"
+    username           = "janus"                    # Username to use to authenticate, if needed
+    password           = "janus"
+    subscribe_topic    = "to-janus"
+    subscribe_qos      = 1
+    publish_topic      = "from-janus"
+    publish_qos        = 1
 }
 
 admin: {
-	admin_enabled      = false
-	subscribe_topic    = "to-janus-admin"
-	subscribe_qos      = 1
-	publish_topic      = "from-janus-admin"
-	publish_qos        = 1
+    admin_enabled      = false
+    subscribe_topic    = "to-janus-admin"
+    subscribe_qos      = 1
+    publish_topic      = "from-janus-admin"
+    publish_qos        = 1
 }
 
 status: {
-	enabled            = false
-	connect_message    = "{ \"online\": true }"
-	disconnect_message = "{ \"online\": false }"
-	topic              = "status"
-	qos                = 1
-	retain             = false
+    enabled            = false
+    connect_message    = "{ \"online\": true }"
+    disconnect_message = "{ \"online\": false }"
+    topic              = "status"
+    qos                = 1
+    retain             = false
 }
 
 </file>
