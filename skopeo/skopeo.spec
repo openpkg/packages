@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_skopeo_base 1.0.0
-%define       V_skopeo_snap 20200519
+%define       V_skopeo_base 1.1.0
+%define       V_skopeo_snap 20200620
 
 #   package information
 Name:         skopeo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_skopeo_base}.%{V_skopeo_snap}
-Release:      20200519
+Release:      20200620
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/skopeo/skopeo-%{V_skopeo_snap}.tar.xz
@@ -77,7 +77,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} subst -e 's;/bin/bash;%{l_bash};g' */*.sh
     %{l_shtool} subst -e 's;/etc/containers/policy.json;%{l_prefix}/etc/skopeo/policy.json;' \
         vendor/github.com/containers/image/v5/signature/policy_config.go
-    %{l_make} %{l_mflags} SHELL=%{l_bash} binary-local
+    %{l_make} %{l_mflags} SHELL=%{l_bash} bin/skopeo
 
     #   build manpages
     %{l_make} %{l_mflags} SHELL=%{l_bash} docs
@@ -91,7 +91,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/containers/skopeo/skopeo \
+        src/github.com/containers/skopeo/bin/skopeo \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   install manpages
