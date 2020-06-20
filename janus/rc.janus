@@ -1,0 +1,46 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.janus -- Run-Commands
+##
+
+%config
+    janus_enable="$openpkg_rc_def"
+    janus_flags=""
+    janus_log_prolog="true"
+    janus_log_epilog="true"
+    janus_log_numfiles="10"
+    janus_log_minsize="1M"
+    janus_log_complevel="9"
+
+%status -u @l_susr@ -o
+    janus_usable="no"
+    janus_active="no"
+    echo "janus_enable=\"$janus_enable\""
+    echo "janus_usable=\"$janus_usable\""
+    echo "janus_active=\"$janus_active\""
+
+%start -p 100 -u @l_susr@
+    rcService janus enable yes || exit 0
+    rcService janus active yes && exit 0
+    @l_prefix@/bin/janus
+
+%stop -p 900 -u @l_susr@
+    rcService janus enable yes || exit 0
+    rcService janus active no  && exit 0
+    @l_prefix@/sbin/rndc stop
+    sleep 2
+
+%restart -p 100 -u @l_susr@
+    rcService janus enable yes || exit 0
+    rcService janus active no  && exit 0
+    rc janus stop start
+
+%daily -u @l_susr@
+    rcService janus enable yes || exit 0
+    shtool rotate -f \
+        -n $janus_log_numfiles -s $janus_log_minsize -d \
+        -z $janus_log_complevel -m 644 -o @l_rusr@ -g @l_rgrp@ \
+        -P "$janus_log_prolog" \
+        -E "$janus_log_epilog" \
+        @l_prefix@/var/janus/janus.log
+

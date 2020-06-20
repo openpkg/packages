@@ -1,0 +1,141 @@
+Index: configure.ac
+--- configure.ac.orig	2020-06-17 12:06:07.000000000 +0200
++++ configure.ac	2020-06-20 17:55:30.036970000 +0200
+@@ -20,38 +20,14 @@
+ # Common CFLAGS
+ CFLAGS="$CFLAGS \
+ 	-fPIC \
+-	-fstack-protector-all \
+ 	-fstrict-aliasing \
+-	-ggdb3 \
+ 	-pthread \
+-	-Wall \
+-	-Warray-bounds \
+-	-Wextra \
+-	-Wformat-nonliteral \
+-	-Wformat-security \
+-	-Wformat=2 \
+-	-Winit-self \
+-	-Winline \
+-	-Wlarger-than=65537 \
+-	-Wmissing-declarations \
+-	-Wmissing-format-attribute \
+-	-Wmissing-include-dirs \
+-	-Wmissing-noreturn \
+-	-Wmissing-prototypes \
+-	-Wnested-externs \
+ 	-Wno-aggregate-return \
+ 	-Wno-missing-field-initializers \
+ 	-Wno-redundant-decls \
+ 	-Wno-undef \
+ 	-Wno-unused-parameter \
+-	-Wold-style-definition \
+-	-Wpacked \
+-	-Wpointer-arith \
+-	-Wsign-compare \
+-	-Wstrict-prototypes \
+-	-Wswitch-default \
+-	-Wunused \
+-	-Wwrite-strings"
++	"
+ 
+ case "$CC" in
+ clang*)
+@@ -63,10 +39,8 @@
+ *)
+ 	# Specific gcc flags
+ 	CFLAGS="$CFLAGS \
+-		-Wcast-align \
+ 		-Wno-override-init \
+-		-Wunsafe-loop-optimizations \
+-		-Wunused-but-set-variable"
++		"
+ esac
+ 
+ JANUS_VERSION=102
+Index: janus.c
+--- janus.c.orig	2020-06-17 12:06:07.000000000 +0200
++++ janus.c	2020-06-20 18:02:03.313604000 +0200
+@@ -327,7 +327,7 @@
+ 		g_snprintf(glib2_version, sizeof(glib2_version), "%d.%d.%d", glib_major_version, glib_minor_version, glib_micro_version);
+ 		json_object_set_new(deps, "glib2", json_string(glib2_version));
+ 		json_object_set_new(deps, "jansson", json_string(JANSSON_VERSION));
+-		json_object_set_new(deps, "libnice", json_string(libnice_version_string));
++		json_object_set_new(deps, "libnice", "0");
+ 		json_object_set_new(deps, "libsrtp", json_string(srtp_get_version_string()));
+ 	#ifdef HAVE_TURNRESTAPI
+ 		curl_version_info_data *curl_version = curl_version_info(CURLVERSION_NOW);
+@@ -5172,6 +5172,7 @@
+ 		if (!transport) {
+ 			JANUS_LOG(LOG_ERR, "\tCouldn't load transport plugin '%s': %s\n", transportent->d_name, dlerror());
+ 		} else {
++            (void)dlerror();
+ 			create_t *create = (create_t*) dlsym(transport, "create");
+ 			const char *dlsym_error = dlerror();
+ 			if (dlsym_error) {
+@@ -5241,15 +5242,6 @@
+ 		exit(1);	/* FIXME Should we really give up? */
+ 	}
+ 
+-	/* Make sure libnice is recent enough, otherwise print a warning */
+-	int libnice_version = 0;
+-	if(libnice_version_string != NULL && sscanf(libnice_version_string, "%*d.%*d.%d", &libnice_version) == 1) {
+-		if(libnice_version < 16) {
+-			JANUS_LOG(LOG_WARN, "libnice version outdated: %s installed, at least 0.1.16 recommended. Notice the installed version was checked at build time: if you updated libnice in the meanwhile, re-configure and recompile to get rid of this warning\n",
+-				libnice_version_string);
+-		}
+-	}
+-
+ 	/* Ok, Janus has started! Let the parent now about this if we're daemonizing */
+ 	if(daemonize) {
+ 		int code = 0;
+Index: plugins/janus_audiobridge.c
+--- plugins/janus_audiobridge.c.orig	2020-06-17 12:06:07.000000000 +0200
++++ plugins/janus_audiobridge.c	2020-06-20 17:55:30.038252000 +0200
+@@ -809,7 +809,10 @@
+ #include <ogg/ogg.h>
+ #endif
+ #include <netdb.h>
++#include <sys/types.h>
+ #include <sys/time.h>
++#include <sys/socket.h>
++#include <netinet/in.h>
+ 
+ #include "../debug.h"
+ #include "../apierror.h"
+Index: rtcp.h
+--- rtcp.h.orig	2020-06-17 12:06:07.000000000 +0200
++++ rtcp.h	2020-06-20 17:55:30.038393000 +0200
+@@ -19,6 +19,8 @@
+ #include <arpa/inet.h>
+ #ifdef __MACH__
+ #include <machine/endian.h>
++#elif defined(__FreeBSD__)
++#include <sys/endian.h>
+ #else
+ #include <endian.h>
+ #endif
+Index: rtp.h
+--- rtp.h.orig	2020-06-17 12:06:07.000000000 +0200
++++ rtp.h	2020-06-20 17:55:30.038518000 +0200
+@@ -19,6 +19,8 @@
+ #define __BYTE_ORDER BYTE_ORDER
+ #define __BIG_ENDIAN BIG_ENDIAN
+ #define __LITTLE_ENDIAN LITTLE_ENDIAN
++#elif defined(__FreeBSD__)
++#include <sys/endian.h>
+ #else
+ #include <endian.h>
+ #endif
+Index: text2pcap.c
+--- text2pcap.c.orig	2020-06-17 12:06:07.000000000 +0200
++++ text2pcap.c	2020-06-20 17:55:30.038639000 +0200
+@@ -41,6 +41,8 @@
+ #define __BYTE_ORDER BYTE_ORDER
+ #define __BIG_ENDIAN BIG_ENDIAN
+ #define __LITTLE_ENDIAN LITTLE_ENDIAN
++#elif defined(__FreeBSD__)
++#include <sys/endian.h>
+ #else
+ #include <endian.h>
+ #endif
