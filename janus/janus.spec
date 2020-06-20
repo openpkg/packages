@@ -38,11 +38,12 @@ Release:      20200620
 Source0:      https://github.com/meetecho/janus-gateway/archive/v%{version}.tar.gz
 Source1:      janus.txt
 Source2:      rc.janus
+Source3:      janus-tls.sh
 Patch0:       janus.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, automake, autoconf, libtool, pkgconfig, gengetopt
-PreReq:       OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, cfssl
 BuildPreReq:  glib, jansson, openssl, zlib, libnice, libconfig, libsrtp, gengetopt, libmicrohttpd, libwebsockets
 PreReq:       glib, jansson, openssl, zlib, libnice, libconfig, libsrtp, gengetopt, libmicrohttpd, libwebsockets
 BuildPreReq:  opus, vorbis-libs, curl, paho, usrsctp, sofia-sip
@@ -102,6 +103,11 @@ PreReq:       opus, vorbis-libs, curl, paho, usrsctp, sofia-sip
             tmp.txt $RPM_BUILD_ROOT%{l_prefix}/etc/janus/$name
     done
 
+    #   install utility program
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e 's;@l_bash@;%{l_bash};g' \
+        %{SOURCE janus-tls.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/janus-tls
+
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d
@@ -128,16 +134,31 @@ PreReq:       opus, vorbis-libs, curl, paho, usrsctp, sofia-sip
 %clean
 
 %post
-    #   after upgrade, restart service
-    [ $1 -eq 2 ] || exit 0
-    eval `%{l_rc} janus status 2>/dev/null`
-    [ ".$janus_active" = .yes ] && %{l_rc} janus restart
+    if [ $1 -eq 1 ]; then
+        #   on initial installation, generate TLS certificate/key pair
+        echo "Generating TLS Certificates/Keys" | %{l_rpmtool} msg -b -t notice
+        $RPM_INSTALL_PREFIX/bin/janus-tls localhost 127.0.0.1
+        ( echo "Janus was configured with a standard TLS certificate/key pair."
+          echo "for \"localhost\" and \"127.0.0.1\". For production use, you usually let"
+          echo "Janus listen on an external IP address. For this the TLS"
+          echo "certificate/key pair has to be regenerated with for instance:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/janus-tls www.example.com 192.168.0.1"
+        ) | %{l_rpmtool} msg -b -t notice
+    elif [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} janus status 2>/dev/null`
+        [ ".$janus_active" = .yes ] && %{l_rc} janus restart
+    fi
     exit 0
 
 %preun
-    #   before erase, stop service and remove log files
-    [ $1 -eq 0 ] || exit 0
-    %{l_rc} janus stop 2>/dev/null
-    rm -rf $RPM_INSTALL_PREFIX/var/janus/*
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
+        %{l_rc} janus stop 2>/dev/null
+        rm -f $RPM_INSTALL_PREFIX/etc/janus/janus-tls-*  >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/janus/log/*        >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/janus/run/*        >/dev/null 2>&1 || true
+        rm -f $RPM_INSTALL_PREFIX/var/janus/data/*/*     >/dev/null 2>&1 || true
+    fi
     exit 0
 

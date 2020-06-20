@@ -22,6 +22,11 @@ general: {
 	admin_secret       = "janus"
 }
 
+certificates: {
+    cert_pem           = "@l_prefix@/etc/janus/janus-tls-sv.crt"
+    cert_key           = "@l_prefix@/etc/janus/janus-tls-sv.key"
+}
+
 nat: {
     full_trickle       = true
 }
@@ -83,6 +88,11 @@ admin: {
     admin_secure_port  = 7089
 }
 
+certificates: {
+    cert_pem           = "@l_prefix@/etc/janus/janus-tls-sv.crt"
+    cert_key           = "@l_prefix@/etc/janus/janus-tls-sv.key"
+}
+
 </file>
 <file name="janus.transport.websockets.jcfg">
 ##
@@ -101,6 +111,11 @@ admin: {
     admin_ws_port      = 7188
     admin_wss          = false
     admin_wss_port     = 7189
+}
+
+certificates: {
+    cert_pem           = "@l_prefix@/etc/janus/janus-tls-sv.crt"
+    cert_key           = "@l_prefix@/etc/janus/janus-tls-sv.key"
 }
 
 </file>
