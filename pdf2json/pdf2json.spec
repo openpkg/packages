@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Print
 License:      GPL
-Version:      0.70
-Release:      20191221
+Version:      0.71
+Release:      20200623
 
 #   list of sources
 Source0:      https://github.com/flexpaper/pdf2json/releases/download/%{version}/pdf2json-%{version}.tar.gz
