@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base 0.8.1
-%define       V_snap 20200520
+%define       V_snap 20200626
 
 #   package information
 Name:         par2cmdline
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      %{V_base}.%{V_snap}
-Release:      20200520
+Release:      20200626
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/par2cmdline/par2cmdline-%{V_snap}.tar.xz
