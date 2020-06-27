@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      BSD
-Version:      0.10
-Release:      20200501
+Version:      0.12
+Release:      20200627
 
 #   list of sources
 Source0:      https://github.com/xiph/opusfile/releases/download/v%{version}/opusfile-%{version}.tar.gz
