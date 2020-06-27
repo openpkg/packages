@@ -1,12 +1,12 @@
 Index: build.sh
---- build.sh.orig	2019-06-07 20:27:48.285838000 +0200
-+++ build.sh	2019-06-07 20:29:19.044630000 +0200
+--- build.sh.orig	2020-06-26 12:17:27.000000000 +0200
++++ build.sh	2020-06-27 23:35:00.557344000 +0200
 @@ -39,7 +39,7 @@
  done
  
  CC="${CC:-gcc}"
--COMP_FLAGS="${CPPFLAGS:-} ${CFLAGS:-} -w -O3 -fno-strict-aliasing$extraBuildArgs"
-+COMP_FLAGS="${CPPFLAGS:-} ${CFLAGS:-} -fno-strict-aliasing$extraBuildArgs"
+-COMP_FLAGS="${CPPFLAGS:-} ${CFLAGS:-} -w -O3 -fno-strict-aliasing -fno-ident$extraBuildArgs"
++COMP_FLAGS="${CPPFLAGS:-} ${CFLAGS:-} -fno-strict-aliasing -fno-ident$extraBuildArgs"
  LINK_FLAGS="${LDFLAGS:-} "
  PS4=""
  # platform detection
@@ -27,8 +27,8 @@ Index: build.sh
      if [ "$HOSTTYPE" = "x86_64" ] ; then
        ucpu="amd64"
 Index: install.sh
---- install.sh.orig	2019-06-06 21:32:56.000000000 +0200
-+++ install.sh	2019-06-07 20:27:48.286685000 +0200
+--- install.sh.orig	2020-06-26 12:17:27.000000000 +0200
++++ install.sh	2020-06-27 23:34:35.959056000 +0200
 @@ -61,6 +61,9 @@
        mkdir -p $1/nim
        mkdir -p $bindir

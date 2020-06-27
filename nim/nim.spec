@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      1.0.4
-Release:      20191127
+Version:      1.2.4
+Release:      20200627
 
 #   list of sources
 Source0:      https://nim-lang.org/download/nim-%{version}.tar.xz
