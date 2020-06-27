@@ -27,7 +27,7 @@
 
 #   package information
 Name:         rakudo
-Summary:      Rakudo Perl 6
+Summary:      Raku Language Implementation
 URL:          https://rakudo.org/
 Vendor:       Rakudo Development Team
 Packager:     OpenPKG Project
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20200622
+Release:      20200627
 
 #   list of sources
 Source0:      https://rakudo.org/dl/rakudo/rakudo-%{V_dist}.tar.gz
@@ -52,8 +52,9 @@ AutoReq:      no
 AutoReqProv:  no
 
 %description
-    Rakudo is the Perl 6 implementation based on the MoarVM virtual
-    machine.
+    Rakudo is the most mature, production-ready implementation of the
+    Rakulanguage (https://raku.org/), which in turn previously was
+    Rakuconsidered Perl 6. do is based on the MoarVM virtual machine.
 
 %track
     prog rakudo = {
