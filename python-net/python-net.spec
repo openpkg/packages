@@ -32,7 +32,7 @@
 %define       V_ghettoq       0.4.5
 %define       V_ipy           1.00
 %define       V_netaddr       0.7.20
-%define       V_autobahn      20.4.3
+%define       V_autobahn      20.6.2
 %define       V_ipaddress     1.0.23
 %define       V_idna          2.10
 %define       V_wsaccel       0.6.2
