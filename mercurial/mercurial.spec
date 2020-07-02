@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SCM
 License:      GPL
-Version:      5.4.1
-Release:      20200606
+Version:      5.4.2
+Release:      20200702
 
 #   list of sources
 Source0:      https://www.mercurial-scm.org/release/mercurial-%{version}.tar.gz
