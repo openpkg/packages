@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_python         3.8
-%define       V_setuptools     47.3.1
+%define       V_setuptools     49.1.0
 %define       V_setuptools_git 1.2
 %define       V_setuptools_scm 4.1.2
 %define       V_pip            20.1.1
@@ -44,7 +44,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20200618
+Release:      20200706
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.zip
