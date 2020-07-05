@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.1.2
-%define       V_dist 3.1.2
+%define       V_opkg 4.0.0
+%define       V_dist 4.0.0
 
 #   package information
 Name:         scons
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20191217
+Release:      20200705
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/scons/scons-%{V_dist}.tar.gz
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python
     }
 
 %prep
-    %setup -q -n scons-%{V_dist}
+    %setup -q -n SCons-%{V_dist}
 
 %build
 
@@ -70,10 +70,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, python
         --root=$RPM_BUILD_ROOT \
         --prefix=%{l_prefix} \
         --install-lib=%{l_prefix}/lib/scons
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -m 644 \
-        *.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
