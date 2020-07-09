@@ -36,7 +36,7 @@
 %define       V_plugin_cumulus             1.23
 %define       V_plugin_optimize            3.1.2
 %define       V_plugin_dlmanager           2.9.70
-%define       V_plugin_duplicatepost       3.2.4
+%define       V_plugin_duplicatepost       3.2.5
 %define       V_plugin_tablepress          1.11
 %define       V_plugin_breadcrumbnavxt     6.5.0
 %define       V_plugin_externallinks       6.8.1
@@ -45,7 +45,7 @@
 %define       V_plugin_woocommerce         4.2.2
 %define       V_plugin_buddypress          6.1.0
 %define       V_plugin_bbpress             2.6.5
-%define       V_plugin_jetpack             8.6.1
+%define       V_plugin_jetpack             8.7
 %define       V_plugin_jetpackmarkdown     3.9.6
 %define       V_plugin_googlesitemaps      4.1.0
 %define       V_plugin_twitterwidget       1.3
@@ -74,7 +74,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20200707
+Release:      20200709
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
