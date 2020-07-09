@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  1139
+%define       V_pl  1166
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20200706
+Release:      20200709
 
 #   package options
 %option       with_features   normal
@@ -1191,6 +1191,33 @@ Patch1136:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1136
 Patch1137:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1137
 Patch1138:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1138
 Patch1139:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1139
+Patch1140:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1140
+Patch1141:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1141
+Patch1142:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1142
+Patch1143:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1143
+Patch1144:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1144
+Patch1145:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1145
+Patch1146:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1146
+Patch1147:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1147
+Patch1148:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1148
+Patch1149:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1149
+Patch1150:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1150
+Patch1151:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1151
+Patch1152:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1152
+Patch1153:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1153
+Patch1154:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1154
+Patch1155:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1155
+Patch1156:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1156
+Patch1157:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1157
+Patch1158:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1158
+Patch1159:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1159
+Patch1160:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1160
+Patch1161:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1161
+Patch1162:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1162
+Patch1163:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1163
+Patch1164:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1164
+Patch1165:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1165
+Patch1166:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1166
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
