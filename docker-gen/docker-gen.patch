@@ -1,7 +1,7 @@
 Index: src/github.com/docker/docker/pkg/archive/archive_unix.go
---- src/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2019-03-24 09:43:15.000000000 +0100
-+++ src/github.com/docker/docker/pkg/archive/archive_unix.go	2019-03-24 09:44:17.043028000 +0100
-@@ -62,7 +62,7 @@
+--- src/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2020-07-11 09:41:31.000000000 +0200
++++ src/github.com/docker/docker/pkg/archive/archive_unix.go	2020-07-11 09:46:08.772079000 +0200
+@@ -63,7 +63,7 @@
  	s, ok := stat.(*syscall.Stat_t)
  
  	if ok {
@@ -11,8 +11,8 @@ Index: src/github.com/docker/docker/pkg/archive/archive_unix.go
  
  	return
 Index: src/github.com/docker/docker/pkg/archive/changes_unix.go
---- src/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2019-03-24 09:43:15.000000000 +0100
-+++ src/github.com/docker/docker/pkg/archive/changes_unix.go	2019-03-24 09:44:17.043153000 +0100
+--- src/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2020-07-11 09:41:31.000000000 +0200
++++ src/github.com/docker/docker/pkg/archive/changes_unix.go	2020-07-11 09:46:08.772210000 +0200
 @@ -35,7 +35,7 @@
  }
  
@@ -23,8 +23,8 @@ Index: src/github.com/docker/docker/pkg/archive/changes_unix.go
  
  func hasHardlinks(fi os.FileInfo) bool {
 Index: src/github.com/docker/docker/pkg/system/mknod.go
---- src/github.com/docker/docker/pkg/system/mknod.go.orig	2019-03-24 09:43:15.000000000 +0100
-+++ src/github.com/docker/docker/pkg/system/mknod.go	2019-03-24 09:44:48.138507000 +0100
+--- src/github.com/docker/docker/pkg/system/mknod.go.orig	2020-07-11 09:41:31.000000000 +0200
++++ src/github.com/docker/docker/pkg/system/mknod.go	2020-07-11 09:46:08.772336000 +0200
 @@ -9,7 +9,7 @@
  // Mknod creates a filesystem node (file, device special file or named pipe) named path
  // with attributes specified by mode and dev.
@@ -34,9 +34,34 @@ Index: src/github.com/docker/docker/pkg/system/mknod.go
  }
  
  // Mkdev is used to build the value of linux devices (in /dev/) which specifies major
+Index: src/github.com/docker/docker/vendor/github.com/moby/sys/mountinfo/mountinfo.go
+--- src/github.com/docker/docker/vendor/github.com/moby/sys/mountinfo/mountinfo.go.orig	2020-07-11 09:41:32.000000000 +0200
++++ src/github.com/docker/docker/vendor/github.com/moby/sys/mountinfo/mountinfo.go	2020-07-11 09:47:07.985719000 +0200
+@@ -1,21 +1,11 @@
+ package mountinfo
+ 
+-import "io"
+-
+ // GetMounts retrieves a list of mounts for the current running process,
+ // with an optional filter applied (use nil for no filter).
+ func GetMounts(f FilterFunc) ([]*Info, error) {
+ 	return parseMountTable(f)
+ }
+ 
+-// GetMountsFromReader retrieves a list of mounts from the
+-// reader provided, with an optional filter applied (use nil
+-// for no filter). This can be useful in tests or benchmarks
+-// that provide a fake mountinfo data.
+-func GetMountsFromReader(reader io.Reader, f FilterFunc) ([]*Info, error) {
+-	return parseInfoFile(reader, f)
+-}
+-
+ // Mounted determines if a specified mountpoint has been mounted.
+ // On Linux it looks at /proc/self/mountinfo.
+ func Mounted(mountpoint string) (bool, error) {
 Index: src/github.com/jwilder/docker-gen/template.go
---- src/github.com/jwilder/docker-gen/template.go.orig	2019-03-24 09:38:29.000000000 +0100
-+++ src/github.com/jwilder/docker-gen/template.go	2019-03-24 09:44:17.043445000 +0100
+--- src/github.com/jwilder/docker-gen/template.go.orig	2020-07-11 09:40:58.000000000 +0200
++++ src/github.com/jwilder/docker-gen/template.go	2020-07-11 09:46:08.772506000 +0200
 @@ -16,6 +16,7 @@
  	"regexp"
  	"strconv"
