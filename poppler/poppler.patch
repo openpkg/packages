@@ -1,6 +1,6 @@
 Index: poppler-glib.pc.cmake
---- poppler-glib.pc.cmake.orig	2018-10-21 18:47:56.000000000 +0200
-+++ poppler-glib.pc.cmake	2018-10-22 08:56:11.873826000 +0200
+--- poppler-glib.pc.cmake.orig	2020-07-11 18:39:45.000000000 +0200
++++ poppler-glib.pc.cmake	2020-07-13 09:00:32.090563000 +0200
 @@ -8,5 +8,5 @@
  Requires: glib-2.0 >= @GLIB_REQUIRED@ gobject-2.0 >= @GLIB_REQUIRED@ cairo >= @CAIRO_VERSION@
  @PC_REQUIRES_PRIVATE@
@@ -9,8 +9,8 @@ Index: poppler-glib.pc.cmake
 +Libs: -L${libdir} -lpoppler-glib -lstdc++
  Cflags: -I${includedir}/poppler/glib
 Index: poppler.pc.cmake
---- poppler.pc.cmake.orig	2018-10-21 18:47:56.000000000 +0200
-+++ poppler.pc.cmake	2018-10-22 08:56:11.873949000 +0200
+--- poppler.pc.cmake.orig	2020-07-11 18:39:45.000000000 +0200
++++ poppler.pc.cmake	2020-07-13 09:00:32.090740000 +0200
 @@ -6,5 +6,5 @@
  Description: PDF rendering library
  Version: @POPPLER_VERSION@
@@ -19,24 +19,20 @@ Index: poppler.pc.cmake
 +Libs: -L${libdir} -lpoppler -lstdc++
  Cflags: -I${includedir}/poppler
 Index: poppler/GlobalParams.cc
---- poppler/GlobalParams.cc.orig	2018-10-22 08:56:11.874303000 +0200
-+++ poppler/GlobalParams.cc	2018-10-22 19:38:19.166510000 +0200
-@@ -1042,11 +1042,7 @@
- };
+--- poppler/GlobalParams.cc.orig	2020-07-13 09:00:32.091236000 +0200
++++ poppler/GlobalParams.cc	2020-07-13 09:08:53.748187000 +0200
+@@ -1057,7 +1057,7 @@
+                        { "ZapfDingbats", "d050000l.pfb", nullptr },
+                        { nullptr, nullptr, nullptr } };
  
- static const char *displayFontDirs[] = {
--  "/usr/share/ghostscript/fonts",
--  "/usr/local/share/ghostscript/fonts",
--  "/usr/share/fonts/default/Type1",
--  "/usr/share/fonts/default/ghostscript",
--  "/usr/share/fonts/type1/gsfonts",
-+  "@l_prefix@/share/ghostscript/fonts",
-   nullptr
- };
+-static const char *displayFontDirs[] = { "/usr/share/ghostscript/fonts", "/usr/local/share/ghostscript/fonts", "/usr/share/fonts/default/Type1", "/usr/share/fonts/default/ghostscript", "/usr/share/fonts/type1/gsfonts", nullptr };
++static const char *displayFontDirs[] = { "@l_prefix@/share/ghostscript/fonts", nullptr };
  
+ void GlobalParams::setupBaseFonts(const char *dir)
+ {
 Index: poppler/JPEG2000Stream.cc
---- poppler/JPEG2000Stream.cc.orig	2018-10-21 18:47:56.000000000 +0200
-+++ poppler/JPEG2000Stream.cc	2018-10-22 08:56:11.874601000 +0200
+--- poppler/JPEG2000Stream.cc.orig	2020-07-11 18:39:45.000000000 +0200
++++ poppler/JPEG2000Stream.cc	2020-07-13 09:00:32.091645000 +0200
 @@ -17,7 +17,7 @@
  
  #include "config.h"
@@ -44,11 +40,11 @@ Index: poppler/JPEG2000Stream.cc
 -#include <openjpeg.h>
 +#include "openjpeg.h"
  
- #define OPENJPEG_VERSION_ENCODE(major, minor, micro) (	\
- 	  ((major) * 10000)				\
+ #define OPENJPEG_VERSION_ENCODE(major, minor, micro) (((major)*10000) + ((minor)*100) + ((micro)*1))
+ 
 Index: poppler/Lexer.cc
---- poppler/Lexer.cc.orig	2018-10-21 18:47:56.000000000 +0200
-+++ poppler/Lexer.cc	2018-10-22 08:56:11.874763000 +0200
+--- poppler/Lexer.cc.orig	2020-07-11 18:39:45.000000000 +0200
++++ poppler/Lexer.cc	2020-07-13 09:00:32.091884000 +0200
 @@ -35,6 +35,10 @@
  #include "Error.h"
  #include "XRef.h"
@@ -61,11 +57,11 @@ Index: poppler/Lexer.cc
  
  // A '1' in this array means the character is white space.  A '1' or
 Index: poppler/PDFDoc.cc
---- poppler/PDFDoc.cc.orig	2018-10-21 18:47:56.000000000 +0200
-+++ poppler/PDFDoc.cc	2018-10-22 08:56:11.875126000 +0200
-@@ -99,6 +99,10 @@
- #define xrefSearchSize 1024	// read this many bytes at end of file
- 				//   to look for 'startxref'
+--- poppler/PDFDoc.cc.orig	2020-07-11 18:39:45.000000000 +0200
++++ poppler/PDFDoc.cc	2020-07-13 09:00:32.092529000 +0200
+@@ -105,6 +105,10 @@
+     1024 // read this many bytes at end of file
+          //   to look for 'startxref'
  
 +#ifndef LLONG_MAX
 +#define LLONG_MAX LONG_MAX*2
