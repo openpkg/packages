@@ -24,8 +24,8 @@
 #   package version
 %define       V_snap_base  15.0.0
 %define       V_snap_type  nightly
-%define       V_snap_date  20200709
-%define       V_snap_hash  6ae1b9c457
+%define       V_snap_date  20200714
+%define       V_snap_hash  c7627da837
 %define       V_opkg       %{V_snap_base}.%{V_snap_date}
 %define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
 
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20200709
+Release:      20200714
 
 #   package options
 %option       with_icu   yes
@@ -67,7 +67,7 @@ Provides:     node = %{version}
 %description
     Node.js (V15) provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 8.3.310.9.
+    on Google V8 JavaScript virtual machine version 8.4.371.19.
 
 %track
     prog node15:base = {
