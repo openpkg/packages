@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  4.1.0
-%define       V_dist  4.1.0
+%define       V_opkg  4.1.1
+%define       V_dist  4.1.1
 
 #   package information
 Name:         neo4j
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20200624
+Release:      20200716
 
 #   list of sources
 Source0:      http://dist.neo4j.org/neo4j-community-%{V_dist}-unix.tar.gz
