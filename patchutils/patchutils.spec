@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Patching
 License:      GPL
-Version:      0.3.4
-Release:      20150805
+Version:      0.4.2
+Release:      20200717
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{version}.tar.xz
