@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        3.8
-%define       V_simplejson    3.17.0
+%define       V_simplejson    3.17.2
 %define       V_ujson         3.0.0
 %define       V_cbor          1.0.0
 %define       V_msgpack       0.5.6
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      MIT
 Version:      %{V_python}
-Release:      20200604
+Release:      20200717
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/simplejson/simplejson-%{V_simplejson}.tar.gz
