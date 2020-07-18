@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      MIT
-Version:      0.21.0
-Release:      20190417
+Version:      0.21.1
+Release:      20200718
 
 #   list of sources
-Source0:      https://github.com/rockdaboot/libpsl/releases/download/libpsl-%{version}/libpsl-%{version}.tar.gz
+Source0:      https://github.com/rockdaboot/libpsl/releases/download/%{version}/libpsl-%{version}.tar.gz
 Patch0:       libpsl.patch
 
 #   build information
