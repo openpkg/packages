@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      LGPL
 Version:      4.0.20
-Release:      20200709
+Release:      20200721
 
 #   list of sources
 Source0:      https://github.com/warmcat/libwebsockets/archive/v%{version}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       openssl, zlib
     prog libwebsockets = {
         version   = %{version}
         url       = https://github.com/warmcat/libwebsockets/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
