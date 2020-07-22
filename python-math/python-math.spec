@@ -23,11 +23,11 @@
 
 #   package versions
 %define       V_python        3.8
-%define       V_numpy         1.18.4
-%define       V_scipy         1.4.1
+%define       V_numpy         1.19.1
+%define       V_scipy         1.5.1
 %define       V_scikit        0.23.1
 %define       V_theano        1.0.4
-%define       V_pandas        1.0.3
+%define       V_pandas        1.0.5
 
 #   package information
 Name:         python-math
@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20200520
+Release:      20200722
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/n/numpy/numpy-%{V_numpy}.zip
@@ -122,6 +122,7 @@ PreReq:       openblas
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd scipy-%{V_scipy}
+      rm -f "scipy/io/tests/data/Transparent Busy.ani"
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
