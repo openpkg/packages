@@ -23,9 +23,9 @@
 
 #   package version
 %define       V_npm     6.14.7
-%define       V_node14  14.5.0
-%define       V_node12  12.18.2
-%define       V_node10  10.21.0
+%define       V_node14  14.6.0
+%define       V_node12  12.18.3
+%define       V_node10  10.22.0
 %define       V_node8   8.17.0
 
 #   package information
