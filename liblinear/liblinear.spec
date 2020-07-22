@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.30
-%define       V_dist  230
+%define       V_opkg  2.40
+%define       V_dist  240
 
 #   package information
 Name:         liblinear
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      BSD
 Version:      %{V_opkg}
-Release:      20190320
+Release:      20200722
 
 #   list of sources
 Source0:      https://github.com/cjlin1/liblinear/archive/v%{V_dist}.tar.gz
@@ -67,7 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_make} %{l_mflags -O} \
         CXX="%{l_cxx}" \
         CFLAGS="%{l_cxxflags -O}"
-    ar cr liblinear.a linear.o tron.o
+    ar cr liblinear.a linear.o newton.o blas/blas.a
     ranlib liblinear.a
 
 %install
