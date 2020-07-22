@@ -22,12 +22,12 @@
 ##
 
 #   package version
-%define       V_base     14.0.0
-%define       V_snap     20200403
+%define       V_base     15.0.0
+%define       V_snap     20200722
 
 #   package information
 Name:         node-v8c
-Summary:      Node JavaScript Run-Time (V14, V8-Canary)
+Summary:      Node JavaScript Run-Time (V15, V8-Canary)
 URL:          http://nodejs.org/
 Vendor:       Node Foundation
 Packager:     OpenPKG Project
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_base}.%{V_snap}
-Release:      20200403
+Release:      20200722
 
 #   package options
 %option       with_icu   yes
@@ -61,9 +61,9 @@ Provides:     node = %{version}
 %endif
 
 %description
-    Node.js (V14, V8-Canary) provides an easy way to build scalable
+    Node.js (V15, V8-Canary) provides an easy way to build scalable
     network servers in JavaScript. It is an event-driven I/O environment
-    based on Google V8 JavaScript virtual machine version 8.3.49. This
+    based on Google V8 JavaScript virtual machine version 8.6.152. This
     is the V8-Canary flavor of Node.js which always closely tracks the
     latest version of the V8 JavaScript virtual machine. It exists
     for testing purposes only and should not be used in production
@@ -84,6 +84,7 @@ Provides:     node = %{version}
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
     cflags="-I`pwd`/deps/v8"
+    cflags="$cflags -I`pwd`/deps/uv/include"
     cflags="$cflags -I`pwd`/deps/v8/include"
 %if "%{with_icu}" != "yes"
     cflags="$cflags -I`pwd`/deps/icu-small/source/common"
