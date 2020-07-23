@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      LGPL
-Version:      5.6
-Release:      20160327
+Version:      5.8.1
+Release:      20200723
 
 #   list of sources
 Source0:      https://github.com/polyml/polyml/archive/v%{version}.tar.gz

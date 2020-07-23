@@ -17,30 +17,3 @@ Index: Makefile.in
  	$(polyimport_LDFLAGS) $(LDFLAGS) -o $@
  am__vpath_adj_setup = srcdirstrip=`echo "$(srcdir)" | sed 's|.|.|g'`;
  am__vpath_adj = case $$p in \
-Index: configure
---- configure.orig	2016-01-25 13:44:03.000000000 +0100
-+++ configure	2016-03-27 13:20:10.037334280 +0200
-@@ -17515,7 +17515,6 @@
- #define HAVE_LIBGCC 1
- _ACEOF
- 
--  LIBS="-lgcc $LIBS"
- 
- fi
- 
-@@ -17554,7 +17553,6 @@
- #define HAVE_LIBGCC_S 1
- _ACEOF
- 
--  LIBS="-lgcc_s $LIBS"
- 
- fi
- 
-@@ -17593,7 +17591,6 @@
- #define HAVE_LIBSTDC__ 1
- _ACEOF
- 
--  LIBS="-lstdc++ $LIBS"
- 
- fi
- 
