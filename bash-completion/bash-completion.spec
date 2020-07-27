@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      GPL
-Version:      2.10
-Release:      20200201
+Version:      2.11
+Release:      20200727
 
 #   list of sources
 Source0:      https://github.com/scop/bash-completion/releases/download/%{version}/bash-completion-%{version}.tar.xz
