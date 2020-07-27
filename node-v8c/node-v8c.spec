@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base     15.0.0
-%define       V_snap     20200722
+%define       V_snap     20200727
 
 #   package information
 Name:         node-v8c
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_base}.%{V_snap}
-Release:      20200722
+Release:      20200727
 
 #   package options
 %option       with_icu   yes
