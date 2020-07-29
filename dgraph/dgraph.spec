@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_dgraph_base  20.03.4
-%define       V_dgraph_snap  20200724
+%define       V_dgraph_base  20.07.0
+%define       V_dgraph_snap  20200729
 
 #   package information
 Name:         dgraph
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_dgraph_base}.%{V_dgraph_snap}
-Release:      20200724
+Release:      20200729
 
 #   package options
 %option       with_zero    yes
