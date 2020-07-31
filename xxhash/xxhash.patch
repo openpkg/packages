@@ -1,8 +1,17 @@
 Index: Makefile
---- Makefile.orig	2020-06-25 08:32:16.000000000 +0200
-+++ Makefile	2020-06-25 21:05:22.057049000 +0200
-@@ -372,20 +372,12 @@
- bindir      ?= $(exec_prefix)/bin
+--- Makefile.orig	2020-07-27 20:57:06.000000000 +0200
++++ Makefile	2020-07-31 21:54:01.933632000 +0200
+@@ -78,7 +78,7 @@
+ default: lib xxhsum_and_links
+ 
+ .PHONY: all
+-all: lib xxhsum xxhsum_inlinedXXH
++all: xxhsum
+ 
+ ## xxhsum is the command line interface (CLI)
+ ifeq ($(DISPATCH),1)
+@@ -386,20 +386,12 @@
+ bindir      ?= $(EXEC_PREFIX)/bin
  BINDIR      ?= $(bindir)
  datarootdir ?= $(PREFIX)/share
 -mandir      ?= $(datarootdir)/man
@@ -23,18 +32,13 @@ Index: Makefile
  
  ifneq (,$(filter $(UNAME),SunOS))
  INSTALL ?= ginstall
-@@ -398,13 +390,10 @@
- 
- 
- .PHONY: install
--install: lib pkgconfig xxhsum  ## install libraries, CLI, links and man page
-+install: pkgconfig xxhsum  ## install libraries, CLI, links and man page
+@@ -446,9 +438,6 @@
  	@echo Installing libxxhash
- 	@$(INSTALL) -d -m 755 $(DESTDIR)$(LIBDIR)
- 	@$(INSTALL_DATA) libxxhash.a $(DESTDIR)$(LIBDIR)
--	@$(INSTALL_PROGRAM) $(LIBXXH) $(DESTDIR)$(LIBDIR)
--	@ln -sf $(LIBXXH) $(DESTDIR)$(LIBDIR)/libxxhash.$(SHARED_EXT_MAJOR)
--	@ln -sf $(LIBXXH) $(DESTDIR)$(LIBDIR)/libxxhash.$(SHARED_EXT)
- 	@$(INSTALL) -d -m 755 $(DESTDIR)$(INCLUDEDIR)   # includes
- 	@$(INSTALL_DATA) xxhash.h $(DESTDIR)$(INCLUDEDIR)
- 	@$(INSTALL_DATA) xxh3.h $(DESTDIR)$(INCLUDEDIR)
+ 	$(Q)$(INSTALL) -d -m 755 $(DESTDIR)$(LIBDIR)
+ 	$(Q)$(INSTALL_DATA) libxxhash.a $(DESTDIR)$(LIBDIR)
+-	$(Q)$(INSTALL_PROGRAM) $(LIBXXH) $(DESTDIR)$(LIBDIR)
+-	$(Q)ln -sf $(LIBXXH) $(DESTDIR)$(LIBDIR)/libxxhash.$(SHARED_EXT_MAJOR)
+-	$(Q)ln -sf $(LIBXXH) $(DESTDIR)$(LIBDIR)/libxxhash.$(SHARED_EXT)
+ 	$(Q)$(INSTALL) -d -m 755 $(DESTDIR)$(INCLUDEDIR)   # includes
+ 	$(Q)$(INSTALL_DATA) xxhash.h $(DESTDIR)$(INCLUDEDIR)
+ 	$(Q)$(INSTALL_DATA) xxh3.h $(DESTDIR)$(INCLUDEDIR) # for compatibility, will be removed in v0.9.0

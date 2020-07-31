@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      BSD/GPL
-Version:      0.7.4
-Release:      20200625
+Version:      0.8.0
+Release:      20200731
 
 #   list of sources
 Source0:      https://github.com/Cyan4973/xxHash/archive/v%{version}.tar.gz
