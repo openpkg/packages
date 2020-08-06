@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      3.8.5
-Release:      20200802
+Release:      20200806
 
 #   package options
 %option       with_readline      no
@@ -43,9 +43,9 @@ Release:      20200802
 %option       with_bzip2         no
 %option       with_lzma          no
 %option       with_xml           no
-%option       with_locale        no
-%option       with_ssl           no
-%option       with_ctypes        no
+%option       with_locale        yes
+%option       with_ssl           yes
+%option       with_ctypes        yes
 
 #   list of sources
 Source0:      http://www.python.org/ftp/python/%{version}/Python-%{version}.tgz
@@ -93,8 +93,8 @@ BuildPreReq:  gettext, libiconv
 PreReq:       gettext, libiconv
 %endif
 %if "%{with_ssl}" == "yes"
-BuildPreReq:  openssl
-PreReq:       openssl
+BuildPreReq:  openssl-threads
+PreReq:       openssl-threads
 %endif
 %if "%{with_ctypes}" == "yes"
 BuildPreReq:  libffi
@@ -168,7 +168,7 @@ PreReq:       libffi
 %if "%{with_ssl}" == "yes"
     ( echo "_socket socketmodule.c"
       echo "SSL=%{l_prefix}"
-      echo "_ssl _ssl.c -DUSE_SSL %{l_cppflags openssl .} %{l_ldflags} -lssl -lcrypto"
+      echo "_ssl _ssl.c -DUSE_SSL %{l_cppflags openssl-threads .} %{l_ldflags openssl-threads .} -lssl -lcrypto"
     ) >>Modules/Setup.local
 %endif
     CC="%{l_cc}" \
@@ -179,7 +179,8 @@ PreReq:       libffi
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man
+        --mandir=%{l_prefix}/man \
+        --enable-optimizations
     %{l_make} %{l_mflags}
 
 %install
