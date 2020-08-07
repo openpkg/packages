@@ -23,12 +23,12 @@
 
 #   package versions
 %define       V_python        3.8
-%define       V_reportlab     3.5.44
+%define       V_reportlab     3.5.46
 %define       V_pypdf         1.13
 %define       V_pypdf2        1.26.0
 %define       V_papersize     1.0.1
 %define       V_pdfrw         0.4
-%define       V_pymupdf       1.17.3
+%define       V_pymupdf       1.17.5
 
 #   package information
 Name:         python-pdf
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20200709
+Release:      20200807
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/r/reportlab/reportlab-%{V_reportlab}.tar.gz
