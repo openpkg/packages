@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      0.10.3
-Release:      20200709
+Version:      0.10.4
+Release:      20200807
 
 #   list of sources
 Source0:      https://github.com/meetecho/janus-gateway/archive/v%{version}.tar.gz
