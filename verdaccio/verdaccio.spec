@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_verdaccio_opkg  4.8.0
-%define       V_verdaccio_base  4.8.0
-%define       V_verdaccio_snap  20200717
+%define       V_verdaccio_opkg  4.8.1
+%define       V_verdaccio_base  4.8.1
+%define       V_verdaccio_snap  20200807
 
 #   package information
 Name:         verdaccio
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      WTFPL
 Version:      %{V_verdaccio_opkg}.%{V_verdaccio_snap}
-Release:      20200717
+Release:      20200807
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/verdaccio/verdaccio-%{V_verdaccio_base}-%{V_verdaccio_snap}.tar.xz
