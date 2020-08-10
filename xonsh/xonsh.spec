@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      BSD
-Version:      0.9.18
-Release:      20200507
+Version:      0.9.19
+Release:      20200810
 
 #   list of sources
 Source0:      https://github.com/xonsh/xonsh/releases/download/%{version}/xonsh-%{version}.tar.gz
