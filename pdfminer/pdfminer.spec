@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_pdfminer_base  20200517
-%define       V_pdfminer_snap  20200522
+%define       V_pdfminer_base  20200811
+%define       V_pdfminer_snap  20200811
 %define       V_python         3.8
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_pdfminer_base}.%{V_pdfminer_snap}
-Release:      20200522
+Release:      20200811
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pdfminer/pdfminer-%{V_pdfminer_snap}.tar.xz
