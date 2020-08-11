@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      EPL
-Version:      1.6.10
-Release:      20200609
+Version:      1.6.11
+Release:      20200811
 
 #   list of sources
 Source0:      http://mosquitto.org/files/source/mosquitto-%{version}.tar.gz
