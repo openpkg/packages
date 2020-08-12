@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        LDAP
 License:      BSD-style
-Version:      2.4.50
-Release:      20200501
+Version:      2.4.51
+Release:      20200812
 
 #   package options
 %option       with_server   yes
@@ -46,7 +46,7 @@ Release:      20200501
 %option       with_odbc     no
 
 #   list of sources
-Source0:      ftp://ftp.openldap.org/pub/openldap/openldap-release/openldap-%{version}.tgz
+Source0:      https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-%{version}.tgz
 Source1:      rc.openldap
 Source2:      fsl.openldap
 Source3:      openldap.pc
@@ -87,7 +87,7 @@ PreReq:       ODBC
 %track
     prog openldap = {
         version   = %{version}
-        url       = ftp://ftp.openldap.org/pub/openldap/openldap-release/
+        url       = https://www.openldap.org/software/download/
         regex     = openldap-(__VER__)\.tgz
     }
 
