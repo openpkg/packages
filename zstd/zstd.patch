@@ -1,6 +1,40 @@
 Index: Makefile
 --- Makefile.orig	2020-05-22 07:04:00.000000000 +0200
-+++ Makefile	2020-05-24 11:46:31.305094000 +0200
++++ Makefile	2020-08-13 09:50:18.339397000 +0200
+@@ -46,8 +46,8 @@
+ # skip zwrapper, can't build that on alternate architectures without the proper zlib installed
+ .PHONY: allzstd
+ allzstd: lib-all
+-	$(MAKE) -C $(PRGDIR) all
+-	$(MAKE) -C $(TESTDIR) all
++	$(MAKE) $(MFLAGS) -C $(PRGDIR) all
++	$(MAKE) $(MFLAGS) -C $(TESTDIR) all
+ 
+ .PHONY: all32
+ all32:
+@@ -56,11 +56,11 @@
+ 
+ .PHONY: lib lib-release libzstd.a
+ lib lib-release lib-all :
+-	@$(MAKE) -C $(ZSTDDIR) $@
++	@$(MAKE) $(MFLAGS) -C $(ZSTDDIR) $@
+ 
+ .PHONY: zstd zstd-release
+ zstd zstd-release:
+-	@$(MAKE) -C $(PRGDIR) $@
++	@$(MAKE) $(MFLAGS) -C $(PRGDIR) $@
+ 	cp $(PRGDIR)/zstd$(EXT) .
+ 
+ .PHONY: zstdmt
+@@ -110,7 +110,7 @@
+ ## man: generate man page
+ .PHONY: man
+ man:
+-	$(MAKE) -C programs $@
++	$(MAKE) $(MFLAGS) -C programs $@
+ 
+ ## contrib: build all supported projects in `/contrib` directory
+ .PHONY: contrib
 @@ -176,8 +176,8 @@
  
  .PHONY: install armtest usan asan uasan
@@ -14,7 +48,7 @@ Index: Makefile
  uninstall:
 Index: lib/Makefile
 --- lib/Makefile.orig	2020-05-22 07:04:00.000000000 +0200
-+++ lib/Makefile	2020-05-24 11:47:06.591021000 +0200
++++ lib/Makefile	2020-08-13 09:43:36.005062000 +0200
 @@ -182,12 +182,12 @@
  
  .PHONY: default lib-all all clean install uninstall
@@ -59,7 +93,7 @@ Index: lib/Makefile
  install-pc: libzstd.pc
 Index: programs/Makefile
 --- programs/Makefile.orig	2020-05-22 07:04:00.000000000 +0200
-+++ programs/Makefile	2020-05-24 11:46:31.305510000 +0200
++++ programs/Makefile	2020-08-13 09:43:36.005199000 +0200
 @@ -352,7 +352,7 @@
  bindir      ?= $(exec_prefix)/bin
  BINDIR      ?= $(bindir)

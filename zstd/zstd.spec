@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Compression
 License:      BSD
 Version:      1.4.5
-Release:      20200524
+Release:      20200813
 
 #   package options
 %option       with_zlib  no
@@ -83,9 +83,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %install
     %{l_make} %{l_mflags} -C lib install \
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags} -O3 -I`pwd`/lib -I`pwd`/lib/common -I`pwd`/lib/legacy %{l_cppflags} %{l_ldflags}" \
         DESTDIR=$RPM_BUILD_ROOT \
         PREFIX=%{l_prefix}
     %{l_make} %{l_mflags} -C programs install \
+        CC="%{l_cc}" \
+        CFLAGS="%{l_cflags} -O3 -I`pwd`/lib -I`pwd`/lib/common -I`pwd`/lib/legacy %{l_cppflags} %{l_ldflags}" \
         DESTDIR=$RPM_BUILD_ROOT \
         PREFIX=%{l_prefix}
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
