@@ -24,7 +24,7 @@
 #   package version
 %define       V_modclean_opkg 3.0.0b1
 %define       V_modclean_base 3.0.0-beta.1
-%define       V_modclean_snap 20191027
+%define       V_modclean_snap 20200813
 
 #   package information
 Name:         modclean
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      MIT
 Version:      %{V_modclean_opkg}
-Release:      20191026
+Release:      20200813
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/modclean/modclean-%{V_modclean_base}-%{V_modclean_snap}.tar.xz
