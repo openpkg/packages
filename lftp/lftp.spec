@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
 License:      GPL
-Version:      4.9.1
-Release:      20200117
+Version:      4.9.2
+Release:      20200814
 
 #   list of sources
 Source0:      http://lftp.yar.ru/ftp/lftp-%{version}.tar.xz
