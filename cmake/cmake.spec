@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_major  3.17
-%define       V_opkg   3.17.3
-%define       V_dist   3.17.3
+%define       V_major  3.18
+%define       V_opkg   3.18.2
+%define       V_dist   3.18.2
 
 #   package information
 Name:         cmake
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Building
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20200529
+Release:      20200829
 
 #   list of sources
 Source0:      http://www.cmake.org/files/v%{V_major}/cmake-%{V_dist}.tar.gz
@@ -84,8 +84,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
         Modules/*.cmake
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
+    CFLAGS="%{l_cflags -O} -D__BSD_VISIBLE" \
+    CXXFLAGS="%{l_cxxflags -O} -D__BSD_VISIBLE" \
     ./configure \
         --prefix=%{l_prefix} \
         --datadir=/share/cmake \
