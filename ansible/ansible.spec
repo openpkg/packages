@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_opkg}
-Release:      20200814
+Release:      20200828
 
 #   list of sources
 Source0:      https://github.com/ansible/ansible/archive/v%{V_dist}.tar.gz
@@ -78,6 +78,7 @@ PreReq:       python, python-net, python-text, python-yaml, python-setup, python
 
 %install
     #   install program
+    ANSIBLE_SKIP_CONFLICT_CHECK=1 \
     %{l_prefix}/bin/python setup.py install \
         --root=$RPM_BUILD_ROOT \
         --prefix=%{l_prefix}
