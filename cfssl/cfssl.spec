@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  1.4.1
-%define       V_dist  20200814
+%define       V_dist  20200829
 
 #   package information
 Name:         cfssl
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200814
+Release:      20200829
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cfssl/cfssl-%{V_dist}.tar.xz
