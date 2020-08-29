@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dsig      0.9.8
-%define       V_dsig_snap 20200707
+%define       V_dsig      0.9.9
+%define       V_dsig_snap 20200830
 
 #   package information
 Name:         dsig
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Development
 License:      LGPL
 Version:      %{V_dsig}
-Release:      20200707
+Release:      20200830
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dsig/dsig-%{V_dsig}-%{V_dsig_snap}.tar.gz
