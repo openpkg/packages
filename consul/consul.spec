@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_consul_opkg 1.8.2
-%define       V_consul_base 1.8.2
+%define       V_consul_opkg 1.8.3
+%define       V_consul_base 1.8.3
 %define       V_consul_snap 20200829
 
 #   package information
