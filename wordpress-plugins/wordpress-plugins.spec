@@ -40,7 +40,7 @@
 %define       V_plugin_tablepress          1.12
 %define       V_plugin_breadcrumbnavxt     6.5.0
 %define       V_plugin_externallinks       6.8.1
-%define       V_plugin_youtube             13.4
+%define       V_plugin_youtube             13.4.1.1
 %define       V_plugin_youtubeadvanced     5.5
 %define       V_plugin_woocommerce         4.3.2
 %define       V_plugin_buddypress          6.2.0
@@ -74,7 +74,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20200828
+Release:      20200829
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
