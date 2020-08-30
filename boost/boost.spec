@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_openpkg    1.73.0
-%define       V_dist       1_73_0
+%define       V_openpkg    1.74.0
+%define       V_dist       1_74_0
 
 #   package information
 Name:         boost
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20200501
+Release:      20200830
 
 #   package options
 %option       with_threads   yes
@@ -153,6 +153,7 @@ PreReq:       bzip2
 %endif
         link=static install
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/boost-*
+    rm -rf "$RPM_BUILD_ROOT%{l_prefix}/include/boost/serialization/collection_size_type copy.hpp"
     find $RPM_BUILD_ROOT%{l_prefix}/lib/ \
         -name "*.so" -print -o \
         -name "libboost_*.so.%{V_openpkg}" \
