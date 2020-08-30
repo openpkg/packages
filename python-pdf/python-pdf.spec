@@ -28,7 +28,7 @@
 %define       V_pypdf2        1.26.0
 %define       V_papersize     1.0.1
 %define       V_pdfrw         0.4
-%define       V_pymupdf       1.17.5
+%define       V_pymupdf       1.17.6
 
 #   package information
 Name:         python-pdf
