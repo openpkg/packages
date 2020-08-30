@@ -1,14 +1,3 @@
-Index: include/common/mini-clist.h
---- include/common/mini-clist.h.orig	2018-10-05 13:03:10.000000000 +0200
-+++ include/common/mini-clist.h	2018-10-05 17:45:13.050303000 +0200
-@@ -67,6 +67,7 @@
- #undef LIST_HEAD
- #undef LIST_INIT
- #undef LIST_NEXT
-+#undef LIST_PREV
- 
- /* ILH = Initialized List Head : used to prevent gcc from moving an empty
-  * list to BSS. Some older version tend to trim all the array and cause
 Index: src/hlua_fcn.c
 --- src/hlua_fcn.c.orig	2018-10-05 13:03:10.000000000 +0200
 +++ src/hlua_fcn.c	2018-10-05 17:45:13.050877000 +0200
