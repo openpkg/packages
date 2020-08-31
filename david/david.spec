@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_david      11.0.0
-%define       V_david_snap 20180901
+%define       V_david      12.0.0
+%define       V_david_snap 20200831
 
 #   package information
 Name:         david
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Archiver
 License:      MIT
 Version:      %{V_david}
-Release:      20180901
+Release:      20200831
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/david/david-%{V_david}-%{V_david_snap}.tar.gz
