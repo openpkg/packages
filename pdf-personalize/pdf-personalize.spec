@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_pdf_personalize      1.0.4
-%define       V_pdf_personalize_snap 20200830
+%define       V_pdf_personalize_snap 20200831
 
 #   package information
 Name:         pdf-personalize
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Print
 License:      MIT
 Version:      %{V_pdf_personalize}
-Release:      20200830
+Release:      20200831
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pdf-personalize/pdf-personalize-%{V_pdf_personalize}-%{V_pdf_personalize_snap}.tar.xz
@@ -63,7 +63,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, java, JAVA-JDK
     %setup -q -c
 
 %build
-    %{l_prefix}/bin/node-openpkg squeeze
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
