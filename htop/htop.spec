@@ -24,21 +24,22 @@
 #   package information
 Name:         htop
 Summary:      Process Monitor
-URL:          http://hisham.hm/htop/
-Vendor:       Hisham H. Muhammad
+URL:          https://htop.dev/
+Vendor:       Hisham H. Muhammad et al.
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      2.2.0
-Release:      20180410
+Version:      3.0.0
+Release:      20200901
 
 #   list of sources
-Source0:      http://hisham.hm/htop/releases/%{version}/htop-%{version}.tar.gz
+Source0:      https://github.com/htop-dev/htop/archive/%{version}.tar.gz
+Patch0:       htop.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf, libtool
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  ncurses
 PreReq:       ncurses
@@ -49,14 +50,16 @@ PreReq:       ncurses
 %track
     prog htop = {
         version   = %{version}
-        url       = http://hisham.hm/htop/releases/
+        url       = https://github.com/htop-dev/htop/releases
         regex     = (\d+\.\d+\.\d+)/
     }
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
+    sh autogen.sh
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
