@@ -1,7 +1,7 @@
 Index: src/github.com/wal-g/wal-g/Makefile
---- src/github.com/wal-g/wal-g/Makefile.orig	2020-03-25 00:06:04.266180000 +0100
-+++ src/github.com/wal-g/wal-g/Makefile	2020-03-25 00:08:37.928325000 +0100
-@@ -23,14 +23,17 @@
+--- src/github.com/wal-g/wal-g/Makefile.orig	2020-09-01 11:08:16.000000000 +0200
++++ src/github.com/wal-g/wal-g/Makefile	2020-09-01 12:19:08.289314000 +0200
+@@ -25,14 +25,17 @@
  	BUILD_TAGS:=$(BUILD_TAGS) lzo
  endif
  
@@ -11,7 +11,7 @@ Index: src/github.com/wal-g/wal-g/Makefile
 +
 +all: deps pg_build
  
- test: install deps lint unittest pg_build mysql_build redis_build mongo_build unlink_brotli pg_integration_test mysql_integration_test redis_integration_test
+ test: install deps lint unittest pg_build mysql_build redis_build mongo_build unlink_brotli pg_integration_test mysql_integration_test redis_integration_test fdb_integration_test
  
  pg_test: install deps pg_build lint unlink_brotli pg_integration_test
  
@@ -21,7 +21,7 @@ Index: src/github.com/wal-g/wal-g/Makefile
  
  install_and_build_pg: install deps pg_build
  
-@@ -154,8 +157,6 @@
+@@ -177,8 +180,6 @@
  deps: go_deps link_external_deps
  
  go_deps:
