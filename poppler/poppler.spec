@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
-Version:      20.08.0
-Release:      20200802
+Version:      20.09.0
+Release:      20200902
 
 #   package options
 %option       with_svg  no
@@ -50,8 +50,8 @@ PreReq:       cairo
 BuildPreReq:  cairo::with_svg = yes
 PreReq:       cairo::with_svg = yes
 %endif
-BuildPreReq:  zlib, png, jpeg, tiff, openjpeg, freetype, fontconfig, lcms, curl, glib
-PreReq:       zlib, png, jpeg, tiff, openjpeg, freetype, fontconfig, lcms, curl, glib
+BuildPreReq:  zstd, zlib, png, jpeg, tiff, openjpeg, freetype, fontconfig, lcms, curl, glib
+PreReq:       zstd, zlib, png, jpeg, tiff, openjpeg, freetype, fontconfig, lcms, curl, glib
 
 %description
     Poppler is a fork of the PDF viewer XPDF code base, developed by
@@ -85,7 +85,7 @@ PreReq:       zlib, png, jpeg, tiff, openjpeg, freetype, fontconfig, lcms, curl,
         -DBUILD_SHARED_LIBS=off \
         -DCAIRO_INCLUDE_DIRS="%{l_prefix}/include/cairo:%{l_prefix}/include" \
         -DCAIRO_LIBRARIES="`pkg-config cairo --libs`" \
-        -DCMAKE_CXX_STANDARD_LIBRARIES="-lnghttp2 -lssl -lcrypto" \
+        -DCMAKE_CXX_STANDARD_LIBRARIES="-lzstd -lnghttp2 -lssl -lcrypto" \
         ..
     %{l_make} %{l_mflags -O}
 
