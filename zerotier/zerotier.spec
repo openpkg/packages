@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      1.4.6
-Release:      20190906
+Release:      20200906
 
 #   list of sources
 Source0:      https://github.com/zerotier/ZeroTierOne/archive/%{version}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog zerotier = {
         version   = %{version}
         url       = https://github.com/zerotier/ZeroTierOne/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (1\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
