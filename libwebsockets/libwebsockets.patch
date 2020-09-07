@@ -1,33 +1,45 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2020-09-03 09:20:16.000000000 +0200
-+++ CMakeLists.txt	2020-09-04 07:31:10.087984000 +0200
-@@ -1762,9 +1762,9 @@
- 		set(CMAKE_C_FLAGS "-Wuninitialized ${CMAKE_C_FLAGS}")
- 	endif()
+--- CMakeLists.txt.orig	2020-09-04 14:42:57.000000000 +0200
++++ CMakeLists.txt	2020-09-07 08:44:30.004093000 +0200
+@@ -705,9 +705,9 @@
+ 
+ 	# always warn all and generate debug info
  	if (UNIX AND NOT LWS_PLAT_FREERTOS)
--		set(CMAKE_C_FLAGS "-Wall -Wsign-compare -Wstrict-aliasing -Werror ${VISIBILITY_FLAG} -Wundef ${GCOV_FLAGS} ${CMAKE_C_FLAGS} ${ASAN_FLAGS}" )
+-		set(CMAKE_C_FLAGS "-g -Wall -Wsign-compare -Wstrict-aliasing ${VISIBILITY_FLAG} -Wundef ${GCOV_FLAGS} ${CMAKE_C_FLAGS} ${ASAN_FLAGS}" )
 +		set(CMAKE_C_FLAGS "${VISIBILITY_FLAG} ${GCOV_FLAGS} ${CMAKE_C_FLAGS} ${ASAN_FLAGS}" )
  	else()
--		set(CMAKE_C_FLAGS "-Wall -Wsign-compare -Werror ${VISIBILITY_FLAG} ${GCOV_FLAGS} ${CMAKE_C_FLAGS}" )
+-		set(CMAKE_C_FLAGS "-g -Wall -Wsign-compare ${VISIBILITY_FLAG} ${GCOV_FLAGS} ${CMAKE_C_FLAGS}" )
 +		set(CMAKE_C_FLAGS "${VISIBILITY_FLAG} ${GCOV_FLAGS} ${CMAKE_C_FLAGS}" )
  	endif()
- endif ()
  
-@@ -2831,7 +2831,7 @@
+ 	if ("${DISABLE_WERROR}" STREQUAL "OFF")
+@@ -936,8 +936,6 @@
+ # Installation preparations.
+ #
+ 
+-export(PACKAGE libwebsockets)
+-
+ install(DIRECTORY include/libwebsockets
+ 	DESTINATION "${LWS_INSTALL_INCLUDE_DIR}" COMPONENT dev)
+ install(FILES ${PROJECT_BINARY_DIR}/include/libwebsockets.h ${PROJECT_BINARY_DIR}/include/lws_config.h
+Index: lib/CMakeLists.txt
+--- lib/CMakeLists.txt.orig	2020-09-04 14:42:57.000000000 +0200
++++ lib/CMakeLists.txt	2020-09-07 09:02:03.652811000 +0200
+@@ -285,7 +285,7 @@
  Description: Websockets server and client library
  Version: ${CPACK_PACKAGE_VERSION_MAJOR}.${CPACK_PACKAGE_VERSION_MINOR}.${CPACK_PACKAGE_VERSION_PATCH}
  
 -Libs: -L\${libdir} -lwebsockets
 +Libs: -L\${libdir} -lwebsockets -lssl -lcrypto -lz
- Cflags: -I\${includedir}"
+ Cflags: -I\${includedir}
+ "
  )
+@@ -307,7 +307,7 @@
+ Description: Websockets server and client static library
+ Version: ${CPACK_PACKAGE_VERSION_MAJOR}.${CPACK_PACKAGE_VERSION_MINOR}.${CPACK_PACKAGE_VERSION_PATCH}
  
-@@ -2877,8 +2877,6 @@
-             FILE "${PROJECT_BINARY_DIR}/LibwebsocketsTargets.cmake")
- endif()
- 
--export(PACKAGE libwebsockets)
--
- # Generate the config file for the build-tree.
- set(LWS__INCLUDE_DIRS 
-     "${PROJECT_SOURCE_DIR}/lib"
+-Libs: -L\${libdir} -lwebsockets_static
++Libs: -L\${libdir} -lwebsockets_static -lssl -lcrypto -lz
+ Libs.private:
+ Cflags: -I\${includedir}
+ "
