@@ -1,21 +1,21 @@
 Index: vslib/makefile
---- vslib/makefile.orig	2015-05-05 01:35:09.000000000 +0200
-+++ vslib/makefile	2015-08-20 09:50:26.565667263 +0200
+--- vslib/makefile.orig	2019-10-30 22:31:02.233583000 +0100
++++ vslib/makefile	2019-10-30 22:31:29.756686000 +0100
 @@ -13,13 +13,13 @@
  
  li: mm_update link
  
--all: mm_update libvslib.a libvscon.a test 
-+all: mm_update libvslib.a libvscon.a
+-all: mm_update libvslib.a libvscon.a libvscony.a test 
++all: mm_update libvslib.a libvscon.a libvscony.a
  
--clean: mm_update clean-libvslib.a clean-libvscon.a clean-test 
-+clean: mm_update clean-libvslib.a clean-libvscon.a
+-clean: mm_update clean-libvslib.a clean-libvscon.a clean-libvscony.a clean-test 
++clean: mm_update clean-libvslib.a clean-libvscon.a clean-libvscony.a
  
--rebuild: mm_update rebuild-libvslib.a rebuild-libvscon.a rebuild-test 
-+rebuild: mm_update rebuild-libvslib.a rebuild-libvscon.a
+-rebuild: mm_update rebuild-libvslib.a rebuild-libvscon.a rebuild-libvscony.a rebuild-test 
++rebuild: mm_update rebuild-libvslib.a rebuild-libvscon.a rebuild-libvscony.a
  
--link: mm_update link-libvslib.a link-libvscon.a link-test 
-+link: mm_update link-libvslib.a link-libvscon.a
+-link: mm_update link-libvslib.a link-libvscon.a link-libvscony.a link-test 
++link: mm_update link-libvslib.a link-libvscon.a link-libvscony.a
  
  ### GLOBAL (AND USER) DEFS #####################################################
  

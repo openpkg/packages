@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      4.16
-Release:      20150820
+Version:      4.21
+Release:      20200908
 
 #   list of sources
 Source0:      http://cade.datamax.bg/vfu/vfu-%{version}.tar.gz
@@ -61,6 +61,13 @@ PreReq:       ncurses, pcre
 
 %build
     ( cd vslib
+      %{l_make} %{l_mflags} \
+          CC="%{l_cxx}" CC_1="%{l_cxx}" CC_2="%{l_cxx}" CC_3="%{l_cxx}" \
+          LD="%{l_cxx}" LD_1="%{l_cxx}" LD_2="%{l_cxx}" LD_3="%{l_cxx}" \
+          CCDEF="%{l_cflags -O} %{l_cppflags ncurses .} -DFILENAME_CONF_GLOBAL0=\\\"%{l_prefix}/etc/vfu/vfu.conf\\\"" \
+          LDDEF="%{l_ldflags}"
+    ) || exit $?
+    ( cd vstring
       %{l_make} %{l_mflags} \
           CC="%{l_cxx}" CC_1="%{l_cxx}" CC_2="%{l_cxx}" CC_3="%{l_cxx}" \
           LD="%{l_cxx}" LD_1="%{l_cxx}" LD_2="%{l_cxx}" LD_3="%{l_cxx}" \
