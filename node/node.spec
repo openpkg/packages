@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       14.10.0
-%define       V_dist       14.10.0
+%define       V_opkg       14.10.1
+%define       V_dist       14.10.1
 
 #   package information
 Name:         node
