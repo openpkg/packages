@@ -1,6 +1,6 @@
 Index: base/stdint_.h
---- base/stdint_.h.orig	2018-03-21 09:48:06.000000000 +0100
-+++ base/stdint_.h	2018-03-21 20:24:54.101912000 +0100
+--- base/stdint_.h.orig	2020-09-10 17:36:49.000000000 +0200
++++ base/stdint_.h	2020-09-12 10:27:25.834031000 +0200
 @@ -70,6 +70,13 @@
     typedef unsigned long long uint64_t;
  #  define STDINT_TYPES_DEFINED
@@ -16,19 +16,16 @@ Index: base/stdint_.h
        or use the fallbacks in std.h */
  #endif
 Index: configure
---- configure.orig	2018-03-21 20:24:54.104077000 +0100
-+++ configure	2018-03-21 20:26:21.473082000 +0100
-@@ -4393,10 +4393,9 @@
+--- configure.orig	2020-09-12 10:27:25.837955000 +0200
++++ configure	2020-09-12 14:13:18.419667000 +0200
+@@ -4684,9 +4684,7 @@
  
  
- if test $ac_cv_c_compiler_gnu = yes; then
+ if test $GCC = yes; then
 -    cflags_to_try="-Wall -Wstrict-prototypes -Wundef \
 --Wmissing-declarations -Wmissing-prototypes -Wwrite-strings \
 --fno-strict-aliasing -Werror=declaration-after-statement \
---fno-builtin -fno-common -Werror=return-type"
-+    cflags_to_try="\
-+-fno-strict-aliasing \
-+-fno-builtin -fno-common"
++    cflags_to_try="-fno-strict-aliasing -Werror=declaration-after-statement \
+ -fno-builtin -fno-common -Werror=return-type $CFLAGS_LARGEFILE"
      optflags_to_try="$CC_OPT_FLAGS_TO_TRY"
      dbgflags_to_try="$CC_DBG_FLAGS_TO_TRY"
- else

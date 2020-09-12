@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_real       9.50
-%define       V_comp       950
+%define       V_real       9.53.0
+%define       V_comp       9530
 %define       V_font_std   8.11
 %define       V_font_other 6.0
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_real}
-Release:      20191015
+Release:      20200912
 
 #   package options
 %option       with_a4      yes
@@ -81,7 +81,7 @@ PreReq:       libiconv, libidn, png, zlib, freetype, jpeg, openjpeg, lcms
       rm -rf libpng zlib freetype lcms2 jpeg openjpeg tiff
       CC="%{l_cc}" \
       CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags tiff .}" \
+      CPPFLAGS="%{l_cppflags tiff libidn .}" \
       LDFLAGS="%{l_ldflags}" \
       ./configure \
           --prefix=%{l_prefix} \
