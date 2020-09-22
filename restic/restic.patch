@@ -1,7 +1,7 @@
 Index: src/github.com/restic/restic/build.go
---- src/github.com/restic/restic/build.go.orig	2018-09-01 16:07:42.000000000 +0200
-+++ src/github.com/restic/restic/build.go	2018-09-01 16:11:07.192317000 +0200
-@@ -328,7 +328,7 @@
+--- src/github.com/restic/restic/build.go.orig	2020-09-22 19:38:12.000000000 +0200
++++ src/github.com/restic/restic/build.go	2020-09-22 23:08:25.279681000 +0200
+@@ -201,7 +201,7 @@
  // available).
  func getVersion() string {
  	versionFile := getVersionFromFile()
@@ -10,17 +10,32 @@ Index: src/github.com/restic/restic/build.go
  
  	verbosePrintf("version from file 'VERSION' is %q, version from git %q\n",
  		versionFile, versionGit)
-@@ -558,7 +558,7 @@
- 	if version != "" {
+@@ -395,12 +395,8 @@
+ 
+ 	verbosePrintf("detected Go version %v\n", goVersion)
+ 
+-	preserveSymbols := false
+ 	for i := range buildTags {
+ 		buildTags[i] = strings.TrimSpace(buildTags[i])
+-		if buildTags[i] == "debug" || buildTags[i] == "profile" {
+-			preserveSymbols = true
+-		}
+ 	}
+ 
+ 	verbosePrintf("build tags: %s\n", buildTags)
+@@ -428,10 +424,6 @@
  		constants["main.version"] = version
  	}
--	ldflags := "-s -w " + constants.LDFlags()
-+	ldflags := constants.LDFlags()
+ 	ldflags := constants.LDFlags()
+-	if !preserveSymbols {
+-		// Strip debug symbols.
+-		ldflags = "-s -w " + ldflags
+-	}
  	verbosePrintf("ldflags: %s\n", ldflags)
  
  	var (
-@@ -614,6 +614,7 @@
- 	verbosePrintf("environment:\n  go: %v\n  build: %v\n", goEnv, buildEnv)
+@@ -451,6 +443,7 @@
+ 	}
  
  	buildArgs = append(buildArgs,
 +		"-v",
