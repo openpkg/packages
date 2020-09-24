@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2019-09-30 22:06:55.000000000 +0200
-+++ configure	2019-10-03 21:53:30.954536000 +0200
-@@ -7514,7 +7514,7 @@
+--- configure.orig	2020-09-21 22:47:36.000000000 +0200
++++ configure	2020-09-24 20:03:19.893708000 +0200
+@@ -7626,7 +7626,7 @@
  See \`config.log' for more details" "$LINENO" 5; }
  else
  	ICU_CFLAGS=$pkg_cv_ICU_CFLAGS
@@ -10,7 +10,7 @@ Index: configure
          { $as_echo "$as_me:${as_lineno-$LINENO}: result: yes" >&5
  $as_echo "yes" >&6; }
  
-@@ -9655,12 +9655,6 @@
+@@ -9690,12 +9690,6 @@
  test "$PORTNAME" = "win32" && perl_useshrplib=`echo $perl_useshrplib | sed 's,\\\\,/,g'`
  { $as_echo "$as_me:${as_lineno-$LINENO}: result: $perl_useshrplib" >&5
  $as_echo "$perl_useshrplib" >&6; }
@@ -23,7 +23,7 @@ Index: configure
    # On most platforms, archlibexp is also where the Perl include files live ...
    perl_includespec="-I$perl_archlibexp/CORE"
    # ... but on newer macOS versions, we must use -iwithsysroot to look
-@@ -9893,12 +9887,6 @@
+@@ -9928,12 +9922,6 @@
  		done
  	fi
  fi
@@ -37,9 +37,9 @@ Index: configure
  
  python_additional_libs=`${PYTHON} -c "import distutils.sysconfig; print(' '.join(filter(None,distutils.sysconfig.get_config_vars('LIBS','LIBC','LIBM','BASEMODLIBS'))))"`
 Index: src/Makefile.shlib
---- src/Makefile.shlib.orig	2019-09-30 22:06:55.000000000 +0200
-+++ src/Makefile.shlib	2019-10-03 21:53:30.954735000 +0200
-@@ -276,7 +276,7 @@
+--- src/Makefile.shlib.orig	2020-09-21 22:47:36.000000000 +0200
++++ src/Makefile.shlib	2020-09-24 20:03:19.893888000 +0200
+@@ -260,7 +260,7 @@
  
  .PHONY: all-lib all-static-lib all-shared-lib
  
@@ -49,9 +49,9 @@ Index: src/Makefile.shlib
  # no static library when building a dynamically loadable module
  all-lib: all-static-lib
 Index: src/backend/Makefile
---- src/backend/Makefile.orig	2019-09-30 22:06:55.000000000 +0200
-+++ src/backend/Makefile	2019-10-03 21:53:30.954889000 +0200
-@@ -45,7 +45,7 @@
+--- src/backend/Makefile.orig	2020-09-21 22:47:36.000000000 +0200
++++ src/backend/Makefile	2020-09-24 20:03:19.894052000 +0200
+@@ -48,7 +48,7 @@
  LIBS := $(filter-out -lpgport -lpgcommon, $(LIBS)) $(LDAP_LIBS_BE) $(ICU_LIBS)
  
  # The backend doesn't need everything that's in LIBS, however
@@ -60,34 +60,19 @@ Index: src/backend/Makefile
  
  ifeq ($(with_systemd),yes)
  LIBS += -lsystemd
-Index: src/include/port.h
---- src/include/port.h.orig	2019-09-30 22:06:55.000000000 +0200
-+++ src/include/port.h	2019-10-03 21:53:30.955061000 +0200
-@@ -361,7 +361,7 @@
- extern int	getpeereid(int sock, uid_t *uid, gid_t *gid);
- #endif
- 
--#ifndef HAVE_ISINF
-+#if !defined(HAVE_ISINF) && !defined(__FreeBSD__)
- extern int	isinf(double x);
- #else
- /*
 Index: src/makefiles/Makefile.freebsd
---- src/makefiles/Makefile.freebsd.orig	2019-10-03 21:53:30.955204000 +0200
-+++ src/makefiles/Makefile.freebsd	2019-10-03 21:54:10.382542000 +0200
-@@ -21,7 +21,7 @@
+--- src/makefiles/Makefile.freebsd.orig	2020-09-24 20:03:19.894495000 +0200
++++ src/makefiles/Makefile.freebsd	2020-09-24 20:06:36.705183000 +0200
+@@ -16,4 +16,4 @@
+ 
  # Rule for building a shared library from a single .o file
  %.so: %.o
- ifdef ELF_SYSTEM
 -	$(CC) $(CFLAGS) $< $(LDFLAGS) $(LDFLAGS_SL) -shared -o $@
 +	$(CC) $(CFLAGS) $< $(LDFLAGS) $(LDFLAGS_SL) -shared -o $@ $(SHLIB_LINK)
- else
- 	$(LD) $(LDREL) $(LDOUT) $<.obj -x $<
- 	@echo building shared object $@
 Index: src/makefiles/Makefile.linux
---- src/makefiles/Makefile.linux.orig	2019-10-03 21:53:30.955403000 +0200
-+++ src/makefiles/Makefile.linux	2019-10-03 21:54:24.093850000 +0200
-@@ -12,4 +12,4 @@
+--- src/makefiles/Makefile.linux.orig	2020-09-21 22:47:36.000000000 +0200
++++ src/makefiles/Makefile.linux	2020-09-24 20:03:19.894665000 +0200
+@@ -10,4 +10,4 @@
  
  # Rule for building a shared library from a single .o file
  %.so: %.o
