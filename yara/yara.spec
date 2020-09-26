@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Filesystem
 License:      BSD
 Version:      4.0.2
-Release:      20200626
+Release:      20200927
 
 #   list of sources
 Source0:      https://github.com/VirusTotal/yara/archive/v%{version}.tar.gz
+Patch0:       yara.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf, libtool, flex, bison
@@ -60,6 +61,7 @@ PreReq:       openssl
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     sh bootstrap.sh
@@ -70,8 +72,7 @@ PreReq:       openssl
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --disable-shared \
-        --disable-nls
+        --disable-shared
     %{l_make} %{l_mflags -O}
 
 %install
