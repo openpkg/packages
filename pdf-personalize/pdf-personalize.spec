@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_pdf_personalize      1.0.4
-%define       V_pdf_personalize_snap 20200831
+%define       V_pdf_personalize      1.0.5
+%define       V_pdf_personalize_snap 20200930
 
 #   package information
 Name:         pdf-personalize
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Print
 License:      MIT
 Version:      %{V_pdf_personalize}
-Release:      20200831
+Release:      20200930
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pdf-personalize/pdf-personalize-%{V_pdf_personalize}-%{V_pdf_personalize_snap}.tar.xz
