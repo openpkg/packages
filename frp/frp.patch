@@ -1,16 +1,16 @@
 Index: src/github.com/fatedier/frp/Makefile
---- src/github.com/fatedier/frp/Makefile.orig	2019-02-12 20:47:40.093401000 +0100
-+++ src/github.com/fatedier/frp/Makefile	2019-02-12 20:48:30.413116000 +0100
-@@ -18,10 +18,10 @@
+--- src/github.com/fatedier/frp/Makefile.orig	2020-09-30 20:10:14.104890000 +0200
++++ src/github.com/fatedier/frp/Makefile	2020-09-30 20:11:21.194065000 +0200
+@@ -20,10 +20,10 @@
  	go fmt ./...
- 	
+ 
  frps:
--	go build -o bin/frps ./cmd/frps
-+	go build -v -o bin/frps ./cmd/frps
+-	env CGO_ENABLED=0 go build -ldflags "$(LDFLAGS)" -o bin/frps ./cmd/frps
++	env CGO_ENABLED=0 go build -v -ldflags "$(LDFLAGS)" -o bin/frps ./cmd/frps
  
  frpc:
--	go build -o bin/frpc ./cmd/frpc
-+	go build -v -o bin/frpc ./cmd/frpc
+-	env CGO_ENABLED=0 go build -ldflags "$(LDFLAGS)" -o bin/frpc ./cmd/frpc
++	env CGO_ENABLED=0 go build -v -ldflags "$(LDFLAGS)" -o bin/frpc ./cmd/frpc
  
  test: gotest
  
