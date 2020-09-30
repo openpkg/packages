@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      Apache
-Version:      1.14.0
-Release:      20200705
+Version:      1.14.1
+Release:      20200930
 
 #   list of sources
 Source0:      https://github.com/watchexec/watchexec/archive/%{version}.tar.gz
