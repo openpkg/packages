@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_yaya_base 0.19
-%define       V_yaya_snap 20200927
+%define       V_yaya_snap 20201003
 
 #   package information
 Name:         yaya
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_yaya_base}.%{V_yaya_snap}
-Release:      20200927
+Release:      20201003
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yaya/yaya-%{V_yaya_snap}.tar.xz
