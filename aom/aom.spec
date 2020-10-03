@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg 1.0.0
-%define       V_snap 20200811
+%define       V_snap 20201003
 
 #   package information
 Name:         aom
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      MIT
 Version:      %{V_opkg}.%{V_snap}
-Release:      20200811
+Release:      20201003
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/aom/aom-%{V_snap}.tar.xz
