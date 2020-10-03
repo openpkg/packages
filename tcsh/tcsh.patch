@@ -1,7 +1,7 @@
 Index: config_f.h
---- config_f.h.orig	2016-09-03 10:17:32.579480000 +0200
-+++ config_f.h	2016-09-03 10:18:26.309465901 +0200
-@@ -51,9 +51,9 @@
+--- config_f.h.orig	2019-12-04 18:51:54.000000000 +0100
++++ config_f.h	2020-10-03 09:52:56.577888000 +0200
+@@ -54,9 +54,9 @@
   *		Allows proper function in multibyte encodings like UTF-8
   */
  #if defined (SHORT_STRINGS) && defined (NLS) && !defined (WINNT_NATIVE) && !defined(_OSD_POSIX) && SIZEOF_WCHAR_T > 1
@@ -13,3 +13,14 @@ Index: config_f.h
  # endif
  #endif
  
+Index: tc.sig.c
+--- tc.sig.c.orig	2019-12-04 18:51:54.000000000 +0100
++++ tc.sig.c	2020-10-03 09:54:52.627432000 +0200
+@@ -56,7 +56,6 @@
+ int phup_disabled; /* = 0; */
+ int pchild_disabled; /* = 0; */
+ int pintr_disabled; /* = 0; */
+-int handle_interrupt; /* = 0; */
+ 
+ int
+ handle_pending_signals(void)
