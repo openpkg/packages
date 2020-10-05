@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Web
 License:      AGPL
 Version:      20.0.0
-Release:      20201004
+Release:      20201005
 
 #   package options
 %option       with_ldap  no
@@ -129,6 +129,8 @@ PreReq:       apache-php::with_openldap = yes
     rm -f "nextcloud/core/skeleton/Photos/Nextcloud community.jpg"
     rm -f "nextcloud/core/skeleton/Documents/Nextcloud flyer.pdf"
     rm -f "nextcloud/core/skeleton/Documents/Welcome to Nextcloud Hub.docx"
+    rm -f "nextcloud/core/skeleton/Reasons to use Nextcloud.pdf"
+    rm -f "nextcloud/apps/settings/data/Reasons to use Nextcloud.pdf"
 
     #   remove empty directories
     rm -rf nextcloud/config nextcloud/data
