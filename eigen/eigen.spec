@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base   3.3.7
-%define       V_subdir 323c052e1731
+%define       V_base   3.3.8
+%define       V_subdir dc252fbf00079ccab57948a164b1421703fe4361
 
 #   package information
 Name:         eigen
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Algorithm
 License:      MPL/LGPL
 Version:      %{V_base}
-Release:      20181215
+Release:      20201006
 
 #   list of sources
-Source0:      http://bitbucket.org/eigen/eigen/get/%{V_base}.tar.bz2
+Source0:      https://gitlab.com/libeigen/eigen/-/archive/%{V_base}/%{V_base}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, cmake
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     }
 
 %prep
-    %setup -q -n eigen-eigen-%{V_subdir}
+    %setup -q -n eigen-%{V_base}-%{V_subdir}
 
 %build
     mkdir build
