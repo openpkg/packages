@@ -48,7 +48,7 @@
 %define       V_xml_easyobj             1.12
 %define       V_xml_filter_buffertext   1.01
 %define       V_xml_gdome               0.86
-%define       V_xml_libxml              2.0205
+%define       V_xml_libxml              2.0206
 %define       V_xml_libxml_common       0.13
 %define       V_xml_libxml_iterator     1.04
 %define       V_xml_libxml_perl         0.08
@@ -67,7 +67,7 @@
 %define       V_xml_simple              2.25
 %define       V_xml_simpleobject_libxml 0.60
 %define       V_xml_twig                3.52
-%define       V_xml_writer              0.625
+%define       V_xml_writer              0.900
 %define       V_xml_writer_string       0.1
 %define       V_xml_xpath               1.13
 %define       V_xml_xpath_simple        0.05
@@ -100,7 +100,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20200509
+Release:      20201007
 
 #   package options
 %option       with_libxml            no
