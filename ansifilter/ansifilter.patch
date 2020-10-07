@@ -1,18 +1,18 @@
 Index: src/makefile
---- src/makefile.orig	2018-10-14 10:49:22.986302000 +0200
-+++ src/makefile	2018-10-14 10:51:21.882148000 +0200
+--- src/makefile.orig	2020-10-07 19:48:34.348252000 +0200
++++ src/makefile	2020-10-07 19:49:28.799295000 +0200
 @@ -8,7 +8,7 @@
- #CC=clang++
+ #CC ?= clang++
  
  # Added -std=c++11 because of auto_ptr to unique_ptr transition
--CXXFLAGS= -Wall -O2 -DNDEBUG -std=c++11 -fPIC
-+CXXFLAGS= -O2 -DNDEBUG -std=c++11 -fPIC
- #CXXFLAGS= -O0 -ggdb -std=c++11 -fPIC
- #CXXFLAGS="-DNDEBUG -g2 -O3 -march=i686" 
- #cov-build --dir cov-int make -j 2
+-CXXFLAGS := -Wall -O2 -DNDEBUG -std=c++11 -fPIC -D_FILE_OFFSET_BITS=64 $(CXXFLAGS)
++CXXFLAGS := -O2 -DNDEBUG -std=c++11 -fPIC -D_FILE_OFFSET_BITS=64 $(CXXFLAGS)
+ 
+ SOURCES=arg_parser.o stringtools.o cmdlineoptions.o main.o platform_fs.o\
+ codegenerator.o htmlgenerator.o pangogenerator.o texgenerator.o latexgenerator.o rtfgenerator.o svggenerator.o\
 Index: src/rtfgenerator.cpp
---- src/rtfgenerator.cpp.orig	2018-10-12 22:04:07.000000000 +0200
-+++ src/rtfgenerator.cpp	2018-10-14 10:49:22.986711000 +0200
+--- src/rtfgenerator.cpp.orig	2020-09-29 23:31:42.000000000 +0200
++++ src/rtfgenerator.cpp	2020-10-07 19:48:34.348506000 +0200
 @@ -29,6 +29,14 @@
  #include "rtfgenerator.h"
  #include "stylecolour.h"
