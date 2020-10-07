@@ -34,7 +34,7 @@
 %define       V_service_identity 18.1.0
 %define       V_asn1crypto       1.4.0
 %define       V_certifi          2020.6.20
-%define       V_passlib          1.7.2
+%define       V_passlib          1.7.3
 
 #   package information
 Name:         python-crypto
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20200927
+Release:      20201007
 
 #   package options
 %option       with_libnacl      no
