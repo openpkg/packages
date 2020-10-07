@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_m3_base 0.15.0
-%define       V_m3_snap 20200711
+%define       V_m3_snap 20201007
 
 #   package information
 Name:         m3
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_m3_base}.%{V_m3_snap}
-Release:      20200711
+Release:      20201007
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/m3/m3-%{V_m3_snap}.tar.xz
