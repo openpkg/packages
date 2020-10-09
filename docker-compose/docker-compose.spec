@@ -23,8 +23,8 @@
 
 #   package versions
 %define       V_docker_compose_base  1.27.4
-%define       V_docker_compose_snap  20200924
-%define       V_python               3.8
+%define       V_docker_compose_snap  20201009
+%define       V_python               3.9
 
 #   package information
 Name:         docker-compose
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_docker_compose_base}.%{V_docker_compose_snap}
-Release:      20200924
+Release:      20201009
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker-compose/docker-compose-%{V_docker_compose_snap}.tar.xz
@@ -89,8 +89,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, python, docker
     chmod a+x $RPM_BUILD_ROOT%{l_prefix}/bin/docker-compose
 
     #   remove problematic files
-    rm -f "$RPM_BUILD_ROOT%{l_prefix}/lib/docker-compose/lib/python3.8/site-packages/setuptools/script (dev).tmpl"
-    rm -f "$RPM_BUILD_ROOT%{l_prefix}/lib/docker-compose/lib/python3.8/site-packages/setuptools/command/launcher manifest.xml"
+    rm -f "$RPM_BUILD_ROOT%{l_prefix}/lib/docker-compose/lib/python%{V_python}/site-packages/setuptools/script (dev).tmpl"
+    rm -f "$RPM_BUILD_ROOT%{l_prefix}/lib/docker-compose/lib/python%{V_python}/site-packages/setuptools/command/launcher manifest.xml"
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
