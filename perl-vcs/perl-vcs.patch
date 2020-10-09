@@ -1,6 +1,6 @@
-Index: SVN-Look-0.41/Makefile.PL
---- SVN-Look-0.41/Makefile.PL.orig	2013-10-21 01:31:54.000000000 +0200
-+++ SVN-Look-0.41/Makefile.PL	2013-10-21 20:46:50.257802636 +0200
+Index: SVN-Look-0.42/Makefile.PL
+--- SVN-Look-0.42/Makefile.PL.orig	2020-10-09 21:22:25.024735000 +0200
++++ SVN-Look-0.42/Makefile.PL	2020-10-09 21:23:31.928449000 +0200
 @@ -3,31 +3,6 @@
  use strict;
  use warnings;
@@ -30,6 +30,6 @@ Index: SVN-Look-0.41/Makefile.PL
 -    exit 0;
 -}
 -
- use ExtUtils::MakeMaker 6.30;
+ use ExtUtils::MakeMaker ;
  
  my %WriteMakefileArgs = (
