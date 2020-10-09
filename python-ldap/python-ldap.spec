@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python       3.8
+%define       V_python       3.9
 %define       V_ldap3        2.8.1
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20200908
+Release:      20201009
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/l/ldap3/ldap3-%{V_ldap3}.tar.gz
