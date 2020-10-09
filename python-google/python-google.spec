@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        3.8
+%define       V_python        3.9
 %define       V_gdata         2.0.18
 %define       V_gdata_subdir  2.0.18
 
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_python}
-Release:      20191019
+Release:      20201009
 
 #   list of sources
 Source0:      http://gdata-python-client.googlecode.com/files/gdata-%{V_gdata}.tar.gz
