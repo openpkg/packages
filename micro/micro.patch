@@ -1,23 +1,21 @@
 Index: src/github.com/zyedidia/micro/Makefile
---- src/github.com/zyedidia/micro/Makefile.orig	2017-09-02 17:55:45.000000000 +0200
-+++ src/github.com/zyedidia/micro/Makefile	2017-09-02 18:00:30.205578000 +0200
+--- src/github.com/zyedidia/micro/Makefile.orig	2020-10-10 17:10:42.882576000 +0200
++++ src/github.com/zyedidia/micro/Makefile	2020-10-10 17:11:17.605153000 +0200
 @@ -2,7 +2,7 @@
  
- VERSION := $(shell GOOS=$(shell go env GOHOSTOS) GOARCH=$(shell go env GOHOSTARCH) \
+ VERSION = $(shell GOOS=$(shell go env GOHOSTOS) GOARCH=$(shell go env GOHOSTARCH) \
  	go run tools/build-version.go)
--HASH := $(shell git rev-parse --short HEAD)
-+HASH := 0000
- DATE := $(shell GOOS=$(shell go env GOHOSTOS) GOARCH=$(shell go env GOHOSTARCH) \
+-HASH = $(shell git rev-parse --short HEAD)
++HASH = 0000
+ DATE = $(shell GOOS=$(shell go env GOHOSTOS) GOARCH=$(shell go env GOHOSTARCH) \
  	go run tools/build-date.go)
- ADDITIONAL_GO_LINKER_FLAGS := $(shell GOOS=$(shell go env GOHOSTOS) \
-@@ -11,8 +11,8 @@
- GOBIN ?= $(shell go env GOPATH)/bin
+ ADDITIONAL_GO_LINKER_FLAGS = $(shell GOOS=$(shell go env GOHOSTOS) \
+@@ -15,7 +15,7 @@
  
  # Builds micro after checking dependencies but without updating the runtime
--build: update
--	go build -ldflags "-s -w -X main.Version=$(VERSION) -X main.CommitHash=$(HASH) -X 'main.CompileDate=$(DATE)' $(ADDITIONAL_GO_LINKER_FLAGS)" ./cmd/micro
-+build:
-+	go build -v -ldflags "-X main.Version=$(VERSION) -X main.CommitHash=$(HASH) -X 'main.CompileDate=$(DATE)' $(ADDITIONAL_GO_LINKER_FLAGS)" ./cmd/micro
+ build:
+-	go build -trimpath -ldflags "-s -w $(GOVARS) $(ADDITIONAL_GO_LINKER_FLAGS)" ./cmd/micro
++	go build -v -trimpath -ldflags "$(GOVARS) $(ADDITIONAL_GO_LINKER_FLAGS)" ./cmd/micro
  
- # Builds micro after building the runtime and checking dependencies
- build-all: runtime build
+ build-dbg:
+ 	go build -trimpath -ldflags "-s -w $(ADDITIONAL_GO_LINKER_FLAGS) $(DEBUGVAR)" ./cmd/micro
