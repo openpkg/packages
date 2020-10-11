@@ -84,6 +84,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, rsync
     #   install manual page
     %{l_shtool} install -c -m 644 \
         src/github.com/junegunn/fzf/man/man1/fzf.1 \
+        src/github.com/junegunn/fzf/man/man1/fzf-tmux.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
     #   install aux files
