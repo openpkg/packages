@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_eslint      7.10.0
-%define       V_eslint_snap 20200930
+%define       V_eslint      7.11.0
+%define       V_eslint_snap 20201011
 
 #   package information
 Name:         eslint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_eslint}
-Release:      20200930
+Release:      20201011
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/eslint/eslint-%{V_eslint}-%{V_eslint_snap}.tar.gz
