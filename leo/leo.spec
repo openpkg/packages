@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Searching
 License:      GPL
-Version:      1.45
-Release:      20161024
+Version:      2.02
+Release:      20201011
 
 #   list of sources
 Source0:      http://search.cpan.org/CPAN/authors/id/T/TL/TLINDEN/WWW-Dict-Leo-Org-%{version}.tar.gz

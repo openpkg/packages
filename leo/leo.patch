@@ -1,7 +1,7 @@
 Index: leo
---- leo.orig	2016-10-08 21:04:41.000000000 +0200
-+++ leo	2016-10-09 10:25:17.869424140 +0200
-@@ -31,8 +31,8 @@
+--- leo.orig	2017-09-21 07:29:05.000000000 +0200
++++ leo	2020-10-11 10:18:46.219950000 +0200
+@@ -30,8 +30,8 @@
  #
  my $highlight = 1;
  my $default_c = "\033[0m";    # reset default terminal color
@@ -10,9 +10,9 @@ Index: leo
 +my $bold_c    = "\033[0;1m";  # bold text
 +my $blue_c    = "\033[0;34m"; # blue color
  
- my $version   = "1.44";
+ my $version   = "2.02";
  my $config    = $ENV{HOME} . "/.leo";
-@@ -289,18 +289,14 @@
+@@ -291,18 +291,14 @@
        utf8::decode($entry->{right});
      }
      if ($highlight) {
@@ -28,8 +28,8 @@ Index: leo
  
 -print "$copy_c" if $highlight;
 -print "\n     Fetched by leo $version via http://dict.leo.org/";
--print "\n     Copyright (C) LEO  Dictionary Team 1995-2016";
--print "\n     [leo] GPL Copyleft   Thomas v.D. 2000-2016\n\n";
+-print "\n     Copyright (C) LEO  Dictionary Team 1995-2017";
+-print "\n     [leo] GPL Copyleft   Thomas v.D. 2000-2017\n\n";
  print "$default_c" if $highlight;
  
  
