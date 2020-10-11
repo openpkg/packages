@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      EPL
-Version:      1.3.5
-Release:      20200806
+Version:      1.3.6
+Release:      20201011
 
 #   list of sources
 Source0:      https://github.com/eclipse/paho.mqtt.c/archive/v%{version}.tar.gz
