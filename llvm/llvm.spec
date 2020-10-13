@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Compiler
 License:      University of Illinois Open Source License
-Version:      10.0.1
-Release:      20200803
+Version:      11.0.0
+Release:      20201013
 
 #   package options
 %option       with_z3 no
@@ -42,6 +42,7 @@ Source0:      https://github.com/llvm/llvm-project/releases/download/llvmorg-%{v
 Source1:      https://github.com/llvm/llvm-project/releases/download/llvmorg-%{version}/clang-%{version}.src.tar.xz
 Source2:      https://github.com/llvm/llvm-project/releases/download/llvmorg-%{version}/compiler-rt-%{version}.src.tar.xz
 Source3:      https://github.com/llvm/llvm-project/releases/download/llvmorg-%{version}/libcxx-%{version}.src.tar.xz
+Source4:      https://github.com/llvm/llvm-project/releases/download/llvmorg-%{version}/libcxxabi-%{version}.src.tar.xz
 Patch0:       llvm.patch
 
 #   build information
@@ -82,9 +83,11 @@ PreReq:       z3
     %setup -q -n llvm-%{version}.src -T -D -a 1
     %setup -q -n llvm-%{version}.src -T -D -a 2
     %setup -q -n llvm-%{version}.src -T -D -a 3
+    %setup -q -n llvm-%{version}.src -T -D -a 4
     mv clang-%{version}.src tools/clang
     mv compiler-rt-%{version}.src projects/compiler-rt
     mv libcxx-%{version}.src projects/libcxx
+    mv libcxxabi-%{version}.src projects/libcxxabi
     %patch -p0
 
 %build
