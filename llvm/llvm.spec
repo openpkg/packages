@@ -56,7 +56,7 @@ PreReq:       z3
 %endif
 
 %description
-    Low Level Virtual Machine (LLVM) is a compilation strategy designed
+    Low-Level Virtual Machine (LLVM) is a compilation strategy designed
     to enable effective program optimization across the entire lifetime
     of a program. LLVM supports effective optimization at compile time,
     link-time (particularly interprocedural), run-time and offline
