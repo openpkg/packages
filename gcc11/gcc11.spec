@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         11
 %define       V_comp         11
-%define       V_snap         20201004
+%define       V_snap         20201011
 
 #   package information
 Name:         gcc11
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20201006
+Release:      20201014
 
 #   package options
 %option       with_binutils  yes
