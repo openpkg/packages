@@ -27,7 +27,7 @@
 
 #   package information
 Name:         qrcode-svg
-Summary:      Generate QR Codes as SVG
+Summary:      Generate QR Code in SVG Format
 URL:          https://github.com/papnkukn/qrcode-svg
 Vendor:       papnkukn
 Packager:     OpenPKG Project
