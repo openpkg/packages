@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      20190914.0
-Release:      20191007
+Version:      20201010.0
+Release:      20201014
 
 #   list of sources
 Source0:      http://www.jetmore.org/john/code/swaks/swaks-%{version}.tar.gz
@@ -57,17 +57,16 @@ PreReq:       perl, perl-crypto, perl-dns, perl-mail, perl-ssl, perl-time
     %setup -q
 
 %build
-    pod2man doc/ref.pod >swaks.1
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+        $RPM_BUILD_ROOT%{l_prefix}/man/cat1
     %{l_shtool} install -c -m 755 \
         -e 's;^#!/usr/bin/\(perl.*\)$;#!%{l_prefix}/bin/\1;' \
         swaks $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        swaks.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        doc/ref.txt $RPM_BUILD_ROOT%{l_prefix}/man/cat1/swak.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
