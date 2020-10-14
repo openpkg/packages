@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      LGPL
-Version:      4.1.2
-Release:      20200923
+Version:      4.1.3
+Release:      20201014
 
 #   list of sources
 Source0:      https://github.com/warmcat/libwebsockets/archive/v%{version}.tar.gz
@@ -80,6 +80,7 @@ PreReq:       openssl, zlib
         -DLWS_WITH_LIBEV=OFF \
         -DLWS_WITH_LIBUV=OFF \
         -DLWS_WITHOUT_TESTAPPS=ON \
+        -DDISABLE_WERROR=ON \
         .
 
     #   build program
