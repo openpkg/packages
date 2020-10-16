@@ -1,12 +1,12 @@
 Index: src/github.com/open-policy-agent/opa/Makefile
---- src/github.com/open-policy-agent/opa/Makefile.orig	2020-07-11 09:26:35.000000000 +0200
-+++ src/github.com/open-policy-agent/opa/Makefile	2020-07-11 09:32:57.899007000 +0200
+--- src/github.com/open-policy-agent/opa/Makefile.orig	2020-10-16 20:12:59.000000000 +0200
++++ src/github.com/open-policy-agent/opa/Makefile	2020-10-16 20:16:22.717658000 +0200
 @@ -13,7 +13,7 @@
  GOARCH := $(shell go env GOARCH)
  GOOS := $(shell go env GOOS)
  
--DOCKER_INSTALLED := $(shell hash docker 2>/dev/null && echo 1 || echo 0)
-+DOCKER_INSTALLED := 0
+-DOCKER_RUNNING := $(shell docker ps >/dev/null 2>&1 && echo 1 || echo 0)
++DOCKER_RUNNING := 0
  
  ifeq ($(shell tty > /dev/null && echo 1 || echo 0), 1)
  DOCKER_FLAGS := --rm -it
@@ -19,7 +19,7 @@ Index: src/github.com/open-policy-agent/opa/Makefile
  
  BIN := opa_$(GOOS)_$(GOARCH)
  
-@@ -76,7 +76,7 @@
+@@ -84,7 +84,7 @@
  
  .PHONY: go-build
  go-build: generate
