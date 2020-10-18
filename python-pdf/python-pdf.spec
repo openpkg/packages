@@ -28,7 +28,7 @@
 %define       V_pypdf2        1.26.0
 %define       V_papersize     1.0.1
 %define       V_pdfrw         0.4
-%define       V_pymupdf       1.18.0
+%define       V_pymupdf       1.18.1
 
 #   package information
 Name:         python-pdf
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20201013
+Release:      20201018
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/r/reportlab/reportlab-%{V_reportlab}.tar.gz
@@ -55,8 +55,8 @@ Patch0:       python-pdf.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
 PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
-BuildPreReq:  mupdf
-PreReq:       mupdf
+BuildPreReq:  mupdf, freetype
+PreReq:       mupdf, freetype
 
 %description
     This is a set of Python extension modules for PDF generation.
