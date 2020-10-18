@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_cvma      0.9.2
-%define       V_cvma_snap 20201017
+%define       V_cvma      0.9.4
+%define       V_cvma_snap 20201018
 
 #   package information
 Name:         cvma
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      MIT
 Version:      %{V_cvma}
-Release:      20201017
+Release:      20201018
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cvma/cvma-%{V_cvma}-%{V_cvma_snap}.tar.gz
