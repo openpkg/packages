@@ -1,6 +1,6 @@
 Index: src/config.h
 --- src/config.h.orig	2019-12-29 11:31:23.000000000 +0100
-+++ src/config.h	2020-02-10 20:01:22.659363000 +0100
++++ src/config.h	2020-10-18 10:43:47.016826000 +0200
 @@ -31,7 +31,7 @@
  
  #define WITH_FLOAT 1
@@ -12,7 +12,7 @@ Index: src/config.h
  #define WITH_COMPILATION_INFO 1
 Index: src/heaputl.c
 --- src/heaputl.c.orig	2019-12-27 17:44:31.000000000 +0100
-+++ src/heaputl.c	2020-02-10 20:01:22.659527000 +0100
++++ src/heaputl.c	2020-10-18 10:43:47.016989000 +0200
 @@ -38,8 +38,8 @@
  #include "stdio.h"
  #if HAS_GETRLIMIT && defined STACK_SIZE
@@ -25,8 +25,8 @@ Index: src/heaputl.c
  
  #include "common.h"
 Index: src/makefile
---- src/makefile.orig	2020-01-01 15:52:49.000000000 +0100
-+++ src/makefile	2020-02-10 20:03:51.934933000 +0100
+--- src/makefile.orig	2020-09-27 09:16:53.000000000 +0200
++++ src/makefile	2020-10-18 10:44:49.469298000 +0200
 @@ -4,7 +4,7 @@
  #   make
  # If you are under windows you should use MinGW with mk_mingw.mak, mk_nmake.mak or mk_msys.mak instead.
@@ -40,12 +40,12 @@ Index: src/makefile
  # CFLAGS = -O2 -g -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith -ftrapv
  # CFLAGS = -O2 -g -x c++ -Wall -Winline -Wconversion -Wshadow -Wpointer-arith
  # CFLAGS = -O2 -g -ffunction-sections -fdata-sections -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith -ftrapv
--CFLAGS = -O2 -g -ffunction-sections -fdata-sections $(INCLUDE_OPTIONS) -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
-+CFLAGS = -O2 -ffunction-sections -fdata-sections $(INCLUDE_OPTIONS)
- # CFLAGS = -O2 -g -ffunction-sections -fdata-sections $(INCLUDE_OPTIONS) -Wall -Winline -Wconversion -Wshadow -Wpointer-arith
+-CFLAGS = -O2 -g -ffunction-sections -fdata-sections $(INCLUDE_OPTIONS) $(CC_OPT_LINK_TIME_OPTIMIZATION) -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
++CFLAGS = -O2 -ffunction-sections -fdata-sections $(INCLUDE_OPTIONS) $(CC_OPT_LINK_TIME_OPTIMIZATION)
+ # CFLAGS = -O2 -g -ffunction-sections -fdata-sections $(INCLUDE_OPTIONS) $(CC_OPT_LINK_TIME_OPTIMIZATION) -Wall -Winline -Wconversion -Wshadow -Wpointer-arith
  # CFLAGS = -O2 -g -std=c99 -D_POSIX_SOURCE -ffunction-sections -fdata-sections $(INCLUDE_OPTIONS) -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
  # CFLAGS = -O2 -g -std=c1x -D_XOPEN_SOURCE -ffunction-sections -fdata-sections $(INCLUDE_OPTIONS) -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
-@@ -22,10 +22,10 @@
+@@ -22,22 +22,22 @@
  # CFLAGS = -O2 -g -pg -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
  # CFLAGS = -O2 -fomit-frame-pointer -funroll-loops -Wall
  # CFLAGS = -O2 -funroll-loops -Wall -pg
@@ -57,10 +57,9 @@ Index: src/makefile
 +SYSTEM_LIBS = -lm
  # SYSTEM_LIBS = -lm -ldl -lgmp
  # SYSTEM_LIBS = -lm_p -lc_p
- # SYSTEM_DRAW_LIBS is defined in the file "macros". When doing "make depend" chkccomp.c writes it.
-@@ -37,12 +37,12 @@
- # SYSTEM_CONSOLE_LIBS is defined in the file "macros". When doing "make depend" chkccomp.c writes it.
- # SYSTEM_CONSOLE_LIBS = -lncurses
+ # SYSTEM_DRAW_LIBS is defined in the file "macros". The program chkccomp.c writes it to "macros" when doing "make depend".
+ # SYSTEM_CONSOLE_LIBS is defined in the file "macros". The program chkccomp.c writes it to "macros" when doing "make depend".
+ # SYSTEM_DATABASE_LIBS is defined in the file "macros". The program chkccomp.c writes it to "macros" when doing "make depend".
  SEED7_LIB = seed7_05.a
 -DRAW_LIB = s7_draw.a
 +DRAW_LIB =
@@ -72,8 +71,8 @@ Index: src/makefile
 +ALL_S7_LIBS = ../bin/$(COMPILER_LIB) ../bin/$(COMP_DATA_LIB) ../bin/$(CONSOLE_LIB) ../bin/$(DATABASE_LIB) ../bin/$(SEED7_LIB)
  # CC = g++
  CC = gcc
- GET_CC_VERSION_INFO = $(CC) --version >
-@@ -66,7 +66,7 @@
+ AR = ar
+@@ -61,7 +61,7 @@
         tim_unx.o
  OBJ = $(MOBJ)
  SEED7_LIB_OBJ = $(ROBJ) $(DOBJ)
@@ -83,8 +82,8 @@ Index: src/makefile
  DATABASE_LIB_OBJ = sql_base.o sql_db2.o sql_fire.o sql_lite.o sql_my.o sql_oci.o sql_odbc.o \
                     sql_post.o sql_srv.o sql_tds.o
 Index: src/objutl.c
---- src/objutl.c.orig	2019-12-22 15:06:49.000000000 +0100
-+++ src/objutl.c	2020-02-10 20:01:22.659952000 +0100
+--- src/objutl.c.orig	2020-09-10 15:20:05.000000000 +0200
++++ src/objutl.c	2020-10-18 10:43:47.017426000 +0200
 @@ -761,7 +761,9 @@
          if (object->value.winValue != NULL) {
            object->value.winValue->usage_count--;
