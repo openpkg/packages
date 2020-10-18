@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_cvma      0.9.4
+%define       V_cvma      0.9.5
 %define       V_cvma_snap 20201018
 
 #   package information
