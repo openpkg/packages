@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  1844
+%define       V_pl  1865
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20201014
+Release:      20201019
 
 #   package options
 %option       with_features   normal
@@ -1896,6 +1896,27 @@ Patch1841:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1841
 Patch1842:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1842
 Patch1843:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1843
 Patch1844:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1844
+Patch1845:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1845
+Patch1846:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1846
+Patch1847:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1847
+Patch1848:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1848
+Patch1849:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1849
+Patch1850:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1850
+Patch1851:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1851
+Patch1852:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1852
+Patch1853:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1853
+Patch1854:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1854
+Patch1855:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1855
+Patch1856:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1856
+Patch1857:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1857
+Patch1858:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1858
+Patch1859:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1859
+Patch1860:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1860
+Patch1861:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1861
+Patch1862:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1862
+Patch1863:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1863
+Patch1864:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1864
+Patch1865:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1865
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
