@@ -28,7 +28,7 @@
 #   package information
 Name:         gh
 Summary:      Github Command-Line Interface (CLI)
-URL:          https://github.io/cli/cli
+URL:          https://cli.github.com/
 Vendor:       Github Inc.
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
