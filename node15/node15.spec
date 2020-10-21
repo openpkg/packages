@@ -22,12 +22,8 @@
 ##
 
 #   package version
-%define       V_snap_base  15.0.0
-%define       V_snap_type  nightly
-%define       V_snap_date  20201014
-%define       V_snap_hash  d5e64952fe
-%define       V_opkg       %{V_snap_base}.%{V_snap_date}
-%define       V_dist       %{V_snap_base}-%{V_snap_type}%{V_snap_date}%{V_snap_hash}
+%define       V_opkg       15.0.0
+%define       V_dist       15.0.0
 
 #   package information
 Name:         node15
@@ -40,22 +36,22 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20201014
+Release:      20201021
 
 #   package options
 %option       with_icu   yes
 %option       with_node  no
 
 #   list of sources
-Source0:      https://nodejs.org/download/%{V_snap_type}/v%{V_dist}/node-v%{V_dist}.tar.gz
+Source0:      https://nodejs.org/download/release/v%{V_dist}/node-v%{V_dist}.tar.xz
 Source1:      node.c
 Patch0:       node15.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, python2, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl11, libexecinfo, zlib, ares, libuv, nghttp2
-PreReq:       openssl11, libexecinfo, zlib, ares, libuv, nghttp2
+BuildPreReq:  openssl11, libexecinfo, zlib, libuv, nghttp2
+PreReq:       openssl11, libexecinfo, zlib, libuv, nghttp2
 %if "%{with_icu}" == "yes"
 BuildPreReq:  icu
 PreReq:       icu
@@ -70,20 +66,10 @@ Provides:     node = %{version}
     on Google V8 JavaScript virtual machine version 8.4.371.19.
 
 %track
-    prog node15:base = {
-        version   = %{V_snap_base}
-        url       = https://nodejs.org/download/%{V_snap_type}/
-        regex     = v(\d+\.\d+\.\d+)-%{V_snap_type}\d{8}[\da-f]{10}/
-    }
-    prog node15:date = {
-        version   = %{V_snap_date}
-        url       = https://nodejs.org/download/%{V_snap_type}/
-        regex     = v\d+\.\d+\.\d+-%{V_snap_type}(\d{8})[\da-f]{10}/
-    }
-    prog node15:hash = {
-        version   = %{V_snap_hash}
-        url       = https://nodejs.org/download/%{V_snap_type}/
-        regex     = v\d+\.\d+\.\d+-%{V_snap_type}(\d{8}[\da-f]{10})/
+    prog node15 = {
+        version   = %{V_dist}
+        url       = https://nodejs.org/download/release/
+        regex     = v(15\.\d+\.\d+)/
     }
 
 %prep
@@ -94,8 +80,9 @@ Provides:     node = %{version}
     #   provide local tool wrapper scripts as we cannot
     #   reliably pass the includes via configure variables
     cflags="-I`pwd`/deps/v8"
-    cflags="$cflags -I`pwd`/deps/uv/include"
     cflags="$cflags -I`pwd`/deps/v8/include"
+    cflags="$cflags -I`pwd`/deps/uv/include"
+    cflags="$cflags -I`pwd`/deps/cares/include"
 %if "%{with_icu}" != "yes"
     cflags="$cflags -I`pwd`/deps/icu-small/source/common"
 %endif
@@ -134,10 +121,6 @@ Provides:     node = %{version}
         --shared-zlib-includes=%{l_prefix}/include \
         --shared-zlib-libpath=%{l_prefix}/lib \
         --shared-zlib-libname="z" \
-        --shared-cares \
-        --shared-cares-includes=%{l_prefix}/include \
-        --shared-cares-libpath=%{l_prefix}/lib \
-        --shared-cares-libname="ares" \
         --shared-libuv \
         --shared-libuv-includes=%{l_prefix}/include \
         --shared-libuv-libpath=%{l_prefix}/lib \
