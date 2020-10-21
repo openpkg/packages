@@ -22,8 +22,9 @@
 ##
 
 #   package version
-%define       V_npm     6.14.8
-%define       V_node14  14.13.1
+%define       V_npm     7.0.3
+%define       V_node15  15.0.0
+%define       V_node14  14.14.0
 %define       V_node12  12.19.0
 %define       V_node10  10.22.1
 %define       V_node8   8.17.0
@@ -39,14 +40,15 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20201010
+Release:      20201021
 
 #   list of sources
 Source0:      https://github.com/npm/cli/archive/v%{V_npm}.tar.gz
-Source1:      http://nodejs.org/download/release/v%{V_node14}/node-v%{V_node14}-headers.tar.gz
-Source2:      http://nodejs.org/download/release/v%{V_node12}/node-v%{V_node12}-headers.tar.gz
-Source3:      http://nodejs.org/download/release/v%{V_node10}/node-v%{V_node10}-headers.tar.gz
-Source4:      http://nodejs.org/download/release/v%{V_node8}/node-v%{V_node8}-headers.tar.gz
+Source1:      http://nodejs.org/download/release/v%{V_node15}/node-v%{V_node15}-headers.tar.gz
+Source2:      http://nodejs.org/download/release/v%{V_node14}/node-v%{V_node14}-headers.tar.gz
+Source3:      http://nodejs.org/download/release/v%{V_node12}/node-v%{V_node12}-headers.tar.gz
+Source4:      http://nodejs.org/download/release/v%{V_node10}/node-v%{V_node10}-headers.tar.gz
+Source5:      http://nodejs.org/download/release/v%{V_node8}/node-v%{V_node8}-headers.tar.gz
 Patch0:       npm.patch
 
 #   build information
@@ -63,10 +65,15 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python2
         url       = https://github.com/npm/cli/releases
         regex     = v(__VER__)\.tar\.gz
     }
+    prog npm:node15 = {
+        version   = %{V_node15}
+        url       = https://nodejs.org/download/release/
+        regex     = v(15.\d+\.\d+)
+    }
     prog npm:node14 = {
         version   = %{V_node14}
         url       = https://nodejs.org/download/release/
-        regex     = v(\d+\.\d+\.\d+)
+        regex     = v(14\.\d+\.\d+)
     }
     prog npm:node12 = {
         version   = %{V_node12}
@@ -103,11 +110,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python2
     %{l_shtool} subst \
         -e 's;/usr/bin/env node;%{l_prefix}/bin/node;g' \
         bin/npm-cli.js \
-        bin/npx-cli.js \
-        scripts/index-build.js \
-        node_modules/semver/bin/semver \
-        node_modules/which/bin/which \
-        node_modules/nopt/bin/nopt.js
+        bin/npx-cli.js
 
 %install
     #   create installation hierarchy
@@ -160,13 +163,15 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python2
     #   provide an unpacked verson of the Node sources
     (   cd $RPM_BUILD_ROOT%{l_prefix}/share/npm/node-gyp
         %{l_gzip} -d -c %{SOURCE1} | %{l_tar} xf -
-        mv node-v%{V_node14} %{V_node14}
+        mv node-v%{V_node15} %{V_node15}
         %{l_gzip} -d -c %{SOURCE2} | %{l_tar} xf -
-        mv node-v%{V_node12} %{V_node12}
+        mv node-v%{V_node14} %{V_node14}
         %{l_gzip} -d -c %{SOURCE3} | %{l_tar} xf -
+        mv node-v%{V_node12} %{V_node12}
+        %{l_gzip} -d -c %{SOURCE4} | %{l_tar} xf -
         mv node-v%{V_node10} %{V_node10}
         echo "9" >%{V_node10}/installVersion
-        %{l_gzip} -d -c %{SOURCE4} | %{l_tar} xf -
+        %{l_gzip} -d -c %{SOURCE5} | %{l_tar} xf -
         mv node-v%{V_node8} %{V_node8}
         echo "9" >%{V_node8}/installVersion
     ) || exit $?
