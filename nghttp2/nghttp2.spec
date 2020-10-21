@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      1.41.0
-Release:      20200602
+Release:      20201021
 
 #   list of sources
-Source0:      https://github.com/tatsuhiro-t/nghttp2/releases/download/v%{version}/nghttp2-%{version}.tar.xz
+Source0:      https://github.com/nghttp2/nghttp2/releases/download/v%{version}/nghttp2-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python, gcc, gcc::with_cxx = yes, pkgconfig
@@ -54,7 +54,7 @@ PreReq:       libxml, boost
 %track
     prog nghttp2 = {
         version   = %{version}
-        url       = https://github.com/tatsuhiro-t/nghttp2/releases
+        url       = https://github.com/nghttp2/nghttp2/releases
         regex     = nghttp2-(__VER__)\.tar\.xz
     }
 
