@@ -48,7 +48,7 @@ Source1:      node.c
 Patch0:       node15.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, python2, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, python, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl11, libexecinfo, zlib, libuv, nghttp2
 PreReq:       openssl11, libexecinfo, zlib, libuv, nghttp2
@@ -111,7 +111,7 @@ Provides:     node = %{version}
     CPPFLAGS="%{l_cppflags openssl11 .}" \
     LDFLAGS="%{l_ldflags openssl11 .}" \
     LIBS="$libs" \
-    %{l_prefix}/bin/python2 ./configure \
+    %{l_prefix}/bin/python ./configure \
         --prefix=%{l_prefix} \
         --shared-openssl \
         --shared-openssl-includes=%{l_prefix}/include/openssl11 \
@@ -129,6 +129,10 @@ Provides:     node = %{version}
         --shared-nghttp2-includes=%{l_prefix}/include \
         --shared-nghttp2-libpath=%{l_prefix}/lib \
         --shared-nghttp2-libname="nghttp2" \
+        --shared-nghttp3 \
+        --shared-nghttp3-includes=%{l_prefix}/include \
+        --shared-nghttp3-libpath=%{l_prefix}/lib \
+        --shared-nghttp3-libname="nghttp3" \
 %if "%{with_icu}" == "yes"
         --with-intl=system-icu \
 %else
