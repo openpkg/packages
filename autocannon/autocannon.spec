@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_autocannon      6.5.0
-%define       V_autocannon_snap 20201012
+%define       V_autocannon_snap 20201021
 
 #   package information
 Name:         autocannon
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_autocannon}
-Release:      20201012
+Release:      20201021
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/autocannon/autocannon-%{V_autocannon}-%{V_autocannon_snap}.tar.gz
