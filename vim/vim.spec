@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  1873
+%define       V_pl  1881
 
 #   package information
 Name:         vim
@@ -1925,6 +1925,14 @@ Patch1870:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1870
 Patch1871:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1871
 Patch1872:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1872
 Patch1873:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1873
+Patch1874:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1874
+Patch1875:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1875
+Patch1876:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1876
+Patch1877:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1877
+Patch1878:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1878
+Patch1879:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1879
+Patch1880:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1880
+Patch1881:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1881
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
