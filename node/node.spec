@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20201021
+Release:      20201023
 
 #   package options
 %option       with_icu   yes
@@ -65,7 +65,7 @@ PreReq:       icu
     prog node = {
         version   = %{V_dist}
         url       = https://nodejs.org/download/release/
-        regex     = v(\d+\.\d+\.\d+)/
+        regex     = v(14\.\d+\.\d+)/
     }
 
 %prep
