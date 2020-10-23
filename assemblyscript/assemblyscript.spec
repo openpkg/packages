@@ -45,7 +45,7 @@ Source2:      asinit.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
-PreReq:       OpenPKG, openpkg >= 20160101, node, binaryen
+PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
     AssemblyScript targets WebAssembly's feature set specifically,
