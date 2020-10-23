@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      2.0.7
-Release:      20201014
+Release:      20201023
 
 #   list of sources
 Source0:      https://github.com/kripken/emscripten/archive/%{version}.tar.gz
@@ -64,7 +64,7 @@ PreReq:       llvm, node, python
     #   fix paths to Python
     %{l_shtool} subst \
         -e 's;#!/usr/bin/env python2;#!%{l_prefix}/bin/python;' \
-        em++ em-config emar emcc emconfigure emlink.py emmake emranlib emscons emscripten.py
+        em++ em-config emar emcc emcmake emconfigure emlink.py emmake emranlib emscons emscripten.py
 
     #   remove unneccessary parts
     rm -rf third_party/websockify/Windows
@@ -83,7 +83,7 @@ PreReq:       llvm, node, python
         $RPM_BUILD_ROOT%{l_prefix}/libexec/emscripten/
 
     #   provide executable wrappers
-    for prog in em++ em-config emar emcc emconfigure emmake emranlib emrun emscons; do
+    for prog in em++ em-config emar emcc emcmake emconfigure emmake emranlib emrun emscons; do
         ( echo "#!/bin/sh"
           echo "EMSCRIPTEN=%{l_prefix}/libexec/emscripten"
           echo "export EMSCRIPTEN"
