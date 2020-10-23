@@ -88,7 +88,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -m 755 \
         build/lib/*.a $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_shtool} install -c -m 755 \
-        src/binaryen-c.h $RPM_BUILD_ROOT%{l_prefix}/include/
+        src/binaryen-c.h src/wasm.h \
+        $RPM_BUILD_ROOT%{l_prefix}/include/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
