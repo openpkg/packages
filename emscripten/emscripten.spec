@@ -39,7 +39,7 @@ Source0:      https://github.com/kripken/emscripten/archive/%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
-PreReq:       OpenPKG, openpkg >= 20160101
+PreReq:       OpenPKG, openpkg >= 20160101, binaryen
 BuildPreReq:  llvm, node, python
 PreReq:       llvm, node, python
 
