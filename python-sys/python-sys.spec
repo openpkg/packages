@@ -31,7 +31,7 @@
 %define       V_shutilwhich    1.1.0
 %define       V_watchdog       0.10.3
 %define       V_pathtools      0.1.2
-%define       V_pybind11       2.5.0
+%define       V_pybind11       2.6.0
 
 #   package information
 Name:         python-sys
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20201009
+Release:      20201024
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/psutil/psutil-%{V_psutil}.tar.gz
