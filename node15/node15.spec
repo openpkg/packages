@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20201023
+Release:      20201025
 
 #   package options
 %option       with_icu   yes
@@ -50,8 +50,8 @@ Patch0:       node15.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, python, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl11, libexecinfo, zlib, libuv, nghttp2
-PreReq:       openssl11, libexecinfo, zlib, libuv, nghttp2
+BuildPreReq:  openssl11, libexecinfo, zlib, libuv, nghttp2, nghttp3
+PreReq:       openssl11, libexecinfo, zlib, libuv, nghttp2, nghttp3
 %if "%{with_icu}" == "yes"
 BuildPreReq:  icu
 PreReq:       icu
