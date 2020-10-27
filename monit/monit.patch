@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2016-08-05 14:34:26.000000000 +0200
-+++ configure	2016-08-08 19:11:57.512146404 +0200
-@@ -12348,6 +12348,7 @@
+--- configure.orig	2020-10-24 20:27:04.000000000 +0200
++++ configure	2020-10-27 19:28:16.991195000 +0100
+@@ -13376,6 +13376,7 @@
  
  
  for ac_header in  \
@@ -10,8 +10,8 @@ Index: configure
  	arpa/inet.h \
  	asm/page.h \
 Index: src/file.c
---- src/file.c.orig	2016-08-05 14:34:11.000000000 +0200
-+++ src/file.c	2016-08-08 19:16:50.172052761 +0200
+--- src/file.c.orig	2020-10-24 20:26:57.000000000 +0200
++++ src/file.c	2020-10-27 19:32:30.067795000 +0100
 @@ -101,6 +101,9 @@
          Util_monitId(Run.files.id);
          /* Set the location of monit's state file */
@@ -22,7 +22,7 @@ Index: src/file.c
                  snprintf(buf, STRLEN, "%s/.%s", Run.Env.home, MYSTATEFILE);
                  Run.files.state = Str_dup(buf);
          }
-@@ -133,27 +136,11 @@
+@@ -115,27 +118,11 @@
  
  char *file_findControlFile() {
          char *rcfile = CALLOC(sizeof(char), STRLEN + 1);
@@ -47,15 +47,15 @@ Index: src/file.c
 -                snprintf(rcfile, STRLEN, "%s/%s", Run.Env.cwd, MONITRC);
 -                return rcfile;
 -        }
--        LogError("Cannot find the Monit control file at ~/.%s, /etc/%s, %s/%s, /usr/local/etc/%s or at ./%s \n", MONITRC, MONITRC, SYSCONFDIR, MONITRC, MONITRC, MONITRC);
-+        LogError("Cannot find the control file at %s\n", rcfile);
+-        Log_error("Cannot find the Monit control file at ~/.%s, /etc/%s, %s/%s, /usr/local/etc/%s or at ./%s \n", MONITRC, MONITRC, SYSCONFDIR, MONITRC, MONITRC, MONITRC);
++        Log_error("Cannot find the control file at %s\n", rcfile);
          exit(1);
  }
  
 Index: src/monit.h
---- src/monit.h.orig	2016-08-05 14:34:11.000000000 +0200
-+++ src/monit.h	2016-08-08 19:11:57.522130565 +0200
-@@ -143,6 +143,7 @@
+--- src/monit.h.orig	2020-10-24 20:26:57.000000000 +0200
++++ src/monit.h	2020-10-27 19:28:16.992154000 +0100
+@@ -124,6 +124,7 @@
  
  #define ARGMAX             64
  #define MYPIDDIR           PIDDIR
