@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      MIT
-Version:      1.14.0
-Release:      20180415
+Version:      2.0.0
+Release:      20201030
 
 #   list of sources
 Source0:      http://ceres-solver.org/ceres-solver-%{version}.tar.gz
@@ -73,9 +73,6 @@ PreReq:       eigen, gflags, openblas, libexecinfo
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
         -DCMAKE_CXX_FLAGS="%{l_cxxflags} -std=c++11 %{l_cppflags}" \
         -DCMAKE_REQUIRED_LIBRARIES="-lexecinfo" \
-        -DTBB=OFF \
-        -DOPENMP=OFF \
-        -DCXX11_THREADS=ON \
         -DMINIGLOG=ON \
         -DSUITESPARSE=OFF \
         -DCXSPARSE=OFF \
