@@ -1,7 +1,7 @@
 Index: Documentation/Makefile
---- Documentation/Makefile.orig	2019-08-16 22:03:03.000000000 +0200
-+++ Documentation/Makefile	2019-08-31 00:33:09.257674000 +0200
-@@ -136,12 +136,12 @@
+--- Documentation/Makefile.orig	2020-10-29 23:11:30.000000000 +0100
++++ Documentation/Makefile	2020-10-30 14:50:38.289596000 +0100
+@@ -141,12 +141,12 @@
  
  MAKEINFO = makeinfo
  INSTALL_INFO = install-info
@@ -17,9 +17,9 @@ Index: Documentation/Makefile
  
  -include ../config.mak.autogen
 Index: Makefile
---- Makefile.orig	2019-08-16 22:03:03.000000000 +0200
-+++ Makefile	2019-08-31 00:34:11.966546000 +0200
-@@ -529,15 +529,15 @@
+--- Makefile.orig	2020-10-29 23:11:30.000000000 +0100
++++ Makefile	2020-10-30 14:51:54.547291000 +0100
+@@ -524,15 +524,15 @@
  
  prefix = $(HOME)
  bindir = $(prefix)/bin
@@ -38,22 +38,21 @@ Index: Makefile
  htmldir = $(prefix)/share/doc/git-doc
  ETC_GITCONFIG = $(sysconfdir)/gitconfig
  ETC_GITATTRIBUTES = $(sysconfdir)/gitattributes
-@@ -2863,6 +2863,12 @@
+@@ -2929,6 +2929,11 @@
  	$(INSTALL) $(ALL_PROGRAMS) '$(DESTDIR_SQ)$(gitexec_instdir_SQ)'
  	$(INSTALL) -m 644 $(SCRIPT_LIB) '$(DESTDIR_SQ)$(gitexec_instdir_SQ)'
  	$(INSTALL) $(install_bindir_programs) '$(DESTDIR_SQ)$(bindir_SQ)'
 +	$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(prefix)/lib'
 +	$(INSTALL) -m 644 $(LIB_FILE) '$(DESTDIR_SQ)$(prefix)/lib/libgit.a'
 +	$(INSTALL) -m 644 $(XDIFF_LIB) '$(DESTDIR_SQ)$(prefix)/lib/libgit-xdiff.a'
-+	$(INSTALL) -m 644 $(VCSSVN_LIB) '$(DESTDIR_SQ)$(prefix)/lib/libgit-vcssvn.a'
 +	$(INSTALL) -d -m 755 '$(DESTDIR_SQ)$(prefix)/include/git'
 +	for h in $(LIB_H); do b=`echo $$h | sed -e 's;/*[^/][^/]*$$;;'`; $(INSTALL) -d -m 755 $(DESTDIR_SQ)$(prefix)/include/git/$$b; $(INSTALL) -m 644 $$h $(DESTDIR_SQ)$(prefix)/include/git/$$h; done
  ifdef MSVC
  	# We DO NOT install the individual foo.o.pdb files because they
  	# have already been rolled up into the exe's pdb file.
 Index: config.mak.in
---- config.mak.in.orig	2019-08-16 22:03:03.000000000 +0200
-+++ config.mak.in	2019-08-31 00:33:09.258617000 +0200
+--- config.mak.in.orig	2020-10-29 23:11:30.000000000 +0100
++++ config.mak.in	2020-10-30 14:50:38.290142000 +0100
 @@ -14,9 +14,9 @@
  prefix = @prefix@
  exec_prefix = @exec_prefix@
@@ -67,8 +66,8 @@ Index: config.mak.in
  docdir = @docdir@
  
 Index: templates/Makefile
---- templates/Makefile.orig	2019-08-16 22:03:03.000000000 +0200
-+++ templates/Makefile	2019-08-31 00:33:09.258776000 +0200
+--- templates/Makefile.orig	2020-10-29 23:11:30.000000000 +0100
++++ templates/Makefile	2020-10-30 14:50:38.290270000 +0100
 @@ -8,7 +8,7 @@
  TAR ?= tar
  RM ?= rm -f
