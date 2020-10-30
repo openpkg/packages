@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        3.9
-%define       V_reportlab     3.5.53
+%define       V_reportlab     3.5.55
 %define       V_pypdf         1.13
 %define       V_pypdf2        1.26.0
 %define       V_papersize     1.0.1
