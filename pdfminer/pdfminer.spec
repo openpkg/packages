@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_pdfminer_base  20200811
-%define       V_pdfminer_snap  20200811
+%define       V_pdfminer_base  20201030
+%define       V_pdfminer_snap  20201030
 %define       V_python         3.9
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_pdfminer_base}.%{V_pdfminer_snap}
-Release:      20201009
+Release:      20201030
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pdfminer/pdfminer-%{V_pdfminer_snap}.tar.xz
@@ -50,7 +50,7 @@ PreReq:       python
 
 %description
     PDFMiner is a tool for extracting information from PDF documents.
-    It's pdf2txt(1) command line tool can extract text from PDF files.
+    Its pdf2txt(1) command line tool can extract text from PDF files.
 
 %track
     prog pdfminer:base = {
