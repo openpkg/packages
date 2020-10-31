@@ -54,7 +54,6 @@ options {
     transfers-per-ns     2;
     max-transfer-time-in 120;
     transfer-format      one-answer;
-    cleaning-interval    60;
     interface-interval   60;
     listen-on            port 53 { 127.0.0.1; };
     #query-source        address 127.0.0.1 port *;

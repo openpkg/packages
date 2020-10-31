@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20201022
+Release:      20201031
 
 #   package options
 %option       with_dnssec    no
