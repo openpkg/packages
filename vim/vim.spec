@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  1911
+%define       V_pl  1931
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20201027
+Release:      20201101
 
 #   package options
 %option       with_features   normal
@@ -1963,6 +1963,26 @@ Patch1908:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1908
 Patch1909:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1909
 Patch1910:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1910
 Patch1911:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1911
+Patch1912:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1912
+Patch1913:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1913
+Patch1914:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1914
+Patch1915:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1915
+Patch1916:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1916
+Patch1917:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1917
+Patch1918:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1918
+Patch1919:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1919
+Patch1920:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1920
+Patch1921:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1921
+Patch1922:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1922
+Patch1923:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1923
+Patch1924:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1924
+Patch1925:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1925
+Patch1926:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1926
+Patch1927:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1927
+Patch1928:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1928
+Patch1929:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1929
+Patch1930:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1930
+Patch1931:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1931
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
