@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL/LGPL
-Version:      20.01.2
-Release:      20200507
+Version:      20.06.1
+Release:      20201103
 
 #   list of sources
 Source0:      http://dl.mercurylang.org/release/mercury-srcdist-%{version}.tar.gz
