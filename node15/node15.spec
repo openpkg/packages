@@ -63,7 +63,7 @@ Provides:     node = %{version}
 %description
     Node.js (V15) provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 8.4.371.19.
+    on Google V8 JavaScript virtual machine version 8.6.395.17.
 
 %track
     prog node15 = {
