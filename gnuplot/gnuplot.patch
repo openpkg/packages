@@ -1,7 +1,9 @@
+Index: demo/html/linkedaxes.1.js
+Index: demo/html/linkedaxes.html
 Index: src/color.c
---- src/color.c.orig	2016-11-14 21:11:59.000000000 +0100
-+++ src/color.c	2017-09-04 11:04:00.434955000 +0200
-@@ -62,7 +62,7 @@
+--- src/color.c.orig	2020-05-28 00:31:37.000000000 +0200
++++ src/color.c	2020-07-18 20:09:39.186898000 +0200
+@@ -56,7 +56,7 @@
  
  
  void
@@ -11,21 +13,21 @@ Index: src/color.c
    /* initialize global palette */
    sm_palette.colorFormulae = 37;  /* const */
 Index: src/color.h
---- src/color.h.orig	2013-10-22 00:31:59.000000000 +0200
-+++ src/color.h	2017-09-04 11:04:00.435103000 +0200
-@@ -217,7 +217,7 @@
+--- src/color.h.orig	2020-07-18 20:09:39.187084000 +0200
++++ src/color.h	2020-07-18 20:11:41.949026000 +0200
+@@ -201,7 +201,7 @@
  /* ROUTINES */
  
  
--void init_color __PROTO((void));  /* call once to initialize variables */
-+void gnuplot_init_color __PROTO((void));  /* call once to initialize variables */
+-void init_color(void);  /* call once to initialize variables */
++void gnuplot_init_color(void);  /* call once to initialize variables */
  
  
  /*
 Index: src/command.c
---- src/command.c.orig	2017-08-30 20:48:26.000000000 +0200
-+++ src/command.c	2017-09-04 11:09:20.185398000 +0200
-@@ -138,6 +138,8 @@
+--- src/command.c.orig	2020-06-10 23:33:34.000000000 +0200
++++ src/command.c	2020-07-18 20:09:39.187580000 +0200
+@@ -143,6 +143,8 @@
  int vms_ktid;			/* key table id, for translating keystrokes */
  #endif /* VMS */
  
@@ -33,11 +35,11 @@ Index: src/command.c
 +#include <sys/wait.h>
  
  /* static prototypes */
- static void command __PROTO((void));
+ static void command(void);
 Index: src/set.c
---- src/set.c.orig	2017-08-13 07:47:14.000000000 +0200
-+++ src/set.c	2017-09-04 11:04:00.435797000 +0200
-@@ -3284,7 +3284,7 @@
+--- src/set.c.orig	2020-05-13 21:24:43.000000000 +0200
++++ src/set.c	2020-07-18 20:09:39.188178000 +0200
+@@ -3335,7 +3335,7 @@
      free_at(sm_palette.Afunc.at);
      free_at(sm_palette.Bfunc.at);
      free_at(sm_palette.Cfunc.at);
