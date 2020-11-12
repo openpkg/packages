@@ -1,14 +1,19 @@
 Index: srtcore/platform_sys.h
 --- srtcore/platform_sys.h.orig	2020-09-25 13:58:07.000000000 +0200
-+++ srtcore/platform_sys.h	2020-11-04 22:33:21.268043000 +0100
-@@ -66,6 +66,17 @@
++++ srtcore/platform_sys.h	2020-11-12 17:09:21.001554000 +0100
+@@ -45,7 +45,7 @@
+    #endif
+ #else
  
- #endif
+-#if __APPLE__
++#ifdef __APPLE__
+ // XXX Check if this condition doesn't require checking of
+ // also other macros, like TARGET_OS_IOS etc.
  
-+#ifdef BSD
-+
-+#ifdef SRT_IMPORT_EVENT
-+   #include <sys/types.h>
+@@ -59,6 +59,17 @@
+ 
+ #ifdef SRT_IMPORT_EVENT
+    #include <sys/types.h>
 +   #include <sys/event.h>
 +   #include <sys/time.h>
 +   #include <unistd.h>
@@ -16,6 +21,10 @@ Index: srtcore/platform_sys.h
 +
 +#endif
 +
- #ifdef LINUX
- 
- #ifdef SRT_IMPORT_EVENT
++#ifdef BSD
++
++#ifdef SRT_IMPORT_EVENT
++   #include <sys/types.h>
+    #include <sys/event.h>
+    #include <sys/time.h>
+    #include <unistd.h>

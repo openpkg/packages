@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      1.4.2
-Release:      20201104
+Release:      20201112
 
 #   list of sources
 Source0:      https://github.com/Haivision/srt/archive/v%{version}.tar.gz
@@ -41,6 +41,8 @@ Patch0:       srt.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, cmake, tcl
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  openssl
+PreReq:       openssl
 
 %description
     Secure Reliable Transport (SRT) is an open source transport
