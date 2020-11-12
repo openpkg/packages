@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.4.0
-%define       V_dist  1.4.0
+%define       V_opkg  1.5.0
+%define       V_dist  1.5.0
 
 #   package information
 Name:         libunwind
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_opkg}
-Release:      20200522
+Release:      20201112
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/libunwind/libunwind-%{V_dist}.tar.gz
