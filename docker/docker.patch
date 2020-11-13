@@ -1,6 +1,6 @@
 Index: src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go
---- src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go.orig	2020-05-20 08:49:06.000000000 +0200
-+++ src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go	2020-05-20 08:52:24.196058000 +0200
+--- src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go.orig	2020-11-13 23:45:01.000000000 +0100
++++ src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go	2020-11-13 23:45:01.862608000 +0100
 @@ -1,4 +1,4 @@
 -// +build !windows,!darwin,!linux
 +// +build !windows,!darwin,!linux,!freebsd
@@ -8,8 +8,8 @@ Index: src/github.com/docker/cli/cli/config/credentials/default_store_unsupporte
  package credentials
  
 Index: src/github.com/docker/cli/vendor/github.com/containerd/continuity/fs/copy_unix.go
---- src/github.com/docker/cli/vendor/github.com/containerd/continuity/fs/copy_unix.go.orig	2020-05-20 08:49:06.000000000 +0200
-+++ src/github.com/docker/cli/vendor/github.com/containerd/continuity/fs/copy_unix.go	2020-05-20 08:52:24.196206000 +0200
+--- src/github.com/docker/cli/vendor/github.com/containerd/continuity/fs/copy_unix.go.orig	2020-11-13 23:45:01.000000000 +0100
++++ src/github.com/docker/cli/vendor/github.com/containerd/continuity/fs/copy_unix.go	2020-11-13 23:45:01.862759000 +0100
 @@ -108,5 +108,5 @@
  	if !ok {
  		return errors.New("unsupported stat type")
@@ -18,8 +18,8 @@ Index: src/github.com/docker/cli/vendor/github.com/containerd/continuity/fs/copy
 +	return unix.Mknod(dst, uint32(fi.Mode()), uint64(st.Rdev))
  }
 Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go
---- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2020-05-20 08:49:07.000000000 +0200
-+++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go	2020-05-20 08:52:24.196344000 +0200
+--- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2020-11-13 23:45:01.000000000 +0100
++++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go	2020-11-13 23:45:01.862891000 +0100
 @@ -63,7 +63,7 @@
  	s, ok := stat.(*syscall.Stat_t)
  
@@ -30,8 +30,8 @@ Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/arc
  
  	return
 Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go
---- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2020-05-20 08:49:07.000000000 +0200
-+++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go	2020-05-20 08:52:24.196458000 +0200
+--- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2020-11-13 23:45:01.000000000 +0100
++++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go	2020-11-13 23:45:01.863003000 +0100
 @@ -35,7 +35,7 @@
  }
  
@@ -42,8 +42,8 @@ Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/cha
  
  func hasHardlinks(fi os.FileInfo) bool {
 Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/system/mknod.go
---- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/system/mknod.go.orig	2020-05-20 08:49:07.000000000 +0200
-+++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/system/mknod.go	2020-05-20 08:52:24.196571000 +0200
+--- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/system/mknod.go.orig	2020-11-13 23:45:01.000000000 +0100
++++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/system/mknod.go	2020-11-13 23:45:01.863121000 +0100
 @@ -9,7 +9,7 @@
  // Mknod creates a filesystem node (file, device special file or named pipe) named path
  // with attributes specified by mode and dev.
@@ -53,34 +53,9 @@ Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/system/mkno
  }
  
  // Mkdev is used to build the value of linux devices (in /dev/) which specifies major
-Index: src/github.com/docker/cli/vendor/github.com/moby/sys/mountinfo/mountinfo.go
---- src/github.com/docker/cli/vendor/github.com/moby/sys/mountinfo/mountinfo.go.orig	2020-05-20 08:49:07.000000000 +0200
-+++ src/github.com/docker/cli/vendor/github.com/moby/sys/mountinfo/mountinfo.go	2020-05-20 08:52:51.774313000 +0200
-@@ -1,21 +1,11 @@
- package mountinfo
- 
--import "io"
--
- // GetMounts retrieves a list of mounts for the current running process,
- // with an optional filter applied (use nil for no filter).
- func GetMounts(f FilterFunc) ([]*Info, error) {
- 	return parseMountTable(f)
- }
- 
--// GetMountsFromReader retrieves a list of mounts from the
--// reader provided, with an optional filter applied (use nil
--// for no filter). This can be useful in tests or benchmarks
--// that provide a fake mountinfo data.
--func GetMountsFromReader(reader io.Reader, f FilterFunc) ([]*Info, error) {
--	return parseInfoFile(reader, f)
--}
--
- // Mounted determines if a specified mountpoint has been mounted.
- // On Linux it looks at /proc/self/mountinfo.
- func Mounted(mountpoint string) (bool, error) {
 Index: src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/diskwriter_unix.go
---- src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/diskwriter_unix.go.orig	2020-05-20 08:49:07.000000000 +0200
-+++ src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/diskwriter_unix.go	2020-05-20 08:52:24.196824000 +0200
+--- src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/diskwriter_unix.go.orig	2020-11-13 23:45:02.000000000 +0100
++++ src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/diskwriter_unix.go	2020-11-13 23:45:01.863449000 +0100
 @@ -45,7 +45,7 @@
  		mode |= syscall.S_IFBLK
  	}
@@ -91,8 +66,8 @@ Index: src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/diskwriter_
  	}
  	return nil
 Index: src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/stat_unix.go
---- src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/stat_unix.go.orig	2020-05-20 08:49:07.000000000 +0200
-+++ src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/stat_unix.go	2020-05-20 08:52:24.196937000 +0200
+--- src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/stat_unix.go.orig	2020-11-13 23:45:02.000000000 +0100
++++ src/github.com/docker/cli/vendor/github.com/tonistiigi/fsutil/stat_unix.go	2020-11-13 23:45:01.863553000 +0100
 @@ -45,7 +45,7 @@
  			stat.Devminor = int64(minor(uint64(s.Rdev)))
  		}
