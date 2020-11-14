@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      0.6.4
-Release:      20100613
+Version:      0.7
+Release:      20201114
 
 #   list of sources
 Source0:      http://libslack.org/daemon/download/daemon-%{version}.tar.gz
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} subst \
         -e 's;/etc/daemon\.conf;%{l_prefix}/etc/daemon/daemon.conf;' \
         daemon.c
-    ./config
+    ./configure
     %{l_make} %{l_mflags -O}
     %{l_prefix}/bin/pod2man daemon.c >daemon.1
 
