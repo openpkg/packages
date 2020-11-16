@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_pdfcropmargins_base  1.0.1
-%define       V_pdfcropmargins_snap  20201115
+%define       V_pdfcropmargins_base  1.0.2
+%define       V_pdfcropmargins_snap  20201116
 %define       V_python               3.9
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        PDF
 License:      GPL
 Version:      %{V_pdfcropmargins_base}.%{V_pdfcropmargins_snap}
-Release:      20201115
+Release:      20201116
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pdfcropmargins/pdfcropmargins-%{V_pdfcropmargins_snap}.tar.xz
