@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  1976
+%define       V_pl  1991
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20201112
+Release:      20201116
 
 #   package options
 %option       with_features   normal
@@ -2028,6 +2028,21 @@ Patch1973:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1973
 Patch1974:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1974
 Patch1975:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1975
 Patch1976:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1976
+Patch1977:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1977
+Patch1978:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1978
+Patch1979:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1979
+Patch1980:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1980
+Patch1981:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1981
+Patch1982:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1982
+Patch1983:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1983
+Patch1984:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1984
+Patch1985:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1985
+Patch1986:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1986
+Patch1987:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1987
+Patch1988:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1988
+Patch1989:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1989
+Patch1990:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1990
+Patch1991:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1991
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
