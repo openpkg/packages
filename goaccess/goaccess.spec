@@ -52,7 +52,7 @@ PreReq:       ncurses, glib, geoip
     GoAccess is an open source real-time Apache web log analyzer and
     interactive viewer that runs in a terminal and provides fast and
     valuable HTTP statistics for system administrators that require a
-    visual report on the fly.
+    visual report on the fly.x
 
 %track
     prog goaccess = {
