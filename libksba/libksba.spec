@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      GPL/LGPL
-Version:      1.4.0
-Release:      20200522
+Version:      1.5.0
+Release:      20201118
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libksba/libksba-%{version}.tar.bz2
