@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  2000
+%define       V_pl  2013
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20201117
+Release:      20201118
 
 #   package options
 %option       with_features   normal
@@ -2052,6 +2052,19 @@ Patch1997:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1997
 Patch1998:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1998
 Patch1999:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1999
 Patch2000:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2000
+Patch2001:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2001
+Patch2002:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2002
+Patch2003:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2003
+Patch2004:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2004
+Patch2005:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2005
+Patch2006:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2006
+Patch2007:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2007
+Patch2008:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2008
+Patch2009:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2009
+Patch2010:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2010
+Patch2011:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2011
+Patch2012:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2012
+Patch2013:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2013
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
