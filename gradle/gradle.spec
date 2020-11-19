@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 6.7
-%define       V_dist 6.7
+%define       V_opkg 6.7.1
+%define       V_dist 6.7.1
 
 #   package information
 Name:         gradle
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Building
 License:      Apache
 Version:      %{V_opkg}
-Release:      20201016
+Release:      20201119
 
 #   list of sources
 Source0:      https://services.gradle.org/distributions/gradle-%{V_dist}-bin.zip
