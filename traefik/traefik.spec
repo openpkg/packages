@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_traefik_base 2.3.2
-%define       V_traefik_snap 20201020
+%define       V_traefik_base 2.3.3
+%define       V_traefik_snap 20201119
 
 #   package information
 Name:         traefik
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_traefik_base}.%{V_traefik_snap}
-Release:      20201020
+Release:      20201119
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/traefik/traefik-%{V_traefik_snap}.tar.xz
