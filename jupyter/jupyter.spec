@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_jupyter_base  4.6.3
-%define       V_jupyter_snap  20200219
+%define       V_jupyter_base  4.7.0
+%define       V_jupyter_snap  20201118
 
 #   package information
 Name:         jupyter
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      BSD
 Version:      %{V_jupyter_base}.%{V_jupyter_snap}
-Release:      20200219
+Release:      20201119
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jupyter/jupyter-%{V_jupyter_snap}.tar.xz
@@ -92,6 +92,7 @@ PreReq:       zmq
         rm -rf lib/python*/site-packages/nbconvert/preprocessors/tests
         rm -f  lib/python*/site-packages/setuptools/command/launcher\ manifest.xml
         rm -f  lib/python*/site-packages/setuptools/script\ \(dev\).tmpl
+        rm -rf lib/python*/site-packages/nbclient/tests/files
 
         #   remove useless files
         rm -rf share/man
