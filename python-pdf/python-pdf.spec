@@ -28,7 +28,7 @@
 %define       V_pypdf2        1.26.0
 %define       V_papersize     1.0.1
 %define       V_pdfrw         0.4
-%define       V_pymupdf       1.18.3
+%define       V_pymupdf       1.18.4
 
 #   package information
 Name:         python-pdf
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20201111
+Release:      20201120
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/r/reportlab/reportlab-%{V_reportlab}.tar.gz
