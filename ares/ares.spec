@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        DNS
 License:      MIT
-Version:      1.16.1
-Release:      20200512
+Version:      1.17.1
+Release:      20201120
 
 #   list of sources
 Source0:      http://c-ares.haxx.se/download/c-ares-%{version}.tar.gz
@@ -64,6 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --disable-tests \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
