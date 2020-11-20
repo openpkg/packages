@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_dsig      1.1.1
+%define       V_dsig      1.1.2
 %define       V_dsig_snap 20201120
 
 #   package information
