@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      3.5.27
-Release:      20150213
+Version:      3.5.28
+Release:      20201122
 
 #   list of sources
 Source0:      http://download.sourceforge.net/djvu/djvulibre-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make, autoconf, automake
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libiconv, jpeg, tiff, zlib
 PreReq:       libiconv, jpeg, tiff, zlib
@@ -66,6 +66,7 @@ PreReq:       libiconv, jpeg, tiff, zlib
     %setup -q
 
 %build
+    sh autogen.sh
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
