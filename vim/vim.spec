@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  2029
+%define       V_pl  2030
 
 #   package information
 Name:         vim
@@ -2081,6 +2081,7 @@ Patch2026:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2026
 Patch2027:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2027
 Patch2028:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2028
 Patch2029:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2029
+Patch2030:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2030
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
