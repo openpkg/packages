@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_kubebox      0.8.0
-%define       V_kubebox_snap 20200414
+%define       V_kubebox      0.9.0
+%define       V_kubebox_snap 20201122
 
 #   package information
 Name:         kubebox
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_kubebox}
-Release:      20200414
+Release:      20201122
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kubebox/kubebox-%{V_kubebox}-%{V_kubebox_snap}.tar.gz
