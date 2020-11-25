@@ -1,21 +1,21 @@
 Index: config/manifest.inc.php
---- config/manifest.inc.php.orig	2019-10-29 05:44:58.000000000 +0100
-+++ config/manifest.inc.php	2019-10-29 19:19:32.968805000 +0100
-@@ -1142,7 +1142,7 @@
- 		"misc/cron/archive.sh" => array("1231", "a8614267f1c30506126480621f5f4fcf"),
+--- config/manifest.inc.php.orig	2020-11-25 09:04:21.424553000 +0100
++++ config/manifest.inc.php	2020-11-25 10:12:45.014818000 +0100
+@@ -870,7 +870,7 @@
+ 		"misc/cron/archive.sh" => array("1231", "97d13f1cc9acf566d0397daa07a37511"),
  		"misc/cron/.htaccess" => array("103", "9430d4c88b1d229030349569fefc7b35"),
- 		"misc/cron/updatetoken.php" => array("1751", "510b084449c64c27435640d22e235f7b"),
+ 		"misc/cron/updatetoken.php" => array("1542", "53fab8d2cc7b17b7bf2ef311a709d2cd"),
 -		"misc/How to install Matomo.html" => array("341", "ba1d7c94ccc5ceff13ab4cd2b59d07d0"),
 +		"misc/How-to-install-Matomo.html" => array("341", "ba1d7c94ccc5ceff13ab4cd2b59d07d0"),
+ 		"misc/log-analytics/CHANGELOG.md" => array("381", "18d6d84a6876d99f204780512da608ef"),
  		"misc/log-analytics/CONTRIBUTING.md" => array("349", "7992f705ce8c7f34fc1f995293a37ecd"),
- 		"misc/log-analytics/import_logs.py" => array("105343", "f2766745cc5dc97553dc6a749c941c53"),
- 		"misc/log-analytics/LEGALNOTICE" => array("673", "14274b30750d923df08a2cc2dca6b261"),
-@@ -3895,7 +3895,7 @@
+ 		"misc/log-analytics/import_logs.py" => array("106197", "7761af9935c33743e9ebc05bc8c0c4bc"),
+@@ -3858,7 +3858,7 @@
  		"plugins/Morpheus/icons/dist/brand/Cat.png" => array("374", "77f3314a14ebb993c26f6c324787de97"),
  		"plugins/Morpheus/icons/dist/brand/Celkon.png" => array("223", "9ea5316b77c801995d39fc1cbff51005"),
  		"plugins/Morpheus/icons/dist/brand/Cherry_Mobile.png" => array("398", "56e895fff2d0c9e606dac34de4a0e4c7"),
--		"plugins/Morpheus/icons/dist/brand/China Mobile.png" => array("1352", "279b02f35514103928b0b96190864bb9"),
-+		"plugins/Morpheus/icons/dist/brand/China-Mobile.png" => array("1352", "279b02f35514103928b0b96190864bb9"),
+-		"plugins/Morpheus/icons/dist/brand/China Mobile.png" => array("1371", "e6becb8cb7c87d51b65a3e2b97ee84f7"),
++		"plugins/Morpheus/icons/dist/brand/China-Mobile.png" => array("1371", "e6becb8cb7c87d51b65a3e2b97ee84f7"),
+ 		"plugins/Morpheus/icons/dist/brand/Clarmin.png" => array("503", "4a1d6b12363ebf7e9ee45ffddd374fc2"),
  		"plugins/Morpheus/icons/dist/brand/CnM.png" => array("263", "78d2e8f4eec83adf8a45626451751ea9"),
- 		"plugins/Morpheus/icons/dist/brand/Comio.png" => array("1777", "e2f7c9a5a91921b89ada16272f97f802"),
- 		"plugins/Morpheus/icons/dist/brand/Compal.png" => array("1026", "c3e1b11103f4533b33136f0ce170f9d1"),
+ 		"plugins/Morpheus/icons/dist/brand/Comio.png" => array("1816", "c7fb8f026d43fdf10907760c73fb1e07"),
