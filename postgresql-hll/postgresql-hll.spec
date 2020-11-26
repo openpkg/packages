@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      2.14
-Release:      20191117
+Version:      2.15
+Release:      20201126
 
 #   list of sources
 Source0:      https://github.com/citusdata/postgresql-hll/archive/v%{version}.tar.gz
@@ -78,7 +78,6 @@ PreReq:       postgresql
         $RPM_BUILD_ROOT%{l_prefix}/lib/postgresql/
     %{l_shtool} install -c -m 644 \
         hll.control \
-        hll-*.sql \
         $RPM_BUILD_ROOT%{l_prefix}/share/postgresql/extension/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
