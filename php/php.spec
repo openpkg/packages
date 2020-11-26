@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      PHP
-Version:      7.4.12
-Release:      20201029
+Version:      8.0.0
+Release:      20201126
 
 #   package options
 %option       with_cgi                  no
@@ -55,7 +55,6 @@ Release:      20201029
 %option       with_iconv                no
 %option       with_imap                 no
 %option       with_intl                 no
-%option       with_json                 no
 %option       with_tokenizer            no
 %option       with_mbregex              no
 %option       with_mbstring             no
@@ -433,11 +432,6 @@ PreReq:       gmp
 %if "%{with_intl}" == "yes"
         --enable-intl \
         --with-icu-dir=%{l_prefix} \
-%endif
-%if "%{with_json}" == "yes"
-        --enable-json \
-%else
-        --disable-json \
 %endif
 %if "%{with_tokenizer}" == "yes"
         --enable-tokenizer \
