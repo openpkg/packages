@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      1.6.0
-Release:      20201121
+Version:      1.6.1
+Release:      20201126
 
 #   list of sources
 Source0:      https://github.com/zerotier/ZeroTierOne/archive/%{version}.tar.gz
