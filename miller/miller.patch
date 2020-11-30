@@ -1,12 +1,12 @@
 Index: c/Makefile.in
---- c/Makefile.in.orig	2017-07-20 20:32:03.203482000 +0200
-+++ c/Makefile.in	2017-07-20 20:32:48.333575000 +0200
-@@ -400,7 +400,7 @@
- # * gprof mlrp gmon.out > myfile.txt
- # Note: works on Linux; not on OSX. On FreeBSD it sounds like it'll need an
- # extra -lc on the link line.
--mlrp_CFLAGS = -g -pg ${AM_CFLAGS}
-+mlrp_CFLAGS = ${AM_CFLAGS}
- mlrp_LDFLAGS = ${mlr_LDFLAGS}
- mlrp_LDADD = ${mlr_LDADD}
- mlrp_SOURCES = ${mlr_SOURCES}
+--- c/Makefile.in.orig	2020-11-30 20:24:24.987445000 +0100
++++ c/Makefile.in	2020-11-30 20:26:00.724710000 +0100
+@@ -395,7 +395,7 @@
+ # Other executable variants
+ 
+ # Debug version:
+-mlrg_CFLAGS = -g ${AM_CFLAGS}
++mlrg_CFLAGS = ${AM_CFLAGS}
+ mlrg_LDFLAGS = ${mlr_LDFLAGS}
+ mlrg_LDADD = ${mlr_LDADD}
+ mlrg_SOURCES = ${mlr_SOURCES}
