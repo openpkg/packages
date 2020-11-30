@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_full   2.2.8
+%define       V_full   2.2.9
 %define       V_major  2.2
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_full}
-Release:      20190831
+Release:      20201130
 
 #   list of sources
 Source0:      http://main.slony.info/downloads/%{V_major}/source/slony1-%{V_full}.tar.bz2
