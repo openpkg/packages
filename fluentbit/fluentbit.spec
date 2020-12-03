@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Logging
 License:      Apache
-Version:      1.6.7
+Version:      1.6.8
 Release:      20201203
 
 #   list of sources
