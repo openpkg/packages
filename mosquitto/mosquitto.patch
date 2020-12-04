@@ -1,7 +1,7 @@
 Index: client/client_shared.h
---- client/client_shared.h.orig	2019-09-12 18:24:07.000000000 +0200
-+++ client/client_shared.h	2019-09-13 07:42:40.659132000 +0200
-@@ -18,6 +18,7 @@
+--- client/client_shared.h.orig	2020-12-03 01:07:02.000000000 +0100
++++ client/client_shared.h	2020-12-04 14:47:15.374209000 +0100
+@@ -20,6 +20,7 @@
  #define CLIENT_CONFIG_H
  
  #include <stdio.h>
@@ -10,9 +10,9 @@ Index: client/client_shared.h
  #ifdef WIN32
  #  include <winsock2.h>
 Index: config.mk
---- config.mk.orig	2019-09-12 18:24:07.000000000 +0200
-+++ config.mk	2019-09-13 07:42:40.659394000 +0200
-@@ -274,20 +274,20 @@
+--- config.mk.orig	2020-12-03 01:07:02.000000000 +0100
++++ config.mk	2020-12-04 14:47:15.374375000 +0100
+@@ -320,20 +320,20 @@
  
  ifeq ($(WITH_WEBSOCKETS),yes)
  	BROKER_CPPFLAGS:=$(BROKER_CPPFLAGS) -DWITH_WEBSOCKETS
@@ -40,9 +40,9 @@ Index: config.mk
  
  ifeq ($(WITH_STRIP),yes)
 Index: lib/CMakeLists.txt
---- lib/CMakeLists.txt.orig	2019-09-12 18:24:07.000000000 +0200
-+++ lib/CMakeLists.txt	2019-09-13 07:42:40.659627000 +0200
-@@ -74,21 +74,6 @@
+--- lib/CMakeLists.txt.orig	2020-12-03 01:07:02.000000000 +0100
++++ lib/CMakeLists.txt	2020-12-04 14:47:15.374484000 +0100
+@@ -83,21 +83,6 @@
  	endif (ARES_HEADER)
  endif (WITH_SRV)
  
@@ -65,9 +65,9 @@ Index: lib/CMakeLists.txt
  	add_library(libmosquitto_static STATIC ${C_SRC})
  	if (WITH_PIC)
 Index: lib/cpp/CMakeLists.txt
---- lib/cpp/CMakeLists.txt.orig	2019-09-12 18:24:07.000000000 +0200
-+++ lib/cpp/CMakeLists.txt	2019-09-13 07:42:40.659836000 +0200
-@@ -4,17 +4,6 @@
+--- lib/cpp/CMakeLists.txt.orig	2020-12-03 01:07:02.000000000 +0100
++++ lib/cpp/CMakeLists.txt	2020-12-04 14:47:15.374627000 +0100
+@@ -5,17 +5,6 @@
  
  set(CPP_SRC mosquittopp.cpp mosquittopp.h)
  
@@ -86,9 +86,9 @@ Index: lib/cpp/CMakeLists.txt
  	add_library(mosquittopp_static STATIC
  		${C_SRC}
 Index: lib/mosquitto.c
---- lib/mosquitto.c.orig	2019-09-12 18:24:07.000000000 +0200
-+++ lib/mosquitto.c	2019-09-13 07:42:40.660124000 +0200
-@@ -16,6 +16,10 @@
+--- lib/mosquitto.c.orig	2020-12-03 01:07:02.000000000 +0100
++++ lib/mosquitto.c	2020-12-04 14:47:15.374803000 +0100
+@@ -18,6 +18,10 @@
  
  #include "config.h"
  
@@ -100,9 +100,9 @@ Index: lib/mosquitto.c
  #include <signal.h>
  #include <string.h>
 Index: lib/tls_mosq.c
---- lib/tls_mosq.c.orig	2019-09-12 18:24:07.000000000 +0200
-+++ lib/tls_mosq.c	2019-09-13 07:42:40.660315000 +0200
-@@ -24,6 +24,7 @@
+--- lib/tls_mosq.c.orig	2020-12-03 01:07:02.000000000 +0100
++++ lib/tls_mosq.c	2020-12-04 14:47:15.374977000 +0100
+@@ -26,6 +26,7 @@
  #else
  #  include <arpa/inet.h>
  #  include <sys/socket.h>
@@ -111,9 +111,9 @@ Index: lib/tls_mosq.c
  #endif
  
 Index: lib/tls_mosq.h
---- lib/tls_mosq.h.orig	2019-09-12 18:24:07.000000000 +0200
-+++ lib/tls_mosq.h	2019-09-13 07:42:40.660457000 +0200
-@@ -27,6 +27,7 @@
+--- lib/tls_mosq.h.orig	2020-12-03 01:07:02.000000000 +0100
++++ lib/tls_mosq.h	2020-12-04 14:47:15.375166000 +0100
+@@ -29,6 +29,7 @@
  
  #include <openssl/ssl.h>
  #include <openssl/engine.h>
@@ -122,9 +122,9 @@ Index: lib/tls_mosq.h
  int mosquitto__server_certificate_verify(int preverify_ok, X509_STORE_CTX *ctx);
  int mosquitto__verify_certificate_hostname(X509 *cert, const char *hostname);
 Index: src/CMakeLists.txt
---- src/CMakeLists.txt.orig	2019-09-12 18:24:07.000000000 +0200
-+++ src/CMakeLists.txt	2019-09-13 07:42:40.660647000 +0200
-@@ -149,7 +149,11 @@
+--- src/CMakeLists.txt.orig	2020-12-03 01:07:02.000000000 +0100
++++ src/CMakeLists.txt	2020-12-04 14:47:15.375383000 +0100
+@@ -173,7 +173,11 @@
      elseif(QNX)
          set(MOSQ_LIBS ${MOSQ_LIBS} m socket)
      else(APPLE)
@@ -137,7 +137,7 @@ Index: src/CMakeLists.txt
          find_library(LIBRT rt)
          if (LIBRT)
              set (MOSQ_LIBS ${MOSQ_LIBS} rt)
-@@ -163,13 +167,13 @@
+@@ -187,13 +191,13 @@
  
  if (WITH_WEBSOCKETS)
  	if (STATIC_WEBSOCKETS)
@@ -154,9 +154,9 @@ Index: src/CMakeLists.txt
  endif (WITH_WEBSOCKETS)
  
 Index: src/mosquitto.c
---- src/mosquitto.c.orig	2019-09-12 18:24:07.000000000 +0200
-+++ src/mosquitto.c	2019-09-13 07:42:40.660863000 +0200
-@@ -16,6 +16,11 @@
+--- src/mosquitto.c.orig	2020-12-03 01:07:02.000000000 +0100
++++ src/mosquitto.c	2020-12-04 14:47:15.375634000 +0100
+@@ -18,6 +18,11 @@
  
  #include "config.h"
  
@@ -168,7 +168,7 @@ Index: src/mosquitto.c
  #ifndef WIN32
  /* For initgroups() */
  #  include <unistd.h>
-@@ -32,6 +37,7 @@
+@@ -34,6 +39,7 @@
  #endif
  
  #ifndef WIN32
@@ -176,7 +176,7 @@ Index: src/mosquitto.c
  #  include <sys/time.h>
  #endif
  
-@@ -39,6 +45,8 @@
+@@ -41,6 +47,8 @@
  #include <signal.h>
  #include <stdio.h>
  #include <string.h>
@@ -186,9 +186,9 @@ Index: src/mosquitto.c
  #  include <systemd/sd-daemon.h>
  #endif
 Index: src/mosquitto_broker_internal.h
---- src/mosquitto_broker_internal.h.orig	2019-09-12 18:24:07.000000000 +0200
-+++ src/mosquitto_broker_internal.h	2019-09-13 07:42:40.661104000 +0200
-@@ -20,6 +20,8 @@
+--- src/mosquitto_broker_internal.h.orig	2020-12-03 01:07:02.000000000 +0100
++++ src/mosquitto_broker_internal.h	2020-12-04 14:47:15.375926000 +0100
+@@ -22,6 +22,8 @@
  
  #include "config.h"
  #include <stdio.h>
@@ -198,21 +198,21 @@ Index: src/mosquitto_broker_internal.h
  #ifdef WITH_WEBSOCKETS
  #  include <libwebsockets.h>
 Index: src/signals.c
---- src/signals.c.orig	2019-09-12 18:24:07.000000000 +0200
-+++ src/signals.c	2019-09-13 07:42:40.661262000 +0200
-@@ -39,6 +39,8 @@
- #include <signal.h>
+--- src/signals.c.orig	2020-12-04 14:47:15.376142000 +0100
++++ src/signals.c	2020-12-04 14:47:30.127339000 +0100
+@@ -28,6 +28,8 @@
  #include <stdio.h>
- #include <string.h>
+ #include <stdbool.h>
+ #include <signal.h>
 +#include <sys/types.h>
 +#include <sys/socket.h>
- #ifdef WITH_SYSTEMD
- #  include <systemd/sd-daemon.h>
- #endif
+ 
+ #ifdef WITH_PERSISTENCE
+ extern bool flag_db_backup;
 Index: src/websockets.c
---- src/websockets.c.orig	2019-09-12 18:24:07.000000000 +0200
-+++ src/websockets.c	2019-09-13 07:42:40.661480000 +0200
-@@ -31,6 +31,8 @@
+--- src/websockets.c.orig	2020-12-03 01:07:02.000000000 +0100
++++ src/websockets.c	2020-12-04 14:47:15.376440000 +0100
+@@ -20,6 +20,8 @@
  
  #include "config.h"
  
