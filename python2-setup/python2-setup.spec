@@ -29,7 +29,7 @@
 %define       V_pip            20.3.1
 %define       V_pbr            5.5.1
 %define       V_cython         0.29.21
-%define       V_wheel          0.36.0
+%define       V_wheel          0.36.1
 
 #   package information
 Name:         python2-setup
@@ -42,7 +42,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20201203
+Release:      20201205
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.zip
