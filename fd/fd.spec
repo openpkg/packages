@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      MIT
-Version:      8.2.0
+Version:      8.2.1
 Release:      20201207
 
 #   list of sources
