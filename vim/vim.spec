@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  2115
+%define       V_pl  2123
 
 #   package information
 Name:         vim
@@ -2167,6 +2167,14 @@ Patch2112:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2112
 Patch2113:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2113
 Patch2114:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2114
 Patch2115:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2115
+Patch2116:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2116
+Patch2117:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2117
+Patch2118:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2118
+Patch2119:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2119
+Patch2120:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2120
+Patch2121:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2121
+Patch2122:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2122
+Patch2123:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2123
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
