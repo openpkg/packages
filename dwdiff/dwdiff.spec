@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Patching
 License:      GPL
-Version:      2.1.3
-Release:      20200721
+Version:      2.1.4
+Release:      20201213
 
 #   list of sources
 Source0:      http://os.ghalkes.nl/dist/dwdiff-%{version}.tar.bz2
