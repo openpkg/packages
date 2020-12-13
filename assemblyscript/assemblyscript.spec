@@ -52,7 +52,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     giving developers low-level control over their code.
 
 %track
-    prog assemblyscript = {
+    prog assemblyscript:release = {
+        version   = %{V_assemblyscript}
+        url       = https://github.com/AssemblyScript/assemblyscript/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
+    prog assemblyscript:snapshot = {
         version   = %{V_assemblyscript}-%{V_assemblyscript_snap}
         url       = http://download.openpkg.org/components/versioned/assemblyscript/
         regex     = assemblyscript-(__VER__)\.tar\.gz
