@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      LGPL
-Version:      8.10.2
-Release:      20201016
+Version:      8.10.3
+Release:      20201213
 
 #   package options
 %option       with_svg  yes
