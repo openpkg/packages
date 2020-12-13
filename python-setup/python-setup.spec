@@ -31,7 +31,7 @@
 %define       V_cython         0.29.21
 %define       V_incremental    17.5.0
 %define       V_dev            0.4.0
-%define       V_wheel          0.36.1
+%define       V_wheel          0.36.2
 
 #   package information
 Name:         python-setup
