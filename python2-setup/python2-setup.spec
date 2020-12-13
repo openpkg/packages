@@ -29,7 +29,7 @@
 %define       V_pip            20.3.1
 %define       V_pbr            5.5.1
 %define       V_cython         0.29.21
-%define       V_wheel          0.36.1
+%define       V_wheel          0.36.2
 
 #   package information
 Name:         python2-setup
