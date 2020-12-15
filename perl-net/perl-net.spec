@@ -54,7 +54,7 @@
 %define       V_net_dhcp              0.696
 %define       V_net_proxy             0.13
 %define       V_net_stomp             0.42
-%define       V_net_stomp_receipt     0.36
+%define       V_net_stomp_receipt     0.40
 %define       V_net_rabbitmq          0.0.4
 %define       V_netaddr_ip            4.079
 %define       V_net_http              6.06
@@ -71,7 +71,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20200926
+Release:      20201215
 
 #   package options
 %option       with_pcap   no
