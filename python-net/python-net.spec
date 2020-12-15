@@ -35,7 +35,7 @@
 %define       V_autobahn      20.12.2
 %define       V_ipaddress     1.0.23
 %define       V_idna          2.10
-%define       V_wsaccel       0.6.2
+%define       V_wsaccel       0.6.3
 %define       V_treq          20.9.0
 %define       V_txaio         20.4.1
 %define       V_txtorcon      20.0.0
