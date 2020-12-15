@@ -30,7 +30,7 @@
 %define       V_celery        5.0.2
 %define       V_carrot        0.10.7
 %define       V_ghettoq       0.4.5
-%define       V_ipy           1.00
+%define       V_ipy           1.01
 %define       V_netaddr       0.8.0
 %define       V_autobahn      20.12.2
 %define       V_ipaddress     1.0.23
