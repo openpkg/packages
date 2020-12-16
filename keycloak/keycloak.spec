@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      LGPL
-Version:      11.0.3
-Release:      20201107
+Version:      12.0.0
+Release:      20201217
 
 #   list of sources
-Source0:      http://downloads.jboss.org/keycloak/%{version}/keycloak-%{version}.tar.gz
+Source0:      https://github.com/keycloak/keycloak/releases/download/%{version}/keycloak-%{version}.tar.gz
 Source1:      rc.keycloak
 
 #   build information
