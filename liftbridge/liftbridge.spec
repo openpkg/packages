@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_liftbridge_base  1.3.0
-%define       V_liftbridge_snap  20201016
+%define       V_liftbridge_base  1.4.0
+%define       V_liftbridge_snap  20201217
 
 #   package information
 Name:         liftbridge
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_liftbridge_base}.%{V_liftbridge_snap}
-Release:      20201016
+Release:      20201217
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/liftbridge/liftbridge-%{V_liftbridge_snap}.tar.xz
