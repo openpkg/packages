@@ -1,32 +1,32 @@
 Index: Makefile
---- Makefile.orig	2020-05-22 07:04:00.000000000 +0200
-+++ Makefile	2020-08-13 09:50:18.339397000 +0200
-@@ -46,8 +46,8 @@
+--- Makefile.orig	2020-12-17 00:00:18.000000000 +0100
++++ Makefile	2020-12-17 11:49:37.831081000 +0100
+@@ -49,8 +49,8 @@
  # skip zwrapper, can't build that on alternate architectures without the proper zlib installed
  .PHONY: allzstd
  allzstd: lib-all
--	$(MAKE) -C $(PRGDIR) all
--	$(MAKE) -C $(TESTDIR) all
-+	$(MAKE) $(MFLAGS) -C $(PRGDIR) all
-+	$(MAKE) $(MFLAGS) -C $(TESTDIR) all
+-	$(Q)$(MAKE) -C $(PRGDIR) all
+-	$(Q)$(MAKE) -C $(TESTDIR) all
++	$(Q)$(MAKE) $(MFLAGS) -C $(PRGDIR) all
++	$(Q)$(MAKE) $(MFLAGS) -C $(TESTDIR) all
  
  .PHONY: all32
  all32:
-@@ -56,11 +56,11 @@
- 
+@@ -60,11 +60,11 @@
  .PHONY: lib lib-release libzstd.a
+ lib-all : lib
  lib lib-release lib-all :
--	@$(MAKE) -C $(ZSTDDIR) $@
-+	@$(MAKE) $(MFLAGS) -C $(ZSTDDIR) $@
+-	$(Q)$(MAKE) -C $(ZSTDDIR) $@
++	$(Q)$(MAKE) $(MFLAGS) -C $(ZSTDDIR) $@
  
  .PHONY: zstd zstd-release
  zstd zstd-release:
--	@$(MAKE) -C $(PRGDIR) $@
-+	@$(MAKE) $(MFLAGS) -C $(PRGDIR) $@
- 	cp $(PRGDIR)/zstd$(EXT) .
+-	$(Q)$(MAKE) -C $(PRGDIR) $@
++	$(Q)$(MAKE) $(MFLAGS) -C $(PRGDIR) $@
+ 	$(Q)ln -sf $(PRGDIR)/zstd$(EXT) zstd$(EXT)
  
  .PHONY: zstdmt
-@@ -110,7 +110,7 @@
+@@ -114,7 +114,7 @@
  ## man: generate man page
  .PHONY: man
  man:
@@ -35,54 +35,57 @@ Index: Makefile
  
  ## contrib: build all supported projects in `/contrib` directory
  .PHONY: contrib
-@@ -176,8 +176,8 @@
+@@ -182,8 +182,8 @@
  
  .PHONY: install armtest usan asan uasan
  install:
--	@$(MAKE) -C $(ZSTDDIR) $@
--	@$(MAKE) -C $(PRGDIR) $@
-+	@$(MAKE) $(MFLAGS) -C $(ZSTDDIR) $@
-+	@$(MAKE) $(MFLAGS) -C $(PRGDIR) $@
+-	$(Q)$(MAKE) -C $(ZSTDDIR) $@
+-	$(Q)$(MAKE) -C $(PRGDIR) $@
++	$(Q)$(MAKE) $(MFLAGS) -C $(ZSTDDIR) $@
++	$(Q)$(MAKE) $(MFLAGS) -C $(PRGDIR) $@
  
  .PHONY: uninstall
  uninstall:
 Index: lib/Makefile
---- lib/Makefile.orig	2020-05-22 07:04:00.000000000 +0200
-+++ lib/Makefile	2020-08-13 09:43:36.005062000 +0200
-@@ -182,12 +182,12 @@
+--- lib/Makefile.orig	2020-12-17 00:00:18.000000000 +0100
++++ lib/Makefile	2020-12-17 11:50:19.510778000 +0100
+@@ -9,7 +9,7 @@
+ # ################################################################
  
- .PHONY: default lib-all all clean install uninstall
- 
+ .PHONY: default
 -default: lib-release
 +default: all
  
+ # define silent mode as default (verbose mode with V=1 or VERBOSE=1)
+ $(V)$(VERBOSE).SILENT:
+@@ -220,7 +220,7 @@
  # alias
  lib-all: all
  
 -all: lib
 +all: libzstd.a libzstd.pc
  
- libzstd.a: ARFLAGS = rcs
- libzstd.a: $(ZSTD_OBJ)
-@@ -287,17 +287,9 @@
- endif
- endif
+ .PHONY: libzstd.a  # must be run every time
  
--ifneq (,$(filter $(shell uname),FreeBSD NetBSD DragonFly))
--PKGCONFIGDIR ?= $(PREFIX)/libdata/pkgconfig
+@@ -380,17 +380,9 @@
+ # to PREFIX, rather than as a resolved value.
+ PCEXEC_PREFIX := $(if $(HAS_EXPLICIT_EXEC_PREFIX),$(EXEC_PREFIX),$${prefix})
+ 
+-ifneq (,$(filter $(UNAME),FreeBSD NetBSD DragonFly))
+-  PKGCONFIGDIR ?= $(PREFIX)/libdata/pkgconfig
 -else
- PKGCONFIGDIR ?= $(LIBDIR)/pkgconfig
+   PKGCONFIGDIR ?= $(LIBDIR)/pkgconfig
 -endif
  
--ifneq (,$(filter $(shell uname),SunOS))
--INSTALL ?= ginstall
+-ifneq (,$(filter $(UNAME),SunOS))
+-  INSTALL ?= ginstall
 -else
- INSTALL ?= install
+   INSTALL ?= install
 -endif
  
  INSTALL_PROGRAM ?= $(INSTALL)
  INSTALL_DATA    ?= $(INSTALL) -m 644
-@@ -312,7 +304,7 @@
+@@ -407,7 +399,7 @@
            -e 's|@VERSION@|$(VERSION)|' \
            $< >$@
  
@@ -92,9 +95,9 @@ Index: lib/Makefile
  
  install-pc: libzstd.pc
 Index: programs/Makefile
---- programs/Makefile.orig	2020-05-22 07:04:00.000000000 +0200
-+++ programs/Makefile	2020-08-13 09:43:36.005199000 +0200
-@@ -352,7 +352,7 @@
+--- programs/Makefile.orig	2020-12-17 00:00:18.000000000 +0100
++++ programs/Makefile	2020-12-17 11:37:11.153369000 +0100
+@@ -441,7 +441,7 @@
  bindir      ?= $(exec_prefix)/bin
  BINDIR      ?= $(bindir)
  datarootdir ?= $(PREFIX)/share
@@ -102,4 +105,4 @@ Index: programs/Makefile
 +mandir      ?= $(PREFIX)/man
  man1dir     ?= $(mandir)/man1
  
- ifneq (,$(filter $(shell uname),OpenBSD FreeBSD NetBSD DragonFly SunOS))
+ ifneq (,$(filter $(UNAME),OpenBSD FreeBSD NetBSD DragonFly SunOS))
