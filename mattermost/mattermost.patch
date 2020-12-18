@@ -1,7 +1,7 @@
-Index: mattermost-server-5.29.1/Makefile
---- mattermost-server-5.29.1/Makefile.orig	2020-04-15 10:38:57.000000000 +0200
-+++ mattermost-server-5.29.1/Makefile	2020-04-17 10:22:29.241853000 +0200
-@@ -13,13 +13,13 @@
+Index: mattermost-server-5.30.1/Makefile
+--- mattermost-server-5.30.1/Makefile.orig	2020-12-16 18:11:52.000000000 +0100
++++ mattermost-server-5.30.1/Makefile	2020-12-18 21:05:32.492313000 +0100
+@@ -12,13 +12,13 @@
  # Build Flags
  BUILD_NUMBER ?= $(BUILD_NUMBER:)
  BUILD_DATE = $(shell date -u)
@@ -17,22 +17,22 @@ Index: mattermost-server-5.29.1/Makefile
  BUILD_ENTERPRISE_READY = false
  BUILD_TYPE_NAME = team
  BUILD_HASH_ENTERPRISE = none
-Index: mattermost-server-5.29.1/build/release.mk
---- mattermost-server-5.29.1/build/release.mk.orig	2020-04-15 10:38:57.000000000 +0200
-+++ mattermost-server-5.29.1/build/release.mk	2020-04-17 10:22:29.242030000 +0200
-@@ -28,7 +28,8 @@
- 	env GOOS=windows GOARCH=amd64 $(GO) build -o $(GOBIN)/windows_amd64 $(GOFLAGS) -trimpath -ldflags '$(LDFLAGS)' ./...
+Index: mattermost-server-5.30.1/build/release.mk
+--- mattermost-server-5.30.1/build/release.mk.orig	2020-12-16 18:11:52.000000000 +0100
++++ mattermost-server-5.30.1/build/release.mk	2020-12-18 21:05:32.492465000 +0100
+@@ -54,7 +54,8 @@
+ 	env GOOS=windows GOARCH=amd64 $(GO) build -o $(GOBIN)/windows_amd64 $(GOFLAGS) -trimpath -ldflags '$(LDFLAGS)' ./cmd/...
  endif
  
 -build: build-linux build-windows build-osx
 +build:
 +	$(GO) build -v $(GOFLAGS) $(GO_LINKER_FLAGS) -o mattermost cmd/mattermost/*.go
  
- build-client:
- 	@echo Building mattermost web app
+ build-cmd: build-cmd-linux build-cmd-windows build-cmd-osx
+ 
 Index: mattermost/config/config.json
---- mattermost/config/config.json.orig	2020-04-16 00:25:50.000000000 +0200
-+++ mattermost/config/config.json	2020-04-17 10:45:25.935985000 +0200
+--- mattermost/config/config.json.orig	2020-12-18 14:52:25.000000000 +0100
++++ mattermost/config/config.json	2020-12-18 21:06:24.269321000 +0100
 @@ -1,9 +1,9 @@
  {
    "ServiceSettings": {
@@ -45,18 +45,16 @@ Index: mattermost/config/config.json
      "ConnectionSecurity": "",
      "TLSCertFile": "",
      "TLSKeyFile": "",
-@@ -131,8 +131,8 @@
-     "IosMinVersion": ""
+@@ -144,7 +144,7 @@
    },
    "SqlSettings": {
--    "DriverName": "mysql",
--    "DataSource": "mmuser:mostest@tcp(localhost:3306)/mattermost_test?charset=utf8mb4,utf8\u0026readTimeout=30s\u0026writeTimeout=30s",
-+    "DriverName": "postgres",
+     "DriverName": "postgres",
+-    "DataSource": "postgres://mmuser:mostest@localhost/mattermost_test?sslmode=disable\u0026connect_timeout=10",
 +    "DataSource": "postgresql://mattermost:mattermost@127.0.0.1:5432/mattermost?sslmode=disable&connect_timeout=10",
      "DataSourceReplicas": [],
      "DataSourceSearchReplicas": [],
      "MaxIdleConns": 20,
-@@ -191,7 +191,7 @@
+@@ -201,7 +201,7 @@
      "EnableMobileDownload": true,
      "MaxFileSize": 52428800,
      "DriverName": "local",
@@ -65,7 +63,7 @@ Index: mattermost/config/config.json
      "EnablePublicLink": false,
      "PublicLinkSalt": "",
      "InitialFont": "nunito-bold.ttf",
-@@ -212,15 +212,15 @@
+@@ -223,15 +223,15 @@
      "SendEmailNotifications": false,
      "UseChannelInEmailNotifications": false,
      "RequireEmailVerification": false,
@@ -87,7 +85,7 @@ Index: mattermost/config/config.json
      "SMTPServerTimeout": 10,
      "ConnectionSecurity": "",
      "SendPushNotifications": true,
-@@ -229,7 +229,7 @@
+@@ -241,7 +241,7 @@
      "EnableEmailBatching": false,
      "EmailBatchingBufferSize": 256,
      "EmailBatchingInterval": 30,
@@ -96,7 +94,7 @@ Index: mattermost/config/config.json
      "SkipServerCertificateVerification": false,
      "EmailNotificationContentsType": "full",
      "LoginButtonColor": "#0000",
-@@ -336,7 +336,7 @@
+@@ -357,7 +357,7 @@
    },
    "ComplianceSettings": {
      "Enable": false,
@@ -105,7 +103,7 @@ Index: mattermost/config/config.json
      "EnableDaily": false
    },
    "LocalizationSettings": {
-@@ -416,9 +416,9 @@
+@@ -443,9 +443,9 @@
      "MaxUsersForStatistics": 2500
    },
    "ElasticsearchSettings": {
@@ -117,7 +115,7 @@ Index: mattermost/config/config.json
      "EnableIndexing": false,
      "EnableSearching": false,
      "EnableAutocomplete": false,
-@@ -467,8 +467,8 @@
+@@ -503,8 +503,8 @@
      "EnableUploads": false,
      "AllowInsecureDownloadUrl": false,
      "EnableHealthCheck": true,
@@ -128,9 +126,9 @@ Index: mattermost/config/config.json
      "Plugins": {},
      "PluginStates": {
        "com.mattermost.nps": {
-@@ -498,4 +498,4 @@
-     "RemoteImageProxyURL": "",
-     "RemoteImageProxyOptions": ""
+@@ -541,4 +541,4 @@
+     "TestFeature": "off",
+     "CloudDelinquentEmailJobsEnabled": false
    }
 -}
 \ No newline at end of file

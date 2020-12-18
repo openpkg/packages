@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CMS
 License:      Apache
-Version:      5.29.1
-Release:      20201204
+Version:      5.30.1
+Release:      20201218
 
 #   list of sources
 Source0:      https://github.com/mattermost/mattermost-server/archive/v%{version}.tar.gz
