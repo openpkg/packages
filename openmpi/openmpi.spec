@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 4.0
-%define       V_minor 5
+%define       V_major 4.1
+%define       V_minor 0
 
 #   package information
 Name:         openmpi
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        RPC
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}
-Release:      20200829
+Release:      20201219
 
 #   package options
 %option       with_cxx     yes
