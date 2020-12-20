@@ -134,32 +134,32 @@ certificates: {
 ##
 
 general: {
-    enabled            = false
+    enabled            = true
     events             = true
     url                = "tcp://localhost:1883"
     mqtt_version       = "5"
     client_id          = "janus"
-    username           = "janus"                    # Username to use to authenticate, if needed
-    password           = "janus"
-    subscribe_topic    = "to-janus"
+    username           = "example"
+    password           = "example"
+    subscribe_topic    = "example/janus/gateway"
     subscribe_qos      = 1
-    publish_topic      = "from-janus"
+    publish_topic      = "example/janus/gateway"
     publish_qos        = 1
 }
 
 admin: {
-    admin_enabled      = false
-    subscribe_topic    = "to-janus-admin"
+    admin_enabled      = true
+    subscribe_topic    = "example/janus/admin"
     subscribe_qos      = 1
-    publish_topic      = "from-janus-admin"
+    publish_topic      = "example/janus/admin"
     publish_qos        = 1
 }
 
 status: {
-    enabled            = false
+    enabled            = true
     connect_message    = "{ \"online\": true }"
     disconnect_message = "{ \"online\": false }"
-    topic              = "status"
+    topic              = "example/janus/status"
     qos                = 1
     retain             = false
 }

@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      0.10.8
-Release:      20201125
+Release:      20201220
 
 #   list of sources
 Source0:      https://github.com/meetecho/janus-gateway/archive/v%{version}.tar.gz
@@ -43,7 +43,7 @@ Patch0:       janus.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, automake, autoconf, libtool, pkgconfig, gengetopt
-PreReq:       OpenPKG, openpkg >= 20160101, cfssl
+PreReq:       OpenPKG, openpkg >= 20160101, cfssl, mosquitto
 BuildPreReq:  glib, jansson, openssl, zlib, libnice, libconfig, libsrtp, gengetopt, libmicrohttpd, libwebsockets
 PreReq:       glib, jansson, openssl, zlib, libnice, libconfig, libsrtp, gengetopt, libmicrohttpd, libwebsockets
 BuildPreReq:  opus, vorbis-libs, curl, paho, usrsctp, sofia-sip
