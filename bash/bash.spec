@@ -24,8 +24,8 @@
 #   package version
 %define       V_base_real 5.1
 %define       V_base_comp 51
-%define       V_plvl_raw  0
-%define       V_plvl_pad  000
+%define       V_plvl_raw  4
+%define       V_plvl_pad  004
 
 #   package information
 Name:         bash
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20201207
+Release:      20201220
 
 #   package options
 %option       with_multibyte yes
@@ -47,6 +47,10 @@ Release:      20201207
 Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
 Source1:      bash.txt
 Patch0:       bash.patch
+Patch1:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-001
+Patch2:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-002
+Patch3:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-003
+Patch4:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-004
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -82,6 +86,10 @@ PreReq:       libiconv, readline::with_multibyte = yes
     #   unpack and patch distribution
     %setup -q -n bash-%{V_base_real}
     %patch -p0
+    %patch -p0 -P 1
+    %patch -p0 -P 2
+    %patch -p0 -P 3
+    %patch -p0 -P 4
 
     #   ensure generated data is not re-generated on-the-fly
     sleep 1
