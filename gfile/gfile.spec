@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.1.0
-%define       V_dist  20190501
+%define       V_dist  20201221
 
 #   package information
 Name:         gfile
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190501
+Release:      20201221
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gfile/gfile-%{V_dist}.tar.xz
@@ -68,14 +68,16 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -v -o gfile src/github.com/antonito/gfile/main.go
+    cd src/github.com/antonito/gfile
+    go build -v -o gfile .
 
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        gfile $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/antonito/gfile/gfile \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
