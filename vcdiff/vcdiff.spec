@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base 0.8.4
-%define       V_snap 20200710
+%define       V_snap 20201221
 
 #   package information
 Name:         vcdiff
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Patching
 License:      Apache
 Version:      %{V_base}.%{V_snap}
-Release:      20200710
+Release:      20201221
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vcdiff/vcdiff-%{V_snap}.tar.xz
