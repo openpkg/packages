@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_yq_base  4.0.0
-%define       V_yq_snap  20201220
+%define       V_yq_base  4.1.0
+%define       V_yq_snap  20201223
 
 #   package information
 Name:         yq
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      %{V_yq_base}.%{V_yq_snap}
-Release:      20201220
+Release:      20201223
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yq/yq-%{V_yq_snap}.tar.xz
