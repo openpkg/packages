@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  2224
+%define       V_pl  2231
 
 #   package information
 Name:         vim
@@ -2276,6 +2276,13 @@ Patch2221:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2221
 Patch2222:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2222
 Patch2223:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2223
 Patch2224:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2224
+Patch2225:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2225
+Patch2226:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2226
+Patch2227:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2227
+Patch2228:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2228
+Patch2229:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2229
+Patch2230:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2230
+Patch2231:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2231
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
