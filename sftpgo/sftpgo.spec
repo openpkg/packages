@@ -22,12 +22,12 @@
 ##
 
 #   package version
-%define       V_opkg  3.1.1
+%define       V_opkg  1.2.2
 %define       V_dist  20201228
 
 #   package information
 Name:         sftpgo
-Summary:      SFTP/WebDAV Server
+Summary:      SSH/SFTP and HTTPS/WebDAV Server
 URL:          https://github.com/drakkan/sftpgo
 Vendor:       Nicola Murino
 Packager:     OpenPKG Project
@@ -43,13 +43,14 @@ Source0:      http://download.openpkg.org/components/versioned/sftpgo/sftpgo-%{V
 Source1:      rc.sftpgo
 Source2:      sftpgo.yaml
 Source3:      sftpgo.passwd
+Source4:      sftpgo-cred.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101, openssh
 
 %description
-    SFTPgo is a SFTP/WebDAV server.
+    SFTPgo is a combined SSH/SFTP and HTTPS/WebDAV server.
 
 %track
     prog sftpgo:release = {
@@ -71,7 +72,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, openssh
     export GOPATH=`pwd`
     cd src/github.com/drakkan/sftpgo/
     go build -v \
-        -ldflags "-X github.com/drakkan/sftpgo/version.commit=000000 -X github.com/drakkan/sftpgo/version.date=`date -u '+%FT%TZ'`" \
+        -ldflags "-X github.com/drakkan/sftpgo/version.commit=000000 \
+            -X github.com/drakkan/sftpgo/version.date=`date -u '+%FT%TZ'`" \
         -o sftpgo
 
 %install
@@ -95,6 +97,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, openssh
         %{SOURCE sftpgo.yaml} $RPM_BUILD_ROOT%{l_prefix}/etc/sftpgo/
     %{l_shtool} install -c -m 644 \
         %{SOURCE sftpgo.passwd} $RPM_BUILD_ROOT%{l_prefix}/etc/sftpgo/
+
+    #   install utility program
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        -e 's;@l_bash@;%{l_bash};g' \
+        %{SOURCE sftpgo-cred.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/sftpgo-cred
 
     #   install run-command script
     %{l_shtool} mkdir -f -p -m 755 \
@@ -130,13 +137,19 @@ PreReq:       OpenPKG, openpkg >= 20160101, openssh
 
 %post
     if [ $1 -eq 1 ]; then
-        #   initialize database and host keys
+        #   initialize database
+        echo "Initializing SFTPgo database" | %{l_rpmtool} msg -b -t notice
         su - %{l_rusr} -c "$RPM_INSTALL_PREFIX/sbin/sftpgo initprovider \
             --config-dir $RPM_INSTALL_PREFIX/etc/sftpgo --config-file sftpgo >/dev/null 2>&1"
-        su - %{l_rusr} -c "$RPM_INSTALL_PREFIX/bin/ssh-keygen -t rsa -b 2048 \
-            -f $RPM_INSTALL_PREFIX/etc/sftpgo/sftpgo.id_rsa -N '' -C `hostname` >/dev/null 2>&1"
-        su - %{l_rusr} -c "$RPM_INSTALL_PREFIX/bin/ssh-keygen -t ecdsa -b 521 \
-            -f $RPM_INSTALL_PREFIX/etc/sftpgo/sftpgo.id_ecdsa -N '' -C `hostname` >/dev/null 2>&1"
+
+        #   initialize keys
+        su - %{l_rusr} -c "$RPM_INSTALL_PREFIX/sbin/sftpgo-cred localhost 127.0.0.1"
+        (   echo "SFTPgo was configured with standard SSH/WebDAV credentials"
+            echo "for \"localhost\" and \"127.0.0.1\". For production use, you"
+            echo "usually let SFTPgo listen on an external IP address. For this the"
+            echo "credentials have to regenerated with:"
+            echo "    \$ $RPM_INSTALL_PREFIX/sbin/sftpgo-cred www.example.com 192.168.0.1"
+        ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
         eval `%{l_rc} sftpgo status 2>/dev/null`
@@ -148,10 +161,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, openssh
     if [ $1 -eq 0 ]; then
         #   before erase, stop service and remove log files
         %{l_rc} sftpgo stop 2>/dev/null
-        rm -rf $RPM_INSTALL_PREFIX/var/sftpgo/log/*    >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/sftpgo/run/*    >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/sftpgo/data/*   >/dev/null 2>&1 || true
-        rm -f  $RPM_INSTALL_PREFIX/var/sftpgo/etc/id_* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/sftpgo/sftpgo.tls* >/dev/null 2>&1 || true
+        rm -f  $RPM_INSTALL_PREFIX/etc/sftpgo/sftpgo.ssh* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/sftpgo/log/*       >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/sftpgo/run/*       >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/sftpgo/data/*      >/dev/null 2>&1 || true
     fi
     exit 0
 
