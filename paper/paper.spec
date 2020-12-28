@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_paper   2.3
-%define       V_gnulib  20201012
+%define       V_gnulib  20201227
 
 #   package information
 Name:         paper
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Print
 License:      GPL
 Version:      %{V_paper}
-Release:      20201013
+Release:      20201228
 
 #   list of sources
 Source0:      https://github.com/rrthomas/paper/archive/v%{V_paper}.tar.gz
