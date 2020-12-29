@@ -72,7 +72,7 @@ webdavd:
         -   address:                   "127.0.0.1"
             port:                      9001
             client_auth_type:          0
-            enable_https:              false
+            enable_https:              true
     certificate_file:                  "@l_prefix@/etc/sftpgo/sftpgo.tls-sv.crt"
     certificate_key_file:              "@l_prefix@/etc/sftpgo/sftpgo.tls-sv.key"
     ca_certificates:                   [ "@l_prefix@/etc/sftpgo/sftpgo.tls-ca.crt" ]
