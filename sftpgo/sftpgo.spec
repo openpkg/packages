@@ -140,7 +140,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, openssh
         #   initialize database
         echo "Initializing SFTPgo database" | %{l_rpmtool} msg -b -t notice
         su - %{l_rusr} -c "$RPM_INSTALL_PREFIX/sbin/sftpgo initprovider \
-            --config-dir $RPM_INSTALL_PREFIX/etc/sftpgo --config-file sftpgo >/dev/null 2>&1"
+            --config-dir $RPM_INSTALL_PREFIX/etc/sftpgo --config-file sftpgo.yaml >/dev/null 2>&1"
 
         #   initialize keys
         su - %{l_rusr} -c "$RPM_INSTALL_PREFIX/sbin/sftpgo-cred localhost 127.0.0.1"
