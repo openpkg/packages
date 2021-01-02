@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Security
 License:      Apache
-Version:      6.0.3
-Release:      20201103
+Version:      6.0.4
+Release:      20210102
 
 #   list of sources
 Source0:      https://bintray.com/jeremy-long/owasp/download_file?file_path=dependency-check-%{version}-release.zip
