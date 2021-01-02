@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      MIT
-Version:      20201226
-Release:      20201226
+Version:      20210102
+Release:      20210102
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/stegtool/stegtool-%{version}.tar.xz
