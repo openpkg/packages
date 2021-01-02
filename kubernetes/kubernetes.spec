@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_kubernetes_base 1.20.1
-%define       V_kubernetes_snap 20201218
+%define       V_kubernetes_snap 20210102
 
 #   package information
 Name:         kubernetes
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_kubernetes_base}.%{V_kubernetes_snap}
-Release:      20201218
+Release:      20210102
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kubernetes/kubernetes-%{V_kubernetes_snap}.tar.xz
