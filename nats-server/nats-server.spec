@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_server_base  2.1.9
-%define       V_nats_server_snap  20201103
+%define       V_nats_server_snap  20210102
 
 #   package information
 Name:         nats-server
@@ -36,14 +36,13 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_nats_server_base}.%{V_nats_server_snap}
-Release:      20201103
+Release:      20210102
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-server-%{V_nats_server_snap}.tar.xz
 Source1:      rc.nats-server
 Source2:      nats-server.conf
 Source3:      nats-tls.sh
-Patch0:       nats-server.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -73,7 +72,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
 
 %prep
     %setup -q -n nats-server
-    %patch -p0
 
 %build
     #   build program
