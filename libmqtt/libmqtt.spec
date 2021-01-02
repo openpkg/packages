@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.9.6
-%define       V_dist  20201024
+%define       V_dist  20210102
 
 #   package information
 Name:         libmqtt
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Network
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20201024
+Release:      20210102
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/libmqtt/libmqtt-%{V_dist}.tar.xz
