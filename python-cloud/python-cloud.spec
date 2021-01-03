@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        3.9
-%define       V_python_cloud  3.2.0
+%define       V_python_cloud  3.3.0
 
 #   package information
 Name:         python-cloud
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20201009
+Release:      20210103
 
 #   list of sources
 Source0:      http://www.apache.org/dist/libcloud/apache-libcloud-%{V_python_cloud}.tar.gz
