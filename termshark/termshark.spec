@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.1.1
-%define       V_dist  20200511
+%define       V_opkg  2.2.0
+%define       V_dist  20210104
 
 #   package information
 Name:         termshark
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200511
+Release:      20210104
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/termshark/termshark-%{V_dist}.tar.xz
@@ -67,14 +67,16 @@ PreReq:       OpenPKG, openpkg >= 20160101, wireshark
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -v -o termshark github.com/gcla/termshark/cmd/termshark
+    cd src/github.com/gcla/termshark/cmd/termshark
+    go build -v -o termshark
 
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        termshark $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/gcla/termshark/cmd/termshark/termshark \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
