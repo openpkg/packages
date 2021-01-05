@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_assemblyscript}
-Release:      20210103
+Release:      20210105
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/assemblyscript/assemblyscript-%{V_assemblyscript}-%{V_assemblyscript_snap}.tar.gz
@@ -45,7 +45,7 @@ Source2:      asinit.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
-PreReq:       OpenPKG, openpkg >= 20160101, node
+PreReq:       OpenPKG, openpkg >= 20160101, node, binaryen
 
 %description
     AssemblyScript targets WebAssembly's feature set specifically,
