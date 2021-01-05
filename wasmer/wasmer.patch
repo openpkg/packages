@@ -1,0 +1,42 @@
+Index: lib/vm/src/trap/traphandlers.rs
+--- lib/vm/src/trap/traphandlers.rs.orig	2020-12-23 21:49:42.000000000 +0100
++++ lib/vm/src/trap/traphandlers.rs	2021-01-05 11:33:49.905033000 +0100
+@@ -74,7 +74,7 @@
+ 
+             // On ARM, handle Unaligned Accesses.
+             // On Darwin, guard page accesses are raised as SIGBUS.
+-            if cfg!(target_arch = "arm") || cfg!(target_os = "macos") {
++            if cfg!(target_arch = "arm") || cfg!(target_os = "macos") || cfg!(target_os = "freebsd") {
+                 register(&mut PREV_SIGBUS, libc::SIGBUS);
+             }
+         }
+@@ -87,7 +87,19 @@
+             (stackaddr as usize - stacksize, stacksize)
+         }
+ 
++        #[cfg(target_os = "freebsd")]
++        unsafe fn thread_stack() -> (usize, usize) {
++            let this_thread = libc::pthread_self();
++            let mut thread_attrs: libc::pthread_attr_t = mem::zeroed();
++            libc::pthread_attr_get_np(this_thread, &mut thread_attrs);
++            let mut stackaddr: *mut libc::c_void = ptr::null_mut();
++            let mut stacksize: libc::size_t = 0;
++            libc::pthread_attr_getstack(&thread_attrs, &mut stackaddr, &mut stacksize);
++            (stackaddr as usize, stacksize)
++        }
++
+         #[cfg(not(target_os = "macos"))]
++        #[cfg(not(target_os = "freebsd"))]
+         unsafe fn thread_stack() -> (usize, usize) {
+             let this_thread = libc::pthread_self();
+             let mut thread_attrs: libc::pthread_attr_t = mem::zeroed();
+@@ -223,6 +235,9 @@
+                     let cx = &*(cx as *const libc::ucontext_t);
+                     let uc_mcontext = mem::transmute::<_, *const __darwin_arm_thread_state64>(&(*cx.uc_mcontext).__ss);
+                     (*uc_mcontext).__pc as *const u8
++                } else if #[cfg(all(target_os = "freebsd", target_arch = "x86_64"))] {
++                    let cx = &*(cx as *const libc::ucontext_t);
++                    cx.uc_mcontext.mc_rip as *const u8
+                 } else {
+                     compile_error!("unsupported platform");
+                 }
