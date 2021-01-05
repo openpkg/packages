@@ -62,17 +62,36 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %setup -q -n wasmer-%{V_dist}
 
 %build
+    #   establish Rust/Cargo environment
     HOME=`pwd`
+
+    #   build Wasmer
     %{l_make} %{l_mflags} build-wasmer
+
+    #   build Wasmer C API
     %{l_make} %{l_mflags} build-capi
+
+    #   build WAPM
+    %{l_make} %{l_mflags} build-wapm
+
+    #   package everything locally
     %{l_make} %{l_mflags} package
+
+    #   strip down binaries
+    strip package/bin/* >/dev/null 2>&1 || true
+
+    #   replace wax(1) binary with a working one
+    (   echo "#!/bin/sh"
+        echo "exec %{l_prefix}/bin/wapm execute \"\$@\""
+    ) >package/bin/wax
+    chmod 755 package/bin/wax
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/include \
         $RPM_BUILD_ROOT%{l_prefix}/lib
-    %{l_shtool} install -c -s -m 755 \
+    %{l_shtool} install -c -m 755 \
         package/bin/* $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         package/include/* $RPM_BUILD_ROOT%{l_prefix}/include/
