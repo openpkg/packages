@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.0.0rc1
-%define       V_dist  1.0.0-rc1
+%define       V_opkg  1.0.0
+%define       V_dist  1.0.0
 
 #   package information
 Name:         wasmer
@@ -35,12 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT
-Version:      1.0.0rc1
+Version:      %{V_opkg}
 Release:      20210105
 
 #   list of sources
-Source0:      https://github.com/wasmerio/wasmer/archive/1.0.0-rc1.tar.gz
-Patch0:       wasmer.patch
+Source0:      https://github.com/wasmerio/wasmer/archive/%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, rust, make
@@ -61,7 +60,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n wasmer-%{V_dist}
-    %patch -p0
 
 %build
     HOME=`pwd`
