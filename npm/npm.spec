@@ -23,11 +23,10 @@
 
 #   package version
 %define       V_npm     7.3.0
-%define       V_node15  15.5.0
-%define       V_node14  14.15.3
-%define       V_node12  12.20.0
+%define       V_node15  15.5.1
+%define       V_node14  14.15.4
+%define       V_node12  12.20.1
 %define       V_node10  10.23.0
-%define       V_node8   8.17.0
 
 #   package information
 Name:         npm
@@ -40,7 +39,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20201223
+Release:      20210105
 
 #   list of sources
 Source0:      https://github.com/npm/cli/archive/v%{V_npm}.tar.gz
@@ -48,7 +47,6 @@ Source1:      http://nodejs.org/download/release/v%{V_node15}/node-v%{V_node15}-
 Source2:      http://nodejs.org/download/release/v%{V_node14}/node-v%{V_node14}-headers.tar.gz
 Source3:      http://nodejs.org/download/release/v%{V_node12}/node-v%{V_node12}-headers.tar.gz
 Source4:      http://nodejs.org/download/release/v%{V_node10}/node-v%{V_node10}-headers.tar.gz
-Source5:      http://nodejs.org/download/release/v%{V_node8}/node-v%{V_node8}-headers.tar.gz
 Patch0:       npm.patch
 
 #   build information
@@ -84,11 +82,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python2
         version   = %{V_node10}
         url       = https://nodejs.org/download/release/
         regex     = v(10\.\d+\.\d+)
-    }
-    prog npm:node8 = {
-        version   = %{V_node8}
-        url       = https://nodejs.org/download/release/
-        regex     = v(8\.\d+\.\d+)
     }
 
 %prep
@@ -171,9 +164,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python2
         %{l_gzip} -d -c %{SOURCE4} | %{l_tar} xf -
         mv node-v%{V_node10} %{V_node10}
         echo "9" >%{V_node10}/installVersion
-        %{l_gzip} -d -c %{SOURCE5} | %{l_tar} xf -
-        mv node-v%{V_node8} %{V_node8}
-        echo "9" >%{V_node8}/installVersion
     ) || exit $?
 
     #   determine installation files
