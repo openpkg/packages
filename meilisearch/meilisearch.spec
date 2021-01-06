@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_opkg}.%{V_snap}
-Release:      20210102
+Release:      20210106
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/meilisearch/meilisearch-%{V_snap}.tar.xz
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog meilisearch = {
         version   = %{V_opkg}
         url       = https://github.com/meilisearch/MeiliSearch/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
