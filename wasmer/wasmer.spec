@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_opkg}
-Release:      20210105
+Release:      20210106
 
 #   list of sources
 Source0:      https://github.com/wasmerio/wasmer/archive/%{V_dist}.tar.gz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog wasmer = {
         version   = %{V_dist}
         url       = https://github.com/wasmerio/wasmer/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
