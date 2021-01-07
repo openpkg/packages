@@ -1,24 +1,7 @@
-Index: ext/intl/msgformat/msgformat_helpers.cpp
---- ext/intl/msgformat/msgformat_helpers.cpp.orig	2015-12-01 14:36:42.000000000 +0100
-+++ ext/intl/msgformat/msgformat_helpers.cpp	2015-12-02 20:17:51.198927871 +0100
-@@ -62,11 +62,13 @@
- #endif
- };
- 
-+#if 0
- const Formattable::Type*
- MessageFormatAdapter::getArgTypeList(const MessageFormat& m,
-                                      int32_t& count) {
-     return m.getArgTypeList(count);
- }
-+#endif
- 
- #ifdef HAS_MESSAGE_PATTERN
- const MessagePattern
 Index: ext/pdo_mysql/mysql_driver.c
---- ext/pdo_mysql/mysql_driver.c.orig	2015-12-01 14:36:34.000000000 +0100
-+++ ext/pdo_mysql/mysql_driver.c	2015-12-02 20:17:51.198927871 +0100
-@@ -724,7 +724,7 @@
+--- ext/pdo_mysql/mysql_driver.c.orig	2021-01-05 14:54:54.000000000 +0100
++++ ext/pdo_mysql/mysql_driver.c	2021-01-07 19:29:33.397423000 +0100
+@@ -793,7 +793,7 @@
  			}
  		}
  
@@ -28,9 +11,9 @@ Index: ext/pdo_mysql/mysql_driver.c
  			zend_string *public_key = pdo_attr_strval(driver_options, PDO_MYSQL_ATTR_SERVER_PUBLIC_KEY, NULL);
  			if (public_key) {
 Index: ext/pdo_mysql/pdo_mysql.c
---- ext/pdo_mysql/pdo_mysql.c.orig	2015-12-02 20:17:51.198927000 +0100
-+++ ext/pdo_mysql/pdo_mysql.c	2015-12-02 20:24:30.589062022 +0100
-@@ -126,7 +126,7 @@
+--- ext/pdo_mysql/pdo_mysql.c.orig	2021-01-05 14:54:54.000000000 +0100
++++ ext/pdo_mysql/pdo_mysql.c	2021-01-07 19:29:33.397547000 +0100
+@@ -117,7 +117,7 @@
  	REGISTER_PDO_CLASS_CONST_LONG("MYSQL_ATTR_SSL_CA", (zend_long)PDO_MYSQL_ATTR_SSL_CA);
  	REGISTER_PDO_CLASS_CONST_LONG("MYSQL_ATTR_SSL_CAPATH", (zend_long)PDO_MYSQL_ATTR_SSL_CAPATH);
  	REGISTER_PDO_CLASS_CONST_LONG("MYSQL_ATTR_SSL_CIPHER", (zend_long)PDO_MYSQL_ATTR_SSL_CIPHER);
@@ -40,9 +23,9 @@ Index: ext/pdo_mysql/pdo_mysql.c
  #endif
  	REGISTER_PDO_CLASS_CONST_LONG("MYSQL_ATTR_MULTI_STATEMENTS", (zend_long)PDO_MYSQL_ATTR_MULTI_STATEMENTS);
 Index: ext/pdo_mysql/php_pdo_mysql_int.h
---- ext/pdo_mysql/php_pdo_mysql_int.h.orig	2015-12-01 14:36:34.000000000 +0100
-+++ ext/pdo_mysql/php_pdo_mysql_int.h	2015-12-02 20:17:51.208953657 +0100
-@@ -175,7 +175,7 @@
+--- ext/pdo_mysql/php_pdo_mysql_int.h.orig	2021-01-05 14:54:54.000000000 +0100
++++ ext/pdo_mysql/php_pdo_mysql_int.h	2021-01-07 19:29:33.397660000 +0100
+@@ -173,7 +173,7 @@
  	PDO_MYSQL_ATTR_SSL_CA,
  	PDO_MYSQL_ATTR_SSL_CAPATH,
  	PDO_MYSQL_ATTR_SSL_CIPHER,
