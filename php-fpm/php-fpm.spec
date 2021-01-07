@@ -277,9 +277,6 @@ PreReq:       gmp
 %prep
     %setup -q -n php-%{version}
     %patch -p0
-    %{l_shtool} subst \
-        -e 's;-i -a -n php7;-i -n php7;' \
-        configure
 
 %build
     #   configure package
