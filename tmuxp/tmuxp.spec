@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_tmuxp    1.6.2
+%define       V_tmuxp    1.6.4
 %define       V_libtmux  0.8.5
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      BSD
 Version:      %{V_tmuxp}
-Release:      20201116
+Release:      20210109
 
 #   list of sources
 Source0:      https://github.com/tony/libtmux/archive/v%{V_libtmux}.tar.gz
@@ -54,12 +54,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, python
     prog tmuxp:libtmux = {
         version   = %{V_libtmux}
         url       = https://github.com/tony/libtmux/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog tmuxp:tmuxp = {
         version   = %{V_tmuxp}
         url       = https://github.com/tony/tmuxp/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
