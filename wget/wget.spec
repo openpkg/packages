@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      GPL
-Version:      1.21
-Release:      20210101
+Version:      1.21.1
+Release:      20210109
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
