@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base 0.9.3.0
-%define       V_snap 20201221
+%define       V_base 0.9.4.0
+%define       V_snap 20210110
 
 #   package information
 Name:         usrsctp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      BSD
 Version:      %{V_base}.%{V_snap}
-Release:      20201221
+Release:      20210110
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/usrsctp/usrsctp-%{V_snap}.tar.xz
