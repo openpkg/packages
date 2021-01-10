@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg 1
-%define       V_snap 20200125
+%define       V_snap 20210110
 
 #   package information
 Name:         json2yaml
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      %{V_opkg}.%{V_snap}
-Release:      20200125
+Release:      20210110
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/json2yaml/json2yaml-%{V_snap}.tar.xz
