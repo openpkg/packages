@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Debugging
 License:      GPL
-Version:      2.0.11
-Release:      20200217
+Version:      2.0.15
+Release:      20210113
 
 #   list of sources
 Source0:      http://www.dwheeler.com/flawfinder/flawfinder-%{version}.tar.gz
