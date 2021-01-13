@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_hydra_base 1.7.4
-%define       V_hydra_snap 20200831
+%define       V_hydra_base 1.9.0
+%define       V_hydra_snap 20210113
 
 #   package information
 Name:         hydra
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_hydra_base}.%{V_hydra_snap}
-Release:      20200831
+Release:      20210113
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hydra/hydra-%{V_hydra_snap}.tar.xz
