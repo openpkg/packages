@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.18.0
-%define       V_snap  20210113
+%define       V_opkg  0.18.1
+%define       V_snap  20210114
 
 #   package information
 Name:         meilisearch
