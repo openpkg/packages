@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   5.4
-%define       V_dist   5.4
+%define       V_opkg   5.5
+%define       V_dist   5.5
 %define       V_subdir 5
 
 #   package information
@@ -37,11 +37,10 @@ Class:        BASE
 Group:        Editor
 License:      GPL
 Version:      %{V_opkg}
-Release:      20201202
+Release:      20210114
 
 #   list of sources
 Source0:      http://www.nano-editor.org/dist/v%{V_subdir}/nano-%{V_dist}.tar.xz
-Patch0:       nano.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, pkgconfig
@@ -62,7 +61,6 @@ PreReq:       ncurses
 
 %prep
     %setup -q -n nano-%{V_dist}
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
