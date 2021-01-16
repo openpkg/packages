@@ -30,7 +30,7 @@
 %define       V_plugin_print               2.58
 %define       V_plugin_relativedate        1.51
 %define       V_plugin_ban                 1.69
-%define       V_plugin_bela                1.5
+%define       V_plugin_bela                1.5.1
 %define       V_plugin_stats               1.8.6
 %define       V_plugin_peterantispam       3.2.2
 %define       V_plugin_cumulus             1.23
@@ -74,7 +74,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20210114
+Release:      20210116
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
