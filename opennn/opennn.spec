@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   3.0
-%define       V_dist   20180505
+%define       V_opkg   5.0.5
+%define       V_dist   20210117
 
 #   package information
 Name:         opennn
@@ -36,11 +36,10 @@ Class:        EVAL
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20180505
+Release:      20210117
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/opennn/opennn-%{V_dist}.tar.xz
-Patch0:       opennn.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, cmake
@@ -57,7 +56,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
     (classification) and time series prediction (forecasting).
 
 %track
-    prog opennn = {
+    prog opennn:base = {
+        version   = %{V_opkg}
+        url       = https://github.com/Artelnics/opennn/releases
+        regex     = v(__VER__)\.tar\.gz
+    }
+    prog opennn:snap = {
         version   = %{V_dist}
         url       = http://download.openpkg.org/components/versioned/opennn/
         regex     = opennn-(__VER__)\.tar\.xz
@@ -65,7 +69,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n opennn
-    %patch -p0
 
 %build
     mkdir build
@@ -79,6 +82,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
         -DCMAKE_CXX_FLAGS="%{l_cxxflags} -std=c++14 -Wno-deprecated-declarations -Wno-ignored-attributes -Wno-enum-compare" \
         -DBUILD_SHARED_LIBS=OFF \
+        -DOpenNN_BUILD_EXAMPLES=OFF \
+        -DOpenNN_BUILD_BLANK=OFF \
+        -DOpenNN_BUILD_TESTS=OFF \
         ..
     %{l_make} %{l_mflags -O}
 
