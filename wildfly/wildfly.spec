@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 21.0.2
-%define       V_dist 21.0.2.Final
+%define       V_opkg 22.0.0
+%define       V_dist 22.0.0.Final
 
 #   package information
 Name:         wildfly
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20201217
+Release:      20210117
 
 #   list of sources
 Source0:      http://download.jboss.org/wildfly/%{V_dist}/wildfly-%{V_dist}.tar.gz
