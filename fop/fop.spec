@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      2.5
-Release:      20200515
+Version:      2.6
+Release:      20210121
 
 #   list of sources
 Source0:      http://www.apache.org/dist/xmlgraphics/fop/binaries/fop-%{version}-bin.tar.gz
