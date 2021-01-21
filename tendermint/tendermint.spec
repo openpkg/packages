@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.34.2
-%define       V_dist  20210113
+%define       V_opkg  0.34.3
+%define       V_dist  20210121
 
 #   package information
 Name:         tendermint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        P2P
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20210113
+Release:      20210121
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tendermint/tendermint-%{V_dist}.tar.xz
