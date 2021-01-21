@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_autocannon      7.0.2
+%define       V_autocannon      7.0.3
 %define       V_autocannon_snap 20210121
 
 #   package information
