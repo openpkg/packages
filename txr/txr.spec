@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Searching
 License:      BSD
-Version:      247
+Version:      248
 Release:      20210121
 
 #   list of sources
