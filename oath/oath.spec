@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      2.6.5
-Release:      20201229
+Version:      2.6.6
+Release:      20210121
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/oath-toolkit/oath-toolkit-%{version}.tar.gz
