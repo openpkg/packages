@@ -39,7 +39,7 @@
 %define       V_module_scandeps          1.30
 %define       V_module_build             0.4231
 %define       V_module_build_tiny        0.039
-%define       V_module_corelist          5.20210120
+%define       V_module_corelist          5.20210123
 %define       V_module_info              0.35
 %define       V_module_locate            1.80
 %define       V_module_pluggable         5.2
