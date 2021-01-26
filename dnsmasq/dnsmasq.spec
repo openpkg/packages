@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      2.83
-Release:      20210121
+Version:      2.84
+Release:      20210126
 
 #   list of sources
 Source0:      http://www.thekelleys.org.uk/dnsmasq/dnsmasq-%{version}.tar.xz
