@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.7.2
-%define       V_dist  20201221
+%define       V_opkg  0.8.0
+%define       V_dist  20210127
 
 #   package information
 Name:         vsh
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Security
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20201221
+Release:      20210127
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vsh/vsh-%{V_dist}.tar.xz
