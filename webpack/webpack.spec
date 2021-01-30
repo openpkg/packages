@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg         5.18.0
-%define       V_webpack      5.18.0
-%define       V_webpack_snap 20210127
+%define       V_opkg         5.19.0
+%define       V_webpack      5.19.0
+%define       V_webpack_snap 20210130
 
 #   package information
 Name:         webpack
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_opkg}
-Release:      20210127
+Release:      20210130
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/webpack/webpack-%{V_webpack}-%{V_webpack_snap}.tar.gz
