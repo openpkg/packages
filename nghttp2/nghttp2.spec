@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      1.42.0
-Release:      20201125
+Version:      1.43.0
+Release:      20210202
 
 #   list of sources
 Source0:      https://github.com/nghttp2/nghttp2/releases/download/v%{version}/nghttp2-%{version}.tar.xz
