@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       15.7.0
-%define       V_dist       15.7.0
+%define       V_opkg       15.8.0
+%define       V_dist       15.8.0
 
 #   package information
 Name:         node15
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20210126
+Release:      20210203
 
 #   package options
 %option       with_icu   yes
@@ -50,8 +50,8 @@ Patch0:       node15.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, python, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl11, libexecinfo, zlib, libuv, nghttp2, nghttp3
-PreReq:       openssl11, libexecinfo, zlib, libuv, nghttp2, nghttp3
+BuildPreReq:  openssl11, libexecinfo, zlib, libuv, nghttp2
+PreReq:       openssl11, libexecinfo, zlib, libuv, nghttp2
 %if "%{with_icu}" == "yes"
 BuildPreReq:  icu
 PreReq:       icu
@@ -129,10 +129,6 @@ Provides:     node = %{version}
         --shared-nghttp2-includes=%{l_prefix}/include \
         --shared-nghttp2-libpath=%{l_prefix}/lib \
         --shared-nghttp2-libname="nghttp2" \
-        --shared-nghttp3 \
-        --shared-nghttp3-includes=%{l_prefix}/include \
-        --shared-nghttp3-libpath=%{l_prefix}/lib \
-        --shared-nghttp3-libname="nghttp3" \
 %if "%{with_icu}" == "yes"
         --with-intl=system-icu \
 %else

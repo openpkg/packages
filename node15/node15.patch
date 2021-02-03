@@ -1,6 +1,6 @@
 Index: common.gypi
---- common.gypi.orig	2020-10-20 13:49:48.000000000 +0200
-+++ common.gypi	2020-10-21 08:41:40.962107000 +0200
+--- common.gypi.orig	2021-02-02 18:47:00.000000000 +0100
++++ common.gypi	2021-02-03 08:57:44.923770000 +0100
 @@ -173,7 +173,7 @@
              }],
            ],
@@ -32,8 +32,8 @@ Index: common.gypi
          },
          'target_conditions': [
 Index: deps/uv/common.gypi
---- deps/uv/common.gypi.orig	2020-10-20 13:49:49.000000000 +0200
-+++ deps/uv/common.gypi	2020-10-21 08:41:40.962264000 +0200
+--- deps/uv/common.gypi.orig	2021-02-02 18:47:02.000000000 +0100
++++ deps/uv/common.gypi	2021-02-03 08:57:44.923913000 +0100
 @@ -46,7 +46,7 @@
        'Release': {
          'defines': [ 'NDEBUG' ],
@@ -44,8 +44,8 @@ Index: deps/uv/common.gypi
          'msvs_settings': {
            'VCCLCompilerTool': {
 Index: deps/uv/uv.gyp
---- deps/uv/uv.gyp.orig	2020-10-20 13:49:49.000000000 +0200
-+++ deps/uv/uv.gyp	2020-10-21 08:41:40.962404000 +0200
+--- deps/uv/uv.gyp.orig	2021-02-02 18:47:02.000000000 +0100
++++ deps/uv/uv.gyp	2021-02-03 08:57:44.924041000 +0100
 @@ -178,7 +178,7 @@
              'src/unix/udp.c',
            ],
@@ -56,8 +56,8 @@ Index: deps/uv/uv.gyp
                ['OS=="solaris"', {
                  'ldflags': [ '-pthreads' ],
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2020-10-20 13:49:49.000000000 +0200
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2020-10-21 08:41:40.962535000 +0200
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2021-02-02 18:47:02.000000000 +0100
++++ deps/v8/src/base/platform/platform-freebsd.cc	2021-02-03 08:57:44.924166000 +0100
 @@ -28,6 +28,7 @@
  #include <strings.h>    // index
  
@@ -67,8 +67,8 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  #undef MAP_TYPE
  
 Index: deps/v8/src/builtins/base.tq
---- deps/v8/src/builtins/base.tq.orig	2020-10-20 13:49:49.000000000 +0200
-+++ deps/v8/src/builtins/base.tq	2020-10-21 08:42:03.761004000 +0200
+--- deps/v8/src/builtins/base.tq.orig	2021-02-02 18:47:02.000000000 +0100
++++ deps/v8/src/builtins/base.tq	2021-02-03 08:57:44.924423000 +0100
 @@ -1120,10 +1120,6 @@
  macro GetFastPackedElementsJSArrayMap(implicit context: Context)(): Map {
    return *NativeContextSlot(ContextSlot::JS_ARRAY_PACKED_ELEMENTS_MAP_INDEX);
@@ -81,8 +81,8 @@ Index: deps/v8/src/builtins/base.tq
    return *NativeContextSlot(ContextSlot::PROXY_REVOCABLE_RESULT_MAP_INDEX);
  }
 Index: deps/v8/src/objects/js-array.tq
---- deps/v8/src/objects/js-array.tq.orig	2020-10-20 13:49:50.000000000 +0200
-+++ deps/v8/src/objects/js-array.tq	2020-10-21 08:41:40.966912000 +0200
+--- deps/v8/src/objects/js-array.tq.orig	2021-02-02 18:47:02.000000000 +0100
++++ deps/v8/src/objects/js-array.tq	2021-02-03 08:57:44.924559000 +0100
 @@ -26,9 +26,6 @@
  }
  
@@ -110,8 +110,8 @@ Index: deps/v8/src/objects/js-array.tq
  // holey elements when the global NoElementsProtector is not invalidated.
  transient type FastJSArray extends JSArray;
 Index: deps/v8/src/wasm/wasm-result.cc
---- deps/v8/src/wasm/wasm-result.cc.orig	2020-10-20 13:49:50.000000000 +0200
-+++ deps/v8/src/wasm/wasm-result.cc	2020-10-21 08:41:40.962676000 +0200
+--- deps/v8/src/wasm/wasm-result.cc.orig	2021-02-02 18:47:03.000000000 +0100
++++ deps/v8/src/wasm/wasm-result.cc	2021-02-03 08:57:44.924670000 +0100
 @@ -2,6 +2,8 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -122,9 +122,9 @@ Index: deps/v8/src/wasm/wasm-result.cc
  
  #include "src/execution/isolate-inl.h"
 Index: lib/dns.js
---- lib/dns.js.orig	2020-10-20 13:49:51.000000000 +0200
-+++ lib/dns.js	2020-10-21 08:41:40.962816000 +0200
-@@ -144,6 +144,10 @@
+--- lib/dns.js.orig	2021-02-02 18:47:04.000000000 +0100
++++ lib/dns.js	2021-02-03 08:57:44.924786000 +0100
+@@ -150,6 +150,10 @@
    req.hostname = hostname;
    req.oncomplete = all ? onlookupall : onlookup;
  
@@ -136,9 +136,9 @@ Index: lib/dns.js
      req, toASCII(hostname), family, hints, verbatim
    );
 Index: lib/internal/modules/cjs/loader.js
---- lib/internal/modules/cjs/loader.js.orig	2020-10-20 13:49:51.000000000 +0200
-+++ lib/internal/modules/cjs/loader.js	2020-10-21 08:41:40.963030000 +0200
-@@ -1199,7 +1199,10 @@
+--- lib/internal/modules/cjs/loader.js.orig	2021-02-02 18:47:04.000000000 +0100
++++ lib/internal/modules/cjs/loader.js	2021-02-03 08:57:44.925024000 +0100
+@@ -1225,7 +1225,10 @@
      path.resolve(process.execPath, '..') :
      path.resolve(process.execPath, '..', '..');
  
@@ -149,10 +149,10 @@ Index: lib/internal/modules/cjs/loader.js
 +  ];
  
    if (homeDir) {
-     paths.unshift(path.resolve(homeDir, '.node_libraries'));
+     ArrayPrototypeUnshift(paths, path.resolve(homeDir, '.node_libraries'));
 Index: src/crypto/crypto_aes.cc
---- src/crypto/crypto_aes.cc.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/crypto/crypto_aes.cc	2020-10-21 08:41:40.963181000 +0200
+--- src/crypto/crypto_aes.cc.orig	2021-02-02 18:47:04.000000000 +0100
++++ src/crypto/crypto_aes.cc	2021-02-03 08:57:44.925159000 +0100
 @@ -10,8 +10,8 @@
  #include "threadpoolwork-inl.h"
  #include "v8.h"
@@ -165,8 +165,8 @@ Index: src/crypto/crypto_aes.cc
  #include <vector>
  
 Index: src/crypto/crypto_bio.cc
---- src/crypto/crypto_bio.cc.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/crypto/crypto_bio.cc	2020-10-21 08:41:40.963317000 +0200
+--- src/crypto/crypto_bio.cc.orig	2021-02-02 18:47:04.000000000 +0100
++++ src/crypto/crypto_bio.cc	2021-02-03 08:57:44.925279000 +0100
 @@ -25,7 +25,7 @@
  #include "allocated_buffer-inl.h"
  #include "util-inl.h"
@@ -177,8 +177,8 @@ Index: src/crypto/crypto_bio.cc
  #include <climits>
  #include <cstring>
 Index: src/crypto/crypto_common.cc
---- src/crypto/crypto_common.cc.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/crypto/crypto_common.cc	2020-10-21 08:41:40.963497000 +0200
+--- src/crypto/crypto_common.cc.orig	2021-02-02 18:47:04.000000000 +0100
++++ src/crypto/crypto_common.cc	2021-02-03 08:57:44.925534000 +0100
 @@ -11,14 +11,14 @@
  #include "memory_tracker-inl.h"
  #include "v8.h"
@@ -203,8 +203,8 @@ Index: src/crypto/crypto_common.cc
  #include <string>
  #include <unordered_map>
 Index: src/crypto/crypto_common.h
---- src/crypto/crypto_common.h.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/crypto/crypto_common.h	2020-10-21 08:41:40.963606000 +0200
+--- src/crypto/crypto_common.h.orig	2021-02-02 18:47:04.000000000 +0100
++++ src/crypto/crypto_common.h	2021-02-03 08:57:44.925661000 +0100
 @@ -5,8 +5,8 @@
  
  #include "node_crypto.h"
@@ -217,8 +217,8 @@ Index: src/crypto/crypto_common.h
  #include <string>
  #include <unordered_map>
 Index: src/crypto/crypto_context.cc
---- src/crypto/crypto_context.cc.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/crypto/crypto_context.cc	2020-10-21 08:41:40.963818000 +0200
+--- src/crypto/crypto_context.cc.orig	2021-02-02 18:47:04.000000000 +0100
++++ src/crypto/crypto_context.cc	2021-02-03 08:57:44.925861000 +0100
 @@ -11,10 +11,10 @@
  #include "util.h"
  #include "v8.h"
@@ -234,8 +234,8 @@ Index: src/crypto/crypto_context.cc
  
  namespace node {
 Index: src/crypto/crypto_dsa.cc
---- src/crypto/crypto_dsa.cc.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/crypto/crypto_dsa.cc	2020-10-21 08:41:40.963942000 +0200
+--- src/crypto/crypto_dsa.cc.orig	2021-02-02 18:47:04.000000000 +0100
++++ src/crypto/crypto_dsa.cc	2021-02-03 08:57:44.925977000 +0100
 @@ -7,8 +7,8 @@
  #include "threadpoolwork-inl.h"
  #include "v8.h"
@@ -247,25 +247,9 @@ Index: src/crypto/crypto_dsa.cc
  
  #include <cstdio>
  
-Index: src/crypto/crypto_ecdh.cc
---- src/crypto/crypto_ecdh.cc.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/crypto/crypto_ecdh.cc	2020-10-21 08:41:40.964104000 +0200
-@@ -10,9 +10,9 @@
- #include "threadpoolwork-inl.h"
- #include "v8.h"
- 
--#include <openssl/bn.h>
--#include <openssl/ec.h>
--#include <openssl/ecdh.h>
-+#include "openssl/bn.h"
-+#include "openssl/ec.h"
-+#include "openssl/ecdh.h"
- 
- namespace node {
- 
 Index: src/crypto/crypto_keys.h
---- src/crypto/crypto_keys.h.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/crypto/crypto_keys.h	2020-10-21 08:41:40.964232000 +0200
+--- src/crypto/crypto_keys.h.orig	2021-02-02 18:47:04.000000000 +0100
++++ src/crypto/crypto_keys.h	2021-02-03 08:57:47.673080000 +0100
 @@ -11,7 +11,7 @@
  #include "node_worker.h"
  #include "v8.h"
@@ -276,8 +260,8 @@ Index: src/crypto/crypto_keys.h
  #include <memory>
  #include <string>
 Index: src/crypto/crypto_rsa.cc
---- src/crypto/crypto_rsa.cc.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/crypto/crypto_rsa.cc	2020-10-21 08:41:40.964367000 +0200
+--- src/crypto/crypto_rsa.cc.orig	2021-02-02 18:47:04.000000000 +0100
++++ src/crypto/crypto_rsa.cc	2021-02-03 08:57:47.673218000 +0100
 @@ -10,8 +10,8 @@
  #include "threadpoolwork-inl.h"
  #include "v8.h"
@@ -290,8 +274,8 @@ Index: src/crypto/crypto_rsa.cc
  namespace node {
  
 Index: src/crypto/crypto_spkac.h
---- src/crypto/crypto_spkac.h.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/crypto/crypto_spkac.h	2020-10-21 08:41:40.964474000 +0200
+--- src/crypto/crypto_spkac.h.orig	2021-02-02 18:47:04.000000000 +0100
++++ src/crypto/crypto_spkac.h	2021-02-03 08:57:47.673314000 +0100
 @@ -6,7 +6,7 @@
  #include "env.h"
  #include "v8.h"
@@ -302,8 +286,8 @@ Index: src/crypto/crypto_spkac.h
  namespace node {
  namespace crypto {
 Index: src/crypto/crypto_timing.cc
---- src/crypto/crypto_timing.cc.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/crypto/crypto_timing.cc	2020-10-21 08:41:40.964577000 +0200
+--- src/crypto/crypto_timing.cc.orig	2021-02-02 18:47:04.000000000 +0100
++++ src/crypto/crypto_timing.cc	2021-02-03 08:57:47.673407000 +0100
 @@ -5,7 +5,7 @@
  #include "v8.h"
  #include "node.h"
@@ -314,8 +298,8 @@ Index: src/crypto/crypto_timing.cc
  namespace node {
  
 Index: src/crypto/crypto_tls.h
---- src/crypto/crypto_tls.h.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/crypto/crypto_tls.h	2020-10-21 08:41:40.964703000 +0200
+--- src/crypto/crypto_tls.h.orig	2021-02-02 18:47:04.000000000 +0100
++++ src/crypto/crypto_tls.h	2021-02-03 08:57:47.673519000 +0100
 @@ -32,7 +32,7 @@
  #include "stream_wrap.h"
  #include "v8.h"
@@ -326,8 +310,8 @@ Index: src/crypto/crypto_tls.h
  #include <string>
  
 Index: src/crypto/crypto_util.h
---- src/crypto/crypto_util.h.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/crypto/crypto_util.h	2020-10-21 08:41:40.964861000 +0200
+--- src/crypto/crypto_util.h.orig	2021-02-02 18:47:04.000000000 +0100
++++ src/crypto/crypto_util.h	2021-02-03 08:57:47.673683000 +0100
 @@ -12,15 +12,15 @@
  #include "v8.h"
  #include "string_bytes.h"
@@ -353,8 +337,8 @@ Index: src/crypto/crypto_util.h
  
  #include <algorithm>
 Index: src/inspector_socket_server.cc
---- src/inspector_socket_server.cc.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/inspector_socket_server.cc	2020-10-21 08:41:40.964998000 +0200
+--- src/inspector_socket_server.cc.orig	2021-02-02 18:47:04.000000000 +0100
++++ src/inspector_socket_server.cc	2021-02-03 08:57:47.673818000 +0100
 @@ -20,7 +20,7 @@
                              bool include_protocol);
  namespace {
@@ -365,8 +349,8 @@ Index: src/inspector_socket_server.cc
  };
  
 Index: src/node_constants.cc
---- src/node_constants.cc.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/node_constants.cc	2020-10-21 08:41:40.965179000 +0200
+--- src/node_constants.cc.orig	2021-02-02 18:47:04.000000000 +0100
++++ src/node_constants.cc	2021-02-03 08:57:47.673989000 +0100
 @@ -36,10 +36,10 @@
  
  
@@ -382,8 +366,8 @@ Index: src/node_constants.cc
  #endif  // HAVE_OPENSSL
  
 Index: src/node_metadata.cc
---- src/node_metadata.cc.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/node_metadata.cc	2020-10-21 08:41:40.965287000 +0200
+--- src/node_metadata.cc.orig	2021-02-02 18:47:04.000000000 +0100
++++ src/node_metadata.cc	2021-02-03 08:57:47.674094000 +0100
 @@ -10,7 +10,7 @@
  #include "zlib.h"
  
@@ -392,81 +376,11 @@ Index: src/node_metadata.cc
 +#include "openssl/opensslv.h"
  #endif  // HAVE_OPENSSL
  
- #if defined(NODE_EXPERIMENTAL_QUIC) && NODE_EXPERIMENTAL_QUIC
-Index: src/quic/node_quic_crypto.cc
---- src/quic/node_quic_crypto.cc.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/quic/node_quic_crypto.cc	2020-10-21 08:41:40.965441000 +0200
-@@ -16,12 +16,12 @@
- #include <ngtcp2/ngtcp2.h>
- #include <ngtcp2/ngtcp2_crypto.h>
- #include <nghttp3/nghttp3.h>  // NGHTTP3_ALPN_H3
--#include <openssl/bio.h>
--#include <openssl/err.h>
--#include <openssl/evp.h>
--#include <openssl/kdf.h>
--#include <openssl/ssl.h>
--#include <openssl/x509v3.h>
-+#include "openssl/bio.h"
-+#include "openssl/err.h"
-+#include "openssl/evp.h"
-+#include "openssl/kdf.h"
-+#include "openssl/ssl.h"
-+#include "openssl/x509v3.h"
- 
- #include <iterator>
- #include <numeric>
-Index: src/quic/node_quic_crypto.h
---- src/quic/node_quic_crypto.h.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/quic/node_quic_crypto.h	2020-10-21 08:41:40.965550000 +0200
-@@ -9,7 +9,7 @@
- 
- #include <ngtcp2/ngtcp2.h>
- #include <ngtcp2/ngtcp2_crypto.h>
--#include <openssl/ssl.h>
-+#include "openssl/ssl.h"
- 
- namespace node {
- 
-Index: src/quic/node_quic_session-inl.h
---- src/quic/node_quic_session-inl.h.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/quic/node_quic_session-inl.h	2020-10-21 08:41:40.965683000 +0200
-@@ -11,7 +11,7 @@
- #include "node_quic_socket-inl.h"
- #include "node_quic_stream-inl.h"
- 
--#include <openssl/ssl.h>
-+#include "openssl/ssl.h"
- #include <memory>
- #include <string>
- 
-Index: src/quic/node_quic_session.h
---- src/quic/node_quic_session.h.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/quic/node_quic_session.h	2020-10-21 08:41:40.965900000 +0200
-@@ -25,7 +25,7 @@
- #include <ngtcp2/ngtcp2.h>
- #include <ngtcp2/ngtcp2_crypto.h>
- #include <nghttp3/nghttp3.h>
--#include <openssl/ssl.h>
-+#include "openssl/ssl.h"
- 
- #include <unordered_map>
- #include <string>
-Index: src/quic/node_quic_util.h
---- src/quic/node_quic_util.h.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/quic/node_quic_util.h	2020-10-21 08:41:40.966031000 +0200
-@@ -11,7 +11,7 @@
- #include "memory_tracker.h"
- 
- #include <ngtcp2/ngtcp2.h>
--#include <openssl/ssl.h>
-+#include "openssl/ssl.h"
- 
- #include <algorithm>
- #include <functional>
+ #ifdef NODE_HAVE_I18N_SUPPORT
 Index: src/util.h
---- src/util.h.orig	2020-10-20 13:49:51.000000000 +0200
-+++ src/util.h	2020-10-21 08:41:40.966191000 +0200
-@@ -157,14 +157,23 @@
+--- src/util.h.orig	2021-02-02 18:47:04.000000000 +0100
++++ src/util.h	2021-02-03 08:57:50.811133000 +0100
+@@ -150,14 +150,23 @@
      }                                                                         \
    } while (0)
  
@@ -490,7 +404,7 @@ Index: src/util.h
  #define CHECK_IMPLIES(a, b) CHECK(!(a) || (b))
  
  #ifdef DEBUG
-@@ -192,6 +201,7 @@
+@@ -185,6 +194,7 @@
  #endif
  
  
@@ -499,8 +413,8 @@ Index: src/util.h
    ERROR_AND_ABORT("Unreachable code reached" __VA_OPT__(": ") __VA_ARGS__)
  
 Index: tools/install.py
---- tools/install.py.orig	2020-10-20 13:49:52.000000000 +0200
-+++ tools/install.py	2020-10-21 08:41:40.966312000 +0200
+--- tools/install.py.orig	2021-02-02 18:47:05.000000000 +0100
++++ tools/install.py	2021-02-03 08:57:50.811257000 +0100
 @@ -147,10 +147,7 @@
    action(['deps/v8/tools/gdbinit'], 'share/doc/node/')
    action(['deps/v8/tools/lldb_commands.py'], 'share/doc/node/')
@@ -514,8 +428,8 @@ Index: tools/install.py
    if 'true' == variables.get('node_install_npm'): npm_files(action)
  
 Index: tools/v8_gypfiles/toolchain.gypi
---- tools/v8_gypfiles/toolchain.gypi.orig	2020-10-20 13:49:52.000000000 +0200
-+++ tools/v8_gypfiles/toolchain.gypi	2020-10-21 08:41:40.966526000 +0200
+--- tools/v8_gypfiles/toolchain.gypi.orig	2021-02-02 18:47:05.000000000 +0100
++++ tools/v8_gypfiles/toolchain.gypi	2021-02-03 08:57:50.811474000 +0100
 @@ -1080,12 +1080,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
@@ -552,8 +466,8 @@ Index: tools/v8_gypfiles/toolchain.gypi
                  'cflags': ['-O2'],
                  'cflags!': ['-O3'],
 Index: tools/v8_gypfiles/v8.gyp
---- tools/v8_gypfiles/v8.gyp.orig	2020-10-20 13:49:52.000000000 +0200
-+++ tools/v8_gypfiles/v8.gyp	2020-10-21 08:41:40.966774000 +0200
+--- tools/v8_gypfiles/v8.gyp.orig	2021-02-02 18:47:05.000000000 +0100
++++ tools/v8_gypfiles/v8.gyp	2021-02-03 08:57:50.811708000 +0100
 @@ -181,7 +181,6 @@
        "<(V8_ROOT)/src/objects/template-objects.tq",
        "<(V8_ROOT)/src/objects/template.tq",
