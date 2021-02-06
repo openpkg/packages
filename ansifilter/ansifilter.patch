@@ -1,6 +1,6 @@
 Index: src/makefile
---- src/makefile.orig	2020-10-07 19:48:34.348252000 +0200
-+++ src/makefile	2020-10-07 19:49:28.799295000 +0200
+--- src/makefile.orig	2021-01-30 17:20:06.000000000 +0100
++++ src/makefile	2021-02-06 09:30:25.803605000 +0100
 @@ -8,7 +8,7 @@
  #CC ?= clang++
  
@@ -11,8 +11,8 @@ Index: src/makefile
  SOURCES=arg_parser.o stringtools.o cmdlineoptions.o main.o platform_fs.o\
  codegenerator.o htmlgenerator.o pangogenerator.o texgenerator.o latexgenerator.o rtfgenerator.o svggenerator.o\
 Index: src/rtfgenerator.cpp
---- src/rtfgenerator.cpp.orig	2020-09-29 23:31:42.000000000 +0200
-+++ src/rtfgenerator.cpp	2020-10-07 19:48:34.348506000 +0200
+--- src/rtfgenerator.cpp.orig	2021-01-30 17:20:06.000000000 +0100
++++ src/rtfgenerator.cpp	2021-02-06 09:31:34.982610000 +0100
 @@ -29,6 +29,14 @@
  #include "rtfgenerator.h"
  #include "stylecolour.h"
@@ -28,8 +28,8 @@ Index: src/rtfgenerator.cpp
  namespace ansifilter
  {
  
-@@ -179,7 +187,7 @@
-     
+@@ -188,7 +196,7 @@
+ 
      if (!utf8SeqLen){
        string m ( "\\u" );
 -      m += to_string(utf16Char);
@@ -37,12 +37,12 @@ Index: src/rtfgenerator.cpp
        m += '?';
        utf16Char=0L;
        return m;
-@@ -312,7 +320,7 @@
+@@ -321,7 +329,7 @@
    std::istringstream iss(hexCode);
  
-   iss >> std::hex >> x;    
+   iss >> std::hex >> x;
 -  decCode += to_string(x);
 +  decCode += my_to_string(x);
    decCode +="?";
-   
+ 
    return decCode;
