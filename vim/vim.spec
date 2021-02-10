@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  2467
+%define       V_pl  2489
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20210206
+Release:      20210210
 
 #   package options
 %option       with_features   normal
@@ -2519,6 +2519,28 @@ Patch2464:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2464
 Patch2465:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2465
 Patch2466:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2466
 Patch2467:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2467
+Patch2468:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2468
+Patch2469:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2469
+Patch2470:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2470
+Patch2471:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2471
+Patch2472:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2472
+Patch2473:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2473
+Patch2474:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2474
+Patch2475:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2475
+Patch2476:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2476
+Patch2477:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2477
+Patch2478:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2478
+Patch2479:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2479
+Patch2480:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2480
+Patch2481:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2481
+Patch2482:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2482
+Patch2483:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2483
+Patch2484:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2484
+Patch2485:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2485
+Patch2486:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2486
+Patch2487:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2487
+Patch2488:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2488
+Patch2489:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2489
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
