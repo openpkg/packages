@@ -27,7 +27,7 @@
 %define       V_configargparse 1.2.3
 %define       V_click          7.1.2
 %define       V_argh           0.26.2
-%define       V_confu          1.5.0
+%define       V_confu          1.6.1
 %define       V_parse          1.19.0
 %define       V_ply            3.11
 
@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20210116
+Release:      20210211
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pycparser/pycparser-%{V_pycparser}.tar.gz
