@@ -25,7 +25,7 @@
 %define       V_perl                                     5.22
 %define       V_business_hours                           0.12
 %define       V_business_isbn                            3.006
-%define       V_business_isbn_data                       20210112.005
+%define       V_business_isbn_data                       20210112.005_01
 %define       V_business_iban                            0.06
 %define       V_business_creditcard                      0.36
 %define       V_business_creditcard_object               1.00
