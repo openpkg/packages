@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      EPL
 Version:      2.0.7
-Release:      20210205
+Release:      20210213
 
 #   list of sources
 Source0:      http://mosquitto.org/files/source/mosquitto-%{version}.tar.gz
@@ -45,8 +45,8 @@ Patch0:       mosquitto.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, cmake, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl, libwebsockets, ares, uthash
-PreReq:       openssl, libwebsockets, ares, uthash
+BuildPreReq:  openssl, libwebsockets, ares, uthash, cjson
+PreReq:       openssl, libwebsockets, ares, uthash, cjson
 
 %description
     Mosquitto is a message broker that implements the MQ Telemetry
