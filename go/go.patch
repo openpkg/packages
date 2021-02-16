@@ -1,32 +1,37 @@
 Index: src/cmd/go/internal/modfetch/fetch.go
---- src/cmd/go/internal/modfetch/fetch.go.orig	2020-04-08 21:15:51.000000000 +0200
-+++ src/cmd/go/internal/modfetch/fetch.go	2020-04-10 09:10:15.452582000 +0200
-@@ -142,11 +142,6 @@
+--- src/cmd/go/internal/modfetch/fetch.go.orig	2021-02-16 21:58:06.466855000 +0100
++++ src/cmd/go/internal/modfetch/fetch.go	2021-02-16 21:58:38.727131000 +0100
+@@ -149,9 +149,6 @@
  		return "", err
  	}
  
 -	if !cfg.ModCacheRW {
--		// Make dir read-only only *after* renaming it.
--		// os.Rename was observed to fail for read-only directories on macOS.
 -		makeDirsReadOnly(dir)
 -	}
  	return dir, nil
  }
  
-Index: src/crypto/x509/root_unix.go
---- src/crypto/x509/root_unix.go.orig	2020-04-08 21:15:51.000000000 +0200
-+++ src/crypto/x509/root_unix.go	2020-04-10 01:13:14.970917000 +0200
-@@ -14,12 +14,7 @@
+Index: src/crypto/x509/root_linux.go
+--- src/crypto/x509/root_linux.go.orig	2021-02-16 19:12:04.000000000 +0100
++++ src/crypto/x509/root_linux.go	2021-02-16 22:00:34.468619000 +0100
+@@ -6,18 +6,11 @@
+ 
+ // Possible certificate files; stop after finding one.
+ var certFiles = []string{
+-	"/etc/ssl/certs/ca-certificates.crt",                // Debian/Ubuntu/Gentoo etc.
+-	"/etc/pki/tls/certs/ca-bundle.crt",                  // Fedora/RHEL 6
+-	"/etc/ssl/ca-bundle.pem",                            // OpenSUSE
+-	"/etc/pki/tls/cacert.pem",                           // OpenELEC
+-	"/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem", // CentOS/RHEL 7
+-	"/etc/ssl/cert.pem",                                 // Alpine Linux
++    "@l_prefix@/etc/x509/public-ca.crt.pem",
+ }
+ 
  // Possible directories with certificate files; stop after successfully
  // reading at least one file from a directory.
  var certDirectories = []string{
 -	"/etc/ssl/certs",               // SLES10/SLES11, https://golang.org/issue/12139
--	"/system/etc/security/cacerts", // Android
--	"/usr/local/share/certs",       // FreeBSD
 -	"/etc/pki/tls/certs",           // Fedora/RHEL
--	"/etc/openssl/certs",           // NetBSD
--	"/var/ssl/certs",               // AIX
+-	"/system/etc/security/cacerts", // Android
 +    "@l_prefix@/etc/x509",
  }
- 
- const (
