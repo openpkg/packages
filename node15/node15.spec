@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       15.8.0
-%define       V_dist       15.8.0
+%define       V_opkg       15.9.0
+%define       V_dist       15.9.0
 
 #   package information
 Name:         node15
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20210203
+Release:      20210218
 
 #   package options
 %option       with_icu   yes
