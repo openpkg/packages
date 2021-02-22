@@ -28,7 +28,7 @@
 %define       V_setuptools_scm 5.0.1
 %define       V_pip            21.0.1
 %define       V_pbr            5.5.1
-%define       V_cython         0.29.21
+%define       V_cython         0.29.22
 %define       V_incremental    17.5.0
 %define       V_dev            0.4.0
 %define       V_wheel          0.36.2
@@ -44,7 +44,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20210130
+Release:      20210222
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.zip
