@@ -84,7 +84,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        piknik $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/jedisct1/piknik/piknik \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
