@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.9.1
-%define       V_dist  20190506
+%define       V_opkg  0.10.1
+%define       V_dist  20210223
 
 #   package information
 Name:         piknik
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      ISC
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190506
+Release:      20210223
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/piknik/piknik-%{V_dist}.tar.xz
@@ -70,7 +70,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -v -o piknik github.com/jedisct1/piknik
+    cd $GOPATH/src/github.com/jedisct1/piknik
+    go build -v -o piknik .
 
 %install
     #   create directory hierarchy
