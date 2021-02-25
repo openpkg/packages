@@ -23,10 +23,10 @@
 
 #   package version
 %define       V_npm     7.5.6
-%define       V_node15  15.9.0
-%define       V_node14  14.15.5
-%define       V_node12  12.20.2
-%define       V_node10  10.23.0
+%define       V_node15  15.10.0
+%define       V_node14  14.16.0
+%define       V_node12  12.21.0
+%define       V_node10  10.24.0
 
 #   package information
 Name:         npm
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20210223
+Release:      20210225
 
 #   list of sources
 Source0:      https://github.com/npm/cli/archive/v%{V_npm}.tar.gz
