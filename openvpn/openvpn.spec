@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 2.5.0
-%define       V_opkg 2.5.0
+%define       V_dist 2.5.1
+%define       V_opkg 2.5.1
 
 #   package information
 Name:         openvpn
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Networking
 License:      GPL
 Version:      %{V_opkg}
-Release:      20201030
+Release:      20210225
 
 #   package options
 %option       with_fsl  yes
