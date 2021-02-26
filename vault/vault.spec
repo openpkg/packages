@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_vault_opkg 1.6.2
-%define       V_vault_base 1.6.2
-%define       V_vault_snap 20210130
+%define       V_vault_opkg 1.6.3
+%define       V_vault_base 1.6.3
+%define       V_vault_snap 20210226
 
 #   package information
 Name:         vault
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_vault_opkg}.%{V_vault_snap}
-Release:      20210130
+Release:      20210226
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vault/vault-%{V_vault_snap}.tar.xz
@@ -74,7 +74,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -v -o vault src/github.com/hashicorp/vault/main.go
+    cd src/github.com/hashicorp/vault
+    go build -v -o vault main.go
 
 %install
     #   create directory hierarchy
@@ -88,7 +89,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        vault $RPM_BUILD_ROOT%{l_prefix}/bin/vault
+        src/github.com/hashicorp/vault/vault \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/vault
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
