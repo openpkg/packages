@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.34.4
-%define       V_dist  20210212
+%define       V_opkg  0.34.8
+%define       V_dist  20210226
 
 #   package information
 Name:         tendermint
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        P2P
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20210212
+Release:      20210226
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tendermint/tendermint-%{V_dist}.tar.xz
@@ -76,10 +76,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build programs
     export GOPATH=`pwd`
+    cd src/github.com/tendermint/tendermint
     go build -v -o tendermint \
-        src/github.com/tendermint/tendermint/cmd/tendermint/*.go
+        cmd/tendermint/*.go
     go build -v -o abci-cli \
-        src/github.com/tendermint/tendermint/abci/cmd/abci-cli/*.go
+        abci/cmd/abci-cli/*.go
 
 %install
     #   create installation hierarchy
@@ -93,7 +94,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install programs
     %{l_shtool} install -c -s -m 755 \
-        tendermint abci-cli \
+        src/github.com/tendermint/tendermint/tendermint \
+        src/github.com/tendermint/tendermint/abci-cli \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   install helper script
