@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  1.5.0
-%define       V_dist  20210124
+%define       V_dist  20210227
 
 #   package information
 Name:         cfssl
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20210124
+Release:      20210227
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cfssl/cfssl-%{V_dist}.tar.xz
@@ -82,22 +82,19 @@ PreReq:       libtool
         src/github.com/cloudflare/cfssl/scan/broad.go \
         src/github.com/cloudflare/cfssl/cli/config.go
 
-    #   patch prefix
-    %{l_shtool} subst %{l_value -s -a} \
-        src/github.com/miekg/pkcs11/pkcs11.go
-
     #   prepare Go build environment
     export GOPATH=`pwd`
 
     #   build program
-    go build -v -o cfssl src/github.com/cloudflare/cfssl/cmd/cfssl/cfssl.go
-    go build -v -o cfssl-mkbundle src/github.com/cloudflare/cfssl/cmd/mkbundle/mkbundle.go
-    go build -v -o cfssl-json src/github.com/cloudflare/cfssl/cmd/cfssljson/cfssljson.go
-    go build -v -o cfssl-newkey src/github.com/cloudflare/cfssl/cmd/cfssl-newkey/cfssl-newkey.go
-    go build -v -o cfssl-certinfo src/github.com/cloudflare/cfssl/cmd/cfssl-certinfo/cfssl-certinfo.go
-    go build -v -o cfssl-scan src/github.com/cloudflare/cfssl/cmd/cfssl-scan/cfssl-scan.go
-    go build -v -o cfssl-bundle src/github.com/cloudflare/cfssl/cmd/cfssl-bundle/cfssl-bundle.go
-    go build -v -o cfssl-multirootca src/github.com/cloudflare/cfssl/cmd/multirootca/*.go
+    cd src/github.com/cloudflare/cfssl
+    go build -v -o cfssl             cmd/cfssl/cfssl.go
+    go build -v -o cfssl-mkbundle    cmd/mkbundle/mkbundle.go
+    go build -v -o cfssl-json        cmd/cfssljson/cfssljson.go
+    go build -v -o cfssl-newkey      cmd/cfssl-newkey/cfssl-newkey.go
+    go build -v -o cfssl-certinfo    cmd/cfssl-certinfo/cfssl-certinfo.go
+    go build -v -o cfssl-scan        cmd/cfssl-scan/cfssl-scan.go
+    go build -v -o cfssl-bundle      cmd/cfssl-bundle/cfssl-bundle.go
+    go build -v -o cfssl-multirootca cmd/multirootca/*.go
 
 %install
     #   create directory hierarchy
@@ -111,7 +108,14 @@ PreReq:       libtool
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        cfssl cfssl-mkbundle cfssl-json cfssl-newkey cfssl-certinfo cfssl-scan cfssl-bundle cfssl-multirootca \
+        src/github.com/cloudflare/cfssl/cfssl \
+        src/github.com/cloudflare/cfssl/cfssl-mkbundle \
+        src/github.com/cloudflare/cfssl/cfssl-json \
+        src/github.com/cloudflare/cfssl/cfssl-newkey \
+        src/github.com/cloudflare/cfssl/cfssl-certinfo \
+        src/github.com/cloudflare/cfssl/cfssl-scan \
+        src/github.com/cloudflare/cfssl/cfssl-bundle \
+        src/github.com/cloudflare/cfssl/cfssl-multirootca \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE cfssl-initca.sh} $RPM_BUILD_ROOT%{l_prefix}/bin/cfssl-initca
