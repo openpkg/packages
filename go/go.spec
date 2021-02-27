@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      1.16
-Release:      20210216
+Release:      20210227
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
@@ -70,7 +70,7 @@ PreReq:       go-cc
 %build
     #   patch the patch
     %{l_shtool} subst %{l_value -s -a} \
-        src/crypto/x509/root_unix.go
+        src/crypto/x509/root_linux.go
 
     #   configure package
     export GOCACHE="`pwd`"
