@@ -47,11 +47,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    Remco is a lightweight configuration management tool. It's highly
-    influenced by ConfD. Remcos main purposes are: keeping local
-    configuration files up-to-date using data stored in a key/value
-    store like etcd or consul and processing template resources; and
-    reloading applications to pick up new config file changes.
+    bit(1) is an experimental modernized Git VCS built on top of the
+    git(1) CLI that provides happy defaults and other niceties.
 
 %track
     prog bit:release = {
