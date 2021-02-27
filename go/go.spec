@@ -70,7 +70,8 @@ PreReq:       go-cc
 %build
     #   patch the patch
     %{l_shtool} subst %{l_value -s -a} \
-        src/crypto/x509/root_linux.go
+        src/crypto/x509/root_linux.go \
+        src/crypto/x509/root_bsd.go
 
     #   configure package
     export GOCACHE="`pwd`"
