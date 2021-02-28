@@ -32,7 +32,7 @@ Class:        BASE
 Group:        LDAP
 License:      BSD-style
 Version:      2.4.57
-Release:      20210227
+Release:      20210228
 
 #   package options
 %option       with_server   yes
@@ -88,7 +88,7 @@ PreReq:       ODBC
     prog openldap = {
         version   = %{version}
         url       = https://www.openldap.org/software/download/
-        regex     = openldap-(__VER__)\.tgz
+        regex     = openldap-(\d+\.\d+\.\d+)\.tgz
     }
 
 %prep
