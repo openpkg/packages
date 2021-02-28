@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.0.7
-%define       V_dist  20200701
+%define       V_opkg  1.0.8
+%define       V_dist  20210228
 
 #   package information
 Name:         kubeless
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200701
+Release:      20210228
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kubeless/kubeless-%{V_dist}.tar.xz
@@ -74,14 +74,16 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -v -o kubeless src/github.com/kubeless/kubeless/cmd/kubeless/*.go
+    cd src/github.com/kubeless/kubeless
+    go build -v -o kubeless cmd/kubeless/*.go
 
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        kubeless $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/kubeless/kubeless/kubeless \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
