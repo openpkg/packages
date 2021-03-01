@@ -25,7 +25,7 @@
 %define       V_perl                                  5.22
 %define       V_libwww_perl                           6.05
 %define       V_lwp_protocol_https                    6.04
-%define       V_uri                                   1.74
+%define       V_uri                                   5.08
 %define       V_uri_fetch                             0.09
 %define       V_uri_find                              20160806
 %define       V_uri_find_simple                       1.03
@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20210216
+Release:      20210301
 
 #   package options
 %option       with_curl  no
