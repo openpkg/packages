@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Searching
 License:      GPL
-Version:      0.7.1
-Release:      20200112
+Version:      0.7.2
+Release:      20210303
 
 #   list of sources
 Source0:      http://grothoff.org/christian/doodle/download/doodle-%{version}.tar.gz
