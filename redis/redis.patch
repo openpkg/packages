@@ -1,6 +1,6 @@
 Index: deps/Makefile
---- deps/Makefile.orig	2021-02-22 22:23:58.000000000 +0100
-+++ deps/Makefile	2021-02-23 08:49:32.608859000 +0100
+--- deps/Makefile.orig	2021-03-02 07:14:39.000000000 +0100
++++ deps/Makefile	2021-03-02 23:51:51.500611000 +0100
 @@ -69,7 +69,7 @@
  	LUA_CFLAGS= -D__C99FEATURES__=1
  endif
@@ -11,8 +11,8 @@ Index: deps/Makefile
  # lua's Makefile defines AR="ar rcu", which is unusual, and makes it more
  # challenging to cross-compile lua (and redis).  These defines make it easier
 Index: deps/linenoise/Makefile
---- deps/linenoise/Makefile.orig	2021-02-22 22:23:58.000000000 +0100
-+++ deps/linenoise/Makefile	2021-02-23 08:49:32.609102000 +0100
+--- deps/linenoise/Makefile.orig	2021-03-02 07:14:39.000000000 +0100
++++ deps/linenoise/Makefile	2021-03-02 23:51:51.500776000 +0100
 @@ -1,6 +1,6 @@
  STD=
 -WARN= -Wall
@@ -23,16 +23,18 @@ Index: deps/linenoise/Makefile
  R_CFLAGS= $(STD) $(WARN) $(OPT) $(DEBUG) $(CFLAGS)
  R_LDFLAGS= $(LDFLAGS)
 Index: src/Makefile
---- src/Makefile.orig	2021-02-22 22:23:58.000000000 +0100
-+++ src/Makefile	2021-02-23 08:49:32.609389000 +0100
-@@ -20,13 +20,13 @@
+--- src/Makefile.orig	2021-03-02 23:51:51.501051000 +0100
++++ src/Makefile	2021-03-03 08:22:13.497511000 +0100
+@@ -20,7 +20,7 @@
  NODEPS:=clean distclean
  
  # Default settings
 -STD=-pedantic -DREDIS_STATIC=''
 +STD=-DREDIS_STATIC=''
- ifneq (,$(findstring clang,$(CC)))
- ifneq (,$(findstring FreeBSD,$(uname_S)))
+ 
+ # Use -Wno-c11-extensions on clang, either where explicitly used or on
+ # platforms we can assume it's being used.
+@@ -31,7 +31,7 @@
    STD+=-Wno-c11-extensions
  endif
  endif
@@ -42,8 +44,8 @@ Index: src/Makefile
  
  # Detect if the compiler supports C11 _Atomic
 Index: src/mkreleasehdr.sh
---- src/mkreleasehdr.sh.orig	2021-02-22 22:23:58.000000000 +0100
-+++ src/mkreleasehdr.sh	2021-02-23 08:49:32.609594000 +0100
+--- src/mkreleasehdr.sh.orig	2021-03-02 07:14:39.000000000 +0100
++++ src/mkreleasehdr.sh	2021-03-02 23:51:51.501328000 +0100
 @@ -1,6 +1,6 @@
  #!/bin/sh
  GIT_SHA1=`(git show-ref --head --hash=8 2> /dev/null || echo 00000000) | head -n1`
@@ -53,8 +55,8 @@ Index: src/mkreleasehdr.sh
  if [ -n "$SOURCE_DATE_EPOCH" ]; then
    BUILD_ID=$(date -u -d "@$SOURCE_DATE_EPOCH" +%s 2>/dev/null || date -u -r "$SOURCE_DATE_EPOCH" +%s 2>/dev/null || date -u +%s)
 Index: src/zmalloc.c
---- src/zmalloc.c.orig	2021-02-22 22:23:58.000000000 +0100
-+++ src/zmalloc.c	2021-02-23 09:05:13.703138000 +0100
+--- src/zmalloc.c.orig	2021-03-02 07:14:39.000000000 +0100
++++ src/zmalloc.c	2021-03-02 23:51:51.501630000 +0100
 @@ -30,6 +30,9 @@
  
  #include <stdio.h>
@@ -64,16 +66,4 @@ Index: src/zmalloc.c
 +#include <sys/types.h>
  #include <stdint.h>
  #include <unistd.h>
- 
-@@ -57,11 +60,7 @@
- #endif
- #endif
- 
--#if PREFIX_SIZE > 0
--#define ASSERT_NO_SIZE_OVERFLOW(sz) assert((sz) + PREFIX_SIZE > (sz))
--#else
- #define ASSERT_NO_SIZE_OVERFLOW(sz)
--#endif
- 
- /* Explicitly override malloc/free etc when using tcmalloc. */
- #if defined(USE_TCMALLOC)
+ #include <assert.h>
