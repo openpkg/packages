@@ -1,6 +1,6 @@
 Index: auth2.c
---- auth2.c.orig	2020-02-14 01:40:54.000000000 +0100
-+++ auth2.c	2020-02-15 09:30:45.167866000 +0100
+--- auth2.c.orig	2021-03-02 11:31:47.000000000 +0100
++++ auth2.c	2021-03-03 08:25:17.978876000 +0100
 @@ -58,6 +58,9 @@
  #endif
  #include "monitor_wrap.h"
@@ -11,7 +11,7 @@ Index: auth2.c
  
  /* import */
  extern ServerOptions options;
-@@ -266,6 +269,10 @@
+@@ -264,6 +267,10 @@
  	char *user = NULL, *service = NULL, *method = NULL, *style = NULL;
  	int r, authenticated = 0;
  	double tstart = monotime_double();
@@ -22,7 +22,7 @@ Index: auth2.c
  
  	if (authctxt == NULL)
  		fatal("input_userauth_request: no authctxt");
-@@ -280,6 +287,25 @@
+@@ -278,6 +285,25 @@
  	if ((style = strchr(user, ':')) != NULL)
  		*style++ = 0;
  
@@ -49,9 +49,9 @@ Index: auth2.c
  		/* setup auth context */
  		authctxt->pw = PRIVSEP(getpwnamallow(ssh, user));
 Index: servconf.c
---- servconf.c.orig	2020-02-14 01:40:54.000000000 +0100
-+++ servconf.c	2020-02-15 09:31:16.485065000 +0100
-@@ -190,6 +190,9 @@
+--- servconf.c.orig	2021-03-02 11:31:47.000000000 +0100
++++ servconf.c	2021-03-03 08:25:17.979352000 +0100
+@@ -196,6 +196,9 @@
  	options->fingerprint_hash = -1;
  	options->disable_forwarding = -1;
  	options->expose_userauth_info = -1;
@@ -61,7 +61,7 @@ Index: servconf.c
  }
  
  /* Returns 1 if a string option is unset or set to "none" or 0 otherwise. */
-@@ -543,6 +546,9 @@
+@@ -520,6 +523,9 @@
  	sStreamLocalBindMask, sStreamLocalBindUnlink,
  	sAllowStreamLocalForwarding, sFingerprintHash, sDisableForwarding,
  	sExposeAuthInfo, sRDomain, sPubkeyAuthOptions, sSecurityKeyProvider,
@@ -71,7 +71,7 @@ Index: servconf.c
  	sDeprecated, sIgnore, sUnsupported
  } ServerOpCodes;
  
-@@ -695,6 +701,9 @@
+@@ -678,6 +684,9 @@
  	{ "rdomain", sRDomain, SSHCFG_ALL },
  	{ "casignaturealgorithms", sCASignatureAlgorithms, SSHCFG_ALL },
  	{ "securitykeyprovider", sSecurityKeyProvider, SSHCFG_GLOBAL },
@@ -81,7 +81,7 @@ Index: servconf.c
  	{ NULL, sBadOption, 0 }
  };
  
-@@ -2338,6 +2347,26 @@
+@@ -2395,6 +2404,26 @@
  			*charptr = xstrdup(arg);
  		break;
  
@@ -109,9 +109,9 @@ Index: servconf.c
  	case sIgnore:
  	case sUnsupported:
 Index: servconf.h
---- servconf.h.orig	2020-02-15 09:30:45.168799000 +0100
-+++ servconf.h	2020-02-15 09:31:32.438764000 +0100
-@@ -218,6 +218,14 @@
+--- servconf.h.orig	2021-03-02 11:31:47.000000000 +0100
++++ servconf.h	2021-03-03 08:25:17.979556000 +0100
+@@ -229,6 +229,14 @@
  	int	expose_userauth_info;
  	u_int64_t timing_secret;
  	char   *sk_provider;
@@ -127,8 +127,8 @@ Index: servconf.h
  
  /* Information about the incoming connection as used by Match */
 Index: sshd_config.5
---- sshd_config.5.orig	2020-02-14 01:40:54.000000000 +0100
-+++ sshd_config.5	2020-02-15 09:30:45.169209000 +0100
+--- sshd_config.5.orig	2021-03-02 11:31:47.000000000 +0100
++++ sshd_config.5	2021-03-03 08:25:17.979860000 +0100
 @@ -106,6 +106,15 @@
  Note that disabling agent forwarding does not improve security
  unless users are also denied shell access, as they can always install

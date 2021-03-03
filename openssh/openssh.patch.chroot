@@ -1,6 +1,6 @@
 Index: scp.c
---- scp.c.orig	2020-02-14 01:40:54.000000000 +0100
-+++ scp.c	2020-02-15 09:31:47.341608000 +0100
+--- scp.c.orig	2021-03-02 11:31:47.000000000 +0100
++++ scp.c	2021-03-03 08:26:22.056945000 +0100
 @@ -159,6 +159,11 @@
  /* This is the program to execute for the secured connection. ("ssh" or -S) */
  char *ssh_program = _PATH_SSH_PROGRAM;
@@ -13,19 +13,19 @@ Index: scp.c
  /* This is used to store the pid of ssh_program */
  pid_t do_cmd_pid = -1;
  
-@@ -428,7 +433,11 @@
+@@ -432,7 +437,11 @@
  
  	fflag = Tflag = tflag = 0;
  	while ((ch = getopt(argc, argv,
 +#ifdef USE_CHROOT
-+	    "dfl:prtTvBCc:i:P:q12346S:o:F:J:R:")) != -1) {
++	    "12346ABCTdfpqrtvF:J:P:S:c:i:l:o:R:")) != -1) {
 +#else
- 	    "dfl:prtTvBCc:i:P:q12346S:o:F:J:")) != -1) {
+ 	    "12346ABCTdfpqrtvF:J:P:S:c:i:l:o:")) != -1) {
 +#endif
  		switch (ch) {
  		/* User-visible flags. */
  		case '1':
-@@ -511,6 +520,11 @@
+@@ -516,6 +525,11 @@
  		case 'T':
  			Tflag = 1;
  			break;
@@ -37,7 +37,7 @@ Index: scp.c
  		default:
  			usage();
  		}
-@@ -537,6 +551,19 @@
+@@ -545,6 +559,19 @@
  	remin = STDIN_FILENO;
  	remout = STDOUT_FILENO;
  
@@ -58,9 +58,9 @@ Index: scp.c
  		/* Follow "protocol", send data. */
  		(void) response();
 Index: session.c
---- session.c.orig	2020-02-14 01:40:54.000000000 +0100
-+++ session.c	2020-02-15 09:31:47.342105000 +0100
-@@ -1406,6 +1406,25 @@
+--- session.c.orig	2021-03-02 11:31:47.000000000 +0100
++++ session.c	2021-03-03 08:25:31.704168000 +0100
+@@ -1402,6 +1402,25 @@
  			options.chroot_directory = NULL;
  			in_chroot = 1;
  		}
@@ -87,9 +87,9 @@ Index: session.c
  #ifdef HAVE_LOGIN_CAP
  		if (setusercontext(lc, pw, pw->pw_uid, LOGIN_SETUSER) < 0) {
 Index: sftp-server.c
---- sftp-server.c.orig	2020-02-14 01:40:54.000000000 +0100
-+++ sftp-server.c	2020-02-15 09:31:47.342457000 +0100
-@@ -1677,6 +1677,38 @@
+--- sftp-server.c.orig	2021-03-02 11:31:47.000000000 +0100
++++ sftp-server.c	2021-03-03 08:25:31.704450000 +0100
+@@ -1717,6 +1717,38 @@
  	logit("session opened for local user %s from [%s]",
  	    pw->pw_name, client_addr);
  
