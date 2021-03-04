@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20210303
+Release:      20210304
 
 #   package options
 %option       with_features   normal
@@ -2505,7 +2505,7 @@ Patch2450:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2450
 Patch2451:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2451
 Patch2452:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2452
 Patch2453:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2453
-Patch2454:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2434
+Patch2454:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2454
 Patch2455:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2455
 Patch2456:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2456
 Patch2457:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2457
