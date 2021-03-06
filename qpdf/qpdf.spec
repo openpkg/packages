@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      Apache
-Version:      10.1.0
-Release:      20210105
+Version:      10.3.0
+Release:      20210306
 
 #   list of sources
 Source0:      https://github.com/qpdf/qpdf/releases/download/release-qpdf-%{version}/qpdf-%{version}.tar.gz
+Patch0:       qpdf.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
@@ -69,6 +70,7 @@ PreReq:       jpeg, zlib
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst \
