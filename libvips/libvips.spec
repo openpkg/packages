@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      LGPL
-Version:      8.10.5
-Release:      20201218
+Version:      8.10.6
+Release:      20210306
 
 #   package options
 %option       with_svg  yes
 
 #   list of sources
-Source0:      https://github.com/libvips/libvips/releases/download/v%{version}/vips-%{version}.tar.gz
+Source0:      https://github.com/libvips/libvips/releases/download/v%{version}-beta/vips-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
