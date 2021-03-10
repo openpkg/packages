@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  4.1.0
-%define       V_patch 09
+%define       V_patch 11
 
 #   package information
 Name:         mpfr
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_base}.%{V_patch}
-Release:      20210218
+Release:      20210310
 
 #   list of sources
 Source0:      http://www.mpfr.org/mpfr-current/mpfr-%{V_base}.tar.gz
@@ -50,6 +50,8 @@ Patch6:       http://www.mpfr.org/mpfr-current/patch06
 Patch7:       http://www.mpfr.org/mpfr-current/patch07
 Patch8:       http://www.mpfr.org/mpfr-current/patch08
 Patch9:       http://www.mpfr.org/mpfr-current/patch09
+Patch10:      http://www.mpfr.org/mpfr-current/patch10
+Patch11:      http://www.mpfr.org/mpfr-current/patch11
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -91,6 +93,8 @@ PreReq:       gmp
     %patch -p1 -P 7
     %patch -p1 -P 8
     %patch -p1 -P 9
+    %patch -p1 -P 10
+    %patch -p1 -P 11
 
 %build
     CC="%{l_cc}" \
