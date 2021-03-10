@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.0.5
-%define       V_dist  20210206
+%define       V_opkg  0.0.6
+%define       V_dist  20210310
 
 #   package information
 Name:         vault-unseal
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20210206
+Release:      20210310
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vault-unseal/vault-unseal-%{V_dist}.tar.xz
@@ -81,7 +81,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -v -o vault-unseal src/github.com/lrstanley/vault-unseal/*.go
+    cd src/github.com/lrstanley/vault-unseal
+    go build -v -o vault-unseal *.go
 
 %install
     #   create directory tree
@@ -94,7 +95,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        vault-unseal $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        src/github.com/lrstanley/vault-unseal/vault-unseal \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
