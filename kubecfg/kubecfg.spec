@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.17.0
-%define       V_dist  20210126
+%define       V_opkg  0.18.0
+%define       V_dist  20210311
 
 #   package information
 Name:         kubecfg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20210126
+Release:      20210311
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kubecfg/kubecfg-%{V_dist}.tar.xz
@@ -73,14 +73,16 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -v -o kubecfg src/github.com/bitnami/kubecfg/main.go
+    cd src/github.com/bitnami/kubecfg
+    go build -v -o kubecfg main.go
 
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        kubecfg $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/bitnami/kubecfg/kubecfg \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
