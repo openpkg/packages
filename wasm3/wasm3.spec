@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      0.4.8
-Release:      20210105
+Version:      0.4.9
+Release:      20210312
 
 #   list of sources
 Source0:      https://github.com/wasm3/wasm3/archive/v%{version}.tar.gz
