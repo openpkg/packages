@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      Public Domain
-Version:      0.3.1
-Release:      20210126
+Version:      0.4
+Release:      20210316
 
 #   list of sources
 Source0:      https://github.com/leahneukirchen/nq/archive/v%{version}.tar.gz
