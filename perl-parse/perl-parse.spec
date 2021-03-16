@@ -47,7 +47,7 @@
 %define       V_text_csv_xs               1.45
 %define       V_text_csv_simple           1.00
 %define       V_getopt_long               2.52
-%define       V_getopt_long_descriptive   0.106
+%define       V_getopt_long_descriptive   0.108
 %define       V_getopt_attribute          2.101700
 %define       V_getopt_argvfile           1.11
 %define       V_getopt_fancy              0.06
@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20210313
+Release:      20210316
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SH/SHLOMIF/Config-IniFiles-%{V_config_inifiles}.tar.gz
