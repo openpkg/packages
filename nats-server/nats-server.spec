@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_nats_server_base  2.2.0
-%define       V_nats_server_snap  20210316
+%define       V_nats_server_snap  20210317
 
 #   package information
 Name:         nats-server
