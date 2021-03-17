@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_nats_server_base  2.1.9
-%define       V_nats_server_snap  20210109
+%define       V_nats_server_base  2.2.0
+%define       V_nats_server_snap  20210316
 
 #   package information
 Name:         nats-server
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_nats_server_base}.%{V_nats_server_snap}
-Release:      20210109
+Release:      20210317
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-server-%{V_nats_server_snap}.tar.xz
@@ -78,7 +78,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
     (   export GOPATH=`pwd`
         cd $GOPATH/src/github.com/nats-io/nats-server
         go build -v
-        go build -v -o mkpasswd util/mkpasswd/mkpasswd.go
     ) || exit $?
 
 %install
@@ -95,9 +94,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
     %{l_shtool} install -c -s -m 755 \
         src/github.com/nats-io/nats-server/nats-server \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/nats-server
-    %{l_shtool} install -c -s -m 755 \
-        src/github.com/nats-io/nats-server/mkpasswd \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/nats-mkpasswd
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         -e 's;@l_bash@;%{l_bash};g' \
         %{SOURCE nats-tls.sh} $RPM_BUILD_ROOT%{l_prefix}/sbin/nats-tls
