@@ -62,7 +62,7 @@
 %define       V_file_rsync          0.49
 %define       V_storable_amf        1.23
 %define       V_file_next           1.18
-%define       V_file_which          1.23
+%define       V_file_which          1.24
 
 #   package information
 Name:         perl-sys
