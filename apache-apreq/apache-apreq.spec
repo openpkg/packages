@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      ASF
-Version:      2.15
-Release:      20201113
+Version:      2.16
+Release:      20210319
 
 #   package options
 %option       with_perl  no
