@@ -1,6 +1,6 @@
-Index: src/k8s.io/kubernetes/hack/lib/util.sh
---- src/k8s.io/kubernetes/hack/lib/util.sh.orig	2017-01-28 12:53:58.000000000 +0100
-+++ src/k8s.io/kubernetes/hack/lib/util.sh	2017-01-28 13:34:01.339840000 +0100
+Index: src/github.com/kubernetes/kubernetes/hack/lib/util.sh
+--- src/github.com/kubernetes/kubernetes/hack/lib/util.sh.orig	2017-01-28 12:53:58.000000000 +0100
++++ src/github.com/kubernetes/kubernetes/hack/lib/util.sh	2017-01-28 13:34:01.339840000 +0100
 @@ -122,6 +122,9 @@
      Linux)
        host_os=linux
@@ -11,9 +11,9 @@ Index: src/k8s.io/kubernetes/hack/lib/util.sh
      *)
        kube::log::error "Unsupported host OS.  Must be Linux or Mac OS X."
        exit 1
-Index: src/k8s.io/kubernetes/hack/local-up-cluster.sh
---- src/k8s.io/kubernetes/hack/local-up-cluster.sh.orig	2017-01-28 12:53:58.000000000 +0100
-+++ src/k8s.io/kubernetes/hack/local-up-cluster.sh	2017-01-28 13:34:51.400261000 +0100
+Index: src/github.com/kubernetes/kubernetes/hack/local-up-cluster.sh
+--- src/github.com/kubernetes/kubernetes/hack/local-up-cluster.sh.orig	2017-01-28 12:53:58.000000000 +0100
++++ src/github.com/kubernetes/kubernetes/hack/local-up-cluster.sh	2017-01-28 13:34:51.400261000 +0100
 @@ -225,6 +225,9 @@
        Linux)
          host_os=linux

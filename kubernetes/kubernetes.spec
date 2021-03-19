@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_kubernetes_base 1.20.4
-%define       V_kubernetes_snap 20210219
+%define       V_kubernetes_base 1.20.5
+%define       V_kubernetes_snap 20210319
 
 #   package information
 Name:         kubernetes
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_kubernetes_base}.%{V_kubernetes_snap}
-Release:      20210219
+Release:      20210319
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kubernetes/kubernetes-%{V_kubernetes_snap}.tar.xz
@@ -72,7 +72,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    cd src/k8s.io/kubernetes
+    cd src/github.com/kubernetes/kubernetes
     go build -v -o kubectl cmd/kubectl/kubectl.go
 
 %install
@@ -83,7 +83,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/k8s.io/kubernetes/kubectl \
+        src/github.com/kubernetes/kubernetes/kubectl \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
