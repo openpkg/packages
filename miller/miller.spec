@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
 License:      MIT
-Version:      5.10.0
-Release:      20201130
+Version:      5.10.1
+Release:      20210323
 
 #   list of sources
 Source0:      https://github.com/johnkerl/miller/releases/download/v%{version}/mlr-%{version}.tar.gz
