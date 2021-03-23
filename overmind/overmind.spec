@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base 2.2.1
-%define       V_snap 20210219
+%define       V_base 2.2.2
+%define       V_snap 20210323
 
 #   package information
 Name:         overmind
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      MIT
 Version:      %{V_base}.%{V_snap}
-Release:      20210219
+Release:      20210323
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/overmind/overmind-%{V_snap}.tar.xz
