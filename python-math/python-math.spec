@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        3.9
-%define       V_numpy         1.20.1
+%define       V_numpy         1.20.2
 %define       V_scipy         1.6.2
 %define       V_scikit        0.24.1
 %define       V_theano        1.0.5
@@ -40,7 +40,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20210325
+Release:      20210329
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/n/numpy/numpy-%{V_numpy}.zip
