@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      8.6.9
-Release:      20190218
+Version:      9.1.0
+Release:      20210330
 
 #   list of sources
-Source0:      http://download.sourceforge.net/asciidoc/asciidoc-%{version}.tar.gz
+Source0:      https://github.com/asciidoc-py/asciidoc-py/releases/download/%{version}/asciidoc-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
-PreReq:       OpenPKG, openpkg >= 20160101, bash, python2, docbook, libxml, libxslt
+PreReq:       OpenPKG, openpkg >= 20160101, bash, python, docbook, libxml, libxslt
 
 %description
     AsciiDoc is a text document format for writing short documents,
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, bash, python2, docbook, libxml, libx
 %track
     prog asciidoc = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/asciidoc/files/
+        url       = https://github.com/asciidoc-py/asciidoc-py/releases
         regex     = asciidoc-(__VER__)\.tar\.gz
     }
 
@@ -65,7 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, bash, python2, docbook, libxml, libx
         --sysconfdir=%{l_prefix}/etc \
         --mandir=%{l_prefix}/man
     %{l_shtool} subst \
-        -e 's;#!/usr/bin/env python;#!%{l_prefix}/bin/python2;' \
+        -e 's;#!/usr/bin/env python3;#!%{l_prefix}/bin/python;' \
         asciidoc.py a2x.py
     %{l_make} %{l_mflags -O}
 
