@@ -1,7 +1,7 @@
 Index: owncloud/config/config.sample.php
---- owncloud/config/config.sample.php.orig	2019-12-05 17:07:35.000000000 +0100
-+++ owncloud/config/config.sample.php	2019-12-10 20:37:51.946696000 +0100
-@@ -80,7 +80,7 @@
+--- owncloud/config/config.sample.php.orig	2021-03-26 16:55:57.000000000 +0100
++++ owncloud/config/config.sample.php	2021-03-31 13:05:11.472370000 +0200
+@@ -79,7 +79,7 @@
   * The SQLite database is also stored here, when you use SQLite.
   * (SQLite is not available in ownCloud Enterprise Edition)
   */
@@ -9,8 +9,8 @@ Index: owncloud/config/config.sample.php
 +'datadirectory' => '@l_prefix@/var/owncloud/data',
  
  /**
-  * Current version number of your ownCloud installation
-@@ -800,13 +800,13 @@
+  * Define the directory where the crash logs will be stored
+@@ -817,13 +817,13 @@
  'apps_paths' => [
  	0 =>
  		[
@@ -26,7 +26,7 @@ Index: owncloud/config/config.sample.php
  			'url' => '/apps-external',
  			'writable' => true,
  		],
-@@ -1182,7 +1182,7 @@
+@@ -1211,7 +1211,7 @@
   * encryption in MySQL or specify a custom wait timeout on a cheap hoster.
   */
  'dbdriveroptions' => [
@@ -35,12 +35,3 @@ Index: owncloud/config/config.sample.php
  	PDO::MYSQL_ATTR_INIT_COMMAND => 'SET wait_timeout = 28800'
    ],
  
-@@ -1377,7 +1377,7 @@
-  * Define the location of `mount.json`
-  * Defaults to `data/mount.json` in the ownCloud directory.
-  */
--'mount_file' => '/var/www/owncloud/data/mount.json',
-+'mount_file' => '@l_prefix@/var/owncloud/data/mount.json',
- 
- /**
-  * Prevent cache changes due to changes in the filesystem
