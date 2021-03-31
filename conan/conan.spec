@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_conan_base  1.34.1
-%define       V_conan_snap  20210310
+%define       V_conan_base  1.35.0
+%define       V_conan_snap  20210331
 
 #   package information
 Name:         conan
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT
 Version:      %{V_conan_base}.%{V_conan_snap}
-Release:      20210310
+Release:      20210331
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/conan/conan-%{V_conan_snap}.tar.xz
