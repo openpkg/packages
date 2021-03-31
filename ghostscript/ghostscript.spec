@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_real       9.53.3
-%define       V_comp       9533
+%define       V_real       9.54.0
+%define       V_comp       9540
 %define       V_font_std   8.11
 %define       V_font_other 6.0
 
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Postscript
 License:      GPL
 Version:      %{V_real}
-Release:      20201003
+Release:      20210331
 
 #   package options
 %option       with_a4      yes
@@ -89,6 +89,7 @@ PreReq:       libiconv, libidn, png, zlib, freetype, jpeg, openjpeg, lcms
           --with-fontpath=%{l_prefix}/share/ghostscript/fonts \
           --disable-cups \
           --disable-gtk \
+          --without-x \
           --with-libiconv=gnu \
           --with-libidn \
           --with-drivers=ALL
