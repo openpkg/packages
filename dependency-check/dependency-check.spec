@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Security
 License:      Apache
-Version:      6.1.1
-Release:      20210213
+Version:      6.1.4
+Release:      20210331
 
 #   list of sources
-Source0:      https://bintray.com/jeremy-long/owasp/download_file?file_path=dependency-check-%{version}-release.zip
+Source0:      https://github.com/jeremylong/DependencyCheck/releases/download/v%{version}/dependency-check-%{version}-release.zip
 Source1:      dependency-check.sh
 
 #   build information
