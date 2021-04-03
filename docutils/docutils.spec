@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      PD with exceptions
-Version:      0.16
-Release:      20200117
+Version:      0.17
+Release:      20210403
 
 #   list of sources
 Source0:      http://download.sourceforge.net/docutils/docutils-%{version}.tar.gz
