@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      MIT
-Version:      0.9.0
-Release:      20200223
+Version:      0.10.0
+Release:      20210403
 
 #   list of sources
 Source0:      https://github.com/ogham/exa/archive/v%{version}.tar.gz
@@ -64,11 +64,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+        $RPM_BUILD_ROOT%{l_prefix}/man/cat1
     %{l_shtool} install -c -s -m 755 \
         target/release/exa $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        contrib/man/exa.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+        man/exa.1.md $RPM_BUILD_ROOT%{l_prefix}/man/cat1/exa.1
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
