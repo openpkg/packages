@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Apache
 Version:      2.0.23
-Release:      20210319
+Release:      20210404
 
 #   list of sources
 Source0:      http://www-eu.apache.org/dist/pdfbox/%{version}/pdfbox-app-%{version}.jar
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
     prog pdfbox = {
         version   = %{version}
         url       = http://pdfbox.apache.org/download.cgi
-        regex     = pdfbox-app-(__VER__)\.jar
+        regex     = pdfbox-app-(\d+\.\d+\.\d+)\.jar
     }
 
 %prep
