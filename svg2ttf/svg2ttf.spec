@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_svg2ttf      5.0.0
-%define       V_svg2ttf_snap 20210103
+%define       V_svg2ttf      5.2.0
+%define       V_svg2ttf_snap 20210407
 
 #   package information
 Name:         svg2ttf
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_svg2ttf}
-Release:      20210103
+Release:      20210407
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/svg2ttf/svg2ttf-%{V_svg2ttf}-%{V_svg2ttf_snap}.tar.xz
