@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      AGPL
-Version:      21.0.0
-Release:      20210225
+Version:      21.0.1
+Release:      20210409
 
 #   package options
 %option       with_ldap  no
@@ -131,6 +131,12 @@ PreReq:       apache-php::with_openldap = yes
     rm -f "nextcloud/core/skeleton/Documents/Welcome to Nextcloud Hub.docx"
     rm -f "nextcloud/core/skeleton/Reasons to use Nextcloud.pdf"
     rm -f "nextcloud/apps/settings/data/Reasons to use Nextcloud.pdf"
+    rm -f "nextcloud/core/skeleton/Templates/Impact effort matrix.whiteboard"
+    rm -f "nextcloud/core/skeleton/Templates/Expense report.ods"
+    rm -f "nextcloud/core/skeleton/Templates/Product plan.md"
+    rm -f "nextcloud/core/skeleton/Templates/Diagram & table.ods"
+    rm -f "nextcloud/core/skeleton/Templates/SWOT analysis.whiteboard"
+    rm -f "nextcloud/core/skeleton/Templates/Meeting notes.md"
 
     #   remove empty directories
     rm -rf nextcloud/config nextcloud/data
