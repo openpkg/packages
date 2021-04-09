@@ -26,6 +26,18 @@ Index: gcc/config/sol2.h
     %(link_arch) \
     %{Qy:} %{!Qn:-Qy}"
  
+Index: gcc/system.h
+--- gcc/system.h.orig	2021-04-08 13:56:28.581746862 +0200
++++ gcc/system.h	2021-04-09 09:14:00.018136000 +0200
+@@ -94,7 +94,7 @@
+ #  undef getchar
+ #  define getchar() getchar_unlocked ()
+ # endif
+-# ifdef HAVE_FPUTC_UNLOCKED
++# if defined(HAVE_FPUTC_UNLOCKED) && !defined(__FreeBSD__)
+ #  undef fputc
+ #  define fputc(C, Stream) fputc_unlocked (C, Stream)
+ # endif
 Index: libcpp/charset.c
 --- libcpp/charset.c.orig	2019-01-01 13:31:55.000000000 +0100
 +++ libcpp/charset.c	2019-05-07 08:14:25.851757000 +0200
@@ -48,3 +60,15 @@ Index: libcpp/internal.h
  #define HAVE_ICONV 0
  typedef int iconv_t;  /* dummy */
  #endif
+Index: libcpp/system.h
+--- libcpp/system.h.orig	2021-04-08 13:56:29.785761398 +0200
++++ libcpp/system.h	2021-04-09 08:43:50.230521000 +0200
+@@ -90,7 +90,7 @@
+ #  undef getchar
+ #  define getchar() getchar_unlocked ()
+ # endif
+-# ifdef HAVE_FPUTC_UNLOCKED
++# if defined(HAVE_FPUTC_UNLOCKED) && !defined(__FreeBSD__)
+ #  undef fputc
+ #  define fputc(C, Stream) fputc_unlocked (C, Stream)
+ # endif
