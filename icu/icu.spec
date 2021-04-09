@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg  69.1
-%define       V_dist  69_1
-%define       V_tag   69-1
+%define       V_opkg  68.2
+%define       V_dist  68_2
+%define       V_tag   68-2
 
 #   package information
 Name:         icu
