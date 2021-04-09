@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      GPL
-Version:      2.6.2
-Release:      20191105
+Version:      2.7.0
+Release:      20210409
 
 #   list of sources
-Source0:      http://fdik.org/yml-%{version}.tar.bz2
+Source0:      https://gitea.pep.foundation/fdik/yml2/archive/%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -77,7 +77,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python, python-xml
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         yml2c yml2proc $RPM_BUILD_ROOT%{l_prefix}/libexec/yml/
     %{l_shtool} install -c -m 644 \
-        *.py *.yml2 *.yhtml2 $RPM_BUILD_ROOT%{l_prefix}/lib/yml/
+        *.py *.yhtml2 $RPM_BUILD_ROOT%{l_prefix}/lib/yml/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
