@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      1.1.6
-Release:      20200613
+Version:      1.1.7
+Release:      20210411
 
 #   list of sources
 Source0:      http://download.joedog.org/fido/fido-%{version}.tar.gz
