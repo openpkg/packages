@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      MIT
-Version:      0.10.0
-Release:      20210403
+Version:      0.10.1
+Release:      20210413
 
 #   list of sources
 Source0:      https://github.com/ogham/exa/archive/v%{version}.tar.gz
