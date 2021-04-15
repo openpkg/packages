@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.0.6
-%define       V_dist  20210331
+%define       V_opkg  1.1.1
+%define       V_dist  20210415
 
 #   package information
 Name:         bit
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20210331
+Release:      20210415
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/bit/bit-%{V_dist}.tar.xz
