@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Shell
 License:      GPL
-Version:      2.2.0
-Release:      20200531
+Version:      2.2.1
+Release:      20210415
 
 #   list of sources
-Source0:      http://libcode.org/attachments/download/77/klish-%{version}.tar.xz
+Source0:      http://libcode.org/attachments/download/80/klish-%{version}.tar.xz
 Source1:      rc.klish
 Source2:      klish.xml
 Patch0:       klish.patch
