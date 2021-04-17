@@ -1,7 +1,7 @@
 Index: src/github.com/open-policy-agent/opa/Makefile
---- src/github.com/open-policy-agent/opa/Makefile.orig	2020-10-16 20:12:59.000000000 +0200
-+++ src/github.com/open-policy-agent/opa/Makefile	2020-10-16 20:16:22.717658000 +0200
-@@ -13,7 +13,7 @@
+--- src/github.com/open-policy-agent/opa/Makefile.orig	2021-04-17 09:22:46.000000000 +0200
++++ src/github.com/open-policy-agent/opa/Makefile	2021-04-17 19:50:49.057374000 +0200
+@@ -20,7 +20,7 @@
  GOARCH := $(shell go env GOARCH)
  GOOS := $(shell go env GOOS)
  
@@ -10,7 +10,7 @@ Index: src/github.com/open-policy-agent/opa/Makefile
  
  ifeq ($(shell tty > /dev/null && echo 1 || echo 0), 1)
  DOCKER_FLAGS := --rm -it
-@@ -21,7 +21,7 @@
+@@ -28,7 +28,7 @@
  DOCKER_FLAGS := --rm
  endif
  
@@ -19,12 +19,30 @@ Index: src/github.com/open-policy-agent/opa/Makefile
  
  BIN := opa_$(GOOS)_$(GOARCH)
  
-@@ -84,7 +84,7 @@
+@@ -91,7 +91,7 @@
  
  .PHONY: go-build
  go-build: generate
--	$(GO) build -o $(BIN) -ldflags $(LDFLAGS)
-+	$(GO) build -v -o $(BIN) -ldflags $(LDFLAGS)
+-	$(GO) build $(GO_TAGS) -o $(BIN) -ldflags $(LDFLAGS)
++	$(GO) build $(GO_TAGS) -v -o $(BIN) -ldflags $(LDFLAGS)
  
  .PHONY: go-test
  go-test: generate
+Index: src/github.com/open-policy-agent/opa/vendor/github.com/bytecodealliance/wasmtime-go/ffi.go
+--- src/github.com/open-policy-agent/opa/vendor/github.com/bytecodealliance/wasmtime-go/ffi.go.orig	2021-04-17 09:22:47.000000000 +0200
++++ src/github.com/open-policy-agent/opa/vendor/github.com/bytecodealliance/wasmtime-go/ffi.go	2021-04-17 19:53:42.737100000 +0200
+@@ -1,10 +1,13 @@
+ package wasmtime
+ 
+ // #cgo CFLAGS:-I${SRCDIR}/build/include
+-// #cgo !windows LDFLAGS:-lwasmtime -lm -ldl
++// #cgo linux LDFLAGS:-lwasmtime -lm -ldl
++// #cgo freebsd LDFLAGS:-lwasmtime -lutil -lm
++// #cgo darwin LDFLAGS:-lwasmtime -lm
+ // #cgo windows CFLAGS:-DWASM_API_EXTERN= -DWASI_API_EXTERN=
+ // #cgo windows LDFLAGS:-lwasmtime -luserenv -lole32 -lntdll -lws2_32 -lkernel32 -lbcrypt
+ // #cgo linux,amd64 LDFLAGS:-L${SRCDIR}/build/linux-x86_64
++// #cgo freebsd,amd64 LDFLAGS:-L${SRCDIR}/build/freebsd-x86_64
+ // #cgo darwin,amd64 LDFLAGS:-L${SRCDIR}/build/macos-x86_64
+ // #cgo windows,amd64 LDFLAGS:-L${SRCDIR}/build/windows-x86_64
+ // #include <wasm.h>

@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opa_base 0.24.0
-%define       V_opa_snap 20201016
+%define       V_opa_base 0.27.1
+%define       V_opa_snap 20210417
 
 #   package information
 Name:         opa
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_opa_base}.%{V_opa_snap}
-Release:      20201016
+Release:      20210417
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/opa/opa-%{V_opa_snap}.tar.xz
@@ -48,6 +48,8 @@ Patch0:       opa.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101, cfssl
+BuildPreReq:  wasmtime
+PreReq:       wasmtime
 
 %description
     The Open Policy Agent (OPA) is an open source, general-purpose
@@ -78,7 +80,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
     export GOPATH=`pwd`
     PATH=$GOPATH/bin:$PATH
     cd src/github.com/open-policy-agent/opa
-    %{l_make} %{l_mflags} build
+    %{l_make} %{l_mflags} clean build
 
 %install
     #   create directory hierarchy
