@@ -47,7 +47,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     WASMtime is a small and efficient runtime for WebAssembly and WASI.
-    WASMtime implements the standards-track Wasm-C-API.
+    WASMtime implements the standards-track WASM-C-API.
 
 %track
     prog wasmer = {
