@@ -36,11 +36,12 @@ Class:        EVAL
 Group:        Language
 License:      MIT/Apache
 Version:      %{V_opkg}
-Release:      20210325
+Release:      20210417
 
 #   list of sources
 Source0:      https://static.rust-lang.org/dist/rust-%{V_dist}-x86_64-unknown-linux-gnu.tar.gz
 Source1:      https://static.rust-lang.org/dist/rust-%{V_dist}-x86_64-unknown-freebsd.tar.gz
+Source2:      https://static.rust-lang.org/dist/rust-std-%{V_dist}-wasm32-wasi.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -66,6 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
     esac
     %{l_gzip} -d -c $tarball | %{l_tar} xf -
     mv rust-*/* .
+    %{l_xz} -d -c %{SOURCE2} | %{l_tar} xf -
 
 %build
 
@@ -73,6 +75,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
     %{l_bash} ./install.sh \
         --destdir=$RPM_BUILD_ROOT \
         --prefix=%{l_prefix}
+    (   cd rust-std-%{V_dist}-wasm32-wasi
+        %{l_bash} ./install.sh \
+            --destdir=$RPM_BUILD_ROOT \
+            --prefix=%{l_prefix}
+    ) || exit $?
     mv  $RPM_BUILD_ROOT%{l_prefix}/share/man \
         $RPM_BUILD_ROOT%{l_prefix}/man
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
