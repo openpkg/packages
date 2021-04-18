@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_base}
-Release:      20210417
+Release:      20210418
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/wasmtime/wasmtime-%{V_snap}.tar.xz
@@ -50,10 +50,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
     WASMtime implements the standards-track WASM-C-API.
 
 %track
-    prog wasmer = {
+    prog wasmtime = {
         version   = %{V_base}
         url       = https://github.com/bytecodealliance/wasmtime/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = /v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
