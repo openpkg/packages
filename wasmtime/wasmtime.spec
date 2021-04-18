@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  0.26.0
-%define       V_snap  20210417
+%define       V_snap  20210418
 
 #   package information
 Name:         wasmtime
