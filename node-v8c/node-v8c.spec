@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base     16.0.0
-%define       V_snap     20210226
+%define       V_snap     20210420
 
 #   package information
 Name:         node-v8c
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_base}.%{V_snap}
-Release:      20210226
+Release:      20210420
 
 #   package options
 %option       with_icu   yes
@@ -48,7 +48,7 @@ Source1:      node.c
 Patch0:       node-v8c.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, python2, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, python, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl11, libexecinfo, zlib, ares, libuv, nghttp2
 PreReq:       openssl11, libexecinfo, zlib, ares, libuv, nghttp2
@@ -63,7 +63,7 @@ Provides:     node = %{version}
 %description
     Node.js (V16, V8-Canary) provides an easy way to build scalable
     network servers in JavaScript. It is an event-driven I/O environment
-    based on Google V8 JavaScript virtual machine version 9.0.257. This
+    based on Google V8 JavaScript virtual machine version 9.2.62. This
     is the V8-Canary flavor of Node.js which always closely tracks the
     latest version of the V8 JavaScript virtual machine. It exists
     for testing purposes only and should not be used in production
@@ -114,7 +114,7 @@ Provides:     node = %{version}
     CPPFLAGS="%{l_cppflags openssl11 .}" \
     LDFLAGS="%{l_ldflags openssl11 .}" \
     LIBS="$libs" \
-    %{l_prefix}/bin/python2 ./configure \
+    %{l_prefix}/bin/python ./configure \
         --prefix=%{l_prefix} \
         --shared-openssl \
         --shared-openssl-includes=%{l_prefix}/include/openssl11 \
