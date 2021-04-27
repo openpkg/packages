@@ -1,6 +1,6 @@
 Index: srtcore/api.h
---- srtcore/api.h.orig	2020-09-25 13:58:07.000000000 +0200
-+++ srtcore/api.h	2020-11-12 19:52:21.400337000 +0100
+--- srtcore/api.h.orig	2021-04-27 10:44:11.000000000 +0200
++++ srtcore/api.h	2021-04-27 23:49:19.826897000 +0200
 @@ -65,7 +65,7 @@
  #include "epoll.h"
  #include "handshake.h"
@@ -10,25 +10,25 @@ Index: srtcore/api.h
  #include "group.h"
  #endif
  
-@@ -80,7 +80,7 @@
+@@ -82,7 +82,7 @@
         , m_SocketID(0)
         , m_ListenSocket(0)
         , m_PeerID(0)
 -#if ENABLE_EXPERIMENTAL_BONDING
 +#ifdef ENABLE_EXPERIMENTAL_BONDING
-        , m_IncludedGroup()
+        , m_GroupMemberData()
+        , m_GroupOf()
  #endif
-        , m_iISN(0)
-@@ -115,7 +115,7 @@
+@@ -116,7 +116,7 @@
     SRTSOCKET m_ListenSocket;                 //< ID of the listener socket; 0 means this is an independent socket
  
     SRTSOCKET m_PeerID;                       //< peer socket ID
 -#if ENABLE_EXPERIMENTAL_BONDING
 +#ifdef ENABLE_EXPERIMENTAL_BONDING
-    CUDTGroup::gli_t m_IncludedIter;          //< Container's iterator of the group to which it belongs, or gli_NULL() if it isn't
-    CUDTGroup* m_IncludedGroup;               //< Group this socket is a member of, or NULL if it isn't
+    srt::groups::SocketData* m_GroupMemberData; //< Pointer to group member data, or NULL if not a group member
+    CUDTGroup* m_GroupOf;                       //< Group this socket is a member of, or NULL if it isn't
  #endif
-@@ -245,7 +245,7 @@
+@@ -256,7 +256,7 @@
     int connect(SRTSOCKET u, const sockaddr* srcname, const sockaddr* tarname, int tarlen);
     int connect(const SRTSOCKET u, const sockaddr* name, int namelen, int32_t forced_isn);
     int connectIn(CUDTSocket* s, const sockaddr_any& target, int32_t forced_isn);
@@ -37,16 +37,25 @@ Index: srtcore/api.h
     int groupConnect(CUDTGroup* g, SRT_SOCKGROUPCONFIG targets [], int arraysize);
     int singleMemberConnect(CUDTGroup* g, SRT_SOCKGROUPCONFIG* target);
  #endif
-@@ -268,7 +268,7 @@
+@@ -275,7 +275,7 @@
+    template <class EntityType>
+    int epoll_remove_entity(const int eid, EntityType* ent);
+    int epoll_remove_socket_INTERNAL(const int eid, CUDTSocket* ent);
+-#if ENABLE_EXPERIMENTAL_BONDING
++#ifdef ENABLE_EXPERIMENTAL_BONDING
+    int epoll_remove_group_INTERNAL(const int eid, CUDTGroup* ent);
+ #endif
+    int epoll_remove_ssock(const int eid, const SYSSOCKET s);
+@@ -284,7 +284,7 @@
     int32_t epoll_set(const int eid, int32_t flags);
     int epoll_release(const int eid);
  
 -#if ENABLE_EXPERIMENTAL_BONDING
 +#ifdef ENABLE_EXPERIMENTAL_BONDING
+    // [[using locked(m_GlobControlLock)]]
     CUDTGroup& addGroup(SRTSOCKET id, SRT_GROUP_TYPE type)
     {
-        srt::sync::ScopedLock cg (m_GlobControlLock);
-@@ -348,7 +348,7 @@
+@@ -341,7 +341,7 @@
     typedef std::map<SRTSOCKET, CUDTSocket*> sockets_t;       // stores all the socket structures
     sockets_t m_Sockets;
  
@@ -55,18 +64,27 @@ Index: srtcore/api.h
     typedef std::map<SRTSOCKET, CUDTGroup*> groups_t;
     groups_t m_Groups;
  #endif
-@@ -369,7 +369,7 @@
- 
-    CUDTSocket* locateSocket(SRTSOCKET u, ErrorHandling erh = ERH_RETURN);
+@@ -365,7 +365,7 @@
+    CUDTSocket* locateSocket_LOCKED(SRTSOCKET u);
     CUDTSocket* locatePeer(const sockaddr_any& peer, const SRTSOCKET id, int32_t isn);
+ 
 -#if ENABLE_EXPERIMENTAL_BONDING
 +#ifdef ENABLE_EXPERIMENTAL_BONDING
-    CUDTGroup* locateGroup(SRTSOCKET u, ErrorHandling erh = ERH_RETURN);
+    CUDTGroup* locateAcquireGroup(SRTSOCKET u, ErrorHandling erh = ERH_RETURN);
+    CUDTGroup* acquireSocketsGroup(CUDTSocket* s);
+ 
+@@ -426,7 +426,7 @@
+    static void* garbageCollect(void*);
+ 
+    sockets_t m_ClosedSockets;   // temporarily store closed sockets
+-#if ENABLE_EXPERIMENTAL_BONDING
++#ifdef ENABLE_EXPERIMENTAL_BONDING
+    groups_t m_ClosedGroups;
  #endif
-    void updateMux(CUDTSocket* s, const sockaddr_any& addr, const UDPSOCKET* = NULL);
+ 
 Index: srtcore/platform_sys.h
---- srtcore/platform_sys.h.orig	2020-09-25 13:58:07.000000000 +0200
-+++ srtcore/platform_sys.h	2020-11-12 19:51:46.976786000 +0100
+--- srtcore/platform_sys.h.orig	2021-04-27 10:44:11.000000000 +0200
++++ srtcore/platform_sys.h	2021-04-27 23:47:10.900554000 +0200
 @@ -45,7 +45,7 @@
     #endif
  #else
@@ -76,7 +94,7 @@ Index: srtcore/platform_sys.h
  // XXX Check if this condition doesn't require checking of
  // also other macros, like TARGET_OS_IOS etc.
  
-@@ -59,6 +59,17 @@
+@@ -58,6 +58,17 @@
  
  #ifdef SRT_IMPORT_EVENT
     #include <sys/types.h>
@@ -95,18 +113,9 @@ Index: srtcore/platform_sys.h
     #include <sys/time.h>
     #include <unistd.h>
 Index: srtcore/srt.h
---- srtcore/srt.h.orig	2020-09-25 13:58:07.000000000 +0200
-+++ srtcore/srt.h	2020-11-12 19:52:41.591381000 +0100
-@@ -235,7 +235,7 @@
-    SRTO_ENFORCEDENCRYPTION,  // Connection to be rejected or quickly broken when one side encryption set or bad password
-    SRTO_IPV6ONLY,            // IPV6_V6ONLY mode
-    SRTO_PEERIDLETIMEO,       // Peer-idle timeout (max time of silence heard from peer) in [ms]
--#if ENABLE_EXPERIMENTAL_BONDING
-+#ifdef ENABLE_EXPERIMENTAL_BONDING
-    SRTO_GROUPCONNECT,        // Set on a listener to allow group connection
-    SRTO_GROUPSTABTIMEO,      // Stability timeout (backup groups) in [us]
-    SRTO_GROUPTYPE,           // Group type to which an accepted socket is about to be added, available in the handshake
-@@ -760,7 +760,7 @@
+--- srtcore/srt.h.orig	2021-04-27 10:44:11.000000000 +0200
++++ srtcore/srt.h	2021-04-27 23:47:10.900869000 +0200
+@@ -767,7 +767,7 @@
  
  typedef struct SRT_SocketGroupData_ SRT_SOCKGROUPDATA;
  
