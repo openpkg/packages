@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        3.9
 %define       V_paste_core    3.5.0
-%define       V_paste_script  3.2.0
+%define       V_paste_script  3.2.1
 %define       V_paste_deploy  2.1.1
 
 #   package information
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20201016
+Release:      20210429
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/P/Paste/Paste-%{V_paste_core}.tar.gz
