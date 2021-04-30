@@ -93,14 +93,3 @@ Index: src/util/msg_syslog.c
  }
  
  /* msg_syslog_init - initialize */
-Index: src/util/sys_defs.h
---- src/util/sys_defs.h.orig	2019-02-28 09:04:04.517140000 +0100
-+++ src/util/sys_defs.h	2019-02-28 09:05:41.830662000 +0100
-@@ -31,6 +31,7 @@
-     || defined(FREEBSD5) || defined(FREEBSD6) || defined(FREEBSD7) \
-     || defined(FREEBSD8) || defined(FREEBSD9) || defined(FREEBSD10) \
-     || defined(FREEBSD11) \
-+    || defined(FREEBSD12) \
-     || defined(BSDI2) || defined(BSDI3) || defined(BSDI4) \
-     || defined(OPENBSD2) || defined(OPENBSD3) || defined(OPENBSD4) \
-     || defined(OPENBSD5) || defined(OPENBSD6) \
