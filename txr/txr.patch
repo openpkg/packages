@@ -1,6 +1,6 @@
 Index: args.c
---- args.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ args.c	2020-08-08 20:06:57.490591000 +0200
+--- args.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ args.c	2021-05-01 20:54:39.391142000 +0200
 @@ -28,8 +28,8 @@
  #include <stddef.h>
  #include <signal.h>
@@ -12,8 +12,8 @@ Index: args.c
  #include "signal.h"
  #include "unwind.h"
 Index: arith.c
---- arith.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ arith.c	2020-08-08 20:06:57.491407000 +0200
+--- arith.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ arith.c	2021-05-01 20:54:39.391580000 +0200
 @@ -39,7 +39,6 @@
  #if HAVE_ROUNDING_CTL_H
  #include <fenv.h>
@@ -23,8 +23,8 @@ Index: arith.c
  #include "signal.h"
  #include "unwind.h"
 Index: combi.c
---- combi.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ combi.c	2020-08-08 20:06:57.491695000 +0200
+--- combi.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ combi.c	2021-05-01 20:54:39.391712000 +0200
 @@ -25,6 +25,7 @@
   * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
   */
@@ -34,18 +34,10 @@ Index: combi.c
  #include <wchar.h>
  #include <signal.h>
 Index: configure
---- configure.orig	2020-08-08 07:28:25.000000000 +0200
-+++ configure	2020-08-08 20:06:57.492339000 +0200
-@@ -1065,6 +1065,7 @@
- #include <sys/wait.h>
- #include <time.h>
- #include <unistd.h>
-+#include <stdlib.h>
- #include <wchar.h>
- #include <wctype.h>
+--- configure.orig	2021-05-01 14:30:07.000000000 +0200
++++ configure	2021-05-01 20:54:59.933554000 +0200
+@@ -1018,16 +1018,7 @@
  
-@@ -1239,13 +1240,6 @@
- broken128=
  output=$($make conftest.ccver)
  set -- $output
 -if [ "$1" = "gcc" ] ; then
@@ -54,11 +46,23 @@ Index: configure
 -  if [ $1 -lt 4 ] || [ $1 -eq 4 -a $2 -le 3 ] ; then
 -    broken128=y
 -  fi
+-  [ $1 -lt 5 ] && do_nopie=
+-elif [ "$1" = "clang" -o "$2" = "clang" ] ; then
+-  do_nopie=
 -fi
++do_nopie=
  
- superlong=
+ printf "done\n"
  
-@@ -2638,6 +2632,7 @@
+@@ -1094,6 +1085,7 @@
+ #include <sys/wait.h>
+ #include <time.h>
+ #include <unistd.h>
++#include <stdlib.h>
+ #include <wchar.h>
+ #include <wctype.h>
+ 
+@@ -2652,6 +2644,7 @@
  cat > conftest.c <<!
  #include "config.h"
  #include <process.h>
@@ -67,8 +71,8 @@ Index: configure
  
  int main(int argc, char **argv)
 Index: eval.c
---- eval.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ eval.c	2020-08-08 20:06:57.493488000 +0200
+--- eval.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ eval.c	2021-05-01 20:54:39.392793000 +0200
 @@ -34,7 +34,6 @@
  #include <time.h>
  #include <assert.h>
@@ -78,8 +82,8 @@ Index: eval.c
  #include "gc.h"
  #include "args.h"
 Index: ffi.c
---- ffi.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ ffi.c	2020-08-08 20:06:57.494467000 +0200
+--- ffi.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ ffi.c	2021-05-01 20:54:39.393296000 +0200
 @@ -43,7 +43,6 @@
  #if HAVE_SYS_TYPES_H
  #include <sys/types.h>
@@ -89,8 +93,8 @@ Index: ffi.c
  #include "stream.h"
  #include "gc.h"
 Index: ftw.c
---- ftw.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ ftw.c	2020-08-08 20:06:57.494704000 +0200
+--- ftw.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ ftw.c	2021-05-01 20:54:39.393400000 +0200
 @@ -33,7 +33,6 @@
  #include <errno.h>
  #include <ftw.h>
@@ -100,8 +104,8 @@ Index: ftw.c
  #include "gc.h"
  #include "args.h"
 Index: hash.c
---- hash.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ hash.c	2020-08-08 20:06:57.495109000 +0200
+--- hash.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ hash.c	2021-05-01 20:54:39.393606000 +0200
 @@ -33,7 +33,6 @@
  #include <limits.h>
  #include <signal.h>
@@ -111,19 +115,19 @@ Index: hash.c
  #include <unistd.h>
  #endif
 Index: lib.c
---- lib.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ lib.c	2020-08-08 20:06:57.496823000 +0200
-@@ -40,7 +40,6 @@
- #include <sys/time.h>
+--- lib.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ lib.c	2021-05-01 20:54:39.394852000 +0200
+@@ -39,7 +39,6 @@
  #include <assert.h>
+ #include <locale.h>
  #include "config.h"
 -#include "alloca.h"
  #if HAVE_GETENVIRONMENTSTRINGS
  #define NOMINMAX
  #include <windows.h>
 Index: match.c
---- match.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ match.c	2020-08-08 20:06:57.497655000 +0200
+--- match.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ match.c	2021-05-01 20:54:39.395279000 +0200
 @@ -32,7 +32,6 @@
  #include <wchar.h>
  #include <signal.h>
@@ -133,8 +137,8 @@ Index: match.c
  #include "gc.h"
  #include "args.h"
 Index: parser.c
---- parser.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ parser.c	2020-08-08 20:06:57.498100000 +0200
+--- parser.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ parser.c	2021-05-01 20:54:39.395489000 +0200
 @@ -36,7 +36,6 @@
  #include <wctype.h>
  #include <errno.h>
@@ -144,8 +148,8 @@ Index: parser.c
  #include <sys/utsname.h>
  #endif
 Index: parser.y
---- parser.y.orig	2020-08-08 07:28:25.000000000 +0200
-+++ parser.y	2020-08-08 20:06:57.498575000 +0200
+--- parser.y.orig	2021-05-01 14:30:07.000000000 +0200
++++ parser.y	2021-05-01 20:54:39.395743000 +0200
 @@ -34,8 +34,8 @@
  #include <stdlib.h>
  #include <wchar.h>
@@ -157,8 +161,8 @@ Index: parser.y
  #include "signal.h"
  #include "unwind.h"
 Index: regex.c
---- regex.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ regex.c	2020-08-08 20:06:57.499141000 +0200
+--- regex.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ regex.c	2021-05-01 20:54:39.396050000 +0200
 @@ -34,7 +34,6 @@
  #include <signal.h>
  #include <stdarg.h>
@@ -168,10 +172,10 @@ Index: regex.c
  #include "parser.h"
  #include "signal.h"
 Index: socket.c
---- socket.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ socket.c	2020-08-08 20:06:57.499479000 +0200
-@@ -37,8 +37,10 @@
- #include <fcntl.h>
+--- socket.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ socket.c	2021-05-01 20:54:39.396234000 +0200
+@@ -38,8 +38,10 @@
+ #include <sys/socket.h>
  #include <sys/un.h>
  #include <netdb.h>
 +#include <sys/types.h>
@@ -183,8 +187,8 @@ Index: socket.c
  #include <poll.h>
  #elif HAVE_SELECT
 Index: stream.c
---- stream.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ stream.c	2020-08-08 20:06:57.500255000 +0200
+--- stream.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ stream.c	2021-05-01 20:54:39.396658000 +0200
 @@ -36,8 +36,13 @@
  #include <ctype.h>
  #include <wchar.h>
@@ -208,8 +212,8 @@ Index: stream.c
  #include "gc.h"
  #include "signal.h"
 Index: struct.c
---- struct.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ struct.c	2020-08-08 20:06:57.500688000 +0200
+--- struct.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ struct.c	2021-05-01 20:54:39.396882000 +0200
 @@ -34,7 +34,6 @@
  #include <signal.h>
  #include <assert.h>
@@ -219,9 +223,9 @@ Index: struct.c
  #include "hash.h"
  #include "eval.h"
 Index: sysif.c
---- sysif.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ sysif.c	2020-08-08 20:06:57.501466000 +0200
-@@ -29,6 +29,7 @@
+--- sysif.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ sysif.c	2021-05-01 20:54:39.397257000 +0200
+@@ -30,6 +30,7 @@
  #include <stddef.h>
  #include <stdio.h>
  #include <stdlib.h>
@@ -229,7 +233,7 @@ Index: sysif.c
  #include <string.h>
  #include <dirent.h>
  #include <wchar.h>
-@@ -87,7 +88,6 @@
+@@ -88,7 +89,6 @@
  #if HAVE_UTIME
  #include <utime.h>
  #endif
@@ -237,34 +241,7 @@ Index: sysif.c
  #include "lib.h"
  #include "stream.h"
  #include "hash.h"
-@@ -2489,18 +2489,26 @@
-   reg_varl(intern(lit("enetunreach"), user_package), num_fast(ENETUNREACH));
-   reg_varl(intern(lit("enfile"), user_package), num_fast(ENFILE));
-   reg_varl(intern(lit("enobufs"), user_package), num_fast(ENOBUFS));
-+#ifdef ENODATA
-   reg_varl(intern(lit("enodata"), user_package), num_fast(ENODATA));
-+#endif
-   reg_varl(intern(lit("enodev"), user_package), num_fast(ENODEV));
-   reg_varl(intern(lit("enoent"), user_package), num_fast(ENOENT));
-   reg_varl(intern(lit("enoexec"), user_package), num_fast(ENOEXEC));
-   reg_varl(intern(lit("enolck"), user_package), num_fast(ENOLCK));
-   reg_varl(intern(lit("enolink"), user_package), num_fast(ENOLINK));
-   reg_varl(intern(lit("enomem"), user_package), num_fast(ENOMEM));
-+#ifdef ENOMSG
-   reg_varl(intern(lit("enomsg"), user_package), num_fast(ENOMSG));
-+#endif
-   reg_varl(intern(lit("enoprotoopt"), user_package), num_fast(ENOPROTOOPT));
-   reg_varl(intern(lit("enospc"), user_package), num_fast(ENOSPC));
-+#ifdef ENOSR
-   reg_varl(intern(lit("enosr"), user_package), num_fast(ENOSR));
-+#endif
-+#ifdef ENOSTR
-   reg_varl(intern(lit("enostr"), user_package), num_fast(ENOSTR));
-+#endif
-   reg_varl(intern(lit("enosys"), user_package), num_fast(ENOSYS));
-   reg_varl(intern(lit("enotconn"), user_package), num_fast(ENOTCONN));
-   reg_varl(intern(lit("enotdir"), user_package), num_fast(ENOTDIR));
-@@ -2510,7 +2518,9 @@
+@@ -2592,7 +2592,9 @@
  #endif
    reg_varl(intern(lit("enotsock"), user_package), num_fast(ENOTSOCK));
    reg_varl(intern(lit("enotsup"), user_package), num_fast(ENOTSUP));
@@ -274,19 +251,9 @@ Index: sysif.c
    reg_varl(intern(lit("enxio"), user_package), num_fast(ENXIO));
    reg_varl(intern(lit("eopnotsupp"), user_package), num_fast(EOPNOTSUPP));
    reg_varl(intern(lit("eoverflow"), user_package), num_fast(EOVERFLOW));
-@@ -2527,7 +2537,9 @@
-   reg_varl(intern(lit("espipe"), user_package), num_fast(ESPIPE));
-   reg_varl(intern(lit("esrch"), user_package), num_fast(ESRCH));
-   reg_varl(intern(lit("estale"), user_package), num_fast(ESTALE));
-+#ifdef ETIME
-   reg_varl(intern(lit("etime"), user_package), num_fast(ETIME));
-+#endif
-   reg_varl(intern(lit("etimedout"), user_package), num_fast(ETIMEDOUT));
-   reg_varl(intern(lit("etxtbsy"), user_package), num_fast(ETXTBSY));
-   reg_varl(intern(lit("ewouldblock"), user_package), num_fast(EWOULDBLOCK));
 Index: syslog.c
---- syslog.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ syslog.c	2020-08-08 20:06:57.501704000 +0200
+--- syslog.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ syslog.c	2021-05-01 20:54:39.397395000 +0200
 @@ -32,7 +32,6 @@
  #include <wchar.h>
  #include <syslog.h>
@@ -296,8 +263,8 @@ Index: syslog.c
  #include "stream.h"
  #include "gc.h"
 Index: termios.c
---- termios.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ termios.c	2020-08-08 20:06:57.502005000 +0200
+--- termios.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ termios.c	2021-05-01 20:54:39.397563000 +0200
 @@ -35,7 +35,6 @@
  #include <errno.h>
  #include <termios.h>
@@ -306,29 +273,7 @@ Index: termios.c
  #include "lib.h"
  #include "gc.h"
  #include "args.h"
-@@ -460,13 +459,21 @@
-   reg_varl(intern(lit("ocrnl"), user_package), num_fast(OCRNL));
-   reg_varl(intern(lit("onocr"), user_package), num_fast(ONOCR));
-   reg_varl(intern(lit("onlret"), user_package), num_fast(ONLRET));
-+#ifdef OFILL
-   reg_varl(intern(lit("ofill"), user_package), num_fast(OFILL));
-+#endif
- #ifdef OFDEL
-   reg_varl(intern(lit("ofdel"), user_package), num_fast(OFDEL));
- #endif
-+#ifdef VTDLY
-   reg_varl(intern(lit("vtdly"), user_package), num_fast(VTDLY));
-+#endif
-+#ifdef VT0
-   reg_varl(intern(lit("vt0"), user_package), num_fast(VT0));
-+#endif
-+#ifdef VT1
-   reg_varl(intern(lit("vt1"), user_package), num_fast(VT1));
-+#endif
- #ifdef NLDLY
-   reg_varl(intern(lit("nldly"), user_package), num_fast(NLDLY));
-   reg_varl(intern(lit("nl0"), user_package), num_fast(NL0));
-@@ -482,10 +489,16 @@
+@@ -490,10 +489,16 @@
  #ifdef TABDLY
    reg_varl(intern(lit("tabdly"), user_package), num_fast(TABDLY));
    reg_varl(intern(lit("tab0"), user_package), num_fast(TAB0));
@@ -346,8 +291,8 @@ Index: termios.c
    reg_varl(intern(lit("bsdly"), user_package), num_fast(BSDLY));
    reg_varl(intern(lit("bs0"), user_package), num_fast(BS0));
 Index: txr.c
---- txr.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ txr.c	2020-08-08 20:08:29.742202000 +0200
+--- txr.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ txr.c	2021-05-01 20:54:39.397758000 +0200
 @@ -29,6 +29,7 @@
  #include <stdlib.h>
  #include <limits.h>
@@ -368,8 +313,8 @@ Index: txr.c
  }
  #endif
 Index: unwind.c
---- unwind.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ unwind.c	2020-08-08 20:06:57.502990000 +0200
+--- unwind.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ unwind.c	2021-05-01 20:54:39.397934000 +0200
 @@ -45,7 +45,6 @@
  #include "eval.h"
  #include "struct.h"
@@ -379,8 +324,8 @@ Index: unwind.c
  #include "debug.h"
  
 Index: vm.c
---- vm.c.orig	2020-08-08 07:28:25.000000000 +0200
-+++ vm.c	2020-08-08 20:06:57.503343000 +0200
+--- vm.c.orig	2021-05-01 14:30:07.000000000 +0200
++++ vm.c	2021-05-01 20:54:39.398105000 +0200
 @@ -32,7 +32,6 @@
  #include <signal.h>
  #include <assert.h>
