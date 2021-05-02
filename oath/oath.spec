@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      2.6.6
-Release:      20210121
+Version:      2.6.7
+Release:      20210502
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/oath-toolkit/oath-toolkit-%{version}.tar.gz
@@ -69,7 +69,7 @@ PreReq:       xmlsec
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --without-pam \
+        --disable-pam \
         --disable-shared \
         --disable-nls
     %{l_make} %{l_mflags -O}
