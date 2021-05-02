@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      1.88
-Release:      20200913
+Version:      1.90
+Release:      20210502
 
 #   list of sources
-Source0:      https://github.com/AlDanial/cloc/releases/download/%{version}/cloc-%{version}.pl
+Source0:      https://github.com/AlDanial/cloc/releases/download/v%{version}/cloc-%{version}.pl
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
