@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_full         10.3.0
+%define       V_full         11.1.0
 %define       V_comp         %nil
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20210409
+Release:      20210502
 
 #   package options
 %option       with_binutils  yes
@@ -79,7 +79,7 @@ PreReq:       libiconv
     prog gcc = {
         version   = %{V_full}
         url       = https://gcc.gnu.org/pub/gcc/releases/
-        regex     = gcc-(10\.\d+\.\d+)
+        regex     = gcc-(11\.\d+\.\d+)
     }
 
 %prep
