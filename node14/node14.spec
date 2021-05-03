@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20210425
+Release:      20210503
 
 #   package options
 %option       with_icu   yes
@@ -50,8 +50,8 @@ Patch0:       node14.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, python, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl11, libexecinfo, zlib, ares, libuv, nghttp2
-PreReq:       openssl11, libexecinfo, zlib, ares, libuv, nghttp2
+BuildPreReq:  openssl, libexecinfo, zlib, ares, libuv, nghttp2
+PreReq:       openssl, libexecinfo, zlib, ares, libuv, nghttp2
 %if "%{with_icu}" == "yes"
 BuildPreReq:  icu
 PreReq:       icu
@@ -87,8 +87,8 @@ Provides:     node = %{version}
 %endif
     cflags="$cflags -I`pwd`/deps/llhttp/include"
     cflags="$cflags -I`pwd`/deps/http_parser"
-    cflags="$cflags %{l_cppflags openssl11 .}"
-    ldflags="%{l_ldflags openssl11 .}"
+    cflags="$cflags %{l_cppflags}"
+    ldflags="%{l_ldflags}"
     mkdir tool
     for tool in gcc g++ c%{l_nil}c c++; do
         ( echo "#!/bin/sh"
@@ -107,14 +107,14 @@ Provides:     node = %{version}
     CXX="g++" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated-declarations" \
-    CPPFLAGS="%{l_cppflags openssl11 .}" \
-    LDFLAGS="%{l_ldflags openssl11 .}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     LIBS="$libs" \
     %{l_prefix}/bin/python ./configure \
         --prefix=%{l_prefix} \
         --shared-openssl \
-        --shared-openssl-includes=%{l_prefix}/include/openssl11 \
-        --shared-openssl-libpath=%{l_prefix}/lib/openssl11 \
+        --shared-openssl-includes=%{l_prefix}/include \
+        --shared-openssl-libpath=%{l_prefix}/lib \
         --shared-openssl-libname="ssl,crypto" \
         --shared-zlib \
         --shared-zlib-includes=%{l_prefix}/include \
