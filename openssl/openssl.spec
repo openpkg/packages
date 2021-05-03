@@ -22,12 +22,13 @@
 ##
 
 #   package version
-%define       V_openssl 1.0.2u
+%define       V_opkg    1.1.1k
+%define       V_openssl 1.1.1k
 %define       V_zlib    1.2.11
 
 #   package information
 Name:         openssl
-Summary:      Cryptography and SSL/TLS Toolkit
+Summary:      Cryptography and SSL/TLS Toolkit (V1.1)
 URL:          http://www.openssl.org/
 Vendor:       The OpenSSL Project
 Packager:     OpenPKG Project
@@ -35,14 +36,13 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        SSL
 License:      BSD-style
-Version:      %{V_openssl}
-Release:      20191220
+Version:      %{V_opkg}
+Release:      20210503
 
 #   package options
 %option       with_zlib     no
 %option       with_idea     no
 %option       with_pic      no
-%option       with_ssl2     no
 %option       with_ssl3     no
 
 #   list of sources
@@ -71,7 +71,7 @@ PreReq:       zlib
     prog openssl:openssl = {
         version   = %{V_openssl}
         url       = https://www.openssl.org/source/
-        regex     = openssl-(1\.0\.\d+[a-z]?)\.tar\.gz
+        regex     = openssl-(1\.1\.\d+[a-z]?)\.tar\.gz
     }
     prog openssl:zlib = {
         version   = %{V_zlib}
@@ -88,15 +88,8 @@ PreReq:       zlib
 
 %build
     %{l_shtool} subst \
-        -e 's;-march=pentium;;g' \
-        -e 's;-m486;-march=i486;g' \
-        Configure
-    %{l_shtool} subst \
         -e 's;BN_LLONG *;;' \
         Configure
-    %{l_shtool} subst \
-        -e 's;test "$OSTYPE" = msdosdjgpp;true;' \
-        util/point.sh
     %{l_shtool} subst \
         -e 's;^\(# *define *DEVRANDOM_EGD\);\1 "%{l_prefix}/var/prngd/prngd.socket",;' \
         e_os.h
@@ -122,7 +115,6 @@ PreReq:       zlib
       %{l_make} %{l_mflags -O}
     ) || exit $?
 %endif
-    %{l_prefix}/bin/perl util/perlpath.pl %{l_prefix}/bin/perl
     options="no-shared no-dso no-unit-test"
 %if "%{with_pic}" == "yes"
     options="$options -fPIC"
@@ -146,9 +138,6 @@ PreReq:       zlib
 %if "%{with_idea}" != "yes"
     options="$options no-idea"
 %endif
-%if "%{with_ssl2}" != "yes"
-    options="$options no-ssl2"
-%endif
 %if "%{with_ssl3}" != "yes"
     options="$options no-ssl3"
 %endif
@@ -162,21 +151,20 @@ PreReq:       zlib
         --openssldir=%{l_prefix}/etc/openssl \
         --libdir=lib \
         $options
-    ( cd crypto/idea && %{l_make} %{l_mflags} links ) || exit $?
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags -O}
 
 %install
-    %{l_make} %{l_mflags} install INSTALL_PREFIX=$RPM_BUILD_ROOT
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/openssl >/dev/null 2>&1 || true
     ( cd $RPM_BUILD_ROOT%{l_prefix}
-      rmdir lib/engines
+      rm -rf lib/openssl
       rm -rf etc/openssl/private
       rm -rf etc/openssl/certs
       rm -rf etc/openssl/misc
       rm -rf etc/openssl/lib
-      mv etc/openssl/man man
       mv bin/c_rehash bin/openssl-crehash
       cd man
+      rm -rf man3
       for dir in man[1-9]; do
           for file in `cd $dir; echo *`; do
               mv $dir/$file $dir/openssl_$file
