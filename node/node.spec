@@ -57,9 +57,9 @@ PreReq:       icu
 %endif
 
 %description
-    Node.js provides an easy way to build scalable network
-    servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 9.0.257.17.
+    Node.js provides an easy way to build scalable network servers in
+    JavaScript. It is an event-driven I/O environment based on Google V8
+    JavaScript virtual machine version 9.0.257.17.
 
 %track
     prog node = {
