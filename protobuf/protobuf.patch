@@ -1,12 +1,14 @@
 Index: configure
---- configure.orig	2019-10-03 02:52:42.000000000 +0200
-+++ configure	2019-10-03 08:17:12.253384000 +0200
-@@ -20162,7 +20162,7 @@
- 	# ignore this macro, third-party headers might not.)
+--- configure.orig	2021-05-07 01:25:11.000000000 +0200
++++ configure	2021-05-07 19:48:40.426219000 +0200
+@@ -20295,8 +20295,8 @@
+   break
+ fi
  
- 	PTHREAD_CFLAGS="-pthread"
--	PTHREAD_LIBS=
-+	PTHREAD_LIBS="-pthread"
- 
- 	ax_pthread_ok=yes
+-        PTHREAD_LIBS=""
+-        PTHREAD_CFLAGS=""
++        PTHREAD_LIBS="-pthread"
++        PTHREAD_CFLAGS="-pthread"
+ done
+ fi
  
