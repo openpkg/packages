@@ -1,7 +1,7 @@
-Index: PyMuPDF-1.18.12/setup.py
---- PyMuPDF-1.18.12/setup.py.orig	2021-02-27 09:32:15.856443000 +0100
-+++ PyMuPDF-1.18.12/setup.py	2021-02-27 09:38:18.214639000 +0100
-@@ -52,63 +52,12 @@
+Index: PyMuPDF-1.18.13/setup.py
+--- PyMuPDF-1.18.13/setup.py.orig	2021-05-07 09:14:03.692234000 +0200
++++ PyMuPDF-1.18.13/setup.py	2021-05-07 09:14:47.536618000 +0200
+@@ -69,64 +69,12 @@
          return LIBRARIES["default"]
      return LIBRARIES[os_id]
  
@@ -15,6 +15,7 @@ Index: PyMuPDF-1.18.12/setup.py
 -            "/usr/include/mupdf",
 -            "/usr/local/include/mupdf",
 -            "mupdf/thirdparty/freetype/include",
+-            "/usr/include/freetype2",
 -        ],
 -        libraries=load_libraries(),
 -    )
@@ -70,4 +71,4 @@ Index: PyMuPDF-1.18.12/setup.py
 +    libraries=[ "mupdf", "mupdf-third", ])
  
  pkg_tab = open("PKG-INFO", "rb").read().splitlines()
- long_dtab = []
+ long_dtab = []  # long description lines
