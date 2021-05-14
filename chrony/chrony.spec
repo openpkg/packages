@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      4.0
-Release:      20201013
+Version:      4.1
+Release:      20210514
 
 #   list of sources
 Source0:      https://download.tuxfamily.org/chrony/chrony-%{version}.tar.gz
