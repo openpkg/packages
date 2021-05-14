@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      MIT
-Version:      0.18.0
-Release:      20210301
+Version:      0.18.1
+Release:      20210514
 
 #   list of sources
 Source0:      https://github.com/sharkdp/bat/archive/v%{version}.tar.gz
