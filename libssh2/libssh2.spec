@@ -21,11 +21,6 @@
 ##  SUCH DAMAGE.
 ##
 
-#   package version
-%define       V_libssh2    1.9.0
-%define       V_libssh_dir 0.5
-%define       V_libssh     0.7.5
-
 #   package information
 Name:         libssh2
 Summary:      SSH2 Protocol Client Library
@@ -36,16 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSH
 License:      BSD-style
-Version:      %{V_libssh2}
-Release:      20190621
-
-#   package options
-%option       with_perl  no
+Version:      1.9.0
+Release:      20210514
 
 #   list of sources
-Source0:      http://www.libssh2.org/download/libssh2-%{V_libssh2}.tar.gz
-Source1:      https://red.libssh.org/attachments/download/218/libssh-%{V_libssh}.tar.xz
-Patch0:       libssh2.patch
+Source0:      http://www.libssh2.org/download/libssh2-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, cmake, gcc, gcc::with_cxx = yes
@@ -54,68 +44,34 @@ BuildPreReq:  openssl, zlib
 PreReq:       openssl, zlib
 
 %description
-    This package contains both libssh2, a C library implementing the
-    SSH2 protocol, and libssh, an independent C library implementing the
-    SSH1 and SSH2 protocols.
+    This package contains libssh2, a C library implementing the SSH2
+    protocol.
 
 %track
     prog libssh2 = {
-        version   = %{V_libssh2}
+        version   = %{version}
         url       = http://www.libssh2.org/
         regex     = libssh2-(__VER__)\.tar\.gz
     }
-    prog libssh2:libssh = {
-        version   = %{V_libssh}
-        url       = https://red.libssh.org/projects/libssh/files
-        regex     = libssh-(__VER__)\.tar\.xz
-    }
 
 %prep
-    %setup -q -c
-    %setup -q -T -D -a 1
-    %patch -p0
+    %setup -q
 
 %build
-    ( cd libssh2-%{V_libssh2}
-      CC="%{l_cc}" \
-      CFLAGS="%{l_cflags -O}" \
-      CPPFLAGS="%{l_cppflags}" \
-      LDFLAGS="%{l_ldflags}" \
-      ./configure \
-          --prefix=%{l_prefix} \
-          --mandir=%{l_prefix}/man \
-          --with-openssl=%{l_prefix} \
-          --with-libz=%{l_prefix} \
-          --disable-shared
-      %{l_make} %{l_mflags -O}
-    ) || exit $?
-    ( cd libssh-%{V_libssh}
-      mkdir build
-      cd build
-      cmake \
-          -DCMAKE_C_COMPILER=%{l_cc} \
-          -DCMAKE_CXX_COMPILER=%{l_cxx} \
-          -DCMAKE_INSTALL_PREFIX=%{l_prefix} \
-          -DCMAKE_BUILD_TYPE=Release \
-          -DWITH_STATIC_LIB=ON \
-          -DWITH_LIBZ=OFF \
-          -DWITH_SFTP=OFF \
-          -DWITH_SERVER=ON \
-          ..
-      %{l_make} %{l_mflags}
-    ) || exit $?
+    CC="%{l_cc}" \
+    CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    ./configure \
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --with-openssl=%{l_prefix} \
+        --with-libz=%{l_prefix} \
+        --disable-shared
+    %{l_make} %{l_mflags -O}
 
 %install
-    ( cd libssh2-%{V_libssh2}
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    ) || exit $?
-    ( cd libssh-%{V_libssh}/build
-      %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-      %{l_shtool} install -c -m 744 \
-          ../include/libssh/*.h \
-          $RPM_BUILD_ROOT%{l_prefix}/include/libssh/
-      rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libssh.so* >/dev/null 2>&1 || true
-    ) || exit $?
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
