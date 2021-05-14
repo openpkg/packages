@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT-style
-Version:      2.9.10
-Release:      20191031
+Version:      2.9.12
+Release:      20210514
 
 #   package options
 %option       with_python no
