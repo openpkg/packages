@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Searching
 License:      BSD
-Version:      258
-Release:      20210501
+Version:      259
+Release:      20210514
 
 #   list of sources
 Source0:      http://www.kylheku.com/cgit/txr/snapshot/txr-%{version}.tar.bz2
