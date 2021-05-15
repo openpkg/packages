@@ -1,6 +1,6 @@
 Index: src/github.com/wal-g/wal-g/Makefile
---- src/github.com/wal-g/wal-g/Makefile.orig	2021-02-26 21:39:24.000000000 +0100
-+++ src/github.com/wal-g/wal-g/Makefile	2021-02-26 22:06:27.272729000 +0100
+--- src/github.com/wal-g/wal-g/Makefile.orig	2021-05-15 00:46:51.000000000 +0200
++++ src/github.com/wal-g/wal-g/Makefile	2021-05-15 01:55:56.483755000 +0200
 @@ -26,14 +26,17 @@
  	BUILD_TAGS:=$(BUILD_TAGS) lzo
  endif
@@ -16,12 +16,12 @@ Index: src/github.com/wal-g/wal-g/Makefile
  pg_test: deps pg_build unlink_brotli pg_integration_test
  
  pg_build: $(CMD_FILES) $(PKG_FILES)
--	(cd $(MAIN_PG_PATH) && go build -mod vendor -tags "$(BUILD_TAGS)" -o wal-g -ldflags "-s -w -X github.com/wal-g/wal-g/cmd/pg.BuildDate=`date -u +%Y.%m.%d_%H:%M:%S` -X github.com/wal-g/wal-g/cmd/pg.GitRevision=`git rev-parse --short HEAD` -X github.com/wal-g/wal-g/cmd/pg.WalgVersion=`git tag -l --points-at HEAD`")
-+	(cd $(MAIN_PG_PATH) && go build -mod vendor -v -tags "$(BUILD_TAGS)" -o wal-g -ldflags "-s -w -X github.com/wal-g/wal-g/cmd/pg.BuildDate=`date -u +%Y.%m.%d_%H:%M:%S` -X github.com/wal-g/wal-g/cmd/pg.GitRevision=`git rev-parse --short HEAD` -X github.com/wal-g/wal-g/cmd/pg.WalgVersion=`git tag -l --points-at HEAD`")
+-	(cd $(MAIN_PG_PATH) && go build -mod vendor -tags "$(BUILD_TAGS)" -o wal-g -ldflags "-s -w -X github.com/wal-g/wal-g/cmd/pg.buildDate=`date -u +%Y.%m.%d_%H:%M:%S` -X github.com/wal-g/wal-g/cmd/pg.gitRevision=`git rev-parse --short HEAD` -X github.com/wal-g/wal-g/cmd/pg.walgVersion=`git tag -l --points-at HEAD`")
++	(cd $(MAIN_PG_PATH) && go build -mod vendor -v -tags "$(BUILD_TAGS)" -o wal-g -ldflags "-s -w -X github.com/wal-g/wal-g/cmd/pg.buildDate=`date -u +%Y.%m.%d_%H:%M:%S` -X github.com/wal-g/wal-g/cmd/pg.gitRevision=`git rev-parse --short HEAD` -X github.com/wal-g/wal-g/cmd/pg.walgVersion=`git tag -l --points-at HEAD`")
  
  install_and_build_pg: deps pg_build
  
-@@ -191,8 +194,6 @@
+@@ -195,8 +198,6 @@
  deps: go_deps link_external_deps
  
  go_deps:
