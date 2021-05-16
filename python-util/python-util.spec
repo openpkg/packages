@@ -31,7 +31,7 @@
 %define       V_constantly     15.1.0
 %define       V_automat        20.2.0
 %define       V_monk           0.13.2
-%define       V_pluginbase     1.0.0
+%define       V_pluginbase     1.0.1
 
 #   package information
 Name:         python-util
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20210510
+Release:      20210516
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/u/utils/utils-%{V_utils}.tar.gz
