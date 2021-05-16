@@ -1,6 +1,6 @@
 Index: Makefile
---- Makefile.orig	2019-06-19 11:41:15.000000000 +0200
-+++ Makefile	2019-06-19 11:41:47.649126000 +0200
+--- Makefile.orig	2021-05-16 09:42:24.000000000 +0200
++++ Makefile	2021-05-16 09:47:23.662366000 +0200
 @@ -130,7 +130,7 @@
  CFLAGS += -I$(MOSQUITTO_SRC)/src/
  CFLAGS += -I$(MOSQUITTO_SRC)/lib/
@@ -11,8 +11,8 @@ Index: Makefile
  CFLAGS += $(BACKENDS) $(BE_CFLAGS) -I$(MOSQ)/src -DDEBUG=1 $(OSSLINC)
  
 Index: auth-plug.c
---- auth-plug.c.orig	2019-06-19 11:41:15.000000000 +0200
-+++ auth-plug.c	2019-06-19 11:43:10.505908000 +0200
+--- auth-plug.c.orig	2021-05-16 09:42:24.000000000 +0200
++++ auth-plug.c	2021-05-16 09:47:23.662540000 +0200
 @@ -499,7 +499,7 @@
  
  
@@ -40,9 +40,22 @@ Index: auth-plug.c
  #else
  int mosquitto_auth_psk_key_get(void *userdata, const char *hint, const char *identity, char *key, int max_key_len)
  #endif
+Index: be-files.c
+--- be-files.c.orig	2021-05-16 09:42:24.000000000 +0200
++++ be-files.c	2021-05-16 09:47:35.031929000 +0200
+@@ -36,8 +36,8 @@
+ #include <string.h>
+ #include <unistd.h>
+ #include <mosquitto.h>
+-#include <mosquitto_plugin.h>
+ #include <mosquitto_broker.h>
++#include <mosquitto_plugin.h>
+ #include "log.h"
+ #include "hash.h"
+ #include "backends.h"
 Index: be-redis.c
---- be-redis.c.orig	2019-06-19 11:41:15.000000000 +0200
-+++ be-redis.c	2019-06-19 11:41:47.649239000 +0200
+--- be-redis.c.orig	2021-05-16 09:42:24.000000000 +0200
++++ be-redis.c	2021-05-16 09:47:23.662645000 +0200
 @@ -35,7 +35,7 @@
  #include "log.h"
  #include "hash.h"
@@ -52,3 +65,14 @@ Index: be-redis.c
  
  struct redis_backend {
  	redisContext *redis;
+Index: log.c
+--- log.c.orig	2021-05-16 09:42:24.000000000 +0200
++++ log.c	2021-05-16 09:47:23.662733000 +0200
+@@ -33,6 +33,7 @@
+ #include <string.h>
+ #include <time.h>
+ #include <mosquitto.h>
++#include <mosquitto_broker.h>
+ #include <mosquitto_plugin.h>
+ #include "log.h"
+ 
