@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.2.99
-%define       V_dist  20190126
+%define       V_opkg  0.4.0
+%define       V_dist  20210516
 
 #   package information
 Name:         beehive
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      AGPL
 Version:      %{V_opkg}.%{V_dist}
-Release:      20190126
+Release:      20210516
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/beehive/beehive-%{V_dist}.tar.xz
@@ -60,7 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog beehive:release = {
         version   = %{V_opkg}
         url       = https://github.com/muesli/beehive/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
     prog beehive:snapshot = {
         version   = %{V_dist}
