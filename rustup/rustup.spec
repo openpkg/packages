@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Languages
 License:      Apache
-Version:      1.24.1
-Release:      20210501
+Version:      1.24.2
+Release:      20210517
 
 #   list of sources
 Source0:      https://github.com/rust-lang/rustup/archive/refs/tags/%{version}.tar.gz
