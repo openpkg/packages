@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Editor
 License:      GPL
-Version:      3.3.0
-Release:      20200228
+Version:      3.3.1
+Release:      20210517
 
 #   list of sources
 Source0:      http://ne.di.unimi.it/ne-%{version}.tar.gz

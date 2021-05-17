@@ -1,14 +1,14 @@
 Index: src/makefile
---- src/makefile.orig	2018-10-06 19:16:53.955570000 +0200
-+++ src/makefile	2018-10-06 19:18:51.187421000 +0200
-@@ -101,8 +101,8 @@
+--- src/makefile.orig	2021-05-17 08:18:39.372825000 +0200
++++ src/makefile	2021-05-17 08:20:18.113524000 +0200
+@@ -111,8 +111,8 @@
  
  LIBS=$(if $(NE_TERMCAP)$(NE_ANSI),,-lcurses)
  
 -ne:	$(OBJS) $(if $(NE_TERMCAP)$(NE_ANSI),$(TERMCAPOBJS),)
--	$(CC) $(OPTS) $(LDFLAGS) $(if $(NE_TEST), -coverage,) $(if $(NE_DEBUG), -fsanitize=address -fsanitize=undefined,) $^ -lm $(LIBS) -o $(PROGRAM)
+-	$(CC) $(LDFLAGS) $(if $(NE_TEST), -coverage,) $(if $(NE_DEBUG), -fsanitize=address -fsanitize=undefined,) $^ $(LIBS) $(OPTS) -lm -o $(PROGRAM)
 +ne:	$(OBJS)
-+	$(CC) $(OPTS) $(LDFLAGS) $^ -lm $(LIBS) -o $(PROGRAM)
++	$(CC) $(LDFLAGS) $^ $(LIBS) $(OPTS) -lm -o $(PROGRAM)
  
  clean:
  	rm -f ne *.o *.gcda *.gcda.info *.gcno core
