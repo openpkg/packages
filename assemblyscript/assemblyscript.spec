@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_assemblyscript      0.18.31
-%define       V_assemblyscript_snap 20210504
+%define       V_assemblyscript      0.18.32
+%define       V_assemblyscript_snap 20210520
 
 #   package information
 Name:         assemblyscript
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_assemblyscript}
-Release:      20210504
+Release:      20210520
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/assemblyscript/assemblyscript-%{V_assemblyscript}-%{V_assemblyscript_snap}.tar.gz
