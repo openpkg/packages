@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      0.11.2
-Release:      20210520
+Release:      20210521
 
 #   list of sources
 Source0:      https://github.com/meetecho/janus-gateway/archive/v%{version}.tar.gz
@@ -93,7 +93,6 @@ PreReq:       opus, vorbis-libs, curl, paho, usrsctp, sofia-sip, lua
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/janus
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/include/janus
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
 
     #   provide custom default configuration
