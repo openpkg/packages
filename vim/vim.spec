@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  2874
+%define       V_pl  2876
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20210520
+Release:      20210522
 
 #   package options
 %option       with_features   normal
@@ -2926,6 +2926,8 @@ Patch2871:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2871
 Patch2872:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2872
 Patch2873:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2873
 Patch2874:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2874
+Patch2875:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2875
+Patch2876:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.2876
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
