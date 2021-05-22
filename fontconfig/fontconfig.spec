@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XWindow
 License:      GPL
-Version:      2.13.92
-Release:      20200122
+Version:      2.13.93
+Release:      20210522
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
@@ -80,6 +80,7 @@ PreReq:       libiconv, freetype, expat, libxml, libuuid
         --with-baseconfigdir=%{l_prefix}/etc/fontconfig \
         --with-cache-dir=%{l_prefix}/var/fontconfig \
         --disable-nls \
+        --disable-docs \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
