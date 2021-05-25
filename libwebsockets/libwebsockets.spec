@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      LGPL
 Version:      4.2.0
-Release:      20210516
+Release:      20210525
 
 #   list of sources
 Source0:      https://github.com/warmcat/libwebsockets/archive/v%{version}.tar.gz
@@ -80,7 +80,6 @@ PreReq:       openssl, zlib
         -DLWS_WITH_LIBEV=OFF \
         -DLWS_WITH_LIBUV=OFF \
         -DLWS_WITHOUT_TESTAPPS=ON \
-        -DLWS_WITH_EXTERNAL_POLL=ON \
         -DDISABLE_WERROR=ON \
         .
 
