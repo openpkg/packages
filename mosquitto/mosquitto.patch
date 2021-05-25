@@ -1,6 +1,6 @@
 Index: client/client_shared.h
---- client/client_shared.h.orig	2020-12-03 01:07:02.000000000 +0100
-+++ client/client_shared.h	2020-12-04 14:47:15.374209000 +0100
+--- client/client_shared.h.orig	2021-04-03 13:02:23.000000000 +0200
++++ client/client_shared.h	2021-05-25 21:00:47.064795000 +0200
 @@ -20,6 +20,7 @@
  #define CLIENT_CONFIG_H
  
@@ -10,9 +10,9 @@ Index: client/client_shared.h
  #ifdef WIN32
  #  include <winsock2.h>
 Index: config.mk
---- config.mk.orig	2020-12-03 01:07:02.000000000 +0100
-+++ config.mk	2020-12-04 14:47:15.374375000 +0100
-@@ -320,20 +320,20 @@
+--- config.mk.orig	2021-04-03 13:02:23.000000000 +0200
++++ config.mk	2021-05-25 21:00:47.064935000 +0200
+@@ -330,20 +330,20 @@
  
  ifeq ($(WITH_WEBSOCKETS),yes)
  	BROKER_CPPFLAGS:=$(BROKER_CPPFLAGS) -DWITH_WEBSOCKETS
@@ -40,8 +40,8 @@ Index: config.mk
  
  ifeq ($(WITH_STRIP),yes)
 Index: lib/CMakeLists.txt
---- lib/CMakeLists.txt.orig	2020-12-03 01:07:02.000000000 +0100
-+++ lib/CMakeLists.txt	2020-12-04 14:47:15.374484000 +0100
+--- lib/CMakeLists.txt.orig	2021-04-03 13:02:23.000000000 +0200
++++ lib/CMakeLists.txt	2021-05-25 21:00:47.065044000 +0200
 @@ -83,21 +83,6 @@
  	endif (ARES_HEADER)
  endif (WITH_SRV)
@@ -65,8 +65,8 @@ Index: lib/CMakeLists.txt
  	add_library(libmosquitto_static STATIC ${C_SRC})
  	if (WITH_PIC)
 Index: lib/cpp/CMakeLists.txt
---- lib/cpp/CMakeLists.txt.orig	2020-12-03 01:07:02.000000000 +0100
-+++ lib/cpp/CMakeLists.txt	2020-12-04 14:47:15.374627000 +0100
+--- lib/cpp/CMakeLists.txt.orig	2021-04-03 13:02:23.000000000 +0200
++++ lib/cpp/CMakeLists.txt	2021-05-25 21:00:47.065144000 +0200
 @@ -5,17 +5,6 @@
  
  set(CPP_SRC mosquittopp.cpp mosquittopp.h)
@@ -86,8 +86,8 @@ Index: lib/cpp/CMakeLists.txt
  	add_library(mosquittopp_static STATIC
  		${C_SRC}
 Index: lib/mosquitto.c
---- lib/mosquitto.c.orig	2020-12-03 01:07:02.000000000 +0100
-+++ lib/mosquitto.c	2020-12-04 14:47:15.374803000 +0100
+--- lib/mosquitto.c.orig	2021-04-03 13:02:23.000000000 +0200
++++ lib/mosquitto.c	2021-05-25 21:00:47.065263000 +0200
 @@ -18,6 +18,10 @@
  
  #include "config.h"
@@ -100,8 +100,8 @@ Index: lib/mosquitto.c
  #include <signal.h>
  #include <string.h>
 Index: lib/tls_mosq.c
---- lib/tls_mosq.c.orig	2020-12-03 01:07:02.000000000 +0100
-+++ lib/tls_mosq.c	2020-12-04 14:47:15.374977000 +0100
+--- lib/tls_mosq.c.orig	2021-04-03 13:02:23.000000000 +0200
++++ lib/tls_mosq.c	2021-05-25 21:00:47.065368000 +0200
 @@ -26,6 +26,7 @@
  #else
  #  include <arpa/inet.h>
@@ -111,8 +111,8 @@ Index: lib/tls_mosq.c
  #endif
  
 Index: lib/tls_mosq.h
---- lib/tls_mosq.h.orig	2020-12-03 01:07:02.000000000 +0100
-+++ lib/tls_mosq.h	2020-12-04 14:47:15.375166000 +0100
+--- lib/tls_mosq.h.orig	2021-04-03 13:02:23.000000000 +0200
++++ lib/tls_mosq.h	2021-05-25 21:00:47.065458000 +0200
 @@ -29,6 +29,7 @@
  
  #include <openssl/ssl.h>
@@ -122,9 +122,9 @@ Index: lib/tls_mosq.h
  int mosquitto__server_certificate_verify(int preverify_ok, X509_STORE_CTX *ctx);
  int mosquitto__verify_certificate_hostname(X509 *cert, const char *hostname);
 Index: src/CMakeLists.txt
---- src/CMakeLists.txt.orig	2020-12-03 01:07:02.000000000 +0100
-+++ src/CMakeLists.txt	2020-12-04 14:47:15.375383000 +0100
-@@ -173,7 +173,11 @@
+--- src/CMakeLists.txt.orig	2021-04-03 13:02:23.000000000 +0200
++++ src/CMakeLists.txt	2021-05-25 21:00:47.065578000 +0200
+@@ -178,7 +178,11 @@
      elseif(QNX)
          set(MOSQ_LIBS ${MOSQ_LIBS} m socket)
      else(APPLE)
@@ -137,7 +137,7 @@ Index: src/CMakeLists.txt
          find_library(LIBRT rt)
          if (LIBRT)
              set (MOSQ_LIBS ${MOSQ_LIBS} rt)
-@@ -187,13 +191,13 @@
+@@ -192,13 +196,13 @@
  
  if (WITH_WEBSOCKETS)
  	if (STATIC_WEBSOCKETS)
@@ -154,8 +154,8 @@ Index: src/CMakeLists.txt
  endif (WITH_WEBSOCKETS)
  
 Index: src/mosquitto.c
---- src/mosquitto.c.orig	2020-12-03 01:07:02.000000000 +0100
-+++ src/mosquitto.c	2020-12-04 14:47:15.375634000 +0100
+--- src/mosquitto.c.orig	2021-04-03 13:02:23.000000000 +0200
++++ src/mosquitto.c	2021-05-25 21:00:47.065720000 +0200
 @@ -18,6 +18,11 @@
  
  #include "config.h"
@@ -186,9 +186,9 @@ Index: src/mosquitto.c
  #  include <systemd/sd-daemon.h>
  #endif
 Index: src/mosquitto_broker_internal.h
---- src/mosquitto_broker_internal.h.orig	2020-12-03 01:07:02.000000000 +0100
-+++ src/mosquitto_broker_internal.h	2020-12-04 14:47:15.375926000 +0100
-@@ -22,6 +22,8 @@
+--- src/mosquitto_broker_internal.h.orig	2021-04-03 13:02:23.000000000 +0200
++++ src/mosquitto_broker_internal.h	2021-05-25 23:22:14.664617000 +0200
+@@ -22,10 +22,12 @@
  
  #include "config.h"
  #include <stdio.h>
@@ -197,9 +197,14 @@ Index: src/mosquitto_broker_internal.h
  
  #ifdef WITH_WEBSOCKETS
  #  include <libwebsockets.h>
+-#  if LWS_LIBRARY_VERSION_NUMBER >= 3002000 && !defined(LWS_WITH_EXTERNAL_POLL)
++#  if LWS_LIBRARY_VERSION_NUMBER >= 3002000 && !defined(LWS_WITH_EXTERNAL_POLL) && !defined(__FreeBSD__)
+ #    warning "libwebsockets is not compiled with LWS_WITH_EXTERNAL_POLL support. Websocket performance will be unusable."
+ #  endif
+ #endif
 Index: src/signals.c
---- src/signals.c.orig	2020-12-04 14:47:15.376142000 +0100
-+++ src/signals.c	2020-12-04 14:47:30.127339000 +0100
+--- src/signals.c.orig	2021-04-03 13:02:23.000000000 +0200
++++ src/signals.c	2021-05-25 21:00:47.065992000 +0200
 @@ -28,6 +28,8 @@
  #include <stdio.h>
  #include <stdbool.h>
@@ -207,11 +212,11 @@ Index: src/signals.c
 +#include <sys/types.h>
 +#include <sys/socket.h>
  
- #ifdef WITH_PERSISTENCE
- extern bool flag_db_backup;
+ #include "mosquitto_broker_internal.h"
+ 
 Index: src/websockets.c
---- src/websockets.c.orig	2020-12-03 01:07:02.000000000 +0100
-+++ src/websockets.c	2020-12-04 14:47:15.376440000 +0100
+--- src/websockets.c.orig	2021-04-03 13:02:23.000000000 +0200
++++ src/websockets.c	2021-05-25 21:00:47.066129000 +0200
 @@ -20,6 +20,8 @@
  
  #include "config.h"
