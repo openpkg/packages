@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      BSD
-Version:      4.1.0
-Release:      20210427
+Version:      4.1.1
+Release:      20210525
 
 #   list of sources
 Source0:      https://github.com/VirusTotal/yara/archive/v%{version}.tar.gz
