@@ -82,6 +82,7 @@ PreReq:       openssl, libwebsockets, ares, uthash, cjson
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DBUILD_SHARED_LIBS=OFF \
         -DWITH_STATIC_LIBRARIES=ON \
+        -DWITH_ADNS=ON \
         -DWITH_PIC=ON \
         -DWITH_WEBSOCKETS=ON \
         -DWITH_TLS=ON \
