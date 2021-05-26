@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      %{V_opkg}
-Release:      20210510
+Release:      20210527
 
 #   list of sources
 Source0:      https://github.com/sbt/sbt/releases/download/v%{V_dist}/sbt-%{V_dist}.tgz
