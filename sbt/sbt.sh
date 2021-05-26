@@ -9,7 +9,6 @@ exec @l_prefix@/bin/java \
     -Xmx1024m \
     -Xss1M \
     -XX:+CMSClassUnloadingEnabled \
-    -XX:MaxPermSize=256m \
     -Dfile.encoding=UTF8 \
     -jar @l_prefix@/libexec/sbt/sbt.jar \
     ${1+"$@"}
