@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      MPL
-Version:      4.30
-Release:      20210316
+Version:      4.31
+Release:      20210526
 
 #   list of sources
 Source0:      https://archive.mozilla.org/pub/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz
