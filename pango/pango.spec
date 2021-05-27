@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_glib_major   2.52
-%define       V_pango_major  1.40
-%define       V_pango_minor  14
+%define       V_pango_major  1.48
+%define       V_pango_minor  5
 
 #   package information
 Name:         pango
@@ -37,19 +37,18 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango_major}.%{V_pango_minor}
-Release:      20171116
+Release:      20210527
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/pango/%{V_pango_major}/pango-%{version}.tar.xz
-Patch0:       pango.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib >= %{V_glib_major}
 PreReq:       glib >= %{V_glib_major}
-BuildPreReq:  gettext, libiconv, freetype, fontconfig, cairo, harfbuzz
-PreReq:       gettext, libiconv, freetype, fontconfig, cairo, harfbuzz
+BuildPreReq:  gettext, libiconv, freetype, fontconfig, cairo, harfbuzz, fribidi
+PreReq:       gettext, libiconv, freetype, fontconfig, cairo, harfbuzz, fribidi
 
 %description
     Pango is a library for layout and rendering of text, with an
@@ -67,56 +66,31 @@ PreReq:       gettext, libiconv, freetype, fontconfig, cairo, harfbuzz
 
 %prep
     %setup -q
-    %patch -p0
-    %{l_shtool} subst \
-        -e 's;/pango-1\.0;/pango;g' \
-        -e 's;lib\(p[a-zA-Z0-9]*\)-1.0;lib\1;g' \
-        -e 's;lib\(p[a-zA-Z0-9]*\)-\$(PANGO_API_VERSION);lib\1;g' \
-        -e 's;-@PANGO_API_VERSION@;;g' \
-        -e '/moduledir =/s;/\$(PANGO_MODULE_VERSION);;g' \
-        Makefile.in */Makefile.in */*/Makefile.in \
-        pango\*.pc.in
 
 %build
-    ( echo "ac_cv_lib_cairo_cairo_ft_scaled_font_lock_face=yes"
-    ) >config.cache
+    #   configure package
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} -Wno-deprecated-declarations" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --cache-file=./config.cache \
-        --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man \
-        --with-html-dir="%{l_prefix}/share/pango/doc" \
-        --without-xft \
-        --disable-dependency-tracking \
-        --disable-debug \
-        --disable-rebuilds \
-        --disable-shared \
-        --with-pic
-    %{l_make} %{l_mflags -O}
+    meson build \
+        --prefix %{l_prefix} \
+        --buildtype release \
+        --default-library static \
+        --backend ninja
+
+    #   build package
+    ninja -C build
 
 %install
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/pango
-    $RPM_BUILD_ROOT%{l_prefix}/bin/pango-querymodules \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/pango/modules/*.so \
-        | sed "s,$RPM_BUILD_ROOT,," \
-        >$RPM_BUILD_ROOT%{l_prefix}/etc/pango/pango.modules
+    DESTDIR=$RPM_BUILD_ROOT ninja -C build install
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.la
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol]
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol].*
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/pango/modules/*.la
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/pango/modules/*.a
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/pango/doc
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/man/man1/preload.1.gz
-    rmdir $RPM_BUILD_ROOT%{l_prefix}/share/pango >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std} \
-        '%config %{l_prefix}/etc/pango/*'
+    mv  $RPM_BUILD_ROOT%{l_prefix}/share/man \
+        $RPM_BUILD_ROOT%{l_prefix}/man
+    rmdir $RPM_BUILD_ROOT%{l_prefix}/share
+    mv  $RPM_BUILD_ROOT%{l_prefix}/libdata/pkgconfig \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
