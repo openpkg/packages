@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        MacroProcessor
 License:      GPL
-Version:      1.4.18
-Release:      20200104
+Version:      1.4.19
+Release:      20210529
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/m4/m4-%{version}.tar.gz
@@ -86,6 +86,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   strip down installation
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/locale
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/m4/charset.alias
     rmdir $RPM_BUILD_ROOT%{l_prefix}/lib/m4 >/dev/null 2>&1 || true
 
