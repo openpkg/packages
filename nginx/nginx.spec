@@ -36,7 +36,7 @@
 %define       V_nginx_geoip2       3.3
 %define       V_nginx_njs          239f3511397b
 %define       V_nginx_brotli       20190810
-%define       V_nginx_rtmp         1.2.1
+%define       V_nginx_rtmp         1.2.2
 %define       V_nginx_ts           0.1.1
 %define       V_nginx_ldap         20190810
 
@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20210525
+Release:      20210530
 
 #   package options
 %option       with_ajp        no
