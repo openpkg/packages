@@ -37,13 +37,13 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango_major}.%{V_pango_minor}
-Release:      20210527
+Release:      20210530
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/pango/%{V_pango_major}/pango-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, pkgconfig, meson, ninja
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib >= %{V_glib_major}
 PreReq:       glib >= %{V_glib_major}
