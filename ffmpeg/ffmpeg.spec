@@ -36,10 +36,10 @@ Class:        PLUS
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20210409
+Release:      20210531
 
 #   list of sources
-Source0:      http://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.bz2
+Source0:      https://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.xz
 Patch0:       ffmpeg.patch
 
 #   build information
@@ -56,8 +56,8 @@ PreReq:       libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp, aom, srt
 %track
     prog ffmpeg = {
         version   = %{V_tarball}
-        url       = http://ffmpeg.org/download.html
-        regex     = ffmpeg-(__VER__)\.tar\.bz2
+        url       = https://ffmpeg.org/download.html
+        regex     = ffmpeg-(__VER__)\.tar\.xz
     }
 
 %prep
