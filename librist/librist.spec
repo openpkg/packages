@@ -69,7 +69,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
         --buildtype release \
         --default-library static \
         --backend ninja \
-        -Dnls=disabled
+        -Dbuiltin_cjson=true \
+        -Dbuiltin_mbedtls=true \
+        -Duse_mbedtls=true
 
     #   build package
     ninja -C build
