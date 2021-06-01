@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20210531
+Release:      20210602
 
 #   list of sources
 Source0:      https://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.xz
@@ -47,8 +47,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, make, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  x264, x265, dirac, vorbis-libs, lame, xvid, theora, openssl
 PreReq:       x264, x265, dirac, vorbis-libs, lame, xvid, theora, openssl
-BuildPreReq:  libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp, aom, srt
-PreReq:       libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp, aom, srt
+BuildPreReq:  libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp, aom, srt, librist
+PreReq:       libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp, aom, srt, librist
 
 %description
     FFmpeg is a toolkit of various audio and video codecs.
@@ -98,6 +98,7 @@ PreReq:       libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp, aom, srt
         --enable-libgsm \
         --enable-libaom \
         --enable-libsrt \
+        --enable-librist \
         --disable-libtesseract \
         --disable-libopenjpeg \
         --enable-openssl \
