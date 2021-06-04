@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 2.1.0
-%define       V_dist 2.1.0
+%define       V_opkg 2.1.1
+%define       V_dist 2.1.1
 
 #   package information
 Name:         php-composer
