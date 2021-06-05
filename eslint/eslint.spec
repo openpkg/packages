@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_eslint      7.27.0
-%define       V_eslint_snap 20210522
+%define       V_eslint      7.28.0
+%define       V_eslint_snap 20210605
 
 #   package information
 Name:         eslint
@@ -36,11 +36,12 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_eslint}
-Release:      20210522
+Release:      20210605
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/eslint/eslint-%{V_eslint}-%{V_eslint_snap}.tar.gz
 Source1:      eslint.sh
+Source2:      eslint.yaml
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
@@ -66,13 +67,19 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/eslint \
         $RPM_BUILD_ROOT%{l_prefix}/lib/eslint
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE eslint.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/eslint
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE eslint.yaml} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/eslint/
     %{l_prefix}/bin/node-openpkg install \
         %{l_prefix}/lib/eslint/
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
+        %{l_files_std} \
+        '%config %{l_prefix}/etc/eslint/*'
 
 %files -f files
 
