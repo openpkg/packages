@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  3.2.2
-%define       V_dist  20210129
+%define       V_opkg  3.3.0
+%define       V_dist  20210606
 
 #   package information
 Name:         shfmt
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Shell
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20210129
+Release:      20210606
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/shfmt/shfmt-%{V_dist}.tar.xz
@@ -67,17 +67,18 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -v -o shfmt src/mvdan.cc/sh/cmd/shfmt/*.go
-    go build -v -o gosh  src/mvdan.cc/sh/cmd/gosh/*.go
+    export GO111MODULE=on
+    go get -v mvdan.cc/sh/v3/cmd/shfmt
+    go get -v mvdan.cc/sh/v3/cmd/gosh
 
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        shfmt $RPM_BUILD_ROOT%{l_prefix}/bin/
+        bin/shfmt $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -s -m 755 \
-        gosh $RPM_BUILD_ROOT%{l_prefix}/bin/
+        bin/gosh $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
