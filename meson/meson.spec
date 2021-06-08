@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      Apache
-Version:      0.57.2
-Release:      20210410
+Version:      0.58.1
+Release:      20210608
 
 #   list of sources
 Source0:      https://github.com/mesonbuild/meson/archive/%{version}.tar.gz
