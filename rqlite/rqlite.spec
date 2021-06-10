@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_rqlite_base 5.2.0
-%define       V_rqlite_snap 20200515
+%define       V_rqlite_base 6.0.0
+%define       V_rqlite_snap 20210611
 
 #   package information
 Name:         rqlite
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_rqlite_base}.%{V_rqlite_snap}
-Release:      20200515
+Release:      20210611
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/rqlite/rqlite-%{V_rqlite_snap}.tar.xz
