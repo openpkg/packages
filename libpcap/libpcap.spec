@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 1.10.0
-%define       V_subdir  1.10.0
+%define       V_tarball 1.10.1
+%define       V_subdir  1.10.1
 
 #   package information
 Name:         libpcap
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Capturing
 License:      GPL
 Version:      %{V_tarball}
-Release:      20210103
+Release:      20210610
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/libpcap-%{V_tarball}.tar.gz
