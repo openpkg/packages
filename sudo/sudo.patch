@@ -1,22 +1,22 @@
 Index: Makefile.in
---- Makefile.in.orig	2016-12-18 14:52:09.000000000 +0100
-+++ Makefile.in	2016-12-20 14:10:19.125710000 +0100
-@@ -63,7 +63,7 @@
+--- Makefile.in.orig	2021-05-12 20:13:31.876050000 +0200
++++ Makefile.in	2021-05-12 20:20:03.212455000 +0200
+@@ -73,7 +73,7 @@
  SED = @SED@
  
- INSTALL = $(SHELL) $(top_srcdir)/install-sh -c
+ INSTALL = $(SHELL) $(scriptdir)/install-sh -c
 -INSTALL_OWNER = -o $(install_uid) -g $(install_gid)
 +INSTALL_OWNER =
  
  ECHO_N = @ECHO_N@
  ECHO_C = @ECHO_C@
 Index: lib/util/Makefile.in
---- lib/util/Makefile.in.orig	2016-12-18 14:52:23.000000000 +0100
-+++ lib/util/Makefile.in	2016-12-20 14:10:19.125911000 +0100
-@@ -51,8 +51,8 @@
+--- lib/util/Makefile.in.orig	2021-05-12 20:13:31.876504000 +0200
++++ lib/util/Makefile.in	2021-05-12 20:20:23.837282000 +0200
+@@ -56,8 +56,8 @@
  
  # Our install program supports extra flags...
- INSTALL = $(SHELL) $(top_srcdir)/install-sh -c
+ INSTALL = $(SHELL) $(scriptdir)/install-sh -c
 -INSTALL_OWNER = -o $(install_uid) -g $(install_gid)
 -INSTALL_BACKUP = @INSTALL_BACKUP@
 +INSTALL_OWNER =
