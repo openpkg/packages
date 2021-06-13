@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      CC0
-Version:      0.9.4
-Release:      20210528
+Version:      0.9.5
+Release:      20210613
 
 #   list of sources
-Source0:      https://github.com/casey/just/archive/v%{version}.tar.gz
+Source0:      https://github.com/casey/just/archive/%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, rust
