@@ -1,6 +1,6 @@
 Index: conf/server.xml
---- conf/server.xml.orig	2020-02-05 20:36:14.000000000 +0100
-+++ conf/server.xml	2020-02-11 20:08:55.758698000 +0100
+--- conf/server.xml.orig	2021-06-10 11:22:01.000000000 +0200
++++ conf/server.xml	2021-06-16 20:21:45.683801000 +0200
 @@ -19,7 +19,7 @@
       define subcomponents such as "Valves" at this level.
       Documentation at /docs/config/server.html
@@ -68,22 +68,34 @@ Index: conf/server.xml
                 pattern="%h %l %u %t &quot;%r&quot; %s %b" />
  
 Index: conf/tomcat-users.xml
---- conf/tomcat-users.xml.orig	2020-02-05 20:36:14.000000000 +0100
-+++ conf/tomcat-users.xml	2020-02-11 20:07:06.843934000 +0100
-@@ -19,26 +19,9 @@
+--- conf/tomcat-users.xml.orig	2021-06-16 20:21:45.684112000 +0200
++++ conf/tomcat-users.xml	2021-06-16 20:23:12.765623000 +0200
+@@ -19,38 +19,9 @@
                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                xsi:schemaLocation="http://tomcat.apache.org/xml tomcat-users.xsd"
                version="1.0">
 -<!--
--  NOTE:  By default, no user is included in the "manager-gui" role required
+-  By default, no user is included in the "manager-gui" role required
 -  to operate the "/manager/html" web application.  If you wish to use this app,
--  you must define such a user - the username and password are arbitrary. It is
--  strongly recommended that you do NOT use one of the users in the commented out
--  section below since they are intended for use with the examples web
--  application.
+-  you must define such a user - the username and password are arbitrary.
+-
+-  Built-in Tomcat manager roles:
+-    - manager-gui    - allows access to the HTML GUI and the status pages
+-    - manager-script - allows access to the HTTP API and the status pages
+-    - manager-jmx    - allows access to the JMX proxy and the status pages
+-    - manager-status - allows access to the status pages only
+-
+-  The users below are wrapped in a comment and are therefore ignored. If you
+-  wish to configure one or more of these users for use with the manager web
+-  application, do not forget to remove the <!.. ..> that surrounds them. You
+-  will also need to set the passwords to something appropriate.
 --->
 -<!--
--  NOTE:  The sample user and role entries below are intended for use with the
+-  <user username="admin" password="<must-be-changed>" roles="manager-gui"/>
+-  <user username="robot" password="<must-be-changed>" roles="manager-script"/>
+--->
+-<!--
+-  The sample user and role entries below are intended for use with the
 -  examples web application. They are wrapped in a comment and thus are ignored
 -  when reading this file. If you wish to configure these users for use with the
 -  examples web application, do not forget to remove the <!.. ..> that surrounds
