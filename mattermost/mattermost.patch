@@ -1,7 +1,7 @@
-Index: mattermost-server-5.35.3/Makefile
---- mattermost-server-5.35.3/Makefile.orig	2020-12-16 18:11:52.000000000 +0100
-+++ mattermost-server-5.35.3/Makefile	2020-12-18 21:05:32.492313000 +0100
-@@ -12,13 +12,13 @@
+Index: mattermost-server-5.36.0/Makefile
+--- mattermost-server-5.36.0/Makefile.orig	2021-06-10 14:40:25.000000000 +0200
++++ mattermost-server-5.36.0/Makefile	2021-06-16 20:24:17.505824000 +0200
+@@ -21,13 +21,13 @@
  # Build Flags
  BUILD_NUMBER ?= $(BUILD_NUMBER:)
  BUILD_DATE = $(shell date -u)
@@ -17,9 +17,9 @@ Index: mattermost-server-5.35.3/Makefile
  BUILD_ENTERPRISE_READY = false
  BUILD_TYPE_NAME = team
  BUILD_HASH_ENTERPRISE = none
-Index: mattermost-server-5.35.3/build/release.mk
---- mattermost-server-5.35.3/build/release.mk.orig	2020-12-16 18:11:52.000000000 +0100
-+++ mattermost-server-5.35.3/build/release.mk	2020-12-18 21:05:32.492465000 +0100
+Index: mattermost-server-5.36.0/build/release.mk
+--- mattermost-server-5.36.0/build/release.mk.orig	2021-06-10 14:40:25.000000000 +0200
++++ mattermost-server-5.36.0/build/release.mk	2021-06-16 20:24:17.506241000 +0200
 @@ -54,7 +54,8 @@
  	env GOOS=windows GOARCH=amd64 $(GO) build -o $(GOBIN)/windows_amd64 $(GOFLAGS) -trimpath -ldflags '$(LDFLAGS)' ./cmd/...
  endif
@@ -31,8 +31,8 @@ Index: mattermost-server-5.35.3/build/release.mk
  build-cmd: build-cmd-linux build-cmd-windows build-cmd-osx
  
 Index: mattermost/config/config.json
---- mattermost/config/config.json.orig	2020-12-18 14:52:25.000000000 +0100
-+++ mattermost/config/config.json	2020-12-18 21:06:24.269321000 +0100
+--- mattermost/config/config.json.orig	2021-06-10 15:33:13.000000000 +0200
++++ mattermost/config/config.json	2021-06-16 23:20:43.595672000 +0200
 @@ -1,9 +1,9 @@
  {
    "ServiceSettings": {
@@ -45,7 +45,7 @@ Index: mattermost/config/config.json
      "ConnectionSecurity": "",
      "TLSCertFile": "",
      "TLSKeyFile": "",
-@@ -144,7 +144,7 @@
+@@ -148,7 +148,7 @@
    },
    "SqlSettings": {
      "DriverName": "postgres",
@@ -54,16 +54,16 @@ Index: mattermost/config/config.json
      "DataSourceReplicas": [],
      "DataSourceSearchReplicas": [],
      "MaxIdleConns": 20,
-@@ -201,7 +201,7 @@
+@@ -209,7 +209,7 @@
      "EnableMobileDownload": true,
-     "MaxFileSize": 52428800,
+     "MaxFileSize": 104857600,
      "DriverName": "local",
 -    "Directory": "./data/",
 +    "Directory": "@l_prefix@/var/mattermost/data-fs/",
      "EnablePublicLink": false,
-     "PublicLinkSalt": "",
-     "InitialFont": "nunito-bold.ttf",
-@@ -223,15 +223,15 @@
+     "ExtractContent": true,
+     "ArchiveRecursion": false,
+@@ -233,15 +233,15 @@
      "SendEmailNotifications": false,
      "UseChannelInEmailNotifications": false,
      "RequireEmailVerification": false,
@@ -85,7 +85,7 @@ Index: mattermost/config/config.json
      "SMTPServerTimeout": 10,
      "ConnectionSecurity": "",
      "SendPushNotifications": true,
-@@ -241,7 +241,7 @@
+@@ -251,7 +251,7 @@
      "EnableEmailBatching": false,
      "EmailBatchingBufferSize": 256,
      "EmailBatchingInterval": 30,
@@ -94,16 +94,16 @@ Index: mattermost/config/config.json
      "SkipServerCertificateVerification": false,
      "EmailNotificationContentsType": "full",
      "LoginButtonColor": "#0000",
-@@ -357,7 +357,7 @@
+@@ -386,7 +386,7 @@
    },
    "ComplianceSettings": {
      "Enable": false,
 -    "Directory": "./data/",
 +    "Directory": "@_prefix@/var/mattermost/data-fs/",
-     "EnableDaily": false
+     "EnableDaily": false,
+     "BatchSize": 30000
    },
-   "LocalizationSettings": {
-@@ -443,9 +443,9 @@
+@@ -479,9 +479,9 @@
      "MaxUsersForStatistics": 2500
    },
    "ElasticsearchSettings": {
@@ -115,7 +115,7 @@ Index: mattermost/config/config.json
      "EnableIndexing": false,
      "EnableSearching": false,
      "EnableAutocomplete": false,
-@@ -503,8 +503,8 @@
+@@ -539,8 +539,8 @@
      "EnableUploads": false,
      "AllowInsecureDownloadUrl": false,
      "EnableHealthCheck": true,
@@ -126,9 +126,9 @@ Index: mattermost/config/config.json
      "Plugins": {},
      "PluginStates": {
        "com.mattermost.nps": {
-@@ -541,4 +541,4 @@
-     "TestFeature": "off",
-     "CloudDelinquentEmailJobsEnabled": false
+@@ -594,4 +594,4 @@
+     "Directory": "./export",
+     "RetentionDays": 30
    }
 -}
 \ No newline at end of file
