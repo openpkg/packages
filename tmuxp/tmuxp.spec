@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_tmuxp    1.9.1
+%define       V_tmuxp    1.9.2
 %define       V_libtmux  0.10.1
 
 #   package information
