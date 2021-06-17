@@ -60,7 +60,7 @@
 %define       V_plugin_wpseo               16.5
 %define       V_plugin_wpsso               8.30.2
 %define       V_plugin_contactform7        5.4.1
-%define       V_plugin_yarpp               5.23.0
+%define       V_plugin_yarpp               5.24.0
 %define       V_plugin_gdpr_core           2.1.1
 
 #   package information
