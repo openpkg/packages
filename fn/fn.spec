@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 0.6.7
-%define       V_dist 0.6.7
-%define       V_snap 20210609
+%define       V_opkg 0.6.8
+%define       V_dist 0.6.8
+%define       V_snap 20210621
 
 #   package information
 Name:         fn
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20210609
+Release:      20210621
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fn/fn-%{V_snap}.tar.xz
