@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_mqtt      4.2.6
-%define       V_mqtt_snap 20201231
+%define       V_mqtt      4.2.8
+%define       V_mqtt_snap 20210622
 
 #   package information
 Name:         mqtt
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_mqtt}
-Release:      20201231
+Release:      20210622
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mqtt/mqtt-%{V_mqtt}-%{V_mqtt_snap}.tar.xz
@@ -62,6 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 %build
     %{l_prefix}/bin/node-openpkg squeeze -n "default:safe"
     rm -rf node_modules/help-me/fixture/shortnames
+    rm -rf node_modules/help-me/fixture/sameprefix
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
