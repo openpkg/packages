@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  3034
+%define       V_pl  3038
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20210622
+Release:      20210623
 
 #   package options
 %option       with_features   normal
@@ -3086,6 +3086,10 @@ Patch3031:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3031
 Patch3032:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3032
 Patch3033:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3033
 Patch3034:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3034
+Patch3035:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3035
+Patch3036:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3036
+Patch3037:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3037
+Patch3038:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3038
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
