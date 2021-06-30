@@ -24,7 +24,7 @@
 #   package information
 Name:         fribidi
 Summary:      Unicode BiDi Algorithm
-URL:          http://fribidi.org/
+URL:          https://github.com/fribidi/fribidi
 Vendor:       Dov Grobgeld
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
