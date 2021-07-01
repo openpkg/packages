@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      LGPL
-Version:      1.1.0
-Release:      20201016
+Version:      1.1.1
+Release:      20210701
 
 #   list of sources
 Source0:      https://github.com/libgit2/libgit2/archive/v%{version}.tar.gz
