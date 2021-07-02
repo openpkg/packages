@@ -23,9 +23,9 @@
 
 #   package version
 %define       V_npm     7.19.1
-%define       V_node16  16.4.0
-%define       V_node14  14.17.1
-%define       V_node12  12.22.1
+%define       V_node16  16.4.1
+%define       V_node14  14.17.2
+%define       V_node12  12.22.2
 
 #   package information
 Name:         npm
