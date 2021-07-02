@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  4.0.0
-%define       V_dist  20210116
+%define       V_opkg  4.1.0
+%define       V_dist  20210702
 
 #   package information
 Name:         webdav
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20210116
+Release:      20210702
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/webdav/webdav-%{V_dist}.tar.xz
@@ -68,14 +68,16 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -v -o webdav github.com/hacdias/webdav/
+    cd src/github.com/hacdias/webdav
+    go build -v -o webdav
 
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/sbin
     %{l_shtool} install -c -s -m 755 \
-        webdav $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        src/github.com/hacdias/webdav/webdav \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install default configuration
     %{l_shtool} mkdir -f -p -m 755 \
