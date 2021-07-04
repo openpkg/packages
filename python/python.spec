@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      GPL
-Version:      3.9.4
-Release:      20210406
+Version:      3.9.6
+Release:      20210704
 
 #   package options
 %option       with_readline      no
@@ -180,6 +180,7 @@ PreReq:       libffi
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --without-ensurepip \
         --enable-optimizations
     %{l_make} %{l_mflags}
 
