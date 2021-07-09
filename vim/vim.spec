@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  3114
+%define       V_pl  3130
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20210707
+Release:      20210709
 
 #   package options
 %option       with_features   normal
@@ -3166,6 +3166,22 @@ Patch3111:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3111
 Patch3112:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3112
 Patch3113:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3113
 Patch3114:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3114
+Patch3115:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3115
+Patch3116:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3116
+Patch3117:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3117
+Patch3118:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3118
+Patch3119:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3119
+Patch3120:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3120
+Patch3121:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3121
+Patch3122:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3122
+Patch3123:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3123
+Patch3124:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3124
+Patch3125:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3125
+Patch3126:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3126
+Patch3127:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3127
+Patch3128:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3128
+Patch3129:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3129
+Patch3130:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3130
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
