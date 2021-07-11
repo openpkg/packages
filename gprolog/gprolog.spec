@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      GPL
-Version:      1.4.5
-Release:      20190207
+Version:      1.5.0
+Release:      20210711
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/gprolog/gprolog-%{version}.tar.gz
