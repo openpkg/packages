@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Logging
 License:      Apache
-Version:      1.12.4
-Release:      20210526
+Version:      1.13.2
+Release:      20210713
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fluentd/fluentd-%{version}.tar.xz
