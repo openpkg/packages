@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_tile38_base  1.24.3
+%define       V_tile38_base  1.25.0
 %define       V_tile38_snap  20210610
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_tile38_base}.%{V_tile38_snap}
-Release:      20210610
+Release:      20210713
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tile38/tile38-%{V_tile38_snap}.tar.xz
