@@ -26,7 +26,7 @@
 %define       V_pytz          2021.1
 %define       V_pyRFC3339     1.1
 %define       V_parsedatetime 2.6
-%define       V_dateutil      2.8.1
+%define       V_dateutil      2.8.2
 
 #   package information
 Name:         python-time
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20210201
+Release:      20210715
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pytz/pytz-%{V_pytz}.tar.gz
