@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  3182
+%define       V_pl  3183
 
 #   package information
 Name:         vim
@@ -3234,6 +3234,7 @@ Patch3179:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3179
 Patch3180:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3180
 Patch3181:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3181
 Patch3182:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3182
+Patch3183:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3183
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
