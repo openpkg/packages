@@ -1,6 +1,6 @@
 Index: builds/unix/freetype-config.in
---- builds/unix/freetype-config.in.orig	2018-04-22 11:41:36.000000000 +0200
-+++ builds/unix/freetype-config.in	2018-10-03 11:27:55.207990000 +0200
+--- builds/unix/freetype-config.in.orig	2021-02-13 09:16:54.000000000 +0100
++++ builds/unix/freetype-config.in	2021-07-19 20:11:28.285527000 +0200
 @@ -43,7 +43,7 @@
  
    version=%ft_version%
@@ -36,8 +36,8 @@ Index: builds/unix/freetype-config.in
  
  if test "$echo_libs" = "yes" ; then
 Index: builds/unix/freetype2.in
---- builds/unix/freetype2.in.orig	2018-04-22 11:41:36.000000000 +0200
-+++ builds/unix/freetype2.in	2018-10-03 11:25:37.269064000 +0200
+--- builds/unix/freetype2.in.orig	2021-02-13 09:16:54.000000000 +0100
++++ builds/unix/freetype2.in	2021-07-19 20:11:28.285640000 +0200
 @@ -11,4 +11,4 @@
  Requires.private: %REQUIRES_PRIVATE%
  Libs: -L${libdir} -lfreetype
@@ -45,8 +45,8 @@ Index: builds/unix/freetype2.in
 -Cflags: -I${includedir}/freetype2
 +Cflags: -I${includedir}/freetype
 Index: builds/unix/install.mk
---- builds/unix/install.mk.orig	2018-04-22 11:41:36.000000000 +0200
-+++ builds/unix/install.mk	2018-10-03 11:25:37.269204000 +0200
+--- builds/unix/install.mk.orig	2021-02-13 09:16:54.000000000 +0100
++++ builds/unix/install.mk	2021-07-19 20:12:45.569524000 +0200
 @@ -34,11 +34,11 @@
  # configured version overwrites the generic one.
  #
@@ -85,6 +85,6 @@ Index: builds/unix/install.mk
  	$(INSTALL_DATA) $(OBJ_BUILD)/ftoption.h                        \
 -          $(DESTDIR)$(includedir)/freetype2/freetype/config/ftoption.h
 +          $(DESTDIR)$(includedir)/freetype/config/ftoption.h
- 	$(INSTALL_SCRIPT) -m 644 $(BUILD_DIR)/freetype2.m4             \
+ 	$(INSTALL_SCRIPT) -m 644 $(PLATFORM_DIR)/freetype2.m4          \
            $(DESTDIR)$(datadir)/aclocal/freetype2.m4
  	$(INSTALL_SCRIPT) -m 644 $(OBJ_BUILD)/freetype2.pc             \
