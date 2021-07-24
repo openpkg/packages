@@ -1,8 +1,8 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2020-08-07 14:57:35.000000000 +0200
-+++ CMakeLists.txt	2020-08-11 09:56:06.198039000 +0200
-@@ -445,18 +445,12 @@
- ADD_SUBDIRECTORY(tpool)
+--- CMakeLists.txt.orig	2021-07-05 12:15:47.000000000 +0200
++++ CMakeLists.txt	2021-07-24 10:54:39.439427000 +0200
+@@ -447,18 +447,12 @@
+ ADD_SUBDIRECTORY(sql/share)
  
  IF(NOT WITHOUT_SERVER)
 -  ADD_SUBDIRECTORY(tests)
@@ -21,8 +21,8 @@ Index: CMakeLists.txt
      ADD_SUBDIRECTORY(win/upgrade_wizard)
      ADD_SUBDIRECTORY(win/packaging)
 Index: include/CMakeLists.txt
---- include/CMakeLists.txt.orig	2020-08-07 14:57:35.000000000 +0200
-+++ include/CMakeLists.txt	2020-08-11 09:56:06.198183000 +0200
+--- include/CMakeLists.txt.orig	2021-07-05 12:15:47.000000000 +0200
++++ include/CMakeLists.txt	2021-07-24 10:54:39.439563000 +0200
 @@ -22,6 +22,7 @@
  )
  
@@ -32,8 +32,8 @@ Index: include/CMakeLists.txt
    mysql_com.h
    mysql_com_server.h
 Index: include/my_compare.h
---- include/my_compare.h.orig	2020-08-07 14:57:35.000000000 +0200
-+++ include/my_compare.h	2020-08-11 09:56:06.198320000 +0200
+--- include/my_compare.h.orig	2021-07-05 12:15:47.000000000 +0200
++++ include/my_compare.h	2021-07-24 10:54:39.439691000 +0200
 @@ -40,7 +40,7 @@
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and HA_MAX_KEY_LENGTH.
  */
@@ -44,8 +44,8 @@ Index: include/my_compare.h
  
  #define HA_MAX_POSSIBLE_KEY_BUFF    (HA_MAX_KEY_LENGTH + 24+ 6+6)
 Index: include/myisam.h
---- include/myisam.h.orig	2020-08-07 14:57:35.000000000 +0200
-+++ include/myisam.h	2020-08-11 09:56:06.198464000 +0200
+--- include/myisam.h.orig	2021-07-05 12:15:47.000000000 +0200
++++ include/myisam.h	2021-07-24 10:54:39.439827000 +0200
 @@ -45,7 +45,7 @@
    The following defines can be increased if necessary.
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and MI_MAX_KEY_LENGTH.
@@ -56,8 +56,8 @@ Index: include/myisam.h
  
  #define MI_NAME_IEXT	".MYI"
 Index: include/mysql/service_encryption.h
---- include/mysql/service_encryption.h.orig	2020-08-07 14:57:35.000000000 +0200
-+++ include/mysql/service_encryption.h	2020-08-11 09:56:06.198589000 +0200
+--- include/mysql/service_encryption.h.orig	2021-07-05 12:15:47.000000000 +0200
++++ include/mysql/service_encryption.h	2021-07-24 10:54:39.439956000 +0200
 @@ -37,7 +37,7 @@
  #elif defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__NetBSD__) || defined(__DragonFly__)
  #include <stdlib.h>
@@ -68,8 +68,8 @@ Index: include/mysql/service_encryption.h
  #endif
  
 Index: libmariadb/mariadb_config/libmariadb.pc.in
---- libmariadb/mariadb_config/libmariadb.pc.in.orig	2020-08-07 14:57:35.000000000 +0200
-+++ libmariadb/mariadb_config/libmariadb.pc.in	2020-08-11 09:56:06.198705000 +0200
+--- libmariadb/mariadb_config/libmariadb.pc.in.orig	2021-07-05 12:15:50.000000000 +0200
++++ libmariadb/mariadb_config/libmariadb.pc.in	2021-07-24 10:54:39.440070000 +0200
 @@ -13,8 +13,7 @@
  Name: libmariadb
  Version: @CPACK_PACKAGE_VERSION@
@@ -82,9 +82,9 @@ Index: libmariadb/mariadb_config/libmariadb.pc.in
  
 -
 Index: mysys/CMakeLists.txt
---- mysys/CMakeLists.txt.orig	2020-08-07 14:57:36.000000000 +0200
-+++ mysys/CMakeLists.txt	2020-08-11 09:56:06.198830000 +0200
-@@ -143,14 +143,3 @@
+--- mysys/CMakeLists.txt.orig	2021-07-05 12:15:49.000000000 +0200
++++ mysys/CMakeLists.txt	2021-07-24 10:54:39.440195000 +0200
+@@ -181,14 +181,3 @@
    TARGET_LINK_LIBRARIES(mysys pthread)
  ENDIF()
  
@@ -100,8 +100,8 @@ Index: mysys/CMakeLists.txt
 -TARGET_LINK_LIBRARIES(test_hash mysys)
 -SET_TARGET_PROPERTIES(test_hash PROPERTIES COMPILE_FLAGS "-DMAIN")
 Index: scripts/mysql_config.sh
---- scripts/mysql_config.sh.orig	2020-08-07 14:57:37.000000000 +0200
-+++ scripts/mysql_config.sh	2020-08-11 09:56:06.198946000 +0200
+--- scripts/mysql_config.sh.orig	2021-07-05 12:15:49.000000000 +0200
++++ scripts/mysql_config.sh	2021-07-24 10:54:39.440306000 +0200
 @@ -86,14 +86,14 @@
  fi
  
@@ -119,21 +119,9 @@ Index: scripts/mysql_config.sh
  
  mariadb_config="$basedir/bin/mariadb_config"
  if test -x "$basedir/bin/mariadb_config"; then
-Index: scripts/mysql_install_db.sh
---- scripts/mysql_install_db.sh.orig	2020-08-07 14:57:37.000000000 +0200
-+++ scripts/mysql_install_db.sh	2020-08-11 09:56:06.199103000 +0200
-@@ -373,7 +373,7 @@
- else
-   basedir="@prefix@"
-   bindir="@bindir@"
--  resolveip="$bindir/resolveip"
-+  resolveip="$bindir/mysql_resolveip"
-   mysqld="@sbindir@/mysqld"
-   srcpkgdatadir="@pkgdatadir@"
-   buildpkgdatadir="@pkgdatadir@"
 Index: sql/share/CMakeLists.txt
---- sql/share/CMakeLists.txt.orig	2020-08-07 14:57:37.000000000 +0200
-+++ sql/share/CMakeLists.txt	2020-08-11 09:56:06.199505000 +0200
+--- sql/share/CMakeLists.txt.orig	2021-07-05 12:15:49.000000000 +0200
++++ sql/share/CMakeLists.txt	2021-07-24 10:54:39.440703000 +0200
 @@ -15,30 +15,7 @@
  # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1335 USA
  
@@ -166,9 +154,9 @@ Index: sql/share/CMakeLists.txt
  
  SET(files 
 Index: support-files/mariadb.pc.in
---- support-files/mariadb.pc.in.orig	2020-08-07 14:57:39.000000000 +0200
-+++ support-files/mariadb.pc.in	2020-08-11 09:56:06.199625000 +0200
-@@ -19,5 +19,5 @@
+--- support-files/mariadb.pc.in.orig	2021-07-05 12:15:50.000000000 +0200
++++ support-files/mariadb.pc.in	2021-07-24 10:54:39.440799000 +0200
+@@ -20,5 +20,5 @@
  Description: @CPACK_PACKAGE_DESCRIPTION_SUMMARY@
  URL: @CPACK_PACKAGE_URL@
  Version: @VERSION@
