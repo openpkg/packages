@@ -31,14 +31,15 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Networking
 License:      GPL
-Version:      1.9.4
-Release:      20150611
+Version:      2.1
+Release:      20210725
 
 #   package options
 %option       with_legacy  no
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/inetutils/inetutils-%{version}.tar.gz
+Patch0:       inetutils.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make
@@ -61,6 +62,7 @@ PreReq:       ncurses
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -73,7 +75,6 @@ PreReq:       ncurses
         --infodir=%{l_prefix}/info \
         --program-prefix=g \
         --disable-servers \
-        --disable-tftp \
         --disable-whois \
         --disable-libls \
         --disable-encryption \
