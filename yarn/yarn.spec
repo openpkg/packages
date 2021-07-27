@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_yarn_opkg 1.22.10
-%define       V_yarn_base 1.22.10
-%define       V_yarn_snap 20201213
+%define       V_yarn_opkg 1.22.11
+%define       V_yarn_base 1.22.11
+%define       V_yarn_snap 20210727
 
 #   package information
 Name:         yarn
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Archiver
 License:      MIT
 Version:      %{V_yarn_opkg}.%{V_yarn_snap}
-Release:      20201213
+Release:      20210727
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yarn/yarn-%{V_yarn_base}-%{V_yarn_snap}.tar.gz
