@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RDBMS
 License:      Apache
-Version:      3.1.4
-Release:      20200126
+Version:      3.2.6
+Release:      20210728
 
 #   list of sources
 Source0:      https://github.com/github/orchestrator/archive/v%{version}.tar.gz
