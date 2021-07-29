@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Languages
 License:      MIT
-Version:      0.1.22
-Release:      20210417
+Version:      0.1.23
+Release:      20210729
 
 #   list of sources
 Source0:      https://github.com/bytecodealliance/cargo-wasi/archive/refs/tags/%{version}.tar.gz
