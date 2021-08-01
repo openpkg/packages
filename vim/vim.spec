@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  3236
+%define       V_pl  3269
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20210728
+Release:      20210801
 
 #   package options
 %option       with_features   normal
@@ -3288,6 +3288,39 @@ Patch3233:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3233
 Patch3234:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3234
 Patch3235:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3235
 Patch3236:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3236
+Patch3237:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3237
+Patch3238:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3238
+Patch3239:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3239
+Patch3240:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3240
+Patch3241:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3241
+Patch3242:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3242
+Patch3243:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3243
+Patch3244:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3244
+Patch3245:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3245
+Patch3246:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3246
+Patch3247:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3247
+Patch3248:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3248
+Patch3249:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3249
+Patch3250:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3250
+Patch3251:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3251
+Patch3252:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3252
+Patch3253:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3253
+Patch3254:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3254
+Patch3255:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3255
+Patch3256:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3256
+Patch3257:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3257
+Patch3258:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3258
+Patch3259:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3259
+Patch3260:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3260
+Patch3261:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3261
+Patch3262:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3262
+Patch3263:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3263
+Patch3264:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3264
+Patch3265:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3265
+Patch3266:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3266
+Patch3267:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3267
+Patch3268:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3268
+Patch3269:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3269
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
