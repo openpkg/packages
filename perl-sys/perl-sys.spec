@@ -39,7 +39,7 @@
 %define       V_file_tail           1.3
 %define       V_file_temp           0.23
 %define       V_file_remove         1.52
-%define       V_file_rename         1.29_01
+%define       V_file_rename         1.29_03
 %define       V_file_slurp          9999.19
 %define       V_freezethaw          0.5001
 %define       V_authen_sasl         2.16
