@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_ghostunnel_base  1.5.3
-%define       V_ghostunnel_snap  20200828
+%define       V_ghostunnel_base  1.6.0
+%define       V_ghostunnel_snap  20210801
 
 #   package information
 Name:         ghostunnel
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Apache
 Version:      %{V_ghostunnel_base}.%{V_ghostunnel_snap}
-Release:      20200828
+Release:      20210801
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/ghostunnel/ghostunnel-%{V_ghostunnel_snap}.tar.xz
@@ -69,17 +69,19 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
+    cd src/github.com/square/ghostunnel
     go build -v \
         -ldflags '-X main.version=%{version}' \
         -o ghostunnel \
-        github.com/square/ghostunnel
+        .
 
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        ghostunnel $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/square/ghostunnel/ghostunnel \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
