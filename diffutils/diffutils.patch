@@ -1,6 +1,6 @@
 Index: lib/c-stack.c
---- lib/c-stack.c.orig	2016-08-05 01:37:51.000000000 +0200
-+++ lib/c-stack.c	2016-08-09 08:22:51.583073573 +0200
+--- lib/c-stack.c.orig	2021-08-02 08:00:29.542721000 +0200
++++ lib/c-stack.c	2021-08-02 08:00:53.428943000 +0200
 @@ -35,6 +35,10 @@
  
  #include <config.h>
@@ -9,13 +9,13 @@ Index: lib/c-stack.c
 +#include <sys/types.h>
 +#endif
 +
- #ifndef __attribute__
- # if __GNUC__ < 3
- #  define __attribute__(x)
+ #include "c-stack.h"
+ 
+ #include <errno.h>
 Index: man/Makefile.in
---- man/Makefile.in.orig	2016-08-06 20:23:37.000000000 +0200
-+++ man/Makefile.in	2016-08-09 08:23:15.912797672 +0200
-@@ -1432,20 +1432,6 @@
+--- man/Makefile.in.orig	2021-08-02 03:20:12.000000000 +0200
++++ man/Makefile.in	2021-08-02 08:01:12.715884000 +0200
+@@ -1779,21 +1779,6 @@
  
  .PRECIOUS: Makefile
  
@@ -28,7 +28,8 @@ Index: man/Makefile.in
 -$(dist_man1_MANS): $(SRC_VERSION_C) help2man
 -	$(AM_V_GEN)base=`expr $@ : '\(.*\).1'`				\
 -	  && test -x $(bin_dir)/$$base					\
--	  && (echo '[NAME]' && sed 's@/\* *@@; s/-/\\-/; q' $S/$$base.c) \
+-	  && (echo '[NAME]'						\
+-              && sed 's@/\* *@@; s/-/\\-/;s/^GNU //; q' $S/$$base.c)	\
 -	     | PATH="$(bin_dir)$(PATH_SEPARATOR)$$PATH"			\
 -	       $(srcdir)/help2man -i - -i $(srcdir)/$$base.x		\
 -		 -S '$(PACKAGE) $(VERSION)' $$base > $@-t && mv $@-t $@
@@ -37,8 +38,8 @@ Index: man/Makefile.in
  # Otherwise a system limit (for SysV at least) may be exceeded.
  .NOEXPORT:
 Index: man/diff3.1
---- man/diff3.1.orig	2016-08-08 19:12:36.000000000 +0200
-+++ man/diff3.1	2016-08-09 08:22:52.243348762 +0200
+--- man/diff3.1.orig	2021-08-02 03:56:25.000000000 +0200
++++ man/diff3.1	2021-08-02 08:00:30.253323000 +0200
 @@ -39,6 +39,9 @@
  \fB\-a\fR, \fB\-\-text\fR
  treat all files as text
@@ -50,9 +51,9 @@ Index: man/diff3.1
  strip trailing carriage return on input
  .TP
 Index: src/diff3.c
---- src/diff3.c.orig	2016-08-05 01:37:45.000000000 +0200
-+++ src/diff3.c	2016-08-09 08:22:52.243348762 +0200
-@@ -158,6 +158,9 @@
+--- src/diff3.c.orig	2021-08-01 19:34:52.000000000 +0200
++++ src/diff3.c	2021-08-02 08:02:58.687218000 +0200
+@@ -163,6 +163,9 @@
  /* If nonzero, show information for DIFF_2ND diffs.  */
  static bool show_2nd;
  
@@ -62,40 +63,40 @@ Index: src/diff3.c
  /* If nonzero, include ':wq' at the end of the script
     to write out the file being edited.   */
  static bool finalwrite;
-@@ -237,7 +240,7 @@
-   textdomain (PACKAGE);
+@@ -276,7 +279,7 @@
    c_stack_action (0);
+   xstdopen ();
  
 -  while ((c = getopt_long (argc, argv, "aeimvx3AEL:TX", longopts, 0)) != -1)
 +  while ((c = getopt_long (argc, argv, "aeimvx3AEL:TXO", longopts, 0)) != -1)
      {
        switch (c)
- 	{
-@@ -272,6 +275,9 @@
- 	case 'e':
- 	  incompat++;
- 	  break;
-+	case 'O':
-+	  show_2nd_on_overlap = true;
-+	  break;
- 	case 'T':
- 	  initial_tab = true;
- 	  break;
-@@ -1527,7 +1533,7 @@
- 	  leading_dot = false;
- 	  if (type == DIFF_ALL)
- 	    {
--	      if (show_2nd)
-+	      if (show_2nd || show_2nd_on_overlap)
- 		{
- 		  /* Append lines from FILE1.  */
- 		  fprintf (outputfile, "||||||| %s\n", file1);
-@@ -1666,7 +1672,7 @@
- 			D_RELLEN (b, mapping[FILE0], i), outputfile);
- 	    }
+         {
+@@ -313,6 +316,9 @@
+         case 'e':
+           incompat |= 1 << OPTION_e;
+           break;
++        case 'O':
++          show_2nd_on_overlap = true;
++          break;
+         case 'T':
+           initial_tab = true;
+           break;
+@@ -1579,7 +1585,7 @@
+           leading_dot = false;
+           if (type == DIFF_ALL)
+             {
+-              if (show_2nd)
++              if (show_2nd || show_2nd_on_overlap)
+                 {
+                   /* Append lines from FILE1.  */
+                   fprintf (outputfile, "||||||| %s\n", file1);
+@@ -1718,7 +1724,7 @@
+                         D_RELLEN (b, mapping[FILE0], i), outputfile);
+             }
  
--	  if (show_2nd)
-+	  if (show_2nd || show_2nd_on_overlap)
- 	    {
- 	      /* Put in lines from FILE1 with bracket.  */
- 	      fprintf (outputfile, format_2nd, file1);
+-          if (show_2nd)
++          if (show_2nd || show_2nd_on_overlap)
+             {
+               /* Put in lines from FILE1 with bracket.  */
+               fprintf (outputfile, format_2nd, file1);
