@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base  0.26.0
-%define       V_snap  20210418
+%define       V_base  0.29.0
+%define       V_snap  20210805
 
 #   package information
 Name:         wasmtime
@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_base}
-Release:      20210418
+Release:      20210806
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/wasmtime/wasmtime-%{V_snap}.tar.xz
+Patch0:       wasmtime.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, rust
@@ -61,6 +62,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %build
     HOME=`pwd`
+    cargo fetch
+    %{l_patch} -p0 <%{PATCH0}
     cargo build --release
     cargo build --release --manifest-path crates/c-api/Cargo.toml
 
