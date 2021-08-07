@@ -22,9 +22,9 @@
 ##
 
 #   package information
-%define       V_gitea_base  1.14.2
-%define       V_gitea_dist  1.14.2
-%define       V_gitea_snap  20210510
+%define       V_gitea_base  1.14.6
+%define       V_gitea_dist  1.14.6
+%define       V_gitea_snap  20210807
 
 #   package information
 Name:         gitea
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_gitea_base}.%{V_gitea_snap}
-Release:      20210510
+Release:      20210807
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gitea/gitea-%{V_gitea_snap}.tar.xz
@@ -69,7 +69,7 @@ PreReq:       git
 %build
     #   patch sources
     %{l_shtool} subst %{l_value -s -a} \
-        src/github.com/go-gitea/gitea/models/ssh_key.go
+        src/github.com/go-gitea/gitea/models/ssh_key_authorized_keys.go
 
     #   build program
     (   export GOPATH=`pwd`
