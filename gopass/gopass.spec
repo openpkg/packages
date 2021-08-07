@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_gopass_base 1.12.7
-%define       V_gopass_snap 20210702
+%define       V_gopass_snap 20210807
 
 #   package information
 Name:         gopass
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_gopass_base}.%{V_gopass_snap}
-Release:      20210702
+Release:      20210807
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gopass/gopass-%{V_gopass_snap}.tar.xz
