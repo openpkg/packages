@@ -1,6 +1,6 @@
-Index: PyMuPDF-1.18.15/setup.py
---- PyMuPDF-1.18.15/setup.py.orig	2021-07-11 09:42:30.402082000 +0200
-+++ PyMuPDF-1.18.15/setup.py	2021-07-11 09:45:34.873739000 +0200
+Index: PyMuPDF-1.18.16/setup.py
+--- PyMuPDF-1.18.16/setup.py.orig	2021-07-11 09:42:30.402082000 +0200
++++ PyMuPDF-1.18.16/setup.py	2021-07-11 09:45:34.873739000 +0200
 @@ -69,64 +69,12 @@
          return LIBRARIES["default"]
      return LIBRARIES[os_id]
