@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      MIT
-Version:      2.0.14
-Release:      20180414
+Version:      2.0.33
+Release:      20210809
 
 #   list of sources
-Source0:      http://www.ece.uvic.ca/~frodo/jasper/software/jasper-%{version}.tar.gz
+Source0:      https://github.com/jasper-software/jasper/releases/download/version-%{version}/jasper-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
@@ -51,7 +51,7 @@ PreReq:       jpeg
 %track
     prog jasper = {
         version   = %{version}
-        url       = http://www.ece.uvic.ca/~frodo/jasper/
+        url       = https://github.com/jasper-software/jasper/releases
         regex     = jasper-(__VER__)\.tar\.gz
     }
 
