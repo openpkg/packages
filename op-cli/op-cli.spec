@@ -39,7 +39,7 @@ Source0:      https://cache.agilebits.com/dist/1P/op/pkg/v%{version}/op_freebsd_
 Source1:      https://cache.agilebits.com/dist/1P/op/pkg/v%{version}/op_linux_amd64_v%{version}.zip
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
