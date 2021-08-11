@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        CompilerCompiler
 License:      MIT
-Version:      0.12.1
-Release:      20200219
+Version:      0.12.2
+Release:      20210811
 
 #   list of sources
 Source0:      https://github.com/transceptor-technology/libcleri/archive/%{version}.tar.gz
