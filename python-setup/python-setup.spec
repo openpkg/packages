@@ -31,7 +31,7 @@
 %define       V_cython         0.29.23
 %define       V_incremental    17.5.0
 %define       V_dev            0.4.0
-%define       V_wheel          0.36.2
+%define       V_wheel          0.37.0
 
 #   package information
 Name:         python-setup
@@ -44,7 +44,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20210806
+Release:      20210811
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.zip
