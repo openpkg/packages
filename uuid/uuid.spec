@@ -24,15 +24,15 @@
 #   package information
 Name:         uuid
 Summary:      Universally Unique Identifier (UUID)
-URL:          http://www.ossp.org/pkg/lib/uuid/
+URL:          https://github.com/rse/uuid
 Vendor:       The OSSP Project
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Libraries
 License:      MIT/X11-style
-Version:      1.6.2
-Release:      20181229
+Version:      1.7.0
+Release:      20210812
 
 #   package options
 %option       with_dce   no
@@ -42,7 +42,7 @@ Release:      20181229
 %option       with_pgsql no
 
 #   list of sources
-Source0:      http://www.ossp.org/pkg/lib/uuid/uuid-%{version}.tar.gz
+Source0:      https://github.com/rse/uuid/releases/download/%{version}/uuid-%{version}.tar.gz
 Patch0:       uuid.patch
 
 #   build information
@@ -86,7 +86,7 @@ PreReq:       postgresql >= 8.1.2-20060115
 %track
     prog uuid = {
         version   = %{version}
-        url       = http://www.ossp.org/pkg/lib/uuid/
+        url       = https://github.com/rse/uuid/releases
         regex     = uuid-(__VER__)\.tar\.gz
     }
 
