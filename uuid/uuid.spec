@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Libraries
 License:      MIT/X11-style
-Version:      1.7.0
+Version:      1.7.1
 Release:      20210812
 
 #   package options
@@ -43,7 +43,6 @@ Release:      20210812
 
 #   list of sources
 Source0:      https://github.com/rse/uuid/releases/download/%{version}/uuid-%{version}.tar.gz
-Patch0:       uuid.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -92,7 +91,6 @@ PreReq:       postgresql >= 8.1.2-20060115
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
