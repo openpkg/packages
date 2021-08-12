@@ -40,6 +40,8 @@ Source0:      http://www.catb.org/~esr/reposurgeon/reposurgeon-%{version}.tar.xz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  ncurses
+PreReq:       ncurses
 
 %description
     Reposurgeon enables risky operations that version-control systems
