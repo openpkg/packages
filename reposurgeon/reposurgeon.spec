@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      BSD
-Version:      4.3
-Release:      20200213
+Version:      4.28
+Release:      20210812
 
 #   list of sources
 Source0:      http://www.catb.org/~esr/reposurgeon/reposurgeon-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
@@ -59,14 +59,35 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %setup -q
 
 %build
+    export GOPATH=`pwd`
+    mkdir -p $GOPATH/.src/gitlab.com/esr/reposurgeon
+    mv * $GOPATH/.src/gitlab.com/esr/reposurgeon/
+    mv $GOPATH/.src $GOPATH/src
+    (   cd $GOPATH/src/gitlab.com/esr/reposurgeon
+        %{l_make} %{l_mflags} build
+    ) || exit $?
+    %{l_shtool} subst \
+        -e 's;/etc/terminfo;%{l_prefix}/share/ncurses/terminfo;g' \
+        pkg/mod/github.com/xo/terminfo*/load.go
+    (   cd $GOPATH/src/gitlab.com/esr/reposurgeon
+        %{l_make} %{l_mflags} build
+    ) || exit $?
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin
-    %{l_shtool} install -c -m 755 \
-        -e 's;#!/usr/bin/env python;#!%{l_prefix}/bin/python;' \
-        reposurgeon repotool \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+    (   cd src/gitlab.com/esr/reposurgeon
+        %{l_shtool} install -c -m 755 \
+            -e 's;#!/bin/bash;#!%{l_bash};' \
+            repobench \
+            $RPM_BUILD_ROOT%{l_prefix}/bin/
+        %{l_shtool} install -c -m 755 \
+            repocutter repomapper reposurgeon repotool \
+            $RPM_BUILD_ROOT%{l_prefix}/bin/
+        %{l_shtool} install -c -m 644 \
+            *.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
