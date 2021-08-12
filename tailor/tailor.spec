@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      0.9.35
-Release:      20191226
+Release:      20210812
 
 #   list of sources
 Source0:      http://darcs.arstecnica.it/tailor-%{version}.tar.gz
@@ -79,7 +79,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python2
     (   echo "#!/bin/sh"
         echo "PYTHONPATH=\"%{l_prefix}/lib/tailor\""
         echo "export PYTHONPATH"
-        echo "%{l_prefix}/bin/python %{l_prefix}/libexec/tailor/tailor \${1+\"\$@\"}"
+        echo "%{l_prefix}/bin/python2 %{l_prefix}/libexec/tailor/tailor \${1+\"\$@\"}"
     ) >$RPM_BUILD_ROOT%{l_prefix}/bin/tailor
     chmod 755 $RPM_BUILD_ROOT%{l_prefix}/bin/tailor
     %{l_shtool} install -c -m 644 \
