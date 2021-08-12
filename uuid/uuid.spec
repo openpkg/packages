@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Libraries
 License:      MIT/X11-style
-Version:      1.7.1
+Version:      1.7.2
 Release:      20210812
 
 #   package options
