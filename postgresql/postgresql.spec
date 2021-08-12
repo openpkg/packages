@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_postgresql      13.3
-%define       V_postgresql_dist 13.3
-%define       V_postgresql_dir  13.3
+%define       V_postgresql      13.4
+%define       V_postgresql_dist 13.4
+%define       V_postgresql_dir  13.4
 
 #   package information
 Name:         postgresql
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_postgresql}
-Release:      20210514
+Release:      20210812
 
 #   package options
 %option       with_server       yes
