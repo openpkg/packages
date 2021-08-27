@@ -37,7 +37,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_opkg}
-Release:      20210827
+Release:      20210828
 
 #   package options
 %option       with_zlib     no
