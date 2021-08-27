@@ -1,6 +1,6 @@
-Index: mattermost-server-5.37.1/Makefile
---- mattermost-server-5.37.1/Makefile.orig	2021-06-10 14:40:25.000000000 +0200
-+++ mattermost-server-5.37.1/Makefile	2021-06-16 20:24:17.505824000 +0200
+Index: mattermost-server-5.38.2/Makefile
+--- mattermost-server-5.38.2/Makefile.orig	2021-06-10 14:40:25.000000000 +0200
++++ mattermost-server-5.38.2/Makefile	2021-06-16 20:24:17.505824000 +0200
 @@ -21,13 +21,13 @@
  # Build Flags
  BUILD_NUMBER ?= $(BUILD_NUMBER:)
@@ -17,9 +17,9 @@ Index: mattermost-server-5.37.1/Makefile
  BUILD_ENTERPRISE_READY = false
  BUILD_TYPE_NAME = team
  BUILD_HASH_ENTERPRISE = none
-Index: mattermost-server-5.37.1/build/release.mk
---- mattermost-server-5.37.1/build/release.mk.orig	2021-06-10 14:40:25.000000000 +0200
-+++ mattermost-server-5.37.1/build/release.mk	2021-06-16 20:24:17.506241000 +0200
+Index: mattermost-server-5.38.2/build/release.mk
+--- mattermost-server-5.38.2/build/release.mk.orig	2021-06-10 14:40:25.000000000 +0200
++++ mattermost-server-5.38.2/build/release.mk	2021-06-16 20:24:17.506241000 +0200
 @@ -54,7 +54,8 @@
  	env GOOS=windows GOARCH=amd64 $(GO) build -o $(GOBIN)/windows_amd64 $(GOFLAGS) -trimpath -ldflags '$(LDFLAGS)' ./cmd/...
  endif
