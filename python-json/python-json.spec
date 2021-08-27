@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        3.9
 %define       V_simplejson    3.17.5
-%define       V_ujson         4.0.2
+%define       V_ujson         4.1.0
 %define       V_cbor          1.0.0
 %define       V_msgpack       0.5.6
 %define       V_ubjson        0.16.1
