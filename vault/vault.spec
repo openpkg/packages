@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_vault_opkg 1.8.1
-%define       V_vault_base 1.8.1
-%define       V_vault_snap 20210805
+%define       V_vault_opkg 1.8.2
+%define       V_vault_base 1.8.2
+%define       V_vault_snap 20210827
 
 #   package information
 Name:         vault
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_vault_opkg}.%{V_vault_snap}
-Release:      20210805
+Release:      20210827
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vault/vault-%{V_vault_snap}.tar.xz
