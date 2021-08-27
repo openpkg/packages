@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        PGP
 License:      GPL
 Version:      2.3.2
-Release:      20210827
+Release:      20210828
 
 #   package options
 %option       with_setuid yes
