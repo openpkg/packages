@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      OpenSSL
 Version:      3.3.4
-Release:      20210827
+Release:      20210828
 
 #   package options
 %option       with_openssl  no
