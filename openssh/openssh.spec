@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_base        8.6
+%define       V_base        8.7
 %define       V_portable    p1
 %define       V_connect     100
 %define       V_hpn         7_8_P1-hpn-14.16
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20210421
+Release:      20210828
 
 #   package options
 %option       with_fsl          yes
