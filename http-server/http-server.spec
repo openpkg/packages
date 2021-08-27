@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_http_server}
-Release:      20210827
+Release:      20210828
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/http-server/http-server-%{V_http_server}-%{V_http_server_snap}.tar.gz
