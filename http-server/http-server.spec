@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_http_server      13.0.0
-%define       V_http_server_snap 20210808
+%define       V_http_server      13.0.1
+%define       V_http_server_snap 20210827
 
 #   package information
 Name:         http-server
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_http_server}
-Release:      20210808
+Release:      20210827
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/http-server/http-server-%{V_http_server}-%{V_http_server_snap}.tar.gz
