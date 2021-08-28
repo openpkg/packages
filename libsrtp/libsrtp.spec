@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      BSD
-Version:      2.3.0
-Release:      20200620
+Version:      2.4.0
+Release:      20210828
 
 #   list of sources
 Source0:      https://github.com/cisco/libsrtp/archive/v%{version}.tar.gz
