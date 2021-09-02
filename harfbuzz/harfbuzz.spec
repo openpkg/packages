@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      MIT
-Version:      2.4.0
-Release:      20190331
+Version:      2.6.7
+Release:      20210902
 
 #   list of sources
-Source0:      http://www.freedesktop.org/software/harfbuzz/release/harfbuzz-%{version}.tar.bz2
+Source0:      http://www.freedesktop.org/software/harfbuzz/release/harfbuzz-%{version}.tar.xz
 Patch0:       harfbuzz.patch
 
 #   build information
@@ -51,7 +51,7 @@ PreReq:       freetype, glib, cairo
     prog harfbuzz = {
         version   = %{version}
         url       = http://www.freedesktop.org/software/harfbuzz/release/
-        regex     = harfbuzz-(__VER__)\.tar\.bz2
+        regex     = harfbuzz-(__VER__)\.tar\.xz
     }
 
 %prep
@@ -74,6 +74,7 @@ PreReq:       freetype, glib, cairo
         --with-graphite2=no \
         --with-uniscribe=no \
         --with-coretext=no \
+        --disable-dependency-tracking \
         --disable-shared
     %{l_make} %{l_mflags -O}
 

@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2019-01-30 22:43:49.000000000 +0100
-+++ Makefile.in	2019-02-01 06:57:11.037724000 +0100
-@@ -399,7 +399,7 @@
+--- Makefile.in.orig	2020-06-03 11:09:05.000000000 +0200
++++ Makefile.in	2021-09-02 17:24:19.642118000 +0200
+@@ -404,7 +404,7 @@
  top_srcdir = @top_srcdir@
  NULL = 
  ACLOCAL_AMFLAGS = -I m4
@@ -11,17 +11,19 @@ Index: Makefile.in
  	autogen.sh \
  	harfbuzz.doap \
 Index: src/Makefile.in
---- src/Makefile.in.orig	2019-02-01 06:57:11.038490000 +0100
-+++ src/Makefile.in	2019-02-01 06:58:33.615702000 +0100
-@@ -160,10 +160,7 @@
+--- src/Makefile.in.orig	2021-09-02 17:24:19.643713000 +0200
++++ src/Makefile.in	2021-09-02 17:24:54.232714000 +0200
+@@ -154,11 +154,8 @@
  @HAVE_GOBJECT_TRUE@	$(NULL)
  
  @HAVE_GOBJECT_TRUE@am__append_47 = harfbuzz-gobject.def
 -noinst_PROGRAMS = main$(EXEEXT) test$(EXEEXT) \
--	test-buffer-serialize$(EXEEXT) test-name-table$(EXEEXT) \
--	test-size-params$(EXEEXT) test-would-substitute$(EXEEXT) \
--	$(am__EXEEXT_1) $(am__EXEEXT_3)
-+noinst_PROGRAMS = main$(EXEEXT)
+-	test-buffer-serialize$(EXEEXT) test-ot-meta$(EXEEXT) \
+-	test-ot-name$(EXEEXT) test-ot-glyphname$(EXEEXT) \
+-	test-gpos-size-params$(EXEEXT) \
+-	test-gsub-would-substitute$(EXEEXT) $(am__EXEEXT_1)
++noinst_PROGRAMS = main$(EXEEXT) \
++	$(am__EXEEXT_1)
  bin_PROGRAMS =
- @HAVE_CAIRO_FT_TRUE@@HAVE_FREETYPE_TRUE@am__append_48 = test-ot-color
- @WITH_LIBSTDCXX_FALSE@am__append_49 = \
+ @WITH_LIBSTDCXX_FALSE@am__append_48 = \
+ @WITH_LIBSTDCXX_FALSE@	check-libstdc++.py \
