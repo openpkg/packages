@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg    1.0.0b2
-%define       V_release 1.0.0-beta.2
-%define       V_dist    20210119
+%define       V_opkg    1.0.0b9
+%define       V_release 1.0.0-beta.9
+%define       V_dist    20210902
 
 #   package information
 Name:         drone-runner-kube
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20210119
+Release:      20210902
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/drone/drone-runner-kube-%{V_dist}.tar.xz
