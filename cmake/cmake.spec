@@ -23,13 +23,13 @@
 
 #   package version
 %define       V_major  3.21
-%define       V_opkg   3.21.0
-%define       V_dist   3.21.0
+%define       V_opkg   3.21.2
+%define       V_dist   3.21.2
 
 #   package information
 Name:         cmake
 Summary:      Cross-Platform Build System
-URL:          http://www.cmake.org/
+URL:          http://cmake.org/
 Vendor:       Kitware Inc., Insight Consortium
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -37,10 +37,10 @@ Class:        PLUS
 Group:        Building
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20210715
+Release:      20210902
 
 #   list of sources
-Source0:      http://www.cmake.org/files/v%{V_major}/cmake-%{V_dist}.tar.gz
+Source0:      https://cmake.org/files/v%{V_major}/cmake-%{V_dist}.tar.gz
 Patch0:       cmake.patch
 
 #   build information
@@ -70,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog cmake = {
         version   = %{V_dist}
-        url       = http://www.cmake.org/download/
+        url       = https://cmake.org/download/
         regex     = cmake-(\d+\.\d+(?:\.\d+))\.tar\.gz
     }
 
