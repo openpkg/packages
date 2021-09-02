@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_nats_server_base}.%{V_nats_server_snap}
-Release:      20210901
+Release:      20210902
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-server-%{V_nats_server_snap}.tar.xz
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
     prog nats-server:base = {
         version   = %{V_nats_server_base}
         url       = https://github.com/nats-io/nats-server/releases
-        regex     = v(\d+\.\d+\.\d+)
+        regex     = nats-server-v(\d+\.\d+\.\d+)
     }
     prog nats-server:snap = {
         version   = %{V_nats_server_snap}
