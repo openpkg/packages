@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 7.0.10
-%define       V_minor 29
+%define       V_major 7.1.0
+%define       V_minor 5
 %define       V_dist  %{V_major}-%{V_minor}
 %define       V_opkg  %{V_major}.%{V_minor}
 
@@ -38,13 +38,13 @@ Class:        BASE
 Group:        Graphics
 License:      ImageMagick
 Version:      %{V_opkg}
-Release:      20200906
+Release:      20210902
 
 #   package options
 %option       with_perl   no
 
 #   list of sources
-Source0:      ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-%{V_dist}.tar.bz2
+Source0:      https://download.imagemagick.org/ImageMagick/download/ImageMagick-%{V_dist}.tar.gz
 Patch0:       imagemagick.patch
 
 #   build information
@@ -71,8 +71,8 @@ PreReq:       perl
 %track
     prog imagemagick = {
         version   = %{V_dist}
-        url       = ftp://ftp.imagemagick.org/pub/ImageMagick/
-        regex     = ImageMagick-(\d+\.\d+\.\d+(-\d+)?)\.tar\.bz2
+        url       = https://imagemagick.org/script/download.php
+        regex     = ImageMagick-(\d+\.\d+\.\d+-\d+)
     }
 
 %prep
