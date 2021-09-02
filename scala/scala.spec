@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      Apache
 Version:      %{V_opkg}
-Release:      20210518
+Release:      20210902
 
 #   list of sources
 Source0:      http://www.scala-lang.org/files/archive/scala-%{V_dist}.tgz
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 %track
     prog scala = {
         version   = %{V_dist}
-        url       = http://www.scala-lang.org/downloads
+        url       = https://www.scala-lang.org/download/scala2.html
         regex     = scala-(\d+\.\d+\.\d+(?:\.final)?)\.(tgz|tar\.gz)
     }
 
