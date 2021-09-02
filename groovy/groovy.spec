@@ -24,18 +24,18 @@
 #   package information
 Name:         groovy
 Summary:      Groovy Java Scripting Language
-URL:          http://www.groovy-lang.org/
+URL:          https://groovy.apache.org/
 Vendor:       Codehaus
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      BSD-style
-Version:      3.0.7
-Release:      20201203
+Version:      3.0.8
+Release:      20210902
 
 #   list of sources
-Source0:      http://dl.bintray.com/groovy/maven/apache-groovy-binary-%{version}.zip
+Source0:      https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-%{version}.zip
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, infozip
@@ -52,8 +52,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 %track
     prog groovy = {
         version   = %{version}
-        url       = http://www.groovy-lang.org/download.html
-        regex     = groovy-binary-(\d+\.\d+(\.\d+)*)\.zip
+        url       = https://groovy.apache.org/download.html
+        regex     = apache-groovy-binary-(\d+\.\d+(\.\d+)*)\.zip
     }
 
 %prep
