@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_gitea_base  1.15.1
-%define       V_gitea_dist  1.15.1
+%define       V_gitea_base  1.15.2
+%define       V_gitea_dist  1.15.2
 %define       V_gitea_snap  20210903
 
 #   package information
