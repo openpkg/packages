@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.2.0
-%define       V_dist  20210104
+%define       V_opkg  2.3.0
+%define       V_dist  20210904
 
 #   package information
 Name:         termshark
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20210104
+Release:      20210904
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/termshark/termshark-%{V_dist}.tar.xz
