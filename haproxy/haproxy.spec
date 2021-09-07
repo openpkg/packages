@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.4.3
-%define       V_dist  2.4.3
+%define       V_opkg  2.4.4
+%define       V_dist  2.4.4
 %define       V_major 2.4
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Networking
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20210828
+Release:      20210907
 
 #   package options
 %option       with_fsl  yes
