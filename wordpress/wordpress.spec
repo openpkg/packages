@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        CMS
 License:      GPL
-Version:      5.8
-Release:      20210720
+Version:      5.8.1
+Release:      20210909
 
 #   list of sources
 Source0:      http://wordpress.org/wordpress-%{version}.tar.gz
