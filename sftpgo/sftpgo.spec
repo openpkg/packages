@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.1.1
-%define       V_dist  20210911
+%define       V_opkg  2.1.2
+%define       V_dist  20210912
 
 #   package information
 Name:         sftpgo
