@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.6.1
-%define       V_snap  20210909
+%define       V_opkg  0.6.2
+%define       V_snap  20210913
 
 #   package information
 Name:         svgbob
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20210909
+Release:      20210913
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/svgbob/svgbob-%{V_snap}.tar.xz
