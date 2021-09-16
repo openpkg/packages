@@ -52,6 +52,7 @@ PreReq:       apache-php::with_session = yes
 PreReq:       apache-php::with_curl = yes
 PreReq:       apache-php::with_xml = yes
 PreReq:       apache-php::with_bc = yes
+PreReq:       apache-php::with_mbstring = yes
 PreReq:       mysql
 
 %description
