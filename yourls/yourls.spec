@@ -53,6 +53,7 @@ PreReq:       apache-php::with_curl = yes
 PreReq:       apache-php::with_xml = yes
 PreReq:       apache-php::with_bc = yes
 PreReq:       apache-php::with_mbstring = yes
+PreReq:       apache-php::with_iconv = yes
 PreReq:       mysql
 
 %description
