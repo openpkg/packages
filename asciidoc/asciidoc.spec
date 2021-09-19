@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      9.1.0
-Release:      20210330
+Version:      9.1.1
+Release:      20210920
 
 #   list of sources
 Source0:      https://github.com/asciidoc-py/asciidoc-py/releases/download/%{version}/asciidoc-%{version}.tar.gz
