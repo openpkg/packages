@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      PHP
-Version:      8.0.10
-Release:      20210827
+Version:      8.0.11
+Release:      20210923
 
 #   package options
 %option       with_bc                   no
@@ -118,6 +118,10 @@ Release:      20210827
 %if "%{with_pgsql}" == "yes" || "%{with_mysql}" == "yes"
 %undefine     with_ssl
 %define       with_ssl           yes
+%endif
+%if "%{with_mbstring}" == "yes"
+%undefine     with_mbregex
+%define       with_mbregex       yes
 %endif
 
 #   list of sources
@@ -255,6 +259,10 @@ PreReq:       tidy
 %if "%{with_gmp}" == "yes"
 BuildPreReq:  gmp
 PreReq:       gmp
+%endif
+%if "%{with_mbregex}" == "yes"
+BuildPreReq:  onig
+PreReq:       onig
 %endif
 
 %description
