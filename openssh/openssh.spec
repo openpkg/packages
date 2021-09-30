@@ -22,10 +22,10 @@
 ##
 
 #   package versions
-%define       V_base        8.8
+%define       V_base        8.7
 %define       V_portable    p1
 %define       V_connect     100
-%define       V_hpn         8_4_P1-hpn-15.1
+%define       V_hpn         7_8_P1-hpn-14.16
 
 #   package information
 Name:         openssh
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20210930
+Release:      20211001
 
 #   package options
 %option       with_fsl          yes
