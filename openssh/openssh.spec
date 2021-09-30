@@ -25,7 +25,7 @@
 %define       V_base        8.7
 %define       V_portable    p1
 %define       V_connect     100
-%define       V_hpn         7_8_P1-hpn-14.16
+%define       V_hpn         8_4_P1-hpn-15.1
 
 #   package information
 Name:         openssh
