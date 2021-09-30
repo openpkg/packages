@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      11.0.7
-Release:      20210930
+Release:      20211001
 
 #   package options
 %option       with_zlib     no
