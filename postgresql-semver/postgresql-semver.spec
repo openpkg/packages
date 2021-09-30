@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      0.31.2
-Release:      20210930
+Release:      20211001
 
 #   list of sources
 Source0:      https://github.com/theory/pg-semver/archive/v%{version}.tar.gz
