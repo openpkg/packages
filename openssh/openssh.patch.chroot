@@ -1,7 +1,7 @@
 Index: scp.c
---- scp.c.orig	2021-03-02 11:31:47.000000000 +0100
-+++ scp.c	2021-03-03 08:26:22.056945000 +0100
-@@ -159,6 +159,11 @@
+--- scp.c.orig	2021-09-26 16:03:19.000000000 +0200
++++ scp.c	2021-09-30 12:00:21.319372000 +0200
+@@ -171,6 +171,11 @@
  /* This is the program to execute for the secured connection. ("ssh" or -S) */
  char *ssh_program = _PATH_SSH_PROGRAM;
  
@@ -12,32 +12,32 @@ Index: scp.c
 +
  /* This is used to store the pid of ssh_program */
  pid_t do_cmd_pid = -1;
- 
-@@ -432,7 +437,11 @@
+ pid_t do_cmd_pid2 = -1;
+@@ -481,7 +486,11 @@
  
  	fflag = Tflag = tflag = 0;
  	while ((ch = getopt(argc, argv,
 +#ifdef USE_CHROOT
-+	    "12346ABCTdfpqrtvF:J:P:S:c:i:l:o:R:")) != -1) {
++	    "12346ABCTdfOpqRrstvD:F:J:M:P:S:c:i:l:o:X:")) != -1) {
 +#else
- 	    "12346ABCTdfpqrtvF:J:P:S:c:i:l:o:")) != -1) {
+ 	    "12346ABCTdfOpqRrstvD:F:J:M:P:S:c:i:l:o:")) != -1) {
 +#endif
  		switch (ch) {
  		/* User-visible flags. */
  		case '1':
-@@ -516,6 +525,11 @@
+@@ -581,6 +590,11 @@
  		case 'T':
  			Tflag = 1;
  			break;
 +#ifdef USE_CHROOT
-+		case 'R':
++		case 'X':
 +			chrootdir = xstrdup(optarg);
 +			break;
 +#endif
  		default:
  			usage();
  		}
-@@ -545,6 +559,19 @@
+@@ -615,6 +629,19 @@
  	remin = STDIN_FILENO;
  	remout = STDOUT_FILENO;
  
@@ -58,8 +58,8 @@ Index: scp.c
  		/* Follow "protocol", send data. */
  		(void) response();
 Index: session.c
---- session.c.orig	2021-03-02 11:31:47.000000000 +0100
-+++ session.c	2021-03-03 08:25:31.704168000 +0100
+--- session.c.orig	2021-09-26 16:03:19.000000000 +0200
++++ session.c	2021-09-30 11:59:33.904574000 +0200
 @@ -1402,6 +1402,25 @@
  			options.chroot_directory = NULL;
  			in_chroot = 1;
@@ -87,9 +87,9 @@ Index: session.c
  #ifdef HAVE_LOGIN_CAP
  		if (setusercontext(lc, pw, pw->pw_uid, LOGIN_SETUSER) < 0) {
 Index: sftp-server.c
---- sftp-server.c.orig	2021-03-02 11:31:47.000000000 +0100
-+++ sftp-server.c	2021-03-03 08:25:31.704450000 +0100
-@@ -1717,6 +1717,38 @@
+--- sftp-server.c.orig	2021-09-26 16:03:19.000000000 +0200
++++ sftp-server.c	2021-09-30 11:59:33.905055000 +0200
+@@ -1818,6 +1818,38 @@
  	logit("session opened for local user %s from [%s]",
  	    pw->pw_name, client_addr);
  
