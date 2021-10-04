@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MPL
-Version:      1.4.3
-Release:      20210427
+Version:      1.4.4
+Release:      20211004
 
 #   list of sources
 Source0:      https://github.com/Haivision/srt/archive/v%{version}.tar.gz
