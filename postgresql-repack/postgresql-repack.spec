@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      1.4.6
-Release:      20201001
+Version:      1.4.7
+Release:      20211004
 
 #   list of sources
 Source0:      https://github.com/reorg/pg_repack/archive/ver_%{version}.tar.gz
