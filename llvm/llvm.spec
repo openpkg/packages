@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Compiler
 License:      University of Illinois Open Source License
-Version:      12.0.1
-Release:      20210710
+Version:      13.0.0
+Release:      20211005
 
 #   package options
 %option       with_z3 no
