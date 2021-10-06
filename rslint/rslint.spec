@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      0.3.0
-Release:      20210916
+Version:      0.3.1
+Release:      20211006
 
 #   list of sources
 Source0:      https://github.com/RDambrosio016/RSLint/archive/v%{version}.tar.gz
