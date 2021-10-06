@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        3.9
+%define       V_python        3.10
 %define       V_py3dns        3.2.1
 %define       V_dnspython     1.15.0
 %define       V_twisted_major 18.9
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20210211
+Release:      20211007
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/py3dns/py3dns-%{V_py3dns}.tar.gz
