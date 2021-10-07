@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      PHP
-Version:      5.1.20
-Release:      20210304
+Version:      5.1.21
+Release:      20211008
 
 #   package options
 %option       with_apache  yes
