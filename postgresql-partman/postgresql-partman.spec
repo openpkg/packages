@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      4.5.1
-Release:      20210515
+Version:      4.6.0
+Release:      20211008
 
 #   list of sources
 Source0:      https://github.com/keithf4/pg_partman/archive/v%{version}.tar.gz
