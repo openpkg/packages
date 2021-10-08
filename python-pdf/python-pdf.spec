@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        3.9
+%define       V_python        3.10
 %define       V_reportlab     3.6.1
 %define       V_pypdf         1.13
 %define       V_pypdf2        1.26.0
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20210917
+Release:      20211008
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/r/reportlab/reportlab-%{V_reportlab}.tar.gz
