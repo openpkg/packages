@@ -1,0 +1,11 @@
+Index: scipy-1.7.0/scipy/optimize/rectangular_lsap/rectangular_lsap.cpp
+--- scipy-1.7.0/scipy/optimize/rectangular_lsap/rectangular_lsap.cpp.orig	2021-06-21 12:32:39.396213000 +0200
++++ scipy-1.7.0/scipy/optimize/rectangular_lsap/rectangular_lsap.cpp	2021-06-21 19:16:05.464491000 +0200
+@@ -44,6 +44,7 @@
+ #include <vector>
+ #include <numeric>
+ #include <algorithm>
++#include <cstdint>
+ #include "rectangular_lsap.h"
+ 
+ 
