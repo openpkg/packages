@@ -1,6 +1,6 @@
 Index: src/config.h
---- src/config.h.orig	2019-12-29 11:31:23.000000000 +0100
-+++ src/config.h	2020-10-18 10:43:47.016826000 +0200
+--- src/config.h.orig	2021-06-21 23:34:28.000000000 +0200
++++ src/config.h	2021-10-11 08:13:05.171131000 +0200
 @@ -31,7 +31,7 @@
  
  #define WITH_FLOAT 1
@@ -11,8 +11,8 @@ Index: src/config.h
  #define WITH_STATISTIC 0
  #define WITH_COMPILATION_INFO 1
 Index: src/heaputl.c
---- src/heaputl.c.orig	2019-12-27 17:44:31.000000000 +0100
-+++ src/heaputl.c	2020-10-18 10:43:47.016989000 +0200
+--- src/heaputl.c.orig	2021-09-25 09:18:50.000000000 +0200
++++ src/heaputl.c	2021-10-11 08:13:05.171348000 +0200
 @@ -38,8 +38,8 @@
  #include "stdio.h"
  #if HAS_GETRLIMIT && defined STACK_SIZE
@@ -25,8 +25,8 @@ Index: src/heaputl.c
  
  #include "common.h"
 Index: src/makefile
---- src/makefile.orig	2020-09-27 09:16:53.000000000 +0200
-+++ src/makefile	2020-10-18 10:44:49.469298000 +0200
+--- src/makefile.orig	2021-09-24 17:38:04.000000000 +0200
++++ src/makefile	2021-10-11 08:14:53.766506000 +0200
 @@ -4,7 +4,7 @@
  #   make
  # If you are under windows you should use MinGW with mk_mingw.mak, mk_nmake.mak or mk_msys.mak instead.
@@ -45,7 +45,7 @@ Index: src/makefile
  # CFLAGS = -O2 -g -ffunction-sections -fdata-sections $(INCLUDE_OPTIONS) $(CC_OPT_LINK_TIME_OPTIMIZATION) -Wall -Winline -Wconversion -Wshadow -Wpointer-arith
  # CFLAGS = -O2 -g -std=c99 -D_POSIX_SOURCE -ffunction-sections -fdata-sections $(INCLUDE_OPTIONS) -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
  # CFLAGS = -O2 -g -std=c1x -D_XOPEN_SOURCE -ffunction-sections -fdata-sections $(INCLUDE_OPTIONS) -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
-@@ -22,22 +22,22 @@
+@@ -22,7 +22,7 @@
  # CFLAGS = -O2 -g -pg -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
  # CFLAGS = -O2 -fomit-frame-pointer -funroll-loops -Wall
  # CFLAGS = -O2 -funroll-loops -Wall -pg
@@ -53,13 +53,10 @@ Index: src/makefile
 +LDFLAGS =
  # LDFLAGS = -pg
  # LDFLAGS = -pg -lc_p
--SYSTEM_LIBS = -lm -ldl
-+SYSTEM_LIBS = -lm
- # SYSTEM_LIBS = -lm -ldl -lgmp
- # SYSTEM_LIBS = -lm_p -lc_p
- # SYSTEM_DRAW_LIBS is defined in the file "macros". The program chkccomp.c writes it to "macros" when doing "make depend".
- # SYSTEM_CONSOLE_LIBS is defined in the file "macros". The program chkccomp.c writes it to "macros" when doing "make depend".
- # SYSTEM_DATABASE_LIBS is defined in the file "macros". The program chkccomp.c writes it to "macros" when doing "make depend".
+ SYSTEM_LIBS =
+@@ -35,12 +35,12 @@
+ SYSTEM_MATH_LIBS = -lm
+ ALL_SYSTEM_LIBS = $(SYSTEM_LIBS) $(SYSTEM_BIGINT_LIBS) $(SYSTEM_CONSOLE_LIBS) $(SYSTEM_DATABASE_LIBS) $(SYSTEM_DRAW_LIBS) $(SYSTEM_MATH_LIBS)
  SEED7_LIB = seed7_05.a
 -DRAW_LIB = s7_draw.a
 +DRAW_LIB =
@@ -72,7 +69,7 @@ Index: src/makefile
  # CC = g++
  CC = gcc
  AR = ar
-@@ -61,7 +61,7 @@
+@@ -64,7 +64,7 @@
         tim_unx.o
  OBJ = $(MOBJ)
  SEED7_LIB_OBJ = $(ROBJ) $(DOBJ)
@@ -82,10 +79,10 @@ Index: src/makefile
  DATABASE_LIB_OBJ = sql_base.o sql_db2.o sql_fire.o sql_lite.o sql_my.o sql_oci.o sql_odbc.o \
                     sql_post.o sql_srv.o sql_tds.o
 Index: src/objutl.c
---- src/objutl.c.orig	2020-09-10 15:20:05.000000000 +0200
-+++ src/objutl.c	2020-10-18 10:43:47.017426000 +0200
-@@ -761,7 +761,9 @@
-         if (object->value.winValue != NULL) {
+--- src/objutl.c.orig	2021-06-19 23:13:16.000000000 +0200
++++ src/objutl.c	2021-10-11 08:13:05.171965000 +0200
+@@ -768,7 +768,9 @@
+             object->value.winValue->usage_count != 0) {
            object->value.winValue->usage_count--;
            if (object->value.winValue->usage_count == 0) {
 +#ifdef WITH_DRAW
