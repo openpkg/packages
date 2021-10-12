@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20211011
+Release:      20211012
 
 #   list of sources
 Source0:      https://github.com/npm/cli/archive/v%{V_npm}.tar.gz
@@ -49,7 +49,7 @@ Patch0:       npm.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
-PreReq:       OpenPKG, openpkg >= 20160101, node, python2
+PreReq:       OpenPKG, openpkg >= 20160101, node, python
 
 %description
     Node Package Manager (NPM) is the package manager for the
