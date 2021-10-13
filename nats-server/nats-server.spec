@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_nats_server_base  2.6.1
-%define       V_nats_server_snap  20210924
+%define       V_nats_server_base  2.6.2
+%define       V_nats_server_snap  20211013
 
 #   package information
 Name:         nats-server
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_nats_server_base}.%{V_nats_server_snap}
-Release:      20210924
+Release:      20211013
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nats/nats-server-%{V_nats_server_snap}.tar.xz
