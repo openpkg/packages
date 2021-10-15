@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base 3.4.14
-%define       V_snap 20210102
+%define       V_base 3.5.1
+%define       V_snap 20211015
 
 #   package information
 Name:         etcd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_base}.%{V_snap}
-Release:      20210102
+Release:      20211015
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/etcd/etcd-%{V_snap}.tar.xz
@@ -73,7 +73,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     export GOPATH=`pwd`
     cd src/github.com/etcd-io/etcd
     go build -v -o bin/etcd .
-    go build -v -o bin/etcdctl etcdctl/main.go
+    cd etcdctl
+    go build -v -o ../bin/etcdctl main.go
 
 %install
     #   create directory hierarchy
