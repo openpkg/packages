@@ -1,18 +1,18 @@
 Index: clish/nspace.h
---- clish/nspace.h.orig	2015-09-30 12:33:10.000000000 +0200
-+++ clish/nspace.h	2015-10-08 08:35:30.785659726 +0200
-@@ -24,7 +24,7 @@
+--- clish/nspace.h.orig	2021-02-12 10:21:43.000000000 +0100
++++ clish/nspace.h	2021-10-15 21:21:46.201494000 +0200
+@@ -16,7 +16,7 @@
  	CLISH_NSPACE_CHELP
  } clish_nspace_visibility_e;
  
 -#include <regex.h>
 +#include "pcreposix.h"
  
+ #include "clish/macros.h"
  #include "clish/view.h"
- 
 Index: clish/nspace/nspace.c
---- clish/nspace/nspace.c.orig	2015-09-30 12:31:13.000000000 +0200
-+++ clish/nspace/nspace.c	2015-10-08 08:35:30.785659726 +0200
+--- clish/nspace/nspace.c.orig	2021-02-12 10:21:43.000000000 +0100
++++ clish/nspace/nspace.c	2021-10-15 21:21:46.201649000 +0200
 @@ -11,7 +11,7 @@
  #include <string.h>
  #include <stdio.h>
@@ -21,10 +21,10 @@ Index: clish/nspace/nspace.c
 +#include "pcreposix.h"
  #include <ctype.h>
  
- /*---------------------------------------------------------
+ /*--------------------------------------------------------- */
 Index: clish/nspace/private.h
---- clish/nspace/private.h.orig	2015-05-06 15:03:50.000000000 +0200
-+++ clish/nspace/private.h	2015-10-08 08:35:30.785659726 +0200
+--- clish/nspace/private.h.orig	2021-02-12 10:21:43.000000000 +0100
++++ clish/nspace/private.h	2021-10-15 21:21:46.201754000 +0200
 @@ -1,7 +1,7 @@
  /*
   * nspace.h
@@ -35,9 +35,9 @@ Index: clish/nspace/private.h
  #include "clish/nspace.h"
  
 Index: clish/ptype/private.h
---- clish/ptype/private.h.orig	2013-07-23 17:20:50.000000000 +0200
-+++ clish/ptype/private.h	2015-10-08 08:35:30.785659726 +0200
-@@ -6,7 +6,7 @@
+--- clish/ptype/private.h.orig	2020-06-15 10:43:15.000000000 +0200
++++ clish/ptype/private.h	2021-10-15 21:21:46.201860000 +0200
+@@ -5,7 +5,7 @@
  #include "lub/argv.h"
  
  #include <sys/types.h>
@@ -46,30 +46,9 @@ Index: clish/ptype/private.h
  
  typedef struct clish_ptype_integer_s clish_ptype_integer_t;
  struct clish_ptype_integer_s {
-Index: clish/shell/shell_execute.c
---- clish/shell/shell_execute.c.orig	2015-10-06 16:51:41.000000000 +0200
-+++ clish/shell/shell_execute.c	2015-10-08 08:42:48.026521134 +0200
-@@ -20,7 +20,7 @@
- #include <fcntl.h>
- 
- /* Empty signal handler to ignore signal but don't use SIG_IGN. */
--static void sigignore(int signo)
-+static void my_sigignore(int signo)
- {
- 	signo = signo; /* Happy compiler */
- 	return;
-@@ -313,7 +313,7 @@
- 	 */
- 	sa.sa_flags = 0;
- 	sigemptyset(&sa.sa_mask);
--	sa.sa_handler = sigignore; /* Empty signal handler */
-+	sa.sa_handler = my_sigignore; /* Empty signal handler */
- 	sigaction(SIGINT, &sa, &old_sigint);
- 	sigaction(SIGQUIT, &sa, &old_sigquit);
- 	sigaction(SIGHUP, &sa, &old_sighup);
 Index: konf/tree/tree.c
---- konf/tree/tree.c.orig	2013-07-23 17:20:50.000000000 +0200
-+++ konf/tree/tree.c	2015-10-08 08:35:30.785659726 +0200
+--- konf/tree/tree.c.orig	2021-02-12 10:21:43.000000000 +0100
++++ konf/tree/tree.c	2021-10-15 21:21:46.202273000 +0200
 @@ -14,7 +14,7 @@
  #include <string.h>
  #include <stdio.h>
@@ -77,5 +56,5 @@ Index: konf/tree/tree.c
 -#include <regex.h>
 +#include "pcreposix.h"
  
- /*---------------------------------------------------------
-  * PRIVATE META FUNCTIONS
+ /*--------------------------------------------------------- */
+ static int konf_tree_compare(const void *first, const void *second)
