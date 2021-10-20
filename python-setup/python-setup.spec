@@ -23,13 +23,12 @@
 
 #   package version
 %define       V_python         3.10
-%define       V_setuptools     51.0.0
+%define       V_setuptools     58.2.0
 %define       V_setuptools_git 1.2
-%define       V_setuptools_scm 6.0.1
 %define       V_pip            21.3
 %define       V_pbr            5.6.0
-%define       V_cython         0.29.23
-%define       V_incremental    17.5.0
+%define       V_cython         0.29.24
+%define       V_incremental    21.3.0
 %define       V_dev            0.4.0
 %define       V_wheel          0.37.0
 
@@ -44,18 +43,17 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20211012
+Release:      20211020
 
 #   list of sources
-Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.zip
+Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
 Source1:      https://files.pythonhosted.org/packages/source/p/pip/pip-%{V_pip}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/p/pbr/pbr-%{V_pbr}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/C/Cython/Cython-%{V_cython}.tar.gz
 Source4:      https://files.pythonhosted.org/packages/source/s/setuptools-git/setuptools-git-%{V_setuptools_git}.tar.gz
-Source5:      https://files.pythonhosted.org/packages/source/s/setuptools_scm/setuptools_scm-%{V_setuptools_scm}.tar.gz
-Source6:      https://files.pythonhosted.org/packages/source/i/incremental/incremental-%{V_incremental}.tar.gz
-Source7:      https://files.pythonhosted.org/packages/source/d/dev/dev-%{V_dev}.tar.gz
-Source8:      https://files.pythonhosted.org/packages/source/w/wheel/wheel-%{V_wheel}.tar.gz
+Source5:      https://files.pythonhosted.org/packages/source/i/incremental/incremental-%{V_incremental}.tar.gz
+Source6:      https://files.pythonhosted.org/packages/source/d/dev/dev-%{V_dev}.tar.gz
+Source7:      https://files.pythonhosted.org/packages/source/w/wheel/wheel-%{V_wheel}.tar.gz
 Patch0:       python-setup.patch
 
 #   build information
@@ -69,7 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     prog python-setup:setuptools = {
         version   = %{V_setuptools}
         url       = http://pypi.python.org/pypi/setuptools/
-        regex     = setuptools-(__VER__)\.zip
+        regex     = setuptools-(__VER__)\.tar\.gz
     }
     prog python-setup:pip = {
         version   = %{V_pip}
@@ -90,11 +88,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         version   = %{V_setuptools_git}
         url       = http://pypi.python.org/pypi/setuptools-git/
         regex     = setuptools-git-(__VER__)\.tar\.gz
-    }
-    prog python-setup:setuptools-scm = {
-        version   = %{V_setuptools_scm}
-        url       = http://pypi.python.org/pypi/setuptools_scm/
-        regex     = setuptools_scm-(__VER__)\.tar\.gz
     }
     prog python-setup:incremental = {
         version   = %{V_incremental}
@@ -121,7 +114,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %setup -q -T -D -a 5
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
-    %setup -q -T -D -a 8
     %patch -p0
 
 %build
@@ -154,11 +146,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd setuptools-git-%{V_setuptools_git}
-        %{l_prefix}/bin/python setup.py install \
-            --root=$RPM_BUILD_ROOT \
-            --prefix=%{l_prefix}
-    ) || exit $?
-    (   cd setuptools_scm-%{V_setuptools_scm}
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
