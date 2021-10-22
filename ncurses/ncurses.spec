@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_base    6.2
+%define       V_base    6.3
 %define       V_patches 0
 
 #   package information
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}
-Release:      20200213
+Release:      20211022
 
 #   package options
 %option       with_widechar  no
