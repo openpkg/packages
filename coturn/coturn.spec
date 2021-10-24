@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Networking
 License:      BSD
 Version:      4.5.2
-Release:      20210522
+Release:      20211024
 
 #   list of sources
 Source0:      https://github.com/coturn/coturn/archive/%{version}.tar.gz
@@ -54,7 +54,7 @@ PreReq:       openssl, sqlite, libevent
     prog coturn = {
         version   = %{version}
         url       = https://github.com/coturn/coturn/releases
-        regex     = (\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/(\d+\.\d+\.\d+)
     }
 
 %prep
