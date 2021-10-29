@@ -1,6 +1,6 @@
 Index: make-bsd.mk
---- make-bsd.mk.orig	2020-10-09 00:10:13.000000000 +0200
-+++ make-bsd.mk	2020-10-09 21:21:30.624803000 +0200
+--- make-bsd.mk.orig	2021-10-28 20:46:58.000000000 +0200
++++ make-bsd.mk	2021-10-29 22:31:44.421860000 +0200
 @@ -21,10 +21,10 @@
  	# C25519 in particular is almost UNUSABLE in heavy testing without it.
  node/Salsa20.o node/SHA512.o node/C25519.o node/Poly1305.o: CFLAGS = -Wall -O2 -g -pthread $(INCLUDES) $(DEFS)
@@ -17,9 +17,9 @@ Index: make-bsd.mk
  
  ifeq ($(ZT_TRACE),1)
 Index: make-linux.mk
---- make-linux.mk.orig	2020-10-09 00:10:13.000000000 +0200
-+++ make-linux.mk	2020-10-09 21:21:30.624969000 +0200
-@@ -73,11 +73,11 @@
+--- make-linux.mk.orig	2021-10-29 22:31:44.422241000 +0200
++++ make-linux.mk	2021-10-29 22:36:13.584666000 +0200
+@@ -68,11 +68,11 @@
  	# C25519 in particular is almost UNUSABLE in -O0 even on a 3ghz box!
  node/Salsa20.o node/SHA512.o node/C25519.o node/Poly1305.o: CXXFLAGS=-Wall -O2 -g -pthread $(INCLUDES) $(DEFS)
  else
@@ -29,16 +29,16 @@ Index: make-linux.mk
 -	override CXXFLAGS+=-Wall -Wno-deprecated -std=c++11 -pthread $(INCLUDES) -DNDEBUG $(DEFS)
 -	LDFLAGS=-pie -Wl,-z,relro,-z,now
 +	CFLAGS?=-O2
-+	override CFLAGS+=-Wno-deprecated -pthread $(INCLUDES) -DNDEBUG $(DEFS)
++	override CFLAGS+=-pthread $(INCLUDES) -DNDEBUG $(DEFS)
 +	CXXFLAGS?=-O2
-+	override CXXFLAGS+=-Wno-deprecated -std=c++11 -pthread $(INCLUDES) -DNDEBUG $(DEFS)
++	override CXXFLAGS+=-std=c++11 -pthread $(INCLUDES) -DNDEBUG $(DEFS)
 +	LDFLAGS=
- 	STRIP?=strip
- 	STRIP+=--strip-all
  endif
+ 
+ ifeq ($(ZT_QNAP), 1)
 Index: osdep/OSUtils.cpp
---- osdep/OSUtils.cpp.orig	2020-10-09 21:21:30.625196000 +0200
-+++ osdep/OSUtils.cpp	2020-10-09 21:28:39.839283000 +0200
+--- osdep/OSUtils.cpp.orig	2021-10-28 20:46:58.000000000 +0200
++++ osdep/OSUtils.cpp	2021-10-29 22:31:44.422724000 +0200
 @@ -368,75 +368,7 @@
  
  std::string OSUtils::platformDefaultHomePath()
