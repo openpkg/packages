@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  3.0.1
-%define       V_dist  20210929
+%define       V_opkg  3.0.2
+%define       V_dist  20211029
 
 #   package information
 Name:         git-lfs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20210929
+Release:      20211029
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/git-lfs/git-lfs-%{V_dist}.tar.xz
