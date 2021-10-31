@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_webhook_base 2.8.0
-%define       V_webhook_snap 20210110
+%define       V_webhook_snap 20211031
 
 #   package information
 Name:         webhook
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_webhook_base}.%{V_webhook_snap}
-Release:      20210110
+Release:      20211031
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/webhook/webhook-%{V_webhook_snap}.tar.xz
