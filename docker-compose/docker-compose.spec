@@ -22,9 +22,8 @@
 ##
 
 #   package versions
-%define       V_docker_compose_base  1.29.2
-%define       V_docker_compose_snap  20210829
-%define       V_python               3.9
+%define       V_docker_compose_base  2.1.0
+%define       V_docker_compose_snap  20211103
 
 #   package information
 Name:         docker-compose
@@ -37,14 +36,15 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_docker_compose_base}.%{V_docker_compose_snap}
-Release:      20210829
+Release:      20211103
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker-compose/docker-compose-%{V_docker_compose_snap}.tar.xz
+Patch0:       docker-compose.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, python, python-setup
-PreReq:       OpenPKG, openpkg >= 20160101, python, docker
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+PreReq:       OpenPKG, openpkg >= 20160101, docker
 
 %description
     Docker Compose is a tool for defining and running multi-container
@@ -54,43 +54,33 @@ PreReq:       OpenPKG, openpkg >= 20160101, python, docker
 
 %track
     prog docker-compose = {
-        version   = %{version}
+        version   = %{V_docker_compose_base}
         url       = https://github.com/docker/compose/releases
-        regex     = (\d+\.\d+\.\d+)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
     %setup -q -n docker-compose
+    %patch -p0
 
 %build
+    #   build package
+    export GOPATH=`pwd`
+    cd $GOPATH/src/github.com/docker/compose
+    go build \
+        -v -o docker-compose \
+        -ldflags "-X 'github.com/docker/compose/v2/internal.Version=000000'" \
+        ./cmd
 
 %install
-    #   install package
-    export HOME=`pwd`
-    %{l_prefix}/bin/python -m pip \
-        install \
-        --root=$RPM_BUILD_ROOT \
-        --prefix=%{l_prefix}/lib/docker-compose \
-        --isolated \
-        --ignore-installed \
-        --no-warn-script-location \
-        *
-
-    #   provide executable wrapper
+    #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
-    (   echo "#!/bin/sh"
-        echo "PATH=\"%{l_prefix}/bin:\$PATH\""
-        echo "export PATH"
-        echo "PYTHONPATH=\"%{l_prefix}/lib/docker-compose/lib/python%{V_python}/site-packages:%{l_prefix}/lib/python/site-packages\""
-        echo "export PYTHONPATH"
-        echo "exec %{l_prefix}/lib/docker-compose/bin/docker-compose \${1+\"\$@\"}"
-    ) >$RPM_BUILD_ROOT%{l_prefix}/bin/docker-compose
-    chmod a+x $RPM_BUILD_ROOT%{l_prefix}/bin/docker-compose
 
-    #   remove problematic files
-    rm -f "$RPM_BUILD_ROOT%{l_prefix}/lib/docker-compose/lib/python%{V_python}/site-packages/setuptools/script (dev).tmpl"
-    rm -f "$RPM_BUILD_ROOT%{l_prefix}/lib/docker-compose/lib/python%{V_python}/site-packages/setuptools/command/launcher manifest.xml"
+    #   install program
+    %{l_shtool} install -c -s -m 755 \
+        src/github.com/docker/compose/docker-compose \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
