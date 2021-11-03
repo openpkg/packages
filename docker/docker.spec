@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_opkg 20.10.9
+%define       V_opkg 20.10.10
 %define       V_snap 20211103
 
 #   package information
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog docker = {
         version   = %{V_opkg}
-        url       = https://github.com/docker/docker-ce/releases
+        url       = https://github.com/docker/cli/tags
         regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
