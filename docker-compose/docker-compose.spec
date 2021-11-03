@@ -67,20 +67,23 @@ PreReq:       OpenPKG, openpkg >= 20160101, docker
     #   build package
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/docker/compose
-    go build \
-        -v -o docker-compose \
-        -ldflags "-X 'github.com/docker/compose/v2/internal.Version=000000'" \
-        ./cmd
+    go build -v -o docker-compose -ldflags "-X 'github.com/docker/compose/v2/internal.Version=000000'" ./cmd
+    cd $GOPATH/src/github.com/docker/compose-switch
+    go build -v -o compose-switch .
 
 %install
     #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/docker/cli-plugins
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
+        src/github.com/docker/compose-switch/compose-switch \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/docker-compose
+    %{l_shtool} install -c -s -m 755 \
         src/github.com/docker/compose/docker-compose \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
+        $RPM_BUILD_ROOT%{l_prefix}/lib/docker/cli-plugins/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
