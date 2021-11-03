@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 20.10.1
-%define       V_snap 20210102
+%define       V_opkg 20.10.9
+%define       V_snap 20211103
 
 #   package information
 Name:         docker
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20210102
+Release:      20211103
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker/docker-%{V_snap}.tar.xz
@@ -61,6 +61,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %prep
     %setup -q -n docker
     %patch -p0
+    %{l_shtool} subst %{l_value -s -a} \
+        src/github.com/docker/cli/cli-plugins/manager/manager_unix.go
 
 %build
     #   build program
@@ -69,13 +71,14 @@ PreReq:       OpenPKG, openpkg >= 20160101
     cp  cli/config/credentials/default_store_linux.go \
         cli/config/credentials/default_store_freebsd.go
     date=`date "+%%a %%b %%d %%H:%%M:%%S %%Y"`
+    export GO111MODULE=auto
     go build \
         -v \
         -ldflags "-X 'github.com/docker/cli/cli/version.GitCommit=000000' \
             -X 'github.com/docker/cli/cli/version.BuildTime=$date' \
             -X 'github.com/docker/cli/cli/version.Version=%{V_opkg}'" \
         -o docker \
-        github.com/docker/cli/cmd/docker
+        ./cmd/docker/docker.go
 
     #   build manpages
     (   cd $GOPATH/src/github.com/docker/cli/man
@@ -87,6 +90,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/docker/cli-plugins \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man5
 
