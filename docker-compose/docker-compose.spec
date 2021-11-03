@@ -40,6 +40,7 @@ Release:      20211103
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker-compose/docker-compose-%{V_docker_compose_snap}.tar.xz
+Source1:      docker-compose.1
 Patch0:       docker-compose.patch
 
 #   build information
@@ -75,6 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, docker
     #   create directory hierarchy
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/lib/docker/cli-plugins
 
     #   install program
@@ -84,6 +86,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, docker
     %{l_shtool} install -c -s -m 755 \
         src/github.com/docker/compose/docker-compose \
         $RPM_BUILD_ROOT%{l_prefix}/lib/docker/cli-plugins/
+
+    #   install manual page
+    %{l_shtool} install -c -m 644 \
+        %{SOURCE docker-compose.1} \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
