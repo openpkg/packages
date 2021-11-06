@@ -28,7 +28,7 @@
 #   package information
 Name:         micro
 Summary:      Text Editor
-URL:          https://github.com/zyedidia/micro
+URL:          https://micro-editor.github.io/
 Vendor:       Zachary Yedidi
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
