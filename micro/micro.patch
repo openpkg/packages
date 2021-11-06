@@ -1,6 +1,6 @@
 Index: src/github.com/zyedidia/micro/Makefile
---- src/github.com/zyedidia/micro/Makefile.orig	2020-10-10 17:10:42.882576000 +0200
-+++ src/github.com/zyedidia/micro/Makefile	2020-10-10 17:11:17.605153000 +0200
+--- src/github.com/zyedidia/micro/Makefile.orig	2021-11-06 13:28:31.000000000 +0100
++++ src/github.com/zyedidia/micro/Makefile	2021-11-06 13:40:37.710382000 +0100
 @@ -2,7 +2,7 @@
  
  VERSION = $(shell GOOS=$(shell go env GOHOSTOS) GOARCH=$(shell go env GOHOSTARCH) \
@@ -10,12 +10,12 @@ Index: src/github.com/zyedidia/micro/Makefile
  DATE = $(shell GOOS=$(shell go env GOHOSTOS) GOARCH=$(shell go env GOHOSTARCH) \
  	go run tools/build-date.go)
  ADDITIONAL_GO_LINKER_FLAGS = $(shell GOOS=$(shell go env GOHOSTOS) \
-@@ -15,7 +15,7 @@
+@@ -16,7 +16,7 @@
+ build: generate build-quick
  
- # Builds micro after checking dependencies but without updating the runtime
- build:
+ build-quick:
 -	go build -trimpath -ldflags "-s -w $(GOVARS) $(ADDITIONAL_GO_LINKER_FLAGS)" ./cmd/micro
-+	go build -v -trimpath -ldflags "$(GOVARS) $(ADDITIONAL_GO_LINKER_FLAGS)" ./cmd/micro
++	go build -v -trimpath -ldflags "-s -w $(GOVARS) $(ADDITIONAL_GO_LINKER_FLAGS)" ./cmd/micro
  
  build-dbg:
  	go build -trimpath -ldflags "-s -w $(ADDITIONAL_GO_LINKER_FLAGS) $(DEBUGVAR)" ./cmd/micro
