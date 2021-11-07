@@ -27,6 +27,7 @@
 %define       V_zope_component 5.0.1
 %define       V_zope_interface 5.4.0
 %define       V_zope_event     4.5.0
+%define       V_zope_hookable  5.1.0
 %define       V_attrs          21.2.0
 %define       V_constantly     15.1.0
 %define       V_automat        20.2.0
@@ -44,18 +45,19 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20211008
+Release:      20211107
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/u/utils/utils-%{V_utils}.tar.gz
 Source1:      https://files.pythonhosted.org/packages/source/z/zope.component/zope.component-%{V_zope_component}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/z/zope.interface/zope.interface-%{V_zope_interface}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/z/zope.event/zope.event-%{V_zope_event}.tar.gz
-Source4:      https://files.pythonhosted.org/packages/source/a/attrs/attrs-%{V_attrs}.tar.gz
-Source5:      https://files.pythonhosted.org/packages/source/c/constantly/constantly-%{V_constantly}.tar.gz
-Source6:      https://files.pythonhosted.org/packages/source/A/Automat/Automat-%{V_automat}.tar.gz
-Source7:      https://files.pythonhosted.org/packages/source/m/monk/monk-%{V_monk}.tar.gz
-Source8:      https://files.pythonhosted.org/packages/source/p/pluginbase/pluginbase-%{V_pluginbase}.tar.gz
+Source4:      https://files.pythonhosted.org/packages/source/z/zope.hookable/zope.hookable-%{V_zope_hookable}.tar.gz
+Source5:      https://files.pythonhosted.org/packages/source/a/attrs/attrs-%{V_attrs}.tar.gz
+Source6:      https://files.pythonhosted.org/packages/source/c/constantly/constantly-%{V_constantly}.tar.gz
+Source7:      https://files.pythonhosted.org/packages/source/A/Automat/Automat-%{V_automat}.tar.gz
+Source8:      https://files.pythonhosted.org/packages/source/m/monk/monk-%{V_monk}.tar.gz
+Source9:      https://files.pythonhosted.org/packages/source/p/pluginbase/pluginbase-%{V_pluginbase}.tar.gz
 Patch0:       python-util.patch
 
 #   build information
@@ -86,6 +88,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         version   = %{V_zope_event}
         url       = https://pypi.python.org/pypi/zope.event
         regex     = zope.event-(__VER__)\.tar\.gz
+    }
+    prog python-util:zope_hookable = {
+        version   = %{V_zope_hookable}
+        url       = https://pypi.python.org/pypi/zope.hookable
+        regex     = zope.hookable-(__VER__)\.tar\.gz
     }
     prog python-util:attrs = {
         version   = %{V_attrs}
@@ -123,6 +130,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
+    %setup -q -T -D -a 9
     %patch -p0
 
 %build
@@ -148,6 +156,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd zope.event-%{V_zope_event}
+      %{l_prefix}/bin/python \
+          setup.py install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd zope.hookable-%{V_zope_hookable}
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
