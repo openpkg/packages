@@ -48,6 +48,7 @@ Source4:      certbot-apache.conf
 Source5:      certbot-nginx.conf
 Source6:      certbot-hook-pre-std.sh
 Source7:      certbot-hook-post-std.sh
+Source8:      rc.certbot
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python
@@ -164,6 +165,10 @@ PreReq:       python-setup, python-crypto
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE certbot-nginx.conf} \
         $RPM_BUILD_ROOT%{l_prefix}/etc/nginx/nginx.d/certbot.conf
+
+    #   install run-command script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.certbot} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
 
     #   determine installation paths
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \

@@ -1,0 +1,12 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.certbot -- Run-Commands
+##
+
+%config
+    certbot_enable="$openpkg_rc_def"
+
+%daily -u @l_rusr@
+    rcService certbot enable yes || exit 0
+    @l_prefix@/bin/certbot-issue
+
