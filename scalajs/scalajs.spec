@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg     1.0.0
-%define       V_scalajs  1.0.0
-%define       V_scala    2.12
+%define       V_opkg     1.7.1
+%define       V_scalajs  1.7.1
+%define       V_scala    2.13
 
 #   package information
 Name:         scalajs
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20200207
+Release:      20211111
 
 #   list of sources
 Source0:      http://www.scala-js.org/files/scalajs_%{V_scala}-%{V_scalajs}.tgz
@@ -56,8 +56,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK, scala
 %track
     prog scalajs = {
         version   = %{V_scalajs}
-        url       = http://www.scala-js.org/doc/internals/downloads.html
-        regex     = scalajs_%{V_scala}-(\d+\.\d+\.\d+)\.tgz
+        url       = https://github.com/scala-js/scala-js/releases
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
