@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      MIT-style
-Version:      7.79.1
-Release:      20210922
+Version:      7.80.0
+Release:      20211111
 
 #   package options
 %option       with_ssl       yes
