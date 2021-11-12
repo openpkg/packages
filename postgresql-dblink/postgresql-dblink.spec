@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      14.0
-Release:      20211001
+Version:      14.1
+Release:      20211112
 
 #   list of sources
 Source0:      https://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.gz
