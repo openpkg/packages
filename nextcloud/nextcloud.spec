@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      AGPL
-Version:      22.2.1
+Version:      22.2.2
 Release:      20211112
 
 #   package options
