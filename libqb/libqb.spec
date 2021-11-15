@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      LGPL
-Version:      2.0.3
-Release:      20210303
+Version:      2.0.4
+Release:      20211115
 
 #   list of sources
 Source0:      https://github.com/ClusterLabs/libqb/releases/download/v%{version}/libqb-%{version}.tar.gz
