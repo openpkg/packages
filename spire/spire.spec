@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.1.0
-%define       V_dist  20211011
+%define       V_opkg  1.1.1
+%define       V_dist  20211119
 
 #   package information
 Name:         spire
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20211011
+Release:      20211119
 
 #   package options
 %option       with_agent   yes
