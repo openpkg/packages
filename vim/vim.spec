@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  3628
+%define       V_pl  3640
 
 #   package information
 Name:         vim
@@ -3680,6 +3680,18 @@ Patch3625:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3625
 Patch3626:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3626
 Patch3627:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3627
 Patch3628:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3628
+Patch3629:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3629
+Patch3630:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3630
+Patch3631:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3631
+Patch3632:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3632
+Patch3633:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3633
+Patch3634:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3634
+Patch3635:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3635
+Patch3636:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3636
+Patch3637:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3637
+Patch3638:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3638
+Patch3639:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3639
+Patch3640:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3640
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
