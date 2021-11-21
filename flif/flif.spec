@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      LGPL/Apache
-Version:      0.3
-Release:      20170429
+Version:      0.4
+Release:      20211121
 
 #   list of sources
 Source0:      https://github.com/FLIF-hub/FLIF/archive/v%{version}.tar.gz
