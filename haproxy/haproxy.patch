@@ -1,19 +1,19 @@
 Index: Makefile
---- Makefile.orig	2020-07-07 20:11:02.516426000 +0200
-+++ Makefile	2020-07-07 20:11:18.754074000 +0200
-@@ -177,7 +177,7 @@
+--- Makefile.orig	2021-11-23 22:50:36.102487000 +0100
++++ Makefile	2021-11-23 23:13:17.951973000 +0100
+@@ -193,7 +193,7 @@
  # We rely on signed integer wraparound on overflow, however clang think it
  # can do whatever it wants since it's an undefined behavior, so use -fwrapv
  # to be sure we get the intended behavior.
--SPEC_CFLAGS := -Wall -Wextra -Wdeclaration-after-statement
+-SPEC_CFLAGS := -Wall -Wextra -Wundef -Wdeclaration-after-statement
 +SPEC_CFLAGS :=
  SPEC_CFLAGS += $(call cc-opt-alt,-fwrapv,$(call cc-opt,-fno-strict-overflow))
  SPEC_CFLAGS += $(call cc-nowarn,address-of-packed-member)
  SPEC_CFLAGS += $(call cc-nowarn,unused-label)
 Index: src/hlua_fcn.c
---- src/hlua_fcn.c.orig	2020-07-07 16:33:14.000000000 +0200
-+++ src/hlua_fcn.c	2020-07-07 20:11:02.516781000 +0200
-@@ -1527,7 +1527,8 @@
+--- src/hlua_fcn.c.orig	2021-11-23 15:40:21.000000000 +0100
++++ src/hlua_fcn.c	2021-11-23 22:50:36.102979000 +0100
+@@ -1539,7 +1539,8 @@
  			lua_pushboolean(L, 1);
  			return 1;
  		}
@@ -23,7 +23,7 @@ Index: src/hlua_fcn.c
  		int i;
  
  		for (i = 0; i < 16; i += 4) {
-@@ -1541,6 +1542,7 @@
+@@ -1553,6 +1554,7 @@
  			lua_pushboolean(L, 1);
  			return 1;
  		}
