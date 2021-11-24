@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        FTP
 License:      BSD
-Version:      1.0.49
-Release:      20190404
+Version:      1.0.50
+Release:      20211124
 
 #   package options
 %option       with_fsl        yes
@@ -47,7 +47,6 @@ Release:      20190404
 Source0:      ftp://ftp.pureftpd.org/pub/pure-ftpd/releases/pure-ftpd-%{version}.tar.gz
 Source1:      rc.pureftpd
 Source2:      fsl.pureftpd
-Patch0:       pureftpd.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
@@ -95,7 +94,6 @@ PreReq:       postgresql
 
 %prep
     %setup -q -n pure-ftpd-%{version}
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
@@ -138,7 +136,8 @@ PreReq:       postgresql
         --with-ftpwho \
         --with-virtualhosts \
         --with-language=english \
-        --with-largefile
+        --with-largefile \
+        --disable-ssp
     #   workaround broken configure:
     #   "checking whether realpath likes unreadable directories"
     #   can leave a test directory, which is not removable.
