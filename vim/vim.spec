@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  3657
+%define       V_pl  3668
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20211124
+Release:      20211125
 
 #   package options
 %option       with_features   normal
@@ -3709,6 +3709,17 @@ Patch3654:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3654
 Patch3655:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3655
 Patch3656:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3656
 Patch3657:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3657
+Patch3658:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3658
+Patch3659:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3659
+Patch3660:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3660
+Patch3661:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3661
+Patch3662:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3662
+Patch3663:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3663
+Patch3664:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3664
+Patch3665:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3665
+Patch3666:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3666
+Patch3667:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3667
+Patch3668:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.3668
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
