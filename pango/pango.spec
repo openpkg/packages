@@ -24,7 +24,7 @@
 #   package version
 %define       V_glib_major   2.52
 %define       V_pango_major  1.49
-%define       V_pango_minor  3
+%define       V_pango_minor  4
 
 #   package information
 Name:         pango
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango_major}.%{V_pango_minor}
-Release:      20211110
+Release:      20211128
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/pango/%{V_pango_major}/pango-%{version}.tar.xz
@@ -87,7 +87,7 @@ PreReq:       gettext, libiconv, freetype, fontconfig, cairo, harfbuzz, fribidi
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     mv  $RPM_BUILD_ROOT%{l_prefix}/share/man \
         $RPM_BUILD_ROOT%{l_prefix}/man
-    rmdir $RPM_BUILD_ROOT%{l_prefix}/share
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
     mv  $RPM_BUILD_ROOT%{l_prefix}/libdata/pkgconfig \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
