@@ -1,6 +1,6 @@
 Index: common.gypi
---- common.gypi.orig	2021-10-12 06:13:32.000000000 +0200
-+++ common.gypi	2021-10-12 23:45:36.665633000 +0200
+--- common.gypi.orig	2021-11-30 13:04:55.000000000 +0100
++++ common.gypi	2021-12-01 17:42:00.514067000 +0100
 @@ -177,7 +177,7 @@
              }],
            ],
@@ -31,21 +31,9 @@ Index: common.gypi
            ],
          },
          'target_conditions': [
-Index: configure
---- configure.orig	2021-10-12 06:13:32.000000000 +0200
-+++ configure	2021-10-12 23:45:36.665747000 +0200
-@@ -24,7 +24,7 @@
-   from distutils.spawn import find_executable as which
- 
- print('Node.js configure: Found Python {0}.{1}.{2}...'.format(*sys.version_info))
--acceptable_pythons = ((3, 9), (3, 8), (3, 7), (3, 6), (3, 5), (2, 7))
-+acceptable_pythons = ((3, 10), (3, 9), (3, 8), (3, 7), (3, 6), (3, 5), (2, 7))
- if sys.version_info[:2] in acceptable_pythons:
-   import configure
- else:
 Index: deps/uv/common.gypi
---- deps/uv/common.gypi.orig	2021-10-12 06:13:34.000000000 +0200
-+++ deps/uv/common.gypi	2021-10-12 23:45:36.665889000 +0200
+--- deps/uv/common.gypi.orig	2021-11-30 13:04:57.000000000 +0100
++++ deps/uv/common.gypi	2021-12-01 17:42:00.514415000 +0100
 @@ -46,7 +46,7 @@
        'Release': {
          'defines': [ 'NDEBUG' ],
@@ -56,8 +44,8 @@ Index: deps/uv/common.gypi
          'msvs_settings': {
            'VCCLCompilerTool': {
 Index: deps/uv/uv.gyp
---- deps/uv/uv.gyp.orig	2021-10-12 06:13:34.000000000 +0200
-+++ deps/uv/uv.gyp	2021-10-12 23:45:36.666021000 +0200
+--- deps/uv/uv.gyp.orig	2021-11-30 13:04:57.000000000 +0100
++++ deps/uv/uv.gyp	2021-12-01 17:42:00.514543000 +0100
 @@ -178,7 +178,7 @@
              'src/unix/udp.c',
            ],
@@ -68,8 +56,8 @@ Index: deps/uv/uv.gyp
                ['OS=="solaris"', {
                  'ldflags': [ '-pthreads' ],
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2021-10-12 06:13:34.000000000 +0200
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2021-10-12 23:45:36.666151000 +0200
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2021-11-30 13:04:57.000000000 +0100
++++ deps/v8/src/base/platform/platform-freebsd.cc	2021-12-01 17:42:00.514666000 +0100
 @@ -28,6 +28,7 @@
  #include <strings.h>    // index
  
@@ -79,8 +67,8 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  #undef MAP_TYPE
  
 Index: deps/v8/src/builtins/base.tq
---- deps/v8/src/builtins/base.tq.orig	2021-10-12 06:13:34.000000000 +0200
-+++ deps/v8/src/builtins/base.tq	2021-10-12 23:45:36.666416000 +0200
+--- deps/v8/src/builtins/base.tq.orig	2021-11-30 13:04:57.000000000 +0100
++++ deps/v8/src/builtins/base.tq	2021-12-01 17:42:00.514929000 +0100
 @@ -1089,10 +1089,6 @@
    return UnsafeCast<Map>(LoadNativeContext(
        context)[NativeContextSlot::JS_ARRAY_PACKED_ELEMENTS_MAP_INDEX]);
@@ -93,8 +81,8 @@ Index: deps/v8/src/builtins/base.tq
    return UnsafeCast<Map>(LoadNativeContext(
        context)[NativeContextSlot::PROXY_REVOCABLE_RESULT_MAP_INDEX]);
 Index: deps/v8/src/objects/js-array.tq
---- deps/v8/src/objects/js-array.tq.orig	2021-10-12 06:13:35.000000000 +0200
-+++ deps/v8/src/objects/js-array.tq	2021-10-12 23:45:36.666568000 +0200
+--- deps/v8/src/objects/js-array.tq.orig	2021-11-30 13:04:57.000000000 +0100
++++ deps/v8/src/objects/js-array.tq	2021-12-01 17:42:00.515072000 +0100
 @@ -9,9 +9,6 @@
  }
  
@@ -122,8 +110,8 @@ Index: deps/v8/src/objects/js-array.tq
  // holey elements when the global NoElementsProtector is not invalidated.
  transient type FastJSArray extends JSArray;
 Index: deps/v8/src/wasm/wasm-result.cc
---- deps/v8/src/wasm/wasm-result.cc.orig	2021-10-12 06:13:35.000000000 +0200
-+++ deps/v8/src/wasm/wasm-result.cc	2021-10-12 23:45:36.666706000 +0200
+--- deps/v8/src/wasm/wasm-result.cc.orig	2021-11-30 13:04:57.000000000 +0100
++++ deps/v8/src/wasm/wasm-result.cc	2021-12-01 17:42:00.515194000 +0100
 @@ -2,6 +2,8 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -133,21 +121,9 @@ Index: deps/v8/src/wasm/wasm-result.cc
  #include "src/wasm/wasm-result.h"
  
  #include "src/execution/isolate-inl.h"
-Index: deps/v8/third_party/jinja2/tests.py
---- deps/v8/third_party/jinja2/tests.py.orig	2021-10-12 06:13:36.000000000 +0200
-+++ deps/v8/third_party/jinja2/tests.py	2021-10-12 23:45:36.666824000 +0200
-@@ -10,7 +10,7 @@
- """
- import operator
- import re
--from collections import Mapping
-+from collections.abc import Mapping
- from jinja2.runtime import Undefined
- from jinja2._compat import text_type, string_types, integer_types
- import decimal
 Index: lib/dns.js
---- lib/dns.js.orig	2021-10-12 06:13:36.000000000 +0200
-+++ lib/dns.js	2021-10-12 23:45:36.666948000 +0200
+--- lib/dns.js.orig	2021-11-30 13:04:59.000000000 +0100
++++ lib/dns.js	2021-12-01 17:42:00.515519000 +0100
 @@ -150,6 +150,10 @@
    req.hostname = hostname;
    req.oncomplete = all ? onlookupall : onlookup;
@@ -160,8 +136,8 @@ Index: lib/dns.js
      req, toASCII(hostname), family, hints, verbatim
    );
 Index: lib/internal/modules/cjs/loader.js
---- lib/internal/modules/cjs/loader.js.orig	2021-10-12 06:13:36.000000000 +0200
-+++ lib/internal/modules/cjs/loader.js	2021-10-12 23:45:36.667171000 +0200
+--- lib/internal/modules/cjs/loader.js.orig	2021-11-30 13:04:59.000000000 +0100
++++ lib/internal/modules/cjs/loader.js	2021-12-01 17:42:00.515720000 +0100
 @@ -1202,7 +1202,10 @@
      path.resolve(process.execPath, '..') :
      path.resolve(process.execPath, '..', '..');
@@ -175,8 +151,8 @@ Index: lib/internal/modules/cjs/loader.js
    if (homeDir) {
      ArrayPrototypeUnshift(paths, path.resolve(homeDir, '.node_libraries'));
 Index: src/inspector_socket_server.cc
---- src/inspector_socket_server.cc.orig	2021-10-12 06:13:36.000000000 +0200
-+++ src/inspector_socket_server.cc	2021-10-12 23:45:36.667319000 +0200
+--- src/inspector_socket_server.cc.orig	2021-11-30 13:04:59.000000000 +0100
++++ src/inspector_socket_server.cc	2021-12-01 17:42:00.515859000 +0100
 @@ -20,7 +20,7 @@
                              bool include_protocol);
  namespace {
@@ -187,8 +163,8 @@ Index: src/inspector_socket_server.cc
  };
  
 Index: src/node_constants.cc
---- src/node_constants.cc.orig	2021-10-12 06:13:36.000000000 +0200
-+++ src/node_constants.cc	2021-10-12 23:45:36.667493000 +0200
+--- src/node_constants.cc.orig	2021-11-30 13:04:59.000000000 +0100
++++ src/node_constants.cc	2021-12-01 17:42:00.516024000 +0100
 @@ -36,10 +36,10 @@
  
  
@@ -204,8 +180,8 @@ Index: src/node_constants.cc
  #endif  // HAVE_OPENSSL
  
 Index: src/node_crypto.cc
---- src/node_crypto.cc.orig	2021-10-12 06:13:36.000000000 +0200
-+++ src/node_crypto.cc	2021-10-12 23:45:36.668140000 +0200
+--- src/node_crypto.cc.orig	2021-11-30 13:04:59.000000000 +0100
++++ src/node_crypto.cc	2021-12-01 17:42:00.516675000 +0100
 @@ -40,17 +40,17 @@
  #include "util-inl.h"
  #include "v8.h"
@@ -234,8 +210,8 @@ Index: src/node_crypto.cc
  #include <cerrno>
  #include <climits>  // INT_MAX
 Index: src/tls_wrap.h
---- src/tls_wrap.h.orig	2021-10-12 06:13:36.000000000 +0200
-+++ src/tls_wrap.h	2021-10-12 23:45:36.668258000 +0200
+--- src/tls_wrap.h.orig	2021-11-30 13:04:59.000000000 +0100
++++ src/tls_wrap.h	2021-12-01 17:42:00.516787000 +0100
 @@ -31,7 +31,7 @@
  #include "stream_wrap.h"
  #include "v8.h"
@@ -246,8 +222,8 @@ Index: src/tls_wrap.h
  #include <string>
  
 Index: src/util.h
---- src/util.h.orig	2021-10-12 06:13:36.000000000 +0200
-+++ src/util.h	2021-10-12 23:45:36.668418000 +0200
+--- src/util.h.orig	2021-11-30 13:04:59.000000000 +0100
++++ src/util.h	2021-12-01 17:42:00.516948000 +0100
 @@ -157,14 +157,23 @@
      }                                                                         \
    } while (0)
@@ -280,21 +256,9 @@ Index: src/util.h
  #define UNREACHABLE(...)                                                      \
    ERROR_AND_ABORT("Unreachable code reached" __VA_OPT__(": ") __VA_ARGS__)
  
-Index: tools/inspector_protocol/jinja2/tests.py
---- tools/inspector_protocol/jinja2/tests.py.orig	2021-10-12 06:13:37.000000000 +0200
-+++ tools/inspector_protocol/jinja2/tests.py	2021-10-12 23:47:07.832725000 +0200
-@@ -10,7 +10,7 @@
- """
- import operator
- import re
--from collections import Mapping
-+from collections.abc import Mapping
- from jinja2.runtime import Undefined
- from jinja2._compat import text_type, string_types, integer_types
- import decimal
 Index: tools/install.py
---- tools/install.py.orig	2021-10-12 06:13:37.000000000 +0200
-+++ tools/install.py	2021-10-12 23:45:36.668528000 +0200
+--- tools/install.py.orig	2021-11-30 13:05:00.000000000 +0100
++++ tools/install.py	2021-12-01 17:42:00.517234000 +0100
 @@ -147,10 +147,7 @@
    action(['deps/v8/tools/gdbinit'], 'share/doc/node/')
    action(['deps/v8/tools/lldb_commands.py'], 'share/doc/node/')
@@ -308,8 +272,8 @@ Index: tools/install.py
    if 'true' == variables.get('node_install_npm'): npm_files(action)
  
 Index: tools/v8_gypfiles/toolchain.gypi
---- tools/v8_gypfiles/toolchain.gypi.orig	2021-10-12 06:13:37.000000000 +0200
-+++ tools/v8_gypfiles/toolchain.gypi	2021-10-12 23:45:36.668731000 +0200
+--- tools/v8_gypfiles/toolchain.gypi.orig	2021-11-30 13:05:00.000000000 +0100
++++ tools/v8_gypfiles/toolchain.gypi	2021-12-01 17:42:00.517427000 +0100
 @@ -1080,12 +1080,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
@@ -346,8 +310,8 @@ Index: tools/v8_gypfiles/toolchain.gypi
                  'cflags': ['-O2'],
                  'cflags!': ['-O3'],
 Index: tools/v8_gypfiles/v8.gyp
---- tools/v8_gypfiles/v8.gyp.orig	2021-10-12 06:13:37.000000000 +0200
-+++ tools/v8_gypfiles/v8.gyp	2021-10-12 23:45:36.668944000 +0200
+--- tools/v8_gypfiles/v8.gyp.orig	2021-11-30 13:05:00.000000000 +0100
++++ tools/v8_gypfiles/v8.gyp	2021-12-01 17:42:00.517642000 +0100
 @@ -173,7 +173,6 @@
        "<(V8_ROOT)/src/objects/template-objects.tq",
        "<(V8_ROOT)/src/objects/template.tq",
