@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
-Version:      21.11.0
-Release:      20211102
+Version:      21.12.0
+Release:      20211202
 
 #   package options
 %option       with_svg  no
