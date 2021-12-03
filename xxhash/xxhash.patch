@@ -49,9 +49,9 @@ Index: Makefile
 -	$(Q)ln -sf $(MAN) $(DESTDIR)$(MANDIR)/xxh32sum.1
 -	$(Q)ln -sf $(MAN) $(DESTDIR)$(MANDIR)/xxh64sum.1
 -	$(Q)ln -sf $(MAN) $(DESTDIR)$(MANDIR)/xxh128sum.1
-+	$(Q)ln -sf xxsum.1 $(DESTDIR)$(MANDIR)/xxh32sum.1
-+	$(Q)ln -sf xxsum.1 $(DESTDIR)$(MANDIR)/xxh64sum.1
-+	$(Q)ln -sf xxsum.1 $(DESTDIR)$(MANDIR)/xxh128sum.1
++	$(Q)ln -sf xxhsum.1 $(DESTDIR)$(MANDIR)/xxh32sum.1
++	$(Q)ln -sf xxhsum.1 $(DESTDIR)$(MANDIR)/xxh64sum.1
++	$(Q)ln -sf xxhsum.1 $(DESTDIR)$(MANDIR)/xxh128sum.1
  	@echo xxhash installation completed
  
  .PHONY: uninstall
