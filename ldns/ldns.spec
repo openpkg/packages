@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        DNS
 License:      MIT-style
-Version:      1.8.0
-Release:      20211129
+Version:      1.8.1
+Release:      20211203
 
 #   list of sources
 Source0:      http://www.nlnetlabs.nl/downloads/ldns/ldns-%{version}.tar.gz
