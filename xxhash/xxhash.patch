@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2020-07-27 20:57:06.000000000 +0200
-+++ Makefile	2020-07-31 21:54:01.933632000 +0200
-@@ -78,7 +78,7 @@
+--- Makefile.orig	2021-11-29 19:34:10.000000000 +0100
++++ Makefile	2021-12-03 08:41:07.667125000 +0100
+@@ -91,7 +91,7 @@
  default: lib xxhsum_and_links
  
  .PHONY: all
@@ -10,7 +10,7 @@ Index: Makefile
  
  ## xxhsum is the command line interface (CLI)
  ifeq ($(DISPATCH),1)
-@@ -386,20 +386,12 @@
+@@ -434,20 +434,12 @@
  bindir      ?= $(EXEC_PREFIX)/bin
  BINDIR      ?= $(bindir)
  datarootdir ?= $(PREFIX)/share
@@ -32,7 +32,7 @@ Index: Makefile
  
  ifneq (,$(filter $(UNAME),SunOS))
  INSTALL ?= ginstall
-@@ -446,9 +438,6 @@
+@@ -498,9 +490,6 @@
  	@echo Installing libxxhash
  	$(Q)$(INSTALL) -d -m 755 $(DESTDIR)$(LIBDIR)
  	$(Q)$(INSTALL_DATA) libxxhash.a $(DESTDIR)$(LIBDIR)
@@ -42,3 +42,16 @@ Index: Makefile
  	$(Q)$(INSTALL) -d -m 755 $(DESTDIR)$(INCLUDEDIR)   # includes
  	$(Q)$(INSTALL_DATA) xxhash.h $(DESTDIR)$(INCLUDEDIR)
  	$(Q)$(INSTALL_DATA) xxh3.h $(DESTDIR)$(INCLUDEDIR) # for compatibility, will be removed in v0.9.0
+@@ -518,9 +507,9 @@
+ 	$(Q)ln -sf xxhsum $(DESTDIR)$(BINDIR)/xxh128sum
+ 	@echo Installing man pages
+ 	$(Q)$(INSTALL_DATA) $(MAN) $(DESTDIR)$(MANDIR)/xxhsum.1
+-	$(Q)ln -sf $(MAN) $(DESTDIR)$(MANDIR)/xxh32sum.1
+-	$(Q)ln -sf $(MAN) $(DESTDIR)$(MANDIR)/xxh64sum.1
+-	$(Q)ln -sf $(MAN) $(DESTDIR)$(MANDIR)/xxh128sum.1
++	$(Q)ln -sf xxhash.1 $(DESTDIR)$(MANDIR)/xxh32sum.1
++	$(Q)ln -sf xxhash.1 $(DESTDIR)$(MANDIR)/xxh64sum.1
++	$(Q)ln -sf xxhash.1 $(DESTDIR)$(MANDIR)/xxh128sum.1
+ 	@echo xxhash installation completed
+ 
+ .PHONY: uninstall
