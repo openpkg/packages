@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      102
-Release:      20210910
+Version:      103
+Release:      20211203
 
 #   list of sources
 Source0:      https://github.com/WebAssembly/binaryen/archive/version_%{version}.tar.gz
