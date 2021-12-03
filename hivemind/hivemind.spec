@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      MIT
-Version:      1.0.6
-Release:      20190215
+Version:      1.1.0
+Release:      20211203
 
 #   list of sources
 Source0:      https://github.com/DarthSim/hivemind/archive/v%{version}.tar.gz
@@ -62,9 +62,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %build
     #   build program
-    export GOPATH=`pwd`
-    ln -s vendor src
-    go build -v -ldflags "-X main.version=%{version}" -a -o hivemind .
+    export HOME=`pwd`
+    env CGO_ENABLED=0 \
+         go build -v \
+             -ldflags "-X main.version=%{version}" -a \
+             -o hivemind
 
 %install
     #   install program
