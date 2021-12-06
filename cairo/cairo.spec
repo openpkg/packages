@@ -32,13 +32,13 @@ Class:        PLUS
 Group:        Graphics
 License:      MIT-style
 Version:      1.16.0
-Release:      20181021
+Release:      20211206
 
 #   package options
 %option       with_pdf      yes
 %option       with_ps       yes
 %option       with_png      yes
-%option       with_svg      no
+%option       with_svg      yes
 %option       with_threads  no
 
 #   list of sources
@@ -51,8 +51,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libpixman >= 0.12, fontconfig, freetype
 PreReq:       libpixman >= 0.12, fontconfig, freetype
 %if "%{with_svg}" == "yes"
-BuildPreReq:  librsvg, png, zlib
-PreReq:       librsvg, png, zlib
+BuildPreReq:  png, zlib
+PreReq:       png, zlib
 %endif
 %if "%{with_png}" == "yes"
 BuildPreReq:  png, zlib
