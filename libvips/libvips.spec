@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      LGPL
-Version:      8.10.6
-Release:      20210306
+Version:      8.12.1
+Release:      20211206
 
 #   package options
 %option       with_svg  yes
 
 #   list of sources
-Source0:      https://github.com/libvips/libvips/releases/download/v%{version}-beta/vips-%{version}.tar.gz
+Source0:      https://github.com/libvips/libvips/releases/download/v%{version}/vips-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
@@ -74,6 +74,9 @@ PreReq:       librsvg
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+%if "%{with_svg}" == "yes"
+    LIBS="`pkg-config librsvg-2.0 --libs`" \
+%endif
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
