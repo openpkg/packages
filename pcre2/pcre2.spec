@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RegExp
 License:      BSD
-Version:      10.37
-Release:      20210526
+Version:      10.39
+Release:      20211206
 
 #   package options
 %option       with_utf8  yes
 
 #   list of sources
-Source0:      https://ftp.pcre.org/pub/pcre/pcre2-%{version}.tar.gz
+Source0:      https://github.com/PhilipHazel/pcre2/releases/download/pcre2-%{version}/pcre2-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog pcre2 = {
         version   = %{version}
-        url       = https://ftp.pcre.org/pub/pcre/
+        url       = https://github.com/PhilipHazel/pcre2/releases
         regex     = pcre2-(__VER__)\.tar\.gz
     }
 
