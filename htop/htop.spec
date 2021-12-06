@@ -31,18 +31,17 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      3.0.0
-Release:      20200901
+Version:      3.1.2
+Release:      20211206
 
 #   list of sources
 Source0:      https://github.com/htop-dev/htop/archive/%{version}.tar.gz
-Patch0:       htop.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf, libtool
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  ncurses
-PreReq:       ncurses
+BuildPreReq:  ncurses, libexecinfo
+PreReq:       ncurses, libexecinfo
 
 %description
     HTop is an interactive process viewer for Unix systems.
@@ -56,7 +55,6 @@ PreReq:       ncurses
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     sh autogen.sh
@@ -64,6 +62,7 @@ PreReq:       ncurses
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lexecinfo" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
