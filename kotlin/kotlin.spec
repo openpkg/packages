@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20211207
+Release:      20211209
 
 #   list of sources
 Source0:      https://github.com/JetBrains/kotlin/releases/download/v%{V_dist}/kotlin-compiler-%{V_dist}.zip
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
     prog kotlin = {
         version   = %{V_dist}
         url       = https://github.com/JetBrains/kotlin/releases
-        regex     = kotlin-compiler-(__VER__)\.zip
+        regex     = kotlin-compiler-(\d+\.\d+\.\d+)\.zip
     }
 
 %prep
