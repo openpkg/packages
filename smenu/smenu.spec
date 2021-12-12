@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      0.9.18
-Release:      20210606
+Version:      0.9.19
+Release:      20211212
 
 #   list of sources
 Source0:      https://github.com/p-gen/smenu/archive/v%{version}.tar.gz
