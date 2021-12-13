@@ -151,22 +151,6 @@ Index: filters/sccsfilt.l
  %{
  
  /*
-Index: filters/sh-filt.l
---- filters/sh-filt.l.orig	2016-12-18 10:42:54.415421000 +0100
-+++ filters/sh-filt.l	2016-12-18 10:43:28.586375000 +0100
-@@ -1,12 +1,6 @@
- %pointer
- %x NORMAL HEREDOC HEREDOC2 DQUOTED SQUOTED EXPRS BRACES BRACES2 BRACES3 KSH_CQUOTE KSH_MATH
- 
--%e 1500
--%p 3400
--%o 10000
--%a 5000
--%k 2000
--
- %{
- 
- /*
 Index: filters/sql-filt.l
 --- filters/sql-filt.l.orig	2016-12-18 10:42:54.135357000 +0100
 +++ filters/sql-filt.l	2016-12-18 10:42:56.113612000 +0100
