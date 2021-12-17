@@ -1,7 +1,7 @@
-Index: mattermost-server-6.0.0/Makefile
---- mattermost-server-6.0.0/Makefile.orig	2021-10-08 19:50:02.000000000 +0200
-+++ mattermost-server-6.0.0/Makefile	2021-10-13 20:33:52.392480000 +0200
-@@ -21,13 +21,13 @@
+Index: mattermost-server-6.2.0/Makefile
+--- mattermost-server-6.2.0/Makefile.orig	2021-12-18 00:03:07.683234000 +0100
++++ mattermost-server-6.2.0/Makefile	2021-12-18 00:04:29.850744000 +0100
+@@ -21,14 +21,14 @@
  # Build Flags
  BUILD_NUMBER ?= $(BUILD_NUMBER:)
  BUILD_DATE = $(shell date -u)
@@ -9,6 +9,7 @@ Index: mattermost-server-6.0.0/Makefile
 +BUILD_HASH = 000000
  # If we don't set the build number it defaults to dev
  ifeq ($(BUILD_NUMBER),)
+ 	BUILD_DATE := n/a
  	BUILD_NUMBER := dev
  endif
  BUILD_ENTERPRISE_DIR ?= ../enterprise
@@ -17,10 +18,10 @@ Index: mattermost-server-6.0.0/Makefile
  BUILD_ENTERPRISE_READY = false
  BUILD_TYPE_NAME = team
  BUILD_HASH_ENTERPRISE = none
-Index: mattermost-server-6.0.0/build/release.mk
---- mattermost-server-6.0.0/build/release.mk.orig	2021-10-08 19:50:02.000000000 +0200
-+++ mattermost-server-6.0.0/build/release.mk	2021-10-13 20:33:52.392640000 +0200
-@@ -54,7 +54,8 @@
+Index: mattermost-server-6.2.0/build/release.mk
+--- mattermost-server-6.2.0/build/release.mk.orig	2021-12-13 20:40:31.000000000 +0100
++++ mattermost-server-6.2.0/build/release.mk	2021-12-18 00:03:07.683642000 +0100
+@@ -82,7 +82,8 @@
  	env GOOS=windows GOARCH=amd64 $(GO) build -o $(GOBIN)/windows_amd64 $(GOFLAGS) -trimpath -ldflags '$(LDFLAGS)' ./cmd/...
  endif
  
@@ -31,8 +32,8 @@ Index: mattermost-server-6.0.0/build/release.mk
  build-cmd: build-cmd-linux build-cmd-windows build-cmd-osx
  
 Index: mattermost/config/config.json
---- mattermost/config/config.json.orig	2021-10-08 20:06:48.000000000 +0200
-+++ mattermost/config/config.json	2021-10-13 20:34:56.012287000 +0200
+--- mattermost/config/config.json.orig	2021-12-13 23:57:44.000000000 +0100
++++ mattermost/config/config.json	2021-12-18 00:03:07.684023000 +0100
 @@ -1,9 +1,9 @@
  {
    "ServiceSettings": {
@@ -115,7 +116,7 @@ Index: mattermost/config/config.json
      "EnableIndexing": false,
      "EnableSearching": false,
      "EnableAutocomplete": false,
-@@ -519,8 +519,8 @@
+@@ -520,8 +520,8 @@
      "EnableUploads": false,
      "AllowInsecureDownloadURL": false,
      "EnableHealthCheck": true,
@@ -126,7 +127,7 @@ Index: mattermost/config/config.json
      "Plugins": {},
      "PluginStates": {
        "com.mattermost.nps": {
-@@ -584,4 +584,4 @@
+@@ -593,4 +593,4 @@
      "Directory": "./export",
      "RetentionDays": 30
    }
