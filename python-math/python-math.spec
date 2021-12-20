@@ -26,7 +26,7 @@
 %define       V_pythran       0.11.0
 %define       V_gast          0.5.3
 %define       V_beniget       0.4.1
-%define       V_numpy         1.21.4
+%define       V_numpy         1.21.5
 %define       V_scipy         1.7.3
 %define       V_scikit        1.0.1
 %define       V_theano        1.0.5
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20211215
+Release:      20211220
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/n/numpy/numpy-%{V_numpy}.zip
