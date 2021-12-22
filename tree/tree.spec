@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        ShellUtils
 License:      GPL
-Version:      1.8.0
-Release:      20181116
+Version:      2.0.0
+Release:      20211222
 
 #   list of sources
-Source0:      ftp://mama.indstate.edu/linux/tree/tree-%{version}.tgz
-Patch0:       tree.patch
+Source0:      http://mama.indstate.edu/users/ice/tree/src/tree-%{version}.tgz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
@@ -49,13 +48,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog tree = {
         version   = %{version}
-        url       = ftp://mama.indstate.edu/linux/tree/
+        url       = http://mama.indstate.edu/users/ice/tree/
         regex     = tree-(__VER__)\.tgz
     }
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     export CC="%{l_cc}"
