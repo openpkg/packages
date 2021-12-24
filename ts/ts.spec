@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Process
 License:      GPL
-Version:      1.0.1
-Release:      20201213
+Version:      1.0.2
+Release:      20211224
 
 #   list of sources
 Source0:      http://vicerveza.homeunix.net/~viric/soft/ts/ts-%{version}.tar.gz
