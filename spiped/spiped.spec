@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      1.6.1
-Release:      20200406
+Version:      1.6.2
+Release:      20211226
 
 #   list of sources
 Source0:      http://www.tarsnap.com/spiped/spiped-%{version}.tgz
