@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_lua     5.3
+%define       V_lua     5.4
 %define       V_cjson   2.1.0
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_cjson}
-Release:      20150112
+Release:      20211227
 
 #   list of sources
 Source0:      http://www.kyne.com.au/~mark/software/download/lua-cjson-%{version}.tar.gz
