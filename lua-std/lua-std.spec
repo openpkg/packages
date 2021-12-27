@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_lua    5.3
+%define       V_lua    5.4
 %define       V_std    22
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_std}
-Release:      20150112
+Release:      20211227
 
 #   list of sources
 Source0:      http://files.luaforge.net/releases/stdlib/stdlib/release%{V_std}/stdlib-%{V_std}.zip
