@@ -20,3 +20,15 @@ Index: config
  INCS= $(LUA_INC)
  CFLAGS= $(WARN) $(INCS)
  CC= gcc
+Index: Makefile
+--- Makefile.orig	2020-04-23 03:16:42.000000000 +0200
++++ Makefile	2021-12-27 20:22:09.155632000 +0100
+@@ -12,7 +12,7 @@
+ lib: src/lfs.so
+ 
+ src/lfs.so: $(OBJS)
+-	MACOSX_DEPLOYMENT_TARGET=$(MACOSX_DEPLOYMENT_TARGET); export MACOSX_DEPLOYMENT_TARGET; $(CC) $(LIB_OPTION) -o src/lfs.so $(OBJS)
++	MACOSX_DEPLOYMENT_TARGET=$(MACOSX_DEPLOYMENT_TARGET); export MACOSX_DEPLOYMENT_TARGET; $(CC) $(LIB_OPTION) -o src/lfs.so $(OBJS) -llua
+ 
+ test: lib
+ 	LUA_CPATH=./src/?.so lua tests/test.lua
