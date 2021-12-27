@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_lua    5.3
+%define       V_lua    5.4
 %define       V_curl   1.2.1
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_curl}
-Release:      20160306
+Release:      20211227
 
 #   list of sources
 Source0:      http://files.luaforge.net/releases/luacurl/luacurl/luacurl-%{V_curl}/luacurl-%{V_curl}.zip
