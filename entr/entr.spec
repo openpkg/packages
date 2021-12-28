@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      ISC
-Version:      5.0
-Release:      20210702
+Version:      5.1
+Release:      20211228
 
 #   list of sources
 Source0:      http://entrproject.org/code/entr-%{version}.tar.gz
