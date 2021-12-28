@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      GPL
-Version:      2.14.0.8
-Release:      20211123
+Version:      2.14.0.14
+Release:      20211228
 
 #   list of sources
 Source0:      http://download.sourceforge.net/calc/calc-%{version}.tar.bz2
@@ -65,7 +65,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     chmod -R u+w .
     %{l_shtool} subst -e "s;<malloc.h>;<stdlib.h>;" *.[ch]
     %{l_make} %{l_mflags} \
-        CC="%{l_cc} %{l_cflags -O}" \
+        SHELL="%{l_bash}" \
+        CC="%{l_cc} %{l_cflags -O} %{l_cppflags} %{l_ldflags}" \
         BINDIR=%{l_prefix}/bin \
         LIBDIR=%{l_prefix}/lib/calc \
         INCDIR=%{l_prefix}/include \
@@ -78,6 +79,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/lib \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_make} %{l_mflags} install \
+        SHELL="%{l_bash}" \
         BINDIR=$RPM_BUILD_ROOT%{l_prefix}/bin \
         LIBDIR=$RPM_BUILD_ROOT%{l_prefix}/lib/calc \
         INCDIR=$RPM_BUILD_ROOT%{l_prefix}/include \
