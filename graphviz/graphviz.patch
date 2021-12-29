@@ -1,16 +1,7 @@
 Index: configure
---- configure.orig	2017-12-01 06:44:35.000000000 +0100
-+++ configure	2019-01-19 01:10:20.718390000 +0100
-@@ -20451,7 +20451,7 @@
-       if test "x$GUILE" = "x"; then
-         use_guile="No (guile not available)"
-       else
--        GUILE_VERSION=`$GUILE --version | sed -n '1 s/^.* \+\([0-9\.]\+\)$/\1/ p'`
-+        GUILE_VERSION=`$GUILE --version | sed -n '1 s/^.* \([0-9\.]*\)$/\1/ p'`
-         GUILE_VERSION_MAJOR=`echo $GUILE_VERSION | cut -d '.' -f 1`
-         GUILE_VERSION_MINOR=`echo $GUILE_VERSION | cut -d '.' -f 2`
-         if test 0$GUILE_VERSION_MAJOR -lt 2; then
-@@ -21019,7 +21019,9 @@
+--- configure.orig	2021-12-04 21:10:38.000000000 +0100
++++ configure	2021-12-29 10:45:11.203283000 +0100
+@@ -22272,7 +22272,9 @@
  
          LUA_INCLUDES=""
          LUA_LIBS=""
@@ -21,7 +12,7 @@ Index: configure
  
          if test -n "$lua_inc"; then
             CFLAGS="$CFLAGS -I$lua_inc"
-@@ -21038,13 +21040,13 @@
+@@ -22291,13 +22293,13 @@
  	            pkgconfig_lua_found=`$PKG_CONFIG --exists lua$l 2>/dev/null`
  	            if test "x$?" = "x0" ; then
  		        LUA_VERSION=`$PKG_CONFIG --modversion lua$l`
@@ -37,13 +28,12 @@ Index: configure
  		           LUA_LIBS="$LUA_LFLAGS "`$PKG_CONFIG --libs lualib$l`
  		        fi
                          break
-Index: lib/expr/Makefile
 Index: lib/ortho/trapezoid.c
---- lib/ortho/trapezoid.c.orig	2017-08-19 06:44:12.000000000 +0200
-+++ lib/ortho/trapezoid.c	2019-01-16 07:58:14.973760000 +0100
-@@ -26,6 +26,11 @@
- #include <memory.h>
- #include <trap.h>
+--- lib/ortho/trapezoid.c.orig	2021-12-04 21:10:28.000000000 +0100
++++ lib/ortho/trapezoid.c	2021-12-29 10:45:11.203563000 +0100
+@@ -22,6 +22,11 @@
+ #include <common/types.h>
+ #include <ortho/trap.h>
  
 +#include <sys/param.h>
 +#if __FreeBSD_version <= 704101 || (__FreeBSD_version >= 800000 && __FreeBSD_version < 802502) || (__FreeBSD_version >= 900000 && __FreeBSD_version < 900027)
@@ -54,25 +44,25 @@ Index: lib/ortho/trapezoid.c
  
  #define T_X     1
 Index: lib/sfio/sfhdr.h
---- lib/sfio/sfhdr.h.orig	2019-01-16 07:58:14.973994000 +0100
-+++ lib/sfio/sfhdr.h	2019-01-19 01:10:46.827497000 +0100
-@@ -31,6 +31,10 @@
- #include	"sfio_t.h"
+--- lib/sfio/sfhdr.h.orig	2021-12-29 10:45:11.203778000 +0100
++++ lib/sfio/sfhdr.h	2021-12-29 10:45:50.621184000 +0100
+@@ -27,6 +27,10 @@
+ #include	<sfio/sfio_t.h>
  #include	"config.h"
  
 +#ifndef va_copy
 +#define va_copy(to,fr) ((to)=(fr))
 +#endif
 +
- #include	<vthread.h>
- 
  #if defined(__mips) && __mips == 2 && !defined(_NO_LARGEFILE64_SOURCE)
-Index: plugin/gd/gvrender_gd.c
---- plugin/gd/gvrender_gd.c.orig	2017-04-07 06:44:57.000000000 +0200
-+++ plugin/gd/gvrender_gd.c	2019-01-16 07:58:14.974240000 +0100
-@@ -32,6 +32,10 @@
+ #define _NO_LARGEFILE64_SOURCE  1
  #endif
+Index: plugin/gd/gvrender_gd.c
+--- plugin/gd/gvrender_gd.c.orig	2021-12-04 21:10:28.000000000 +0100
++++ plugin/gd/gvrender_gd.c	2021-12-29 10:45:11.204036000 +0100
+@@ -23,6 +23,10 @@
  
+ #define NOTUSED(x)	(void) (x)
  
 +#ifndef HAVE_GD_FONTCONFIG
 +#define HAVE_GD_FONTCONFIG
@@ -82,11 +72,11 @@ Index: plugin/gd/gvrender_gd.c
  	FORMAT_GIF,
  	FORMAT_JPEG,
 Index: plugin/gd/gvtextlayout_gd.c
---- plugin/gd/gvtextlayout_gd.c.orig	2019-01-16 07:58:14.974379000 +0100
-+++ plugin/gd/gvtextlayout_gd.c	2019-01-19 01:11:11.709694000 +0100
-@@ -19,6 +19,10 @@
- #include "gvplugin_textlayout.h"
- #include "gd.h"
+--- plugin/gd/gvtextlayout_gd.c.orig	2021-12-04 21:10:28.000000000 +0100
++++ plugin/gd/gvtextlayout_gd.c	2021-12-29 10:45:11.204155000 +0100
+@@ -17,6 +17,10 @@
+ #include <gd.h>
+ #include <cgraph/strcasecmp.h>
  
 +#ifndef HAVE_GD_FONTCONFIG
 +#define HAVE_GD_FONTCONFIG

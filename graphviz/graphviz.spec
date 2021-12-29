@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_graphviz                     2.41.20171026.1811
+%define       V_graphviz                     2.50.0
 %define       V_graphviz_perl_base           2.24
 %define       V_graphviz_perl_data_structure 0.20
 
@@ -37,14 +37,14 @@ Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      %{V_graphviz}
-Release:      20190119
+Release:      20211229
 
 #   package options
 %option       with_perl  no
 %option       with_pango no
 
 #   list of sources
-Source0:      http://204.178.9.49/pub/graphviz/development/SOURCES/graphviz-%{V_graphviz}.tar.gz
+Source0:      https://gitlab.com/api/v4/projects/4207231/packages/generic/graphviz-releases/%{V_graphviz}/graphviz-%{V_graphviz}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/GraphViz/GraphViz-%{V_graphviz_perl_base}.tgz
 Source2:      http://www.cpan.org/modules/by-module/GraphViz/GraphViz-Data-Structure-%{V_graphviz_perl_data_structure}.tar.gz
 Patch0:       graphviz.patch
@@ -52,8 +52,8 @@ Patch0:       graphviz.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, flex, bison, autoconf, automake
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  freetype, png, zlib, jpeg, gd
-PreReq:       freetype, png, zlib, jpeg, gd
+BuildPreReq:  freetype, png, zlib, jpeg, gd, poppler
+PreReq:       freetype, png, zlib, jpeg, gd, poppler
 %if "%{with_perl}" == "yes"
 BuildPreReq:  perl, perl-sys, perl-openpkg
 PreReq:       perl, perl-sys
@@ -74,7 +74,7 @@ PreReq:       pango, cairo
 %track
     prog graphviz = {
         version   = %{V_graphviz}
-        url       = https://graphviz.gitlab.io/_pages/Download/Download_source.html
+        url       = https://graphviz.org/download/source/
         regex     = graphviz-(\d+\.\d+(\.\d+)*)\.tar.gz
     }
     prog graphviz:GraphViz = {
@@ -119,6 +119,7 @@ PreReq:       pango, cairo
         --with-gdlibdir=%{l_prefix}/lib \
         --with-zincludedir=%{l_prefix}/include \
         --with-zlibdir=%{l_prefix}/lib \
+        --with-poppler \
         --without-gtk \
         --disable-swig \
         --disable-sharp \
