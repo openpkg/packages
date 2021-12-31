@@ -22,9 +22,9 @@
 ##
 
 #   package information
-%define       V_gitea_base  1.15.6
-%define       V_gitea_dist  1.15.6
-%define       V_gitea_snap  20211029
+%define       V_gitea_base  1.15.9
+%define       V_gitea_dist  1.15.9
+%define       V_gitea_snap  20211231
 
 #   package information
 Name:         gitea
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_gitea_base}.%{V_gitea_snap}
-Release:      20211029
+Release:      20211231
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gitea/gitea-%{V_gitea_snap}.tar.xz
@@ -45,7 +45,6 @@ Source1:      rc.gitea
 Source2:      gitea-serv.c
 Source3:      gitea-update.sh
 Source4:      app.ini
-Patch0:       gitea.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -64,7 +63,6 @@ PreReq:       git
 
 %prep
     %setup -q -n gitea
-    %patch -p0
 
 %build
     #   patch sources
