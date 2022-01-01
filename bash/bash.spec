@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20211119
+Release:      20220101
 
 #   package options
 %option       with_multibyte yes
@@ -151,7 +151,7 @@ PreReq:       libiconv, readline::with_multibyte = yes
         echo "ac_cv_lib_intl_bindtextdomain=no"
     ) >config.cache
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} -Wno-discarded-qualifiers" \
     GREP="grep" \
     ./configure \
         --cache-file=./config.cache \
