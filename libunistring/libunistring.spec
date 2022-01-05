@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Charset
 License:      LGPL
-Version:      0.9.10
-Release:      20180525
+Version:      1.0
+Release:      20220105
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/libunistring/libunistring-%{version}.tar.gz
