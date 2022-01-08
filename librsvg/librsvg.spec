@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major   2.52
-%define       V_minor   5
+%define       V_major   2.53
+%define       V_minor   0
 
 #   package information
 Name:         librsvg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20211218
+Release:      20220108
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-%{version}.tar.xz
@@ -72,6 +72,7 @@ PreReq:       libxml, cairo, libcroco, glib, pango, popt, gdk-pixbuf
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    GI_DOCGEN="true" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \

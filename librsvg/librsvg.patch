@@ -1,7 +1,19 @@
+Index: Makefile.in
+--- Makefile.in.orig	2022-01-08 00:36:31.000000000 +0100
++++ Makefile.in	2022-01-08 13:13:35.623519000 +0100
+@@ -481,7 +481,7 @@
+ top_build_prefix = @top_build_prefix@
+ top_builddir = @top_builddir@
+ top_srcdir = @top_srcdir@
+-SUBDIRS = . gdk-pixbuf-loader tests doc win32
++SUBDIRS = . gdk-pixbuf-loader
+ NULL = 
+ lib_LTLIBRARIES = librsvg-@RSVG_API_MAJOR_VERSION@.la
+ noinst_LTLIBRARIES = librsvg_c_api.la
 Index: librsvg.pc.in
---- librsvg.pc.in.orig	2015-08-28 12:10:20.035680000 +0200
-+++ librsvg.pc.in	2015-08-28 12:10:43.475683264 +0200
-@@ -9,7 +9,7 @@
+--- librsvg.pc.in.orig	2021-09-14 02:16:19.000000000 +0200
++++ librsvg.pc.in	2022-01-08 12:53:08.293090000 +0100
+@@ -6,7 +6,7 @@
  Name: librsvg
  Description: library that renders svg files
  Version: @VERSION@
