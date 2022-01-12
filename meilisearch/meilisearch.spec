@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.24.0
-%define       V_snap  20211117
+%define       V_opkg  0.25.0
+%define       V_snap  20220112
 
 #   package information
 Name:         meilisearch
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_opkg}.%{V_snap}
-Release:      20211117
+Release:      20220113
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/meilisearch/meilisearch-%{V_snap}.tar.xz
