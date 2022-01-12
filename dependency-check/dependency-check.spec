@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Security
 License:      Apache
-Version:      6.5.2
-Release:      20220103
+Version:      6.5.3
+Release:      20220112
 
 #   list of sources
 Source0:      https://github.com/jeremylong/DependencyCheck/releases/download/v%{version}/dependency-check-%{version}-release.zip
