@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      3.9.3
-Release:      20191014
+Version:      3.9.4
+Release:      20220112
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/regina-rexx/regina-rexx-%{version}.tar.gz
