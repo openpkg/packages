@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       17.3.0
-%define       V_dist       17.3.0
+%define       V_opkg       17.3.1
+%define       V_dist       17.3.1
 
 #   package information
 Name:         node17
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20211218
+Release:      20220115
 
 #   package options
 %option       with_icu   yes
