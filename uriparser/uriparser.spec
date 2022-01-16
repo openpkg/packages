@@ -24,18 +24,18 @@
 #   package information
 Name:         uriparser
 Summary:      URI Parsing Library
-URL:          http://uriparser.sourceforge.net/
+URL:          https://github.com/uriparser/uriparser
 Vendor:       Weijia Song, Sebastian Pipping
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      BSD
-Version:      0.9.1
-Release:      20190108
+Version:      0.9.6
+Release:      20220116
 
 #   list of sources
-Source0:      http://vorboss.dl.sourceforge.net/uriparser/uriparser-%{version}.tar.bz2
+Source0:      https://github.com/uriparser/uriparser/releases/download/uriparser-%{version}/uriparser-%{version}.tar.gz
 Patch0:       uriparser.patch
 
 #   build information
@@ -49,8 +49,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog uriparser = {
         version   = %{version}
-        url       = http://sourceforge.net/projects/uriparser/files/
-        regex     = uriparser-(__VER__)\.tar\.bz2
+        url       = https://github.com/uriparser/uriparser/releases
+        regex     = uriparser-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -58,22 +58,23 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %patch -p0
 
 %build
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --disable-test \
-        --disable-doc \
-        --disable-shared
+    cmake \
+        -Wno-dev \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DBUILD_SHARED_LIBS=OFF \
+        -DURIPARSER_BUILD_TESTS=OFF \
+        -DURIPARSER_BUILD_DOCS=OFF \
+        .
     %{l_make} %{l_mflags -O}
 
 %install
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/cmake
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
