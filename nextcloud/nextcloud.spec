@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Web
 License:      AGPL
 Version:      23.0.0
-Release:      20211202
+Release:      20220120
 
 #   package options
 %option       with_ldap  no
@@ -49,7 +49,6 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
 PreReq:       apache
 PreReq:       apache-php
-PreReq:       apache-php::with_json = yes
 PreReq:       apache-php::with_gd = yes
 PreReq:       apache-php::with_fileinfo = yes
 PreReq:       apache-php::with_sqlite = yes
