@@ -53,7 +53,6 @@ PreReq:       apache-php::with_gd = yes
 PreReq:       apache-php::with_fileinfo = yes
 PreReq:       apache-php::with_sqlite = yes
 PreReq:       apache-php::with_curl = yes
-PreReq:       apache-php::with_json = yes
 PreReq:       apache-php::with_xml = yes
 PreReq:       apache-php::with_simplexml = yes
 PreReq:       apache-php::with_zip = yes
