@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base 4.28.5
-%define       V_snap 20211220
+%define       V_base 4.29.0
+%define       V_snap 20220125
 
 #   package information
 Name:         fonttools
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      BSD
 Version:      %{V_base}.%{V_snap}
-Release:      20211220
+Release:      20220125
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fonttools/fonttools-%{V_snap}.tar.xz
@@ -44,8 +44,8 @@ Source0:      http://download.openpkg.org/components/versioned/fonttools/fonttoo
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  python, python-math
-PreReq:       python, python-math
+BuildPreReq:  python, python-setup, python-math
+PreReq:       python, python-setup, python-math
 
 %description
     TTX is a tool to convert OpenType and TrueType fonts to and from
