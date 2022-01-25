@@ -38,17 +38,6 @@ Index: gcc/system.h
  #  undef fputc
  #  define fputc(C, Stream) fputc_unlocked (C, Stream)
  # endif
-Index: libcpp/charset.c
---- libcpp/charset.c.orig	2019-01-01 13:31:55.000000000 +0100
-+++ libcpp/charset.c	2019-05-07 08:14:25.851757000 +0200
-@@ -74,6 +74,7 @@
- #define iconv_open(x, y) (errno = EINVAL, (iconv_t)-1)
- #define iconv(a,b,c,d,e) (errno = EINVAL, (size_t)-1)
- #define iconv_close(x)   (void)0
-+#undef ICONV_CONST
- #define ICONV_CONST
- #endif
- 
 Index: libcpp/internal.h
 --- libcpp/internal.h.orig	2019-01-26 11:08:00.000000000 +0100
 +++ libcpp/internal.h	2019-05-07 08:14:25.852032000 +0200
