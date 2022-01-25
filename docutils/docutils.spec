@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      PD with exceptions
 Version:      0.18.1
-Release:      20211124
+Release:      20220125
 
 #   list of sources
 Source0:      http://download.sourceforge.net/docutils/docutils-%{version}.tar.gz
@@ -40,6 +40,8 @@ Source0:      http://download.sourceforge.net/docutils/docutils-%{version}.tar.g
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python
 PreReq:       OpenPKG, openpkg >= 20160101, python
+BuildPreReq:  python-setup
+PreReq:       python-setup
 
 %description
     The purpose of the Docutils project is to create a set of tools for
