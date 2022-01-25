@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20220108
+Release:      20220125
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-%{version}.tar.xz
 Patch0:       librsvg.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, rust
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, rust, docutils
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libxml, cairo, libcroco, glib, pango, popt, gdk-pixbuf
 PreReq:       libxml, cairo, libcroco, glib, pango, popt, gdk-pixbuf
