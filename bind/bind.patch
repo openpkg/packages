@@ -1,19 +1,19 @@
 Index: bin/Makefile.in
---- bin/Makefile.in.orig	2020-03-11 17:46:53.000000000 +0100
-+++ bin/Makefile.in	2020-03-20 12:10:50.363726000 +0100
-@@ -12,7 +12,7 @@
- top_srcdir =	@top_srcdir@
+--- bin/Makefile.in.orig	2022-01-24 21:06:42.020720167 +0100
++++ bin/Makefile.in	2022-01-27 00:18:02.935739000 +0100
+@@ -387,7 +387,7 @@
+ top_build_prefix = @top_build_prefix@
+ top_builddir = @top_builddir@
+ top_srcdir = @top_srcdir@
+-SUBDIRS = named rndc dig delv dnssec tools nsupdate check confgen tests plugins
++SUBDIRS = named rndc dig delv dnssec tools nsupdate check confgen plugins
+ all: all-recursive
  
- SUBDIRS =	named rndc dig delv dnssec tools nsupdate check confgen \
--		@NZD_TOOLS@ @PYTHON_TOOLS@ @PKCS11_TOOLS@ plugins tests
-+		@NZD_TOOLS@ @PYTHON_TOOLS@ @PKCS11_TOOLS@ plugins
- TARGETS =
- 
- @BIND9_MAKE_RULES@
+ .SUFFIXES:
 Index: bin/named/main.c
---- bin/named/main.c.orig	2020-03-20 12:10:50.364071000 +0100
-+++ bin/named/main.c	2020-03-20 18:32:03.496660000 +0100
-@@ -1172,24 +1172,6 @@
+--- bin/named/main.c.orig	2022-01-24 09:28:57.461507402 +0100
++++ bin/named/main.c	2022-01-27 00:18:02.935984000 +0100
+@@ -1104,24 +1104,6 @@
  		      NAMED_LOGMODULE_MAIN, ISC_LOG_NOTICE,
  		      "linked to zlib version: %s", zlibVersion());
  #endif /* if defined(HAVE_ZLIB) && defined(ZLIB_VERSION) */
@@ -36,29 +36,12 @@ Index: bin/named/main.c
 -		      NAMED_LOGMODULE_MAIN, ISC_LOG_NOTICE,
 -		      "----------------------------------------------------");
  
- 	dump_symboltable();
- 
-Index: bin/named/unix/os.c
---- bin/named/unix/os.c.orig	2020-03-11 17:46:53.000000000 +0100
-+++ bin/named/unix/os.c	2020-03-20 12:10:50.364363000 +0100
-@@ -167,6 +167,13 @@
- 	SET_CAP(CAP_SETGID);
- 
  	/*
-+	 * Since we call chown, we need this.
-+	 */
-+#if defined(CAP_CHOWN)
-+	SET_CAP(CAP_CHOWN);
-+#endif
-+
-+	/*
- 	 * Without this, we run into problems reading a configuration file
- 	 * owned by a non-root user and non-world-readable on startup.
- 	 */
+ 	 * Get the initial resource limits.
 Index: bin/rndc/rndc.c
---- bin/rndc/rndc.c.orig	2020-03-11 17:46:53.000000000 +0100
-+++ bin/rndc/rndc.c	2020-03-20 12:10:50.364565000 +0100
-@@ -607,10 +607,12 @@
+--- bin/rndc/rndc.c.orig	2022-01-24 09:28:57.465507380 +0100
++++ bin/rndc/rndc.c	2022-01-27 00:18:02.936180000 +0100
+@@ -650,10 +650,12 @@
  		}
  		key_only = true;
  	} else if (!c_flag && isc_file_exists(admin_keyfile)) {
@@ -71,3 +54,17 @@ Index: bin/rndc/rndc.c
  	}
  
  	DO("create parser", cfg_parser_create(mctx, log, pctxp));
+Index: configure
+--- configure.orig	2022-01-24 21:06:40.824726094 +0100
++++ configure	2022-01-27 00:18:44.406572000 +0100
+@@ -13661,10 +13661,6 @@
+ 
+ 
+ 
+-if test "$enable_static" != "no" && test "$enable_developer" != "yes"; then :
+-  as_fn_error $? "Static linking is not supported as it disables dlopen() and certain security features (e.g. RELRO, ASLR)" "$LINENO" 5
+-fi
+-
+ #
+ # Set the default CFLAGS and CPPFLAGS
+ #
