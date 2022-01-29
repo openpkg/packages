@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Multimedia
 License:      LGPL
-Version:      1.19.2
-Release:      20210923
+Version:      1.19.3
+Release:      20220129
 
 #   list of sources
 Source0:      https://gstreamer.freedesktop.org/src/gstreamer/gstreamer-%{version}.tar.xz
@@ -80,7 +80,6 @@ PreReq:       glib
         -Dexamples=disabled \
         -Dtests=disabled \
         -Dbenchmarks=disabled \
-        -Dgtk_doc=disabled \
         -Dintrospection=disabled \
         -Dnls=disabled \
         -Dgobject-cast-checks=disabled \
