@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Multimedia
 License:      LGPL
-Version:      1.19.3
+Version:      1.19.90
 Release:      20220129
 
 #   list of sources
