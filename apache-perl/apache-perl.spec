@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      Artistic/GPL
-Version:      2.0.11
-Release:      20191006
+Version:      2.0.12
+Release:      20220130
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SH/SHAY/mod_perl-%{version}.tar.gz
