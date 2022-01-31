@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  4256
+%define       V_pl  4276
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20220130
+Release:      20220131
 
 #   package options
 %option       with_features   normal
@@ -4308,6 +4308,26 @@ Patch4253:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4253
 Patch4254:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4254
 Patch4255:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4255
 Patch4256:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4256
+Patch4257:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4257
+Patch4258:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4258
+Patch4259:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4259
+Patch4260:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4260
+Patch4261:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4261
+Patch4262:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4262
+Patch4263:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4263
+Patch4264:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4264
+Patch4265:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4265
+Patch4266:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4266
+Patch4267:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4267
+Patch4268:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4268
+Patch4269:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4269
+Patch4270:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4270
+Patch4271:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4271
+Patch4272:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4272
+Patch4273:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4273
+Patch4274:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4274
+Patch4275:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4275
+Patch4276:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4276
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
