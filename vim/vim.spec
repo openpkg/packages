@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  4276
+%define       V_pl  4295
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20220131
+Release:      20220204
 
 #   package options
 %option       with_features   normal
@@ -4328,6 +4328,25 @@ Patch4273:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4273
 Patch4274:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4274
 Patch4275:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4275
 Patch4276:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4276
+Patch4277:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4277
+Patch4278:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4278
+Patch4279:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4279
+Patch4280:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4280
+Patch4281:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4281
+Patch4282:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4282
+Patch4283:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4283
+Patch4284:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4284
+Patch4285:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4285
+Patch4286:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4286
+Patch4287:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4287
+Patch4288:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4288
+Patch4289:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4289
+Patch4290:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4290
+Patch4291:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4291
+Patch4292:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4292
+Patch4293:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4293
+Patch4294:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4294
+Patch4295:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4295
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
