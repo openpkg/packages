@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XWindow
 License:      GPL
-Version:      2.13.95
+Version:      2.13.96
 Release:      20220204
 
 #   list of sources
