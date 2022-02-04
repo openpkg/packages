@@ -32,7 +32,7 @@ Class:        BASE
 Group:        XWindow
 License:      GPL
 Version:      2.13.95
-Release:      20220203
+Release:      20220204
 
 #   list of sources
 Source0:      http://fontconfig.org/release/fontconfig-%{version}.tar.gz
@@ -86,6 +86,7 @@ PreReq:       libiconv, freetype, expat, libxml, libuuid
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/fontconfig/conf.d/48-spacing.conf
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc >/dev/null 2>&1 || true
     strip  $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
