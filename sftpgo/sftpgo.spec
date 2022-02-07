@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.2.1
-%define       V_dist  20220101
+%define       V_opkg  2.2.2
+%define       V_dist  20220207
 
 #   package information
 Name:         sftpgo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_opkg}.%{V_dist}
-Release:      20220101
+Release:      20220207
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/sftpgo/sftpgo-%{V_dist}.tar.xz
