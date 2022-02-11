@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      3.0.7
-Release:      20210511
+Version:      3.0.8
+Release:      20220211
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/guile/guile-%{version}.tar.gz
