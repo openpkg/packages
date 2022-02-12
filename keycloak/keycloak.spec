@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      LGPL
-Version:      16.1.1
-Release:      20220125
+Version:      17.0.0
+Release:      20220213
 
 #   list of sources
 Source0:      https://github.com/keycloak/keycloak/releases/download/%{version}/keycloak-%{version}.tar.gz
@@ -59,8 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
 
 %build
     #   strip down installation files
-    rm bin/*.bat bin/*.ps1 bin/*.cli
-    rm bin/domain*
+    rm bin/*.bat
     rm -f LICENSE.txt License.html
     rm -rf domain
     rm -rf docs
