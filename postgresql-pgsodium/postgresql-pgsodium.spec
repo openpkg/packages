@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      1.3.0
-Release:      20210124
+Version:      2.0.2
+Release:      20220213
 
 #   list of sources
 Source0:      https://github.com/michelp/pgsodium/archive/v%{version}.tar.gz
