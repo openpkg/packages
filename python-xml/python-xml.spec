@@ -25,7 +25,7 @@
 %define       V_python        3.10
 %define       V_lxml          4.8.0
 %define       V_elementtree   1.2.7-20070827
-%define       V_markupsafe    2.0.1
+%define       V_markupsafe    2.1.0
 
 #   package information
 Name:         python-xml
