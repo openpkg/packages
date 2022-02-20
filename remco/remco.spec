@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.12.1
-%define       V_dist  20210102
+%define       V_opkg  0.12.2
+%define       V_dist  20220220
 
 #   package information
 Name:         remco
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20210102
+Release:      20220220
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/remco/remco-%{V_dist}.tar.xz
@@ -70,14 +70,16 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -v -o remco src/github.com/HeavyHorst/remco/cmd/remco/*.go
+    cd src/github.com/HeavyHorst/remco
+    go build -v -o remco cmd/remco/*.go
 
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        remco $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/HeavyHorst/remco/remco \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
