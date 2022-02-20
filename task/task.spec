@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  3.10.0
-%define       V_dist  20220105
+%define       V_opkg  3.11.0
+%define       V_dist  20220220
 
 #   package information
 Name:         task
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT
 Version:      %{V_opkg}
-Release:      20220105
+Release:      20220220
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/task/task-%{V_dist}.tar.xz
