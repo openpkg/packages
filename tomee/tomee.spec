@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      Apache Software License 2.0
-Version:      8.0.9
-Release:      20220110
+Version:      8.0.10
+Release:      20220222
 
 #   list of sources
 Source0:      http://www.apache.org/dist/tomee/tomee-%{version}/apache-tomee-%{version}-plus.tar.gz
