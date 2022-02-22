@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      BSD
-Version:      2.4.3
-Release:      20200303
+Version:      2.6.0
+Release:      20220222
 
 #   list of sources
 Source0:      https://github.com/MiniZinc/libminizinc/archive/%{version}.tar.gz
@@ -80,7 +80,7 @@ PreReq:       chuffed
         -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
         -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags}" \
-        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags} -lmpfr" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags} -lmpfr -lgmp" \
         -DCMAKE_VERBOSE_MAKEFILE=ON \
         -DUSE_GECODE=OFF \
         ..
