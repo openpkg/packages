@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  4425
+%define       V_pl  4464
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20220220
+Release:      20220225
 
 #   package options
 %option       with_features   normal
@@ -4477,6 +4477,45 @@ Patch4422:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4422
 Patch4423:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4423
 Patch4424:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4424
 Patch4425:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4425
+Patch4426:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4426
+Patch4427:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4427
+Patch4428:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4428
+Patch4429:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4429
+Patch4430:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4430
+Patch4431:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4431
+Patch4432:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4432
+Patch4433:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4433
+Patch4434:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4434
+Patch4435:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4435
+Patch4436:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4436
+Patch4437:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4437
+Patch4438:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4438
+Patch4439:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4439
+Patch4440:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4440
+Patch4441:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4441
+Patch4442:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4442
+Patch4443:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4443
+Patch4444:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4444
+Patch4445:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4445
+Patch4446:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4446
+Patch4447:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4447
+Patch4448:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4448
+Patch4449:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4449
+Patch4450:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4450
+Patch4451:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4451
+Patch4452:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4452
+Patch4453:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4453
+Patch4454:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4454
+Patch4455:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4455
+Patch4456:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4456
+Patch4457:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4457
+Patch4458:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4458
+Patch4459:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4459
+Patch4460:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4460
+Patch4461:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4461
+Patch4462:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4462
+Patch4463:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4463
+Patch4464:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4464
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
