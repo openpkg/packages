@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      Freeware
-Version:      2.1
-Release:      20210601
+Version:      2.2
+Release:      20220301
 
 #   list of sources
 Source0:      https://github.com/rrthomas/mmv/releases/download/v%{version}/mmv-%{version}.tar.gz
