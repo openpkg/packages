@@ -125,8 +125,6 @@ PreReq:       elasticsearch-xpack
         %{l_files_std} \
         '%config %{l_prefix}/etc/kibana/*' \
         '%dir %attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/etc/kibana' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/kibana/optimize' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/lib/kibana/optimize/.b*' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/kibana' \
         '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/kibana/*'
 
