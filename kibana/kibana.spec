@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      Apache
-Version:      7.9.3
-Release:      20201024
+Version:      8.0.1
+Release:      20220306
 
 #   list of sources
 Source0:      https://artifacts.elastic.co/downloads/kibana/kibana-%{version}-linux-x86_64.tar.gz
@@ -57,7 +57,7 @@ PreReq:       elasticsearch-xpack
     }
 
 %prep
-    %setup -q -n kibana-%{version}-linux-x86_64
+    %setup -q -n kibana-%{version}
 
 %build
     #   remove embedded Node (of Linux)
