@@ -1,7 +1,7 @@
 Index: make-bsd.mk
---- make-bsd.mk.orig	2021-10-28 20:46:58.000000000 +0200
-+++ make-bsd.mk	2021-10-29 22:31:44.421860000 +0200
-@@ -21,10 +21,10 @@
+--- make-bsd.mk.orig	2022-03-02 20:11:39.000000000 +0100
++++ make-bsd.mk	2022-03-06 10:19:15.492275000 +0100
+@@ -44,10 +44,10 @@
  	# C25519 in particular is almost UNUSABLE in heavy testing without it.
  node/Salsa20.o node/SHA512.o node/C25519.o node/Poly1305.o: CFLAGS = -Wall -O2 -g -pthread $(INCLUDES) $(DEFS)
  else
@@ -17,9 +17,9 @@ Index: make-bsd.mk
  
  ifeq ($(ZT_TRACE),1)
 Index: make-linux.mk
---- make-linux.mk.orig	2021-10-29 22:31:44.422241000 +0200
-+++ make-linux.mk	2021-10-29 22:36:13.584666000 +0200
-@@ -68,11 +68,11 @@
+--- make-linux.mk.orig	2022-03-06 10:19:15.492624000 +0100
++++ make-linux.mk	2022-03-06 10:26:52.348801000 +0100
+@@ -66,11 +66,11 @@
  	# C25519 in particular is almost UNUSABLE in -O0 even on a 3ghz box!
  node/Salsa20.o node/SHA512.o node/C25519.o node/Poly1305.o: CXXFLAGS=-Wall -O2 -g -pthread $(INCLUDES) $(DEFS)
  else
@@ -33,12 +33,12 @@ Index: make-linux.mk
 +	CXXFLAGS?=-O2
 +	override CXXFLAGS+=-std=c++11 -pthread $(INCLUDES) -DNDEBUG $(DEFS)
 +	LDFLAGS=
+ 	RUSTFLAGS=--release
  endif
  
- ifeq ($(ZT_QNAP), 1)
 Index: osdep/OSUtils.cpp
---- osdep/OSUtils.cpp.orig	2021-10-28 20:46:58.000000000 +0200
-+++ osdep/OSUtils.cpp	2021-10-29 22:31:44.422724000 +0200
+--- osdep/OSUtils.cpp.orig	2022-03-02 20:11:39.000000000 +0100
++++ osdep/OSUtils.cpp	2022-03-06 10:19:15.493061000 +0100
 @@ -368,75 +368,7 @@
  
  std::string OSUtils::platformDefaultHomePath()
