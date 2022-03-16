@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
-Version:      600
-Release:      20220108
+Version:      603
+Release:      20220317
 
 #   list of sources
-Source0:      http://www.greenwoodsoftware.com/less/less-%{version}.tar.gz
+Source0:      http://www.greenwoodsoftware.com/less/less-%{version}-beta.tar.gz
 Source1:      lesspipe
 Source2:      rc.less
 Patch0:       less.patch
