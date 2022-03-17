@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_mqtt      4.3.5
-%define       V_mqtt_snap 20220207
+%define       V_mqtt      4.3.7
+%define       V_mqtt_snap 20220317
 
 #   package information
 Name:         mqtt
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_mqtt}
-Release:      20220207
+Release:      20220317
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mqtt/mqtt-%{V_mqtt}-%{V_mqtt_snap}.tar.xz
