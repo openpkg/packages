@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      7.0.3
-Release:      20210916
+Version:      8.0.0
+Release:      20220320
 
 #   list of sources
 Source0:      https://github.com/mitmproxy/mitmproxy/archive/v%{version}.tar.gz
