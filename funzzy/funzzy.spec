@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.3.3
-%define       V_snap  20210102
+%define       V_opkg  0.4.0
+%define       V_snap  20220322
 
 #   package information
 Name:         funzzy
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_opkg}.%{V_snap}
-Release:      20210102
+Release:      20220322
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/funzzy/funzzy-%{V_snap}.tar.xz
