@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_kustomize_base 4.5.2
-%define       V_kustomize_snap 20220210
+%define       V_kustomize_base 4.5.3
+%define       V_kustomize_snap 20220325
 
 #   package information
 Name:         kustomize
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_kustomize_base}.%{V_kustomize_snap}
-Release:      20220210
+Release:      20220325
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kustomize/kustomize-%{V_kustomize_snap}.tar.xz
