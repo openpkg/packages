@@ -24,7 +24,7 @@
 #   package version
 %define       V_major 2.13
 %define       V_minor 3
-%define       V_perl  2.01080607
+%define       V_perl  2.03052102
 
 #   package information
 Name:         pari
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20211025
+Release:      20220325
 
 #   package options
 %option       with_perl  no
@@ -45,7 +45,6 @@ Release:      20211025
 #   list of sources
 Source0:      http://pari.math.u-bordeaux.fr/pub/pari/unix/pari-%{version}.tar.gz
 Source1:      http://www.cpan.org/modules/by-module/Math/Math-Pari-%{V_perl}.tar.gz
-Patch0:       pari.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, perl
@@ -80,7 +79,6 @@ PreReq:       perl
     %setup -q
     %setup -q -D -T -a 1
     chmod u+w Math-Pari-%{V_perl}/*
-    %patch -p0
     %{l_shtool} subst \
         -e 's;^\(install:.*\) install-doc \(.*\);\1 \2;' \
         config/Makefile.SH
@@ -111,7 +109,7 @@ PreReq:       perl
     %{l_prefix}/bin/perl-openpkg \
         -d Math-Pari-%{V_perl} \
         --args "paridir=\"$paridir\"" \
-        --args "parihdr=\"$parihdr\"" \
+        --args "pariincludes=\"$parihdr\"" \
         --args "parilib=\"$parilib\"" \
         configure build
 %endif
