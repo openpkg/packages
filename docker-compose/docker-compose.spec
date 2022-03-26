@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_docker_compose_base  2.2.3
-%define       V_docker_compose_snap  20220107
+%define       V_docker_compose_base  2.3.4
+%define       V_docker_compose_snap  20220326
 
 #   package information
 Name:         docker-compose
@@ -36,12 +36,11 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_docker_compose_base}.%{V_docker_compose_snap}
-Release:      20220107
+Release:      20220326
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker-compose/docker-compose-%{V_docker_compose_snap}.tar.xz
 Source1:      docker-compose.1
-Patch0:       docker-compose.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -62,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, docker
 
 %prep
     %setup -q -n docker-compose
-    %patch -p0
+    chmod -R a+rw .
 
 %build
     #   build package
