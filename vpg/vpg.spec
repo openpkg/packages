@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_vpg      0.9.4
-%define       V_vpg_snap 20210110
+%define       V_vpg      1.0.0
+%define       V_vpg_snap 20220326
 
 #   package information
 Name:         vpg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      MIT
 Version:      %{V_vpg}
-Release:      20210110
+Release:      20220326
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vpg/vpg-%{V_vpg}-%{V_vpg_snap}.tar.gz
