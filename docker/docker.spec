@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 20.10.12
-%define       V_snap 20220101
+%define       V_opkg 20.10.14
+%define       V_snap 20220324
 
 #   package information
 Name:         docker
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20220101
+Release:      20220326
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker/docker-%{V_snap}.tar.xz
@@ -78,12 +78,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
             -X 'github.com/docker/cli/cli/version.BuildTime=$date' \
             -X 'github.com/docker/cli/cli/version.Version=%{V_opkg}'" \
         -o docker \
-        ./cmd/docker/docker.go
+        ./cmd/docker
 
     #   build manpages
-    (   cd $GOPATH/src/github.com/docker/cli/man
-        %{l_shtool} subst -e 's;go-md2man;md2man;g' md2man-all.sh
-        sh md2man-all.sh
+    (   cd $GOPATH/src/github.com/docker/cli
+        %{l_shtool} subst -e 's;/tmp/go-md2man;md2man;g' scripts/docs/generate-man.sh
+        %{l_make} %{l_mflags} manpages
     ) || exit $?
 
 %install
