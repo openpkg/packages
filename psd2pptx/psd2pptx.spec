@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_psd2pptx      0.9.6
-%define       V_psd2pptx_snap 20191222
+%define       V_psd2pptx      1.0.3
+%define       V_psd2pptx_snap 20220326
 
 #   package information
 Name:         psd2pptx
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Print
 License:      MIT
 Version:      %{V_psd2pptx}
-Release:      20191222
+Release:      20220326
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/psd2pptx/psd2pptx-%{V_psd2pptx}-%{V_psd2pptx_snap}.tar.xz
