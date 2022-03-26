@@ -83,6 +83,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build manpages
     (   cd $GOPATH/src/github.com/docker/cli
         %{l_shtool} subst -e 's;/tmp/go-md2man;md2man;g' scripts/docs/generate-man.sh
+        export DISABLE_WARN_OUTSIDE_CONTAINER=1
         %{l_make} %{l_mflags} manpages
     ) || exit $?
 
