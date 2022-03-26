@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_autorespond      1.0.1
-%define       V_autorespond_snap 20210811
+%define       V_autorespond      1.0.2
+%define       V_autorespond_snap 20220326
 
 #   package information
 Name:         autorespond
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      MIT
 Version:      %{V_autorespond}
-Release:      20210811
+Release:      20220326
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/autorespond/autorespond-%{V_autorespond}-%{V_autorespond_snap}.tar.gz
