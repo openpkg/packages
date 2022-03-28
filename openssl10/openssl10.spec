@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_openssl 1.0.2u
-%define       V_zlib    1.2.11
+%define       V_zlib    1.2.12
 
 #   package information
 Name:         openssl10
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_openssl}
-Release:      20220122
+Release:      20220328
 
 #   package options
 %option       with_zlib     no
