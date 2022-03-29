@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      MIT
-Version:      2.0.0
-Release:      20201030
+Version:      2.1.0
+Release:      20220329
 
 #   list of sources
 Source0:      http://ceres-solver.org/ceres-solver-%{version}.tar.gz
