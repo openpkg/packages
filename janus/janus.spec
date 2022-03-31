@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      0.11.5
-Release:      20211018
+Version:      1.0.0
+Release:      20220331
 
 #   list of sources
 Source0:      https://github.com/meetecho/janus-gateway/archive/v%{version}.tar.gz
@@ -78,7 +78,7 @@ PreReq:       opus, vorbis-libs, curl, paho, usrsctp, sofia-sip, lua
     %{l_bash} ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --enable-plugin-duktape \
+        --disable-plugin-duktape \
         --enable-plugin-lua \
         --disable-rabbitmq
 

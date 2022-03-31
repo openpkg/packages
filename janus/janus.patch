@@ -1,7 +1,7 @@
 Index: configure.ac
---- configure.ac.orig	2021-10-18 17:46:53.000000000 +0200
-+++ configure.ac	2021-10-18 20:30:02.167603000 +0200
-@@ -20,39 +20,12 @@
+--- configure.ac.orig	2022-03-03 11:44:38.000000000 +0100
++++ configure.ac	2022-03-31 09:24:54.989302000 +0200
+@@ -20,35 +20,9 @@
  # Common CFLAGS
  CFLAGS="$CFLAGS \
  	-fPIC \
@@ -16,7 +16,6 @@ Index: configure.ac
 -	-Wformat-security \
 -	-Wformat=2 \
 -	-Winit-self \
--	-Winline \
 -	-Wlarger-than=65537 \
 -	-Wmissing-declarations \
 -	-Wmissing-format-attribute \
@@ -24,11 +23,6 @@ Index: configure.ac
 -	-Wmissing-noreturn \
 -	-Wmissing-prototypes \
 -	-Wnested-externs \
- 	-Wno-aggregate-return \
- 	-Wno-missing-field-initializers \
- 	-Wno-redundant-decls \
- 	-Wno-undef \
--	-Wno-unused-parameter \
 -	-Wold-style-definition \
 -	-Wpacked \
 -	-Wpointer-arith \
@@ -36,13 +30,15 @@ Index: configure.ac
 -	-Wstrict-prototypes \
 -	-Wswitch-default \
 -	-Wunused \
+ 	-Wno-unused-parameter \
+-	-Wno-unused-result \
 -	-Wwrite-strings \
 -	-Werror=implicit-function-declaration"
-+	-Wno-unused-parameter"
++	-Wno-unused-result"
  
  case "$CC" in
  *clang*)
-@@ -69,10 +42,8 @@
+@@ -65,10 +39,8 @@
  *)
  	# Specific gcc flags
  	CFLAGS="$CFLAGS \
@@ -53,11 +49,11 @@ Index: configure.ac
 +		"
  esac
  
- JANUS_VERSION=115
-Index: janus.c
---- janus.c.orig	2021-10-18 17:46:53.000000000 +0200
-+++ janus.c	2021-10-18 20:30:02.168236000 +0200
-@@ -395,7 +395,7 @@
+ JANUS_VERSION=1000
+Index: src/janus.c
+--- src/janus.c.orig	2022-03-03 11:44:38.000000000 +0100
++++ src/janus.c	2022-03-31 09:24:23.863666000 +0200
+@@ -398,7 +398,7 @@
  		g_snprintf(glib2_version, sizeof(glib2_version), "%d.%d.%d", glib_major_version, glib_minor_version, glib_micro_version);
  		json_object_set_new(deps, "glib2", json_string(glib2_version));
  		json_object_set_new(deps, "jansson", json_string(JANSSON_VERSION));
@@ -66,15 +62,15 @@ Index: janus.c
  		json_object_set_new(deps, "libsrtp", json_string(srtp_get_version_string()));
  	#ifdef HAVE_TURNRESTAPI
  		curl_version_info_data *curl_version = curl_version_info(CURLVERSION_NOW);
-@@ -5494,6 +5494,7 @@
- 		if (!transport) {
- 			JANUS_LOG(LOG_ERR, "\tCouldn't load transport plugin '%s': %s\n", transportent->d_name, dlerror());
+@@ -5582,6 +5582,7 @@
+ 			if (exit_on_dl_error)
+ 				exit(1);
  		} else {
 +            (void)dlerror();
  			create_t *create = (create_t*) dlsym(transport, "create");
  			const char *dlsym_error = dlerror();
  			if (dlsym_error) {
-@@ -5563,15 +5564,6 @@
+@@ -5653,15 +5654,6 @@
  		exit(1);	/* FIXME Should we really give up? */
  	}
  
@@ -90,10 +86,10 @@ Index: janus.c
  	/* Ok, Janus has started! Let the parent now about this if we're daemonizing */
  	if(daemonize) {
  		int code = 0;
-Index: plugins/janus_audiobridge.c
---- plugins/janus_audiobridge.c.orig	2021-10-18 17:46:53.000000000 +0200
-+++ plugins/janus_audiobridge.c	2021-10-18 20:30:02.169040000 +0200
-@@ -969,8 +969,10 @@
+Index: src/plugins/janus_audiobridge.c
+--- src/plugins/janus_audiobridge.c.orig	2022-03-03 11:44:38.000000000 +0100
++++ src/plugins/janus_audiobridge.c	2022-03-31 09:24:23.864631000 +0200
+@@ -1003,8 +1003,10 @@
  #endif
  #include <arpa/inet.h>
  #include <net/if.h>
@@ -104,10 +100,10 @@ Index: plugins/janus_audiobridge.c
  #include <sys/time.h>
  #include <poll.h>
  
-Index: transports/janus_websockets.c
---- transports/janus_websockets.c.orig	2021-10-18 17:46:53.000000000 +0200
-+++ transports/janus_websockets.c	2021-10-18 21:35:52.409893000 +0200
-@@ -383,6 +383,9 @@
+Index: src/transports/janus_websockets.c
+--- src/transports/janus_websockets.c.orig	2022-03-03 11:44:38.000000000 +0100
++++ src/transports/janus_websockets.c	2022-03-31 09:24:23.864864000 +0200
+@@ -384,6 +384,9 @@
  {
  	janus_config_item *item;
  	char item_name[255];
@@ -117,7 +113,7 @@ Index: transports/janus_websockets.c
  
  	item = janus_config_get(config, config_container, janus_config_type_item, prefix);
  	if(!item || !item->value || !janus_is_true(item->value)) {
-@@ -486,10 +489,8 @@
+@@ -487,10 +490,8 @@
  	}
  
  #ifdef __FreeBSD__
@@ -129,7 +125,7 @@ Index: transports/janus_websockets.c
  #endif
  #if defined(LWS_USE_UNIX_SOCK) || defined(LWS_WITH_UNIX_SOCK)
  	if (unixpath)
-@@ -529,9 +530,6 @@
+@@ -530,9 +531,6 @@
  	JANUS_LOG(LOG_WARN, "libwebsockets has been built without IPv6 support, will bind to IPv4 only\n");
  #endif
  
