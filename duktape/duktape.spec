@@ -36,6 +36,7 @@ Release:      20220331
 
 #   list of sources
 Source0:      http://duktape.org/duktape-%{version}.tar.xz
+Source1:      duktape.pc
 Patch0:       duktape.patch
 
 #   build information
@@ -76,13 +77,15 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/include \
-        $RPM_BUILD_ROOT%{l_prefix}/lib
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
     %{l_shtool} install -c -s -m 755 \
         duk $RPM_BUILD_ROOT%{l_prefix}/bin/duktape
     %{l_shtool} install -c -m 644 \
         src/duktape.h $RPM_BUILD_ROOT%{l_prefix}/include/
     %{l_shtool} install -c -m 644 \
         libduktape.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE duktape.pc} $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
