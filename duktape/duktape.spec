@@ -81,7 +81,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -s -m 755 \
         duk $RPM_BUILD_ROOT%{l_prefix}/bin/duktape
     %{l_shtool} install -c -m 644 \
-        src/duktape.h $RPM_BUILD_ROOT%{l_prefix}/include/
+        src/duktape.h \
+        src/duk_config.h \
+        $RPM_BUILD_ROOT%{l_prefix}/include/
     %{l_shtool} install -c -m 644 \
         libduktape.a $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
