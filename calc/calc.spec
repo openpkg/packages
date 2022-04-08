@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Algorithm
 License:      GPL
-Version:      2.14.0.14
-Release:      20211228
+Version:      2.14.1.0
+Release:      20220408
 
 #   list of sources
 Source0:      http://download.sourceforge.net/calc/calc-%{version}.tar.bz2
