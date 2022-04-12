@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  11
-%define       V_dist  20211008
+%define       V_opkg  12
+%define       V_dist  20220412
 
 #   package information
 Name:         p2cli
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}.%{V_dist}
-Release:      20211008
+Release:      20220412
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/p2cli/p2cli-%{V_dist}.tar.xz
