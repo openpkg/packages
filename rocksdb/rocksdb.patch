@@ -1,9 +1,9 @@
 Index: Makefile
---- Makefile.orig	2020-04-17 01:01:15.000000000 +0200
-+++ Makefile	2020-04-29 22:30:40.208941000 +0200
-@@ -218,15 +218,7 @@
+--- Makefile.orig	2022-04-07 20:38:53.000000000 +0200
++++ Makefile	2022-04-14 15:26:32.254207000 +0200
+@@ -287,15 +287,7 @@
  $(foreach path, $(missing_make_config_paths), \
- 	$(warning Warning: $(path) dont exist))
+ 	$(warning Warning: $(path) does not exist))
  
 -ifeq ($(PLATFORM), OS_AIX)
 -# no debug info
@@ -17,7 +17,7 @@ Index: Makefile
  
  ifeq ($(PLATFORM), OS_AIX)
  ARFLAGS = -X64 rs
-@@ -347,9 +339,6 @@
+@@ -469,9 +461,6 @@
  	WARNING_FLAGS += -Wno-unused-lambda-capture
  endif
  
@@ -27,19 +27,19 @@ Index: Makefile
  
  
  ifdef LUA_PATH
-@@ -750,7 +739,7 @@
- 	blackbox_crash_test_with_txn whitebox_crash_test_with_txn
+@@ -794,7 +783,7 @@
+ 	blackbox_crash_test_with_multiops_wp_txn
  
  
 -all: $(LIBRARY) $(BENCHMARKS) tools tools_lib test_libs $(TESTS)
 +all: $(LIBRARY)
  
- all_but_some_tests: $(LIBRARY) $(BENCHMARKS) tools tools_lib test_libs $(SUBSET)
+ all_but_some_tests: $(LIBRARY) $(BENCHMARKS) tools tools_lib test_libs $(ROCKSDBTESTS_SUBSET)
  
 Index: env/env_posix.cc
---- env/env_posix.cc.orig	2020-04-17 01:01:15.000000000 +0200
-+++ env/env_posix.cc	2020-04-29 20:54:24.900276000 +0200
-@@ -70,6 +70,11 @@
+--- env/env_posix.cc.orig	2022-04-07 20:38:53.000000000 +0200
++++ env/env_posix.cc	2022-04-14 15:26:32.254370000 +0200
+@@ -71,6 +71,11 @@
  #include "util/thread_local.h"
  #include "util/threadpool_imp.h"
  
@@ -52,9 +52,9 @@ Index: env/env_posix.cc
  #define TMPFS_MAGIC 0x01021994
  #endif
 Index: port/port_posix.h
---- port/port_posix.h.orig	2020-04-17 01:01:15.000000000 +0200
-+++ port/port_posix.h	2020-04-29 20:54:24.900569000 +0200
-@@ -31,7 +31,7 @@
+--- port/port_posix.h.orig	2022-04-07 20:38:53.000000000 +0200
++++ port/port_posix.h	2022-04-14 15:26:32.254506000 +0200
+@@ -37,7 +37,7 @@
      #define PLATFORM_IS_LITTLE_ENDIAN \
          (__DARWIN_BYTE_ORDER == __DARWIN_LITTLE_ENDIAN)
    #endif
@@ -63,7 +63,7 @@ Index: port/port_posix.h
    #include <sys/isa_defs.h>
    #ifdef _LITTLE_ENDIAN
      #define PLATFORM_IS_LITTLE_ENDIAN true
-@@ -45,7 +45,7 @@
+@@ -51,7 +51,7 @@
    #define PLATFORM_IS_LITTLE_ENDIAN (BYTE_ORDER == LITTLE_ENDIAN)
    #include <alloca.h>
  #elif defined(OS_FREEBSD) || defined(OS_OPENBSD) || defined(OS_NETBSD) || \
@@ -73,20 +73,21 @@ Index: port/port_posix.h
    #include <sys/types.h>
    #define PLATFORM_IS_LITTLE_ENDIAN (_BYTE_ORDER == _LITTLE_ENDIAN)
 Index: tools/ldb_cmd.cc
---- tools/ldb_cmd.cc.orig	2020-04-17 01:01:15.000000000 +0200
-+++ tools/ldb_cmd.cc	2020-04-29 20:54:24.901327000 +0200
-@@ -548,8 +548,8 @@
-       option_map_.find(option);
+--- tools/ldb_cmd.cc.orig	2022-04-07 20:38:53.000000000 +0200
++++ tools/ldb_cmd.cc	2022-04-14 15:27:52.346158000 +0200
+@@ -599,9 +599,9 @@
+     LDBCommandExecuteResult& exec_state) {
+   auto itr = option_map_.find(option);
    if (itr != option_map_.end()) {
-     try {
 -#if defined(CYGWIN)
--      value = strtol(itr->second.c_str(), 0, 10);
 +#if 1
-+      value = (int)strtol(itr->second.c_str(), 0, 10);
- #else
-       value = std::stoi(itr->second);
- #endif
-@@ -1560,8 +1560,8 @@
+     char* str_end = nullptr;
+-    value = strtol(itr->second.c_str(), &str_end, 10);
++    value = (int)strtol(itr->second.c_str(), &str_end, 10);
+     if (str_end == itr->second.c_str()) {
+       exec_state =
+           LDBCommandExecuteResult::Failed(option + " has an invalid value.");
+@@ -1862,8 +1862,8 @@
    itr = options.find(ARG_MAX_KEYS);
    if (itr != options.end()) {
      try {
@@ -97,7 +98,7 @@ Index: tools/ldb_cmd.cc
  #else
        max_keys_ = std::stoi(itr->second);
  #endif
-@@ -2512,8 +2512,8 @@
+@@ -2857,8 +2857,8 @@
    itr = options.find(ARG_MAX_KEYS);
    if (itr != options.end()) {
      try {
@@ -108,10 +109,21 @@ Index: tools/ldb_cmd.cc
  #else
        max_keys_scanned_ = std::stoi(itr->second);
  #endif
+@@ -3922,8 +3922,8 @@
+   auto itr = options.find(ARG_MAX_KEYS);
+   if (itr != options.end()) {
+     try {
+-#if defined(CYGWIN)
+-      max_keys_ = strtol(itr->second.c_str(), 0, 10);
++#if 1
++      max_keys_ = (int)strtol(itr->second.c_str(), 0, 10);
+ #else
+       max_keys_ = std::stoi(itr->second);
+ #endif
 Index: util/string_util.cc
---- util/string_util.cc.orig	2020-04-17 01:01:15.000000000 +0200
-+++ util/string_util.cc	2020-04-29 20:54:24.901666000 +0200
-@@ -296,7 +296,7 @@
+--- util/string_util.cc.orig	2022-04-07 20:38:53.000000000 +0200
++++ util/string_util.cc	2022-04-14 15:26:32.255352000 +0200
+@@ -326,7 +326,7 @@
  
  uint64_t ParseUint64(const std::string& value) {
    size_t endchar;
@@ -120,7 +132,7 @@ Index: util/string_util.cc
    uint64_t num = std::stoull(value.c_str(), &endchar);
  #else
    char* endptr;
-@@ -346,11 +346,11 @@
+@@ -376,11 +376,11 @@
  
  int ParseInt(const std::string& value) {
    size_t endchar;
@@ -134,7 +146,7 @@ Index: util/string_util.cc
    endchar = endptr - value.c_str();
  #endif
  
-@@ -368,7 +368,7 @@
+@@ -398,7 +398,7 @@
  }
  
  double ParseDouble(const std::string& value) {
