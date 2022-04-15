@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      4.7.1
-Release:      20220204
+Version:      4.9.0
+Release:      20220415
 
 #   list of sources
 Source0:      http://builds.matomo.org/piwik-%{version}.zip
@@ -78,7 +78,7 @@ PreReq:       mysql
 %prep
     %setup -q -T -c
     unzip -q -x %{SOURCE0}
-    %patch -p0 -d piwik
+    %patch -p0
 
 %build
     #   rename problematic files
