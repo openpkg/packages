@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
-Version:      9.0
-Release:      20210924
+Version:      9.1
+Release:      20220416
 
 #   package options
 %option       with_legacy  no
