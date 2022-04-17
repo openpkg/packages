@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20220317
+Release:      20220418
 
 #   package options
 %option       with_dnssec    no
@@ -47,6 +47,7 @@ Release:      20220317
 %option       with_fs        no
 %option       with_ldap      no
 %option       with_readline  no
+%option       with_http      no
 
 #   list of sources
 Source0:      ftp://ftp.isc.org/isc/bind9/%{V_dist}/bind-%{V_dist}.tar.xz
@@ -86,6 +87,10 @@ PreReq:       openldap, openssl
 %if "%{with_readline}" == "yes"
 BuildPreReq:  readline
 PreReq:       readline
+%endif
+%if "%{with_http}" == "yes"
+BuildPreReq:  nghttp2
+PreReq:       nghttp2
 %endif
 Conflicts:    powerdns
 
@@ -156,6 +161,12 @@ Conflicts:    powerdns
         --with-readline \
 %else
         --without-readline \
+%endif
+%if "%{with_http}" == "yes"
+        --enable-doh \
+        --with-libnghttp2 \
+%else
+        --disable-doh \
 %endif
         --disable-backtrace \
         --without-libxml2 \
