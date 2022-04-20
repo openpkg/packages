@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       17.9.0
-%define       V_dist       17.9.0
+%define       V_opkg       18.0.0
+%define       V_dist       18.0.0
 
 #   package information
 Name:         node
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20220408
+Release:      20220420
 
 #   package options
 %option       with_icu   yes
@@ -49,8 +49,8 @@ Patch0:       node.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, python, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl, libexecinfo, zlib, libuv, nghttp2
-PreReq:       openssl, libexecinfo, zlib, libuv, nghttp2
+BuildPreReq:  openssl30, libexecinfo, zlib, libuv, nghttp2
+PreReq:       openssl30, libexecinfo, zlib, libuv, nghttp2
 %if "%{with_icu}" == "yes"
 BuildPreReq:  icu
 PreReq:       icu
@@ -59,13 +59,13 @@ PreReq:       icu
 %description
     Node.js provides an easy way to build scalable network servers in
     JavaScript. It is an event-driven I/O environment based on Google V8
-    JavaScript virtual machine version 9.6.180.15.
+    JavaScript virtual machine version 10.1.124.8.
 
 %track
     prog node = {
         version   = %{V_dist}
         url       = https://nodejs.org/download/release/
-        regex     = v(17\.\d+\.\d+)/
+        regex     = v(18\.\d+\.\d+)/
     }
 
 %prep
@@ -86,8 +86,8 @@ PreReq:       icu
     cflags="$cflags -I`pwd`/deps/cares"
     cflags="$cflags -I`pwd`/deps/cares/include"
     cflags="$cflags -I`pwd`/deps/cares/src/lib"
-    cflags="$cflags %{l_cppflags}"
-    ldflags="%{l_ldflags}"
+    cflags="$cflags %{l_cppflags openssl30 .}"
+    ldflags="%{l_ldflags openssl30 .}"
     mkdir tool
     for tool in gcc g++ c%{l_nil}c c++; do
         ( echo "#!/bin/sh"
@@ -104,7 +104,7 @@ PreReq:       icu
     esac
     CC="gcc" \
     CXX="g++" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} -Wno-deprecated-declarations" \
     CXXFLAGS="%{l_cxxflags -O} -Wno-deprecated-declarations" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
@@ -112,8 +112,8 @@ PreReq:       icu
     %{l_prefix}/bin/python ./configure \
         --prefix=%{l_prefix} \
         --shared-openssl \
-        --shared-openssl-includes=%{l_prefix}/include \
-        --shared-openssl-libpath=%{l_prefix}/lib \
+        --shared-openssl-includes=%{l_prefix}/include/openssl30 \
+        --shared-openssl-libpath=%{l_prefix}/lib/openssl30 \
         --shared-openssl-libname="ssl,crypto" \
         --shared-zlib \
         --shared-zlib-includes=%{l_prefix}/include \
