@@ -37,7 +37,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_opkg}
-Release:      20220328
+Release:      20220420
 
 #   package options
 %option       with_zlib     no
@@ -168,12 +168,7 @@ PreReq:       zlib
       mkdir include/openssl30
       mv include/openssl include/openssl30/openssl
       cd man
-      rm -rf man3
-      for dir in man[1-9]; do
-          for file in `cd $dir; echo *`; do
-              mv $dir/$file $dir/openssl30_$file
-          done
-      done
+      rm -rf man*
     ) || exit $?
 %if "%{with_zlib}" == "yes"
     %{l_shtool} mkdir -f -p -m 755 \
