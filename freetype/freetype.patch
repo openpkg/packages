@@ -1,6 +1,6 @@
 Index: builds/unix/freetype-config.in
---- builds/unix/freetype-config.in.orig	2022-01-27 08:43:19.000000000 +0100
-+++ builds/unix/freetype-config.in	2022-03-31 22:21:55.114856000 +0200
+--- builds/unix/freetype-config.in.orig	2021-02-13 09:16:54.000000000 +0100
++++ builds/unix/freetype-config.in	2022-04-20 23:22:31.007911000 +0200
 @@ -43,7 +43,7 @@
  
    version=%ft_version%
@@ -36,17 +36,17 @@ Index: builds/unix/freetype-config.in
  
  if test "$echo_libs" = "yes" ; then
 Index: builds/unix/freetype2.in
---- builds/unix/freetype2.in.orig	2022-03-31 22:21:55.114988000 +0200
-+++ builds/unix/freetype2.in	2022-03-31 22:44:28.619686000 +0200
+--- builds/unix/freetype2.in.orig	2022-04-20 23:22:31.008051000 +0200
++++ builds/unix/freetype2.in	2022-04-20 23:23:37.995360000 +0200
 @@ -11,4 +11,4 @@
- Requires.private: %PKGCONFIG_REQUIRES_PRIVATE%
- Libs: %PKGCONFIG_LIBS%
- Libs.private: %PKGCONFIG_LIBS_PRIVATE%
+ Requires.private: %REQUIRES_PRIVATE%
+ Libs: -L${libdir} -lfreetype
+ Libs.private: %LIBS_PRIVATE%
 -Cflags: -I${includedir}/freetype2
 +Cflags: -I${includedir}/freetype
 Index: builds/unix/install.mk
---- builds/unix/install.mk.orig	2022-01-27 08:43:19.000000000 +0100
-+++ builds/unix/install.mk	2022-03-31 22:21:55.115161000 +0200
+--- builds/unix/install.mk.orig	2021-02-13 09:16:54.000000000 +0100
++++ builds/unix/install.mk	2022-04-20 23:22:31.008224000 +0200
 @@ -34,11 +34,11 @@
  # configured version overwrites the generic one.
  #
