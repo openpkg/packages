@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20220420
+Release:      20220421
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/drone/drone-%{V_dist}.tar.xz
