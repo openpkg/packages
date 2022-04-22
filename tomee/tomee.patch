@@ -1,6 +1,6 @@
 Index: conf/server.xml
---- conf/server.xml.orig	2021-08-31 16:50:22.000000000 +0200
-+++ conf/server.xml	2021-09-13 21:57:04.860467000 +0200
+--- conf/server.xml.orig	2022-04-13 17:06:12.000000000 +0200
++++ conf/server.xml	2022-04-22 11:49:15.197738000 +0200
 @@ -19,7 +19,7 @@
       define subcomponents such as "Valves" at this level.
       Documentation at /docs/config/server.html
@@ -26,25 +26,25 @@ Index: conf/server.xml
                 connectionTimeout="20000"
                 redirectPort="8443" />
      -->
-@@ -87,7 +87,7 @@
+@@ -86,7 +86,7 @@
           the SSLImplementation selected. JSSE style configuration is used below.
      -->
      <!--
 -    <Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol"
 +    <Connector address="127.0.0.1" port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol"
-                maxThreads="150" SSLEnabled="true">
+                maxThreads="150" SSLEnabled="true" xpoweredBy="false" server="Apache TomEE" >
          <SSLHostConfig>
              <Certificate certificateKeystoreFile="conf/localhost-rsa.jks"
-@@ -102,7 +102,7 @@
+@@ -101,7 +101,7 @@
           configuration is used below.
      -->
      <!--
 -    <Connector port="8443" protocol="org.apache.coyote.http11.Http11AprProtocol"
 +    <Connector address="127.0.0.1" port="8443" protocol="org.apache.coyote.http11.Http11AprProtocol"
-                maxThreads="150" SSLEnabled="true" >
-         <UpgradeProtocol className="org.apache.coyote.http2.Http2Protocol" xpoweredBy="false" server="Apache TomEE" />
+                maxThreads="150" SSLEnabled="true"  xpoweredBy="false" server="Apache TomEE" >
+         <UpgradeProtocol className="org.apache.coyote.http2.Http2Protocol" />
          <SSLHostConfig>
-@@ -117,7 +117,7 @@
+@@ -116,7 +116,7 @@
      <!-- Define an AJP 1.3 Connector on port 8009 -->
      <!--
      <Connector protocol="AJP/1.3"
@@ -53,7 +53,7 @@ Index: conf/server.xml
                 port="8009"
                 redirectPort="8443" />
      -->
-@@ -163,7 +163,7 @@
+@@ -162,7 +162,7 @@
          <!-- Access log processes all example.
               Documentation at: /docs/config/valve.html
               Note: The pattern used is equivalent to using pattern="common" -->
@@ -63,8 +63,8 @@ Index: conf/server.xml
                 pattern="%h %l %u %t &quot;%r&quot; %s %b" />
  
 Index: conf/tomcat-users.xml
---- conf/tomcat-users.xml.orig	2021-09-13 21:57:04.860622000 +0200
-+++ conf/tomcat-users.xml	2021-09-13 21:58:21.269067000 +0200
+--- conf/tomcat-users.xml.orig	2022-04-13 17:06:12.000000000 +0200
++++ conf/tomcat-users.xml	2022-04-22 11:26:51.216661000 +0200
 @@ -19,44 +19,12 @@
                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                xsi:schemaLocation="http://tomcat.apache.org/xml tomcat-users.xsd"
