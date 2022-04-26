@@ -29,12 +29,12 @@
 Name:         zed
 Summary:      Tools for Structured Data
 URL:          https://zed.brimdata.io/
-Vendor:       BrimData
+Vendor:       Brim Security Inc.
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
-License:      MIT
+License:      BSD
 Version:      %{V_zed_base}.%{V_zed_snap}
 Release:      20220426
 
