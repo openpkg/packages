@@ -29,7 +29,7 @@
 Name:         stunner
 Summary:      STUN/TURN Client Tool
 URL:          https://github.com/firefart/stunner
-Vendor:       Firefart
+Vendor:       Christian Mehlmauer
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
