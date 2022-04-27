@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache
 Version:      0.62.1
-Release:      20220423
+Release:      20220427
 
 #   list of sources
 Source0:      https://github.com/mesonbuild/meson/archive/%{version}.tar.gz
