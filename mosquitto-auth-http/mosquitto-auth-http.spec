@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_base}.%{V_snap}
-Release:      20211001
+Release:      20220427
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mosquitto-go-auth/mosquitto-go-auth-%{V_snap}.tar.xz
