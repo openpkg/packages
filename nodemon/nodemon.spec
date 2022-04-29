@@ -47,8 +47,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
 PreReq:       OpenPKG, openpkg >= 20160101, node
 
 %description
-   Nodemon is a utility that will monitor for any changes in your source
-   and automatically restart your server. Perfect for development.
+   Nodemon is a utility that will monitor for any changes in your
+   source and automatically restart your server. Perfect for development.
    Install it using npm. Just use nodemon instead of node to run your
    code, and now your process will automatically restart when your code
    changes.
