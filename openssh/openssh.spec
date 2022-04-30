@@ -22,10 +22,9 @@
 ##
 
 #   package versions
-%define       V_base        8.7
+%define       V_base        9.0
 %define       V_portable    p1
 %define       V_connect     100
-%define       V_hpn         8_4_P1-hpn-15.1
 
 #   package information
 Name:         openssh
@@ -38,21 +37,17 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20211001
+Release:      20220430
 
 #   package options
 %option       with_fsl          yes
 %option       with_connect      no
-%option       with_alias        no
-%option       with_chroot       no
-%option       with_ldap         no
 %option       with_pam          no
 %option       with_kerberos     no
 %option       with_skey         no
 %option       with_wrap         no
 %option       with_trysetpath   no
 %option       with_libedit      no
-%option       with_hpn          no
 
 #   list of sources
 Source0:      ftp://ftp3.usa.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-%{version}.tar.gz
@@ -66,11 +61,6 @@ Source7:      ssh-keyman.1
 Source8:      ssh-keyman.pod
 Source9:      http://download.openpkg.org/components/versioned/openssh-connect/openssh-connect-%{V_connect}.tar.gz
 Patch0:       openssh.patch
-Patch1:       openssh.patch.chroot
-Patch2:       openssh.patch.alias
-Patch3:       openssh.patch.lpk
-Patch4:       openssh.patch.scpbindir
-Patch5:       http://download.sourceforge.net/hpnssh/openssh-%{V_hpn}.diff
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
@@ -92,10 +82,6 @@ PreReq:       fsl
 %if "%{with_skey}" == "yes"
 BuildPreReq:  skey
 PreReq:       skey
-%endif
-%if "%{with_ldap}" == "yes"
-BuildPreReq:  openldap
-PreReq:       openldap
 %endif
 %if "%{with_wrap}" == "yes"
 BuildPreReq:  tcpwrappers
@@ -123,11 +109,6 @@ PreReq:       libedit
         url       = ftp://ftp3.usa.openbsd.org/pub/OpenBSD/OpenSSH/portable/
         regex     = openssh-(\d+\.\d+p\d+)\.tar\.gz
     }
-    prog openssh:hpn = {
-        version   = %{V_hpn}
-        url       = https://sourceforge.net/projects/hpnssh/files/
-        regex     = openssh-([0-9].+?)\.diff
-    }
 
 %prep
     #   unpack and patch distribution
@@ -135,22 +116,7 @@ PreReq:       libedit
 %if "%{with_connect}" == "yes"
     %setup -q -D -T -a 9
 %endif
-    %patch -p0 -P 0
-%if "%{with_chroot}" == "yes"
-    %patch -p0 -P 1
-%endif
-%if "%{with_alias}" == "yes"
-    %patch -p0 -P 2
-%endif
-%if "%{with_ldap}" == "yes"
-    %patch -p0 -P 3
-%endif
-%if "%{with_hpn}" == "yes"
-    cat %{SOURCE openssh-%{V_hpn}.diff} |\
-    sed -e '/^diff.*\/version\.h/,$d' | %{l_patch} -p1 -b
-    %{l_shtool} subst -e 's;\(SSH_VERSION SSH_PORTABLE\);\1 "-hpn";' version.h
-%endif
-    sed -e 's;@l_prefix@;%{l_prefix};g' %{SOURCE openssh.patch.scpbindir} | %{l_patch} -p0 -b
+    %patch -p0
     case "%{l_platform -t}" in
         *-darwin* )
             %{l_shtool} subst \
@@ -166,19 +132,9 @@ PreReq:       libedit
     #   configure package
     cflags=""
     ldflags=""
-%if "%{with_chroot}" == "yes"
-    cflags="$cflags -DUSE_CHROOT"
-%endif
-%if "%{with_alias}" == "yes"
-    cflags="$cflags -DUSE_ALIAS"
-%endif
 %if "%{with_pam}" == "yes"
     cflags="$cflags -I`%{l_rc} --query pam_incdir`"
     ldflags="$ldflags -L`%{l_rc} --query pam_libdir`"
-%endif
-%if "%{with_ldap}" == "yes"
-    cflags="$cflags -DLDAP_DEPRECATED"
-    ldflags="$ldflags -lldap -llber -lcrypto -lssl"
 %endif
     strip="--enable-strip"; %{l_shtool} path strip || strip="--disable-strip"
     CC="%{l_cc}" \
@@ -206,9 +162,6 @@ PreReq:       libedit
 %endif
 %if "%{with_wrap}" == "yes"
         --with-tcp-wrappers=%{l_prefix} \
-%endif
-%if "%{with_ldap}" == "yes"
-        --with-ldap=%{l_prefix} \
 %endif
 %if "%{with_libedit}" == "yes"
         --with-libedit=%{l_prefix} \
