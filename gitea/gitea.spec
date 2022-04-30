@@ -22,11 +22,6 @@
 ##
 
 #   package information
-%define       V_gitea_base  1.16.6
-%define       V_gitea_dist  1.16.6
-%define       V_gitea_snap  20220421
-
-#   package information
 Name:         gitea
 Summary:      Git Hosting Service
 URL:          http://gitea.io/
@@ -36,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MIT
-Version:      %{V_gitea_base}.%{V_gitea_snap}
-Release:      20220421
+Version:      1.16.6
+Release:      20220430
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/gitea/gitea-%{V_gitea_snap}.tar.xz
+Source0:      https://github.com/go-gitea/gitea/releases/download/v%{version}/gitea-src-%{version}.tar.gz
 Source1:      rc.gitea
 Source2:      gitea-serv.c
 Source3:      gitea-update.sh
@@ -56,23 +51,21 @@ PreReq:       git
 
 %track
     prog gitea = {
-        version   = %{V_gitea_dist}
+        version   = %{version}
         url       = https://github.com/go-gitea/gitea/releases
         regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n gitea
+    %setup -q -c -n gitea
 
 %build
-    #   patch sources
-    %{l_shtool} subst %{l_value -s -a} \
-        src/github.com/go-gitea/gitea/models/ssh_key_authorized_keys.go
-
     #   build program
-    (   export GOPATH=`pwd`
-        cd $GOPATH/src/github.com/go-gitea/gitea
-        go build -tags "sqlite" -v -o gitea main.go
+    (   export HOME=`pwd`
+        echo "%{version}" >VERSION
+        STORED_VERSION=1 \
+        TAGS="bindata sqlite sqlite_unlock_notify" \
+        %{l_make} %{l_mflags} build
     ) || exit $?
 
     #   build the setuid wrapper
@@ -103,18 +96,15 @@ PreReq:       git
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/go-gitea/gitea/gitea \
-        $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        gitea $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install setuid wrapper script
     %{l_shtool} install -c -s -m 755 \
         gitea-serv $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install run-time files
-    (   cd src/github.com/go-gitea/gitea
-        cp -r options public templates \
-            $RPM_BUILD_ROOT%{l_prefix}/share/gitea/
-    ) || exit $?
+    cp -r assets options public templates \
+        $RPM_BUILD_ROOT%{l_prefix}/share/gitea/
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
