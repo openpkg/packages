@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 2.9.0
-%define       V_opkg 2.9.0
+%define       V_dist 2.9.1
+%define       V_opkg 2.9.1
 
 #   package information
 Name:         sec
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        System
 License:      Open Source
 Version:      %{V_opkg}
-Release:      20210512
+Release:      20220504
 
 #   list of sources
 Source0:      http://download.sourceforge.net/simple-evcorr/sec-%{V_dist}.tar.gz
