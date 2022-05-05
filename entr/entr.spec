@@ -24,18 +24,18 @@
 #   package information
 Name:         entr
 Summary:      Run Arbitrary Commands When Files Change
-URL:          http://entrproject.org/
+URL:          http://eradman.com/entrproject/
 Vendor:       Eric Shane
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      ISC
-Version:      5.1
-Release:      20211228
+Version:      5.2
+Release:      20220505
 
 #   list of sources
-Source0:      http://entrproject.org/code/entr-%{version}.tar.gz
+Source0:      http://eradman.com/entrproject/code/entr-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
