@@ -1,7 +1,7 @@
 Index: src/github.com/docker/cli/cli-plugins/manager/manager_unix.go
---- src/github.com/docker/cli/cli-plugins/manager/manager_unix.go.orig	2021-11-03 11:16:50.000000000 +0100
-+++ src/github.com/docker/cli/cli-plugins/manager/manager_unix.go	2021-11-03 11:22:03.504396000 +0100
-@@ -3,6 +3,5 @@
+--- src/github.com/docker/cli/cli-plugins/manager/manager_unix.go.orig	2022-05-06 11:26:16.000000000 +0200
++++ src/github.com/docker/cli/cli-plugins/manager/manager_unix.go	2022-05-06 11:21:29.153304000 +0200
+@@ -4,6 +4,5 @@
  package manager
  
  var defaultSystemPluginDirs = []string{
@@ -10,18 +10,20 @@ Index: src/github.com/docker/cli/cli-plugins/manager/manager_unix.go
 +	"@l_prefix@/lib/docker/cli-plugins",
  }
 Index: src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go
---- src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go.orig	2021-11-03 11:16:50.000000000 +0100
-+++ src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go	2021-11-03 11:20:31.671933000 +0100
-@@ -1,4 +1,4 @@
+--- src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go.orig	2022-05-06 11:21:29.153617000 +0200
++++ src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go	2022-05-06 14:50:03.993455000 +0200
+@@ -1,5 +1,5 @@
+-//go:build !windows && !darwin && !linux
 -// +build !windows,!darwin,!linux
++//go:build !windows && !darwin && !linux && !freebsd
 +// +build !windows,!darwin,!linux,!freebsd
  
  package credentials
  
 Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go
---- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2021-11-03 11:16:50.000000000 +0100
-+++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go	2021-11-03 11:20:31.672071000 +0100
-@@ -63,7 +63,7 @@
+--- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2022-05-06 11:26:17.000000000 +0200
++++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go	2022-05-06 11:21:29.154011000 +0200
+@@ -73,7 +73,7 @@
  	s, ok := stat.(*syscall.Stat_t)
  
  	if ok {
@@ -31,9 +33,9 @@ Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/arc
  
  	return
 Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go
---- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2021-11-03 11:16:50.000000000 +0100
-+++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go	2021-11-03 11:20:31.672182000 +0100
-@@ -35,7 +35,7 @@
+--- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2022-05-06 11:26:17.000000000 +0200
++++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go	2022-05-06 11:21:29.154242000 +0200
+@@ -36,7 +36,7 @@
  }
  
  func getIno(fi os.FileInfo) uint64 {
