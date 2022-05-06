@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      BSD
-Version:      3.0.2
-Release:      20220125
+Version:      3.2.0
+Release:      20220506
 
 #   list of sources
 Source0:      https://github.com/jakubroztocil/httpie/archive/%{version}.tar.gz
