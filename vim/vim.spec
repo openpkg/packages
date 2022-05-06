@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  4859
+%define       V_pl  4877
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20220503
+Release:      20220506
 
 #   package options
 %option       with_features   normal
@@ -4911,6 +4911,24 @@ Patch4856:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4856
 Patch4857:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4857
 Patch4858:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4858
 Patch4859:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4859
+Patch4860:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4860
+Patch4861:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4861
+Patch4862:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4862
+Patch4863:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4863
+Patch4864:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4864
+Patch4865:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4865
+Patch4866:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4866
+Patch4867:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4867
+Patch4868:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4868
+Patch4869:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4869
+Patch4870:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4870
+Patch4871:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4871
+Patch4872:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4872
+Patch4873:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4873
+Patch4874:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4874
+Patch4875:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4875
+Patch4876:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4876
+Patch4877:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.4877
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
