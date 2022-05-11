@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_stunner_base  0.1.0
-%define       V_stunner_snap  20220426
+%define       V_stunner_base  0.2.0
+%define       V_stunner_snap  20220511
 
 #   package information
 Name:         stunner
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      CC-BY-SA
 Version:      %{V_stunner_base}.%{V_stunner_snap}
-Release:      20220426
+Release:      20220511
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/stunner/stunner-%{V_stunner_snap}.tar.xz
