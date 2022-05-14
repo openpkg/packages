@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Graphics
 License:      GPL
 Version:      2.12.1
-Release:      20220501
+Release:      20220514
 
 #   list of sources
 Source0:      http://download-mirror.savannah.gnu.org/releases/freetype/freetype-%{version}.tar.gz
@@ -41,6 +41,8 @@ Patch0:       freetype.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, grep
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  zlib, bzip2
+PreReq:       zlib, bzip2
 
 %description
     FreeType is a software font engine that is designed to be small,
@@ -77,9 +79,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
         --mandir=%{l_prefix}/man \
         --enable-freetype-config \
         --without-png \
-        --without-zlib \
-        --without-bzip2 \
         --without-harfbuzz \
+        --with-zlib \
+        --with-bzip2 \
         --disable-shared
     %{l_make} %{l_mflags}
 
