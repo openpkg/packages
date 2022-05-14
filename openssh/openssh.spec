@@ -37,7 +37,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20220430
+Release:      20220514
 
 #   package options
 %option       with_fsl          yes
@@ -130,7 +130,7 @@ PreReq:       libedit
 
 %build
     #   configure package
-    cflags=""
+    cflags="-DSCPBINDIR=\\\"%{l_prefix}/bin\\\""
     ldflags=""
 %if "%{with_pam}" == "yes"
     cflags="$cflags -I`%{l_rc} --query pam_incdir`"
