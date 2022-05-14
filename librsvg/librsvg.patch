@@ -1,18 +1,18 @@
 Index: Makefile.in
---- Makefile.in.orig	2022-04-23 23:32:56.390545000 +0200
-+++ Makefile.in	2022-04-23 23:33:19.596727000 +0200
+--- Makefile.in.orig	2022-05-13 20:04:10.549432000 +0200
++++ Makefile.in	2022-05-13 20:07:01.904718000 +0200
 @@ -485,7 +485,7 @@
  top_builddir = @top_builddir@
  top_srcdir = @top_srcdir@
- @HAVE_GI_DOCGEN_TRUE@RSVG_DOC = doc
+ @ENABLE_GTK_DOC_TRUE@RSVG_DOC = doc
 -SUBDIRS = . gdk-pixbuf-loader tests $(RSVG_DOC) win32
 +SUBDIRS = . gdk-pixbuf-loader
  NULL = 
  lib_LTLIBRARIES = librsvg-@RSVG_API_MAJOR_VERSION@.la
  noinst_LTLIBRARIES = librsvg_c_api.la
 Index: librsvg.pc.in
---- librsvg.pc.in.orig	2022-04-23 03:36:38.000000000 +0200
-+++ librsvg.pc.in	2022-04-23 23:32:56.390769000 +0200
+--- librsvg.pc.in.orig	2022-05-12 23:44:57.000000000 +0200
++++ librsvg.pc.in	2022-05-13 20:04:10.549682000 +0200
 @@ -6,7 +6,7 @@
  Name: librsvg
  Description: library that renders svg files
