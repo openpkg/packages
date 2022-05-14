@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_base 108
+%define       V_snap 20220514
+
 #   package information
 Name:         binaryen
 Summary:      WebAssembly Toolkit
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      105
-Release:      20220116
+Version:      %{V_base}
+Release:      20220514
 
 #   list of sources
-Source0:      https://github.com/WebAssembly/binaryen/archive/version_%{version}.tar.gz
+Source0:      http://download.openpkg.org/components/versioned/binaryen/binaryen-%{V_snap}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, cmake
@@ -55,13 +59,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog binaryen = {
-        version   = %{version}
+        version   = %{V_base}
         url       = https://github.com/WebAssembly/binaryen/releases
         regex     = version_(\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n binaryen-version_%{version}
+    %setup -q -n binaryen
 
 %build
     mkdir build
