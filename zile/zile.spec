@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Editor
 License:      GPL
-Version:      2.4.15
-Release:      20201107
+Version:      2.6.2
+Release:      20220515
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/zile/zile-%{version}.tar.gz
@@ -40,8 +40,8 @@ Source0:      http://ftp.gnu.org/gnu/zile/zile-%{version}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  ncurses
-PreReq:       ncurses
+BuildPreReq:  ncurses, glib, gee
+PreReq:       ncurses, glib, gee
 
 %description
     Zile is a small, fast, and powerful Emacs clone. It is very useful
@@ -75,6 +75,7 @@ PreReq:       ncurses
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     rm -f $RPM_BUILD_ROOT%{l_prefix}/info/dir
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
