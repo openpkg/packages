@@ -1,12 +1,12 @@
 Index: configure
---- configure.orig	2017-01-02 00:02:55.000000000 +0100
-+++ configure	2017-02-03 21:40:16.614954000 +0100
-@@ -4954,10 +4954,7 @@
- if $ac_preproc_ok; then :
+--- configure.orig	2022-05-15 14:58:59.000000000 +0200
++++ configure	2022-05-15 21:27:02.667019000 +0200
+@@ -6027,10 +6027,7 @@
+ then :
  
- else
--  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
--$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+ else $as_nop
+-  { { printf "%s\n" "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
+-printf "%s\n" "$as_me: error: in \`$ac_pwd':" >&2;}
 -as_fn_error $? "C preprocessor \"$CPP\" fails sanity check
 -See \`config.log' for more details" "$LINENO" 5; }
 +    :
@@ -14,14 +14,14 @@ Index: configure
  
  ac_ext=c
 Index: libcharset/configure
---- libcharset/configure.orig	2017-01-02 00:03:38.000000000 +0100
-+++ libcharset/configure	2017-02-03 21:40:16.616948000 +0100
-@@ -3148,10 +3148,7 @@
- if $ac_preproc_ok; then :
+--- libcharset/configure.orig	2022-05-15 14:59:11.000000000 +0200
++++ libcharset/configure	2022-05-15 21:27:15.494636000 +0200
+@@ -3713,10 +3713,7 @@
+ then :
  
- else
--  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
--$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
+ else $as_nop
+-  { { printf "%s\n" "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
+-printf "%s\n" "$as_me: error: in \`$ac_pwd':" >&2;}
 -as_fn_error $? "C preprocessor \"$CPP\" fails sanity check
 -See \`config.log' for more details" "$LINENO" 5; }
 +    :
@@ -29,8 +29,8 @@ Index: libcharset/configure
  
  ac_ext=c
 Index: src/Makefile.in
---- src/Makefile.in.orig	2016-12-04 18:12:21.000000000 +0100
-+++ src/Makefile.in	2017-02-03 21:40:16.617170000 +0100
+--- src/Makefile.in.orig	2019-01-27 23:07:13.000000000 +0100
++++ src/Makefile.in	2022-05-15 21:26:34.239143000 +0200
 @@ -111,11 +111,7 @@
  # ../lib/libiconv.la entirely.
  install : all force
@@ -45,13 +45,13 @@ Index: src/Makefile.in
  install-strip : force
  	case '$(INSTALL_PROGRAM)' in \
 Index: srclib/stdio.in.h
---- srclib/stdio.in.h.orig	2017-01-02 00:02:22.000000000 +0100
-+++ srclib/stdio.in.h	2017-02-03 21:41:32.897475000 +0100
-@@ -744,7 +744,6 @@
+--- srclib/stdio.in.h.orig	2022-01-04 09:33:30.000000000 +0100
++++ srclib/stdio.in.h	2022-05-15 21:26:34.239405000 +0200
+@@ -937,7 +937,6 @@
     removed it.  */
  #undef gets
  #if HAVE_RAW_DECL_GETS && !defined __cplusplus
 -_GL_WARN_ON_USE (gets, "gets is a security hole - use fgets instead");
  #endif
  
- #if @GNULIB_OBSTACK_PRINTF@ || @GNULIB_OBSTACK_PRINTF_POSIX@
+ #if @GNULIB_MDA_GETW@
