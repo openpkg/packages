@@ -23,11 +23,11 @@
 
 #   package version
 %define       V_python         3.10
-%define       V_setuptools     62.3.0
+%define       V_setuptools     62.3.1
 %define       V_setuptools_git 1.2
 %define       V_pip            22.1
 %define       V_pbr            5.9.0
-%define       V_cython         0.29.29
+%define       V_cython         0.29.30
 %define       V_incremental    21.3.0
 %define       V_dev            0.4.0
 %define       V_wheel          0.37.1
