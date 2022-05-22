@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      2.2.34
-Release:      20181104
+Release:      20220523
 
 #   package options
 %option       with_mpm_prefork          yes
@@ -97,8 +97,8 @@ BuildPreReq:  apr::with_ldap = yes
 PreReq:       apr::with_ldap = yes
 %endif
 %if "%{with_mod_ssl}" == "yes"
-BuildPreReq:  openssl >= 0.9.8
-PreReq:       openssl >= 0.9.8
+BuildPreReq:  openssl10
+PreReq:       openssl10
 PreReq:       x509
 %endif
 %if "%{with_mod_deflate}" == "yes"
@@ -145,8 +145,8 @@ BuildPreReq:  autoconf
     ) >config.cache
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
-    export CPPFLAGS="%{l_cppflags}"
-    export LDFLAGS="%{l_ldflags}"
+    export CPPFLAGS="%{l_cppflags openssl10 .}"
+    export LDFLAGS="%{l_ldflags openssl10 .}"
     export LIBS=""
     case "%{l_platform -t}" in
         *-sunos* ) LIBS="$LIBS -lrt" ;;
