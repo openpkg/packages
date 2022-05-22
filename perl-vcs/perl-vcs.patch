@@ -1,6 +1,6 @@
-Index: SVN-Look-0.42/Makefile.PL
---- SVN-Look-0.42/Makefile.PL.orig	2020-10-09 21:22:25.024735000 +0200
-+++ SVN-Look-0.42/Makefile.PL	2020-10-09 21:23:31.928449000 +0200
+Index: SVN-Look-0.43/Makefile.PL
+--- SVN-Look-0.43/Makefile.PL.orig	2020-10-09 21:22:25.024735000 +0200
++++ SVN-Look-0.43/Makefile.PL	2020-10-09 21:23:31.928449000 +0200
 @@ -3,31 +3,6 @@
  use strict;
  use warnings;
