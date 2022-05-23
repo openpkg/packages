@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 1.1
+%define       V_minor 35
+
 #   package information
 Name:         libxslt
 Summary:      XML Stylesheet Language (XSL) Transformation Library
@@ -31,15 +35,15 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT-style
-Version:      1.1.34
-Release:      20191031
+Version:      %{V_major}.%{V_minor}
+Release:      20220523
 
 #   package options
 %option       with_regexp  no
 %option       with_crypto  no
 
 #   list of sources
-Source0:      ftp://xmlsoft.org/libxslt/libxslt-%{version}.tar.gz
+Source0:      https://download.gnome.org/sources/libxslt/%{V_major}/libxslt-%{version}.tar.xz
 Patch0:       libxslt.patch
 
 #   build information
@@ -64,7 +68,7 @@ PreReq:       gcrypt
 %track
     prog libxslt = {
         version   = %{version}
-        url       = ftp://xmlsoft.org/libxslt/
+        url       = https://gitlab.gnome.org/GNOME/libxslt/-/releases
         regex     = libxslt-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
@@ -96,6 +100,7 @@ PreReq:       gcrypt
 %endif
         --without-debug \
         --without-python \
+        --enable-static \
         --disable-shared
     %{l_make} %{l_mflags -O}
 
