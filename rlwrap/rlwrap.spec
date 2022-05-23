@@ -32,10 +32,11 @@ Class:        PLUS
 Group:        Terminal
 License:      GPL
 Version:      0.42
-Release:      20141209
+Release:      20220523
 
 #   list of sources
 Source0:      http://utopia.knoware.nl/~hlub/rlwrap/rlwrap-%{version}.tar.gz
+Patch0:       rlwrap.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -59,6 +60,7 @@ PreReq:       readline
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
