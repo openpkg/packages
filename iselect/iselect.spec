@@ -32,10 +32,11 @@ Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      1.4.0
-Release:      20181229
+Release:      20220523
 
 #   list of sources
 Source0:      http://www.ossp.org/pkg/tool/iselect/iselect-%{version}.tar.gz
+Patch0:       iselect.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -60,6 +61,7 @@ PreReq:       ncurses
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
