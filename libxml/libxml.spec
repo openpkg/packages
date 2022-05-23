@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_major 2.9
+%define       V_minor 14
+
 #   package information
 Name:         libxml
 Summary:      Extensible Markup Language (XML) Parsing Library
@@ -31,14 +35,14 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT-style
-Version:      2.9.12
-Release:      20210514
+Version:      %{V_major}.%{V_minor}
+Release:      20220523
 
 #   package options
 %option       with_python no
 
 #   list of sources
-Source0:      ftp://xmlsoft.org/libxml2/libxml2-%{version}.tar.gz
+Source0:      https://download.gnome.org/sources/libxml2/%{V_major}/libxml2-%{version}.tar.xz
 Patch0:       libxml.patch
 
 #   build information
@@ -60,7 +64,7 @@ PreReq:       python
 %track
     prog libxml = {
         version   = %{version}
-        url       = ftp://xmlsoft.org/libxml2/
+        url       = https://gitlab.gnome.org/GNOME/libxml2/-/releases
         regex     = libxml2-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
