@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Filesystem
 License:      GPL
 Version:      1.1.15
-Release:      20160305
+Release:      20220523
 
 #   list of sources
 Source0:      https://github.com/miekg/rdup/archive/%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       rdup.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, autoconf
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  glib, pcre, libarchive, nettle
-PreReq:       glib, pcre, libarchive, nettle
+BuildPreReq:  glib, pcre, libarchive, nettle, openssl
+PreReq:       glib, pcre, libarchive, nettle, openssl
 
 %description
     rdup(1) is a utility inspired by rsync(1) and the Plan9 way of doing
@@ -72,7 +72,8 @@ PreReq:       glib, pcre, libarchive, nettle
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    LDFLAGS="%{l_ldflags} `pkg-config libarchive --libs-only-L`" \
+    LIBS="`pkg-config libarchive --libs-only-l`" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man
