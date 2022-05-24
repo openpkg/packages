@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2018-01-08 08:46:37.000000000 +0100
-+++ Makefile.in	2018-01-09 08:43:31.810267000 +0100
-@@ -69,10 +69,10 @@
+--- Makefile.in.orig	2022-05-18 04:54:14.000000000 +0200
++++ Makefile.in	2022-05-24 08:46:38.639261000 +0200
+@@ -59,10 +59,10 @@
    test $$has_opt = yes
  am__make_dryrun = (target_option=n; $(am__make_running_with_option))
  am__make_keepgoing = (target_option=k; $(am__make_running_with_option))
@@ -17,9 +17,9 @@ Index: Makefile.in
  install_sh_DATA = $(install_sh) -c -m 644
  install_sh_PROGRAM = $(install_sh) -c
 Index: configure
---- configure.orig	2018-01-08 08:46:37.000000000 +0100
-+++ configure	2018-01-09 08:43:31.811837000 +0100
-@@ -12303,7 +12303,7 @@
+--- configure.orig	2022-05-18 04:54:14.000000000 +0200
++++ configure	2022-05-24 08:46:38.640544000 +0200
+@@ -12551,7 +12551,7 @@
  
  
  OLD_CFLAGS=$CFLAGS
@@ -29,8 +29,8 @@ Index: configure
  $as_echo_n "checking for -Wall option... " >&6; }
  if ${ac_cv_wall+:} false; then :
 Index: src/auth/pool_hba.c
---- src/auth/pool_hba.c.orig	2018-01-08 08:46:37.000000000 +0100
-+++ src/auth/pool_hba.c	2018-01-09 08:44:29.980456000 +0100
+--- src/auth/pool_hba.c.orig	2022-05-18 04:54:14.000000000 +0200
++++ src/auth/pool_hba.c	2022-05-24 08:46:38.640873000 +0200
 @@ -29,6 +29,8 @@
  #include <string.h>
  #include <errno.h>
@@ -38,11 +38,22 @@ Index: src/auth/pool_hba.c
 +#include <sys/types.h>
 +#include <netinet/in.h>
  
- #include "pool.h"
- #include "auth/pool_hba.h"
+ #ifdef __FreeBSD__
+ #include <netinet/in.h>
+Index: src/include/utils/fe_ports.h
+--- src/include/utils/fe_ports.h.orig	2022-05-18 04:52:38.000000000 +0200
++++ src/include/utils/fe_ports.h	2022-05-24 17:51:16.667219000 +0200
+@@ -29,6 +29,7 @@
+ #endif
+ 
+ #include <stdlib.h>
++#include <stdarg.h>
+ #ifndef FE_PORTS
+ #define FE_PORTS
+ #include "parser/pg_config_manual.h"
 Index: src/parser/copyfuncs.c
---- src/parser/copyfuncs.c.orig	2018-01-08 08:46:37.000000000 +0100
-+++ src/parser/copyfuncs.c	2018-01-09 08:43:31.812400000 +0100
+--- src/parser/copyfuncs.c.orig	2022-05-18 04:54:14.000000000 +0200
++++ src/parser/copyfuncs.c	2022-05-24 08:46:38.641225000 +0200
 @@ -23,6 +23,7 @@
  
  #include "pool.h"
@@ -52,8 +63,8 @@ Index: src/parser/copyfuncs.c
  #include <stddef.h>
  #include "utils/palloc.h"
 Index: src/watchdog/wd_escalation.c
---- src/watchdog/wd_escalation.c.orig	2018-01-08 08:46:37.000000000 +0100
-+++ src/watchdog/wd_escalation.c	2018-01-09 08:43:31.812555000 +0100
+--- src/watchdog/wd_escalation.c.orig	2022-05-18 04:52:38.000000000 +0200
++++ src/watchdog/wd_escalation.c	2022-05-24 08:46:38.641303000 +0200
 @@ -26,6 +26,7 @@
  #include <stdlib.h>
  #include <unistd.h>
@@ -63,10 +74,10 @@ Index: src/watchdog/wd_escalation.c
  #ifdef __FreeBSD__
  #include <sys/wait.h>
 Index: src/watchdog/wd_if.c
---- src/watchdog/wd_if.c.orig	2018-01-08 08:46:37.000000000 +0100
-+++ src/watchdog/wd_if.c	2018-01-09 08:43:31.812696000 +0100
+--- src/watchdog/wd_if.c.orig	2022-05-18 04:52:38.000000000 +0200
++++ src/watchdog/wd_if.c	2022-05-24 08:46:38.641397000 +0200
 @@ -48,6 +48,7 @@
- #endif	/* __linux__ */
+ #endif							/* __linux__ */
  #include <arpa/inet.h>
  #include <ifaddrs.h>
 +#include <netinet/in.h>
