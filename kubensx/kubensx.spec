@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.2.0
-%define       V_dist  20201231
+%define       V_dist  20220524
 
 #   package information
 Name:         kubensx
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20201231
+Release:      20220524
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kubensx/kubensx-%{V_dist}.tar.xz
@@ -67,14 +67,17 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -v -o kubensx src/github.com/shyiko/kubensx/*.go
+    export GO111MODULE=off
+    cd src/github.com/shyiko/kubensx
+    go build -v -o kubensx kubensx.go
 
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        kubensx $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/shyiko/kubensx/kubensx \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
