@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Terminal
 License:      GPL
-Version:      4.8.25
-Release:      20200719
+Version:      4.8.28
+Release:      20220524
 
 #   list of sources
 Source0:      http://www.midnight-commander.org/downloads/mc-%{version}.tar.xz
@@ -70,7 +70,7 @@ PreReq:       ncurses, glib, pcre, gettext
     CFLAGS="%{l_cflags -O} %{l_cppflags ncurses .}" \
     CPPFLAGS="%{l_cppflags ncurses .}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lpcre -lintl" \
+    LIBS="-lncurses -lpcre -lintl" \
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc/mc \
