@@ -24,7 +24,7 @@
 #   package versions
 %define       V_mybatis       3.5.10
 %define       V_jdbc_mysql    5.1.49
-%define       V_jdbc_pgsql    42.3.5
+%define       V_jdbc_pgsql    42.3.6
 %define       V_jdbc_h2_vers  2.1.212
 %define       V_jdbc_h2_date  2022-04-09
 
