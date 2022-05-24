@@ -24,7 +24,7 @@
 #   package version
 %define       V_sqlshell      0.8.1
 %define       V_jdbc_mysql    5.1.49
-%define       V_jdbc_pgsql    42.3.5
+%define       V_jdbc_pgsql    42.3.6
 %define       V_jdbc_h2_vers  2.1.212
 %define       V_jdbc_h2_date  2022-04-09
 
@@ -39,7 +39,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_sqlshell}
-Release:      20220504
+Release:      20220524
 
 #   list of sources
 Source0:      http://cloud.github.com/downloads/bmc/sqlshell/sqlshell-%{V_sqlshell}-installer.jar
