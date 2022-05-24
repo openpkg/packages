@@ -23,12 +23,45 @@
 
 #   package versions
 %define       V_base    6.3
-%define       V_patches 0
+%define       V_patches 31
+%define       V_patch0  20211026
+%define       V_patch1  20211030
+%define       V_patch2  20211106
+%define       V_patch3  20211113
+%define       V_patch4  20211115
+%define       V_patch5  20211120
+%define       V_patch6  20211127
+%define       V_patch7  20211204
+%define       V_patch8  20211211
+%define       V_patch9  20211219
+%define       V_patch10 20211225
+%define       V_patch11 20220101
+%define       V_patch12 20220115
+%define       V_patch13 20220122
+%define       V_patch14 20220129
+%define       V_patch15 20220205
+%define       V_patch16 20220212
+%define       V_patch17 20220219
+%define       V_patch18 20220226
+%define       V_patch19 20220305
+%define       V_patch20 20220312
+%define       V_patch21 20220319
+%define       V_patch22 20220326
+%define       V_patch23 20220402
+%define       V_patch24 20220409
+%define       V_patch25 20220416
+%define       V_patch26 20220423
+%define       V_patch27 20220430
+%define       V_patch28 20220501
+%define       V_patch29 20220507
+%define       V_patch30 20220514
+%define       V_patch31 20220521
+%define       V_patchL  %{V_patch31}
 
 #   package information
 Name:         ncurses
 Summary:      Terminal Capability and Display Library
-URL:          http://www.gnu.org/software/ncurses/
+URL:          https://invisible-island.net/ncurses/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -36,13 +69,45 @@ Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}
-Release:      20211022
+Release:      20220524
 
 #   package options
 %option       with_widechar  no
 
 #   list of sources
-Source0:      ftp://ftp.invisible-island.net/ncurses/ncurses-%{V_base}.tar.gz
+Source0:      https://invisible-mirror.net/archives/ncurses/ncurses-%{V_base}.tar.gz
+Patch0:       https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch0}.patch.gz
+Patch1:       https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
+Patch2:       https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch2}.patch.gz
+Patch3:       https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch3}.patch.gz
+Patch4:       https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch4}.patch.gz
+Patch5:       https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch5}.patch.gz
+Patch6:       https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch6}.patch.gz
+Patch7:       https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch7}.patch.gz
+Patch8:       https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch8}.patch.gz
+Patch9:       https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch9}.patch.gz
+Patch10:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch10}.patch.gz
+Patch11:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch11}.patch.gz
+Patch12:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch12}.patch.gz
+Patch13:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch13}.patch.gz
+Patch14:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch14}.patch.gz
+Patch15:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch15}.patch.gz
+Patch16:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch16}.patch.gz
+Patch17:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch17}.patch.gz
+Patch18:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch18}.patch.gz
+Patch19:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch19}.patch.gz
+Patch20:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch20}.patch.gz
+Patch21:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch21}.patch.gz
+Patch22:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch22}.patch.gz
+Patch23:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch23}.patch.gz
+Patch24:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch24}.patch.gz
+Patch25:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch25}.patch.gz
+Patch26:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch26}.patch.gz
+Patch27:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch27}.patch.gz
+Patch28:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch28}.patch.gz
+Patch29:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch29}.patch.gz
+Patch30:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch30}.patch.gz
+Patch31:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch31}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
@@ -64,8 +129,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog ncurses = {
         version   = %{V_base}
-        url       = ftp://ftp.invisible-island.net/ncurses/
+        url       = https://invisible-mirror.net/archives/ncurses/
         regex     = ncurses-(__VER__)\.tar\.gz
+    }
+    prog ncurses:patchset = {
+        version   = %{V_patchL}
+        url       = https://invisible-mirror.net/archives/ncurses/%{V_base}/
+        regex     = ncurses-%{V_base}-(\d+)\.patch\.gz
     }
 
 %prep
@@ -76,6 +146,22 @@ PreReq:       OpenPKG, openpkg >= 20160101
     fi
     find . -name "*.orig" -print | xargs rm -f
     %patch -p0 -P 100
+    for patchfile in \
+        %{expand:%(i=0; while [ $i -le %{V_patches} ]; do %{l_shtool} echo -n " %%{PATCH$i}"; i=`expr $i + 1`; done)}
+    do
+        case "$patchfile" in
+            *-patch.sh.bz2 ) %{l_bzip2} -d -c $patchfile | %{l_patch} -p1 -f || true ;;
+            *-patch.sh.gz  ) %{l_bzip2} -d -c $patchfile | %{l_patch} -p1 -f || true ;;
+            *.sh.bz2       ) %{l_bzip2} -d -c $patchfile | sed -e 's;gzip -dc;%{l_gzip} -dc;' -e 's;patch -p1;%{l_patch} -p1 -f;' | sh - || true ;;
+            *.sh.gz        ) %{l_gzip}  -d -c $patchfile | sed -e 's;gzip -dc;%{l_gzip} -dc;' -e 's;patch -p1;%{l_patch} -p1 -f;' | sh - || true ;;
+            *.patch.bz2    ) %{l_bzip2} -d -c $patchfile | %{l_patch} -p1 -f || true ;;
+            *.patch.gz     ) %{l_gzip}  -d -c $patchfile | %{l_patch} -p1 -f || true ;;
+            * )
+                echo "Unknown patch format" | %{l_rpmtool} msg -b -t error 1>&2
+                exit 1
+                ;;
+        esac
+    done
 
 %build
     %{l_shtool} subst \
