@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      1.21.3
-Release:      20220301
+Release:      20220525
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
@@ -83,6 +83,7 @@ PreReq:       openssl
         --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/wget \
         --with-ssl=openssl \
+        --without-libpsl \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
