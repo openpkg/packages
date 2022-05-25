@@ -50,12 +50,13 @@
 %define       V_crypt_ecb             2.22
 %define       V_crypt_cbc             3.03
 %define       V_crypt_openssl_bignum  0.04
-%define       V_crypt_openssl_dsa     0.14
-%define       V_crypt_openssl_rsa     0.26
 %define       V_crypt_openssl_random  0.04
-%define       V_crypt_openssl_x509    1.807
+%define       V_crypt_openssl_guess   0.15
+%define       V_crypt_openssl_dsa     0.20
+%define       V_crypt_openssl_rsa     0.32
+%define       V_crypt_openssl_x509    1.914
 %define       V_crypt_rijndael        1.12
-%define       V_crypt_twofish2        1.02
+%define       V_crypt_twofish2        1.03
 %define       V_crypt_ciphersaber     1.01
 %define       V_crypt_dh              0.06
 %define       V_digest_crc            0.23
@@ -75,7 +76,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20210421
+Release:      20220525
 
 #   package options
 %option       with_pari  no
@@ -106,21 +107,22 @@ Source21:     http://www.cpan.org/authors/id/A/AP/APPEL/Crypt-ECB-%{V_crypt_ecb}
 Source22:     http://www.cpan.org/authors/id/L/LD/LDS/Crypt-CBC-%{V_crypt_cbc}.tar.gz
 Source23:     http://www.cpan.org/authors/id/I/IR/IROBERTS/Crypt-OpenSSL-Bignum-%{V_crypt_openssl_bignum}.tar.gz
 Source24:     http://www.cpan.org/authors/id/I/IR/IROBERTS/Crypt-OpenSSL-Random-%{V_crypt_openssl_random}.tar.gz
-Source25:     http://www.cpan.org/authors/id/T/TJ/TJMATHER/Crypt-OpenSSL-DSA-%{V_crypt_openssl_dsa}.tar.gz
-Source26:     http://www.cpan.org/authors/id/I/IR/IROBERTS/Crypt-OpenSSL-RSA-%{V_crypt_openssl_rsa}.tar.gz
-Source27:     http://www.cpan.org/authors/id/D/DA/DANIEL/Crypt-OpenSSL-X509-%{V_crypt_openssl_x509}.tar.gz
-Source28:     http://www.cpan.org/authors/id/R/RJ/RJBS/Data-UUID-%{V_data_uuid}.tar.gz
-Source29:     http://www.cpan.org/authors/id/S/SO/SOENKE/String-CRC32-%{V_string_crc32}.tar.gz
-Source30:     http://www.cpan.org/authors/id/B/BD/BDFOY/Crypt-Rijndael-%{V_crypt_rijndael}.tar.gz
-Source31:     http://www.cpan.org/authors/id/O/OL/OLIMAUL/Digest-CRC-%{V_digest_crc}.tar.gz
-Source32:     http://www.cpan.org/authors/id/J/JC/JCDUQUE/Digest-EMAC-%{V_digest_emac}.tar.gz
-Source33:     http://www.cpan.org/authors/id/A/AV/AVAR/Digest-Whirlpool-%{V_digest_whirlpool}.tar.gz
-Source34:     http://www.cpan.org/authors/id/M/ML/MLEHMANN/Crypt-Twofish2-%{V_crypt_twofish2}.tar.gz
-Source35:     http://www.cpan.org/authors/id/C/CH/CHROMATIC/Crypt-CipherSaber-%{V_crypt_ciphersaber}.tar.gz
-Source36:     http://www.cpan.org/authors/id/B/BT/BTROTT/Crypt-DH-%{V_crypt_dh}.tar.gz
-Source37:     http://www.cpan.org/authors/id/V/VI/VIPUL/Crypt-Random-%{V_crypt_random}.tar.gz
-Source38:     http://www.cpan.org/authors/id/V/VI/VIPUL/Crypt-Primes-%{V_crypt_primes}.tar.gz
-Source39:     http://www.cpan.org/authors/id/D/DE/DELTA/Digest-Perl-MD5-%{V_digest_md5_perl}.tar.gz
+Source25:     http://www.cpan.org/authors/id/A/AK/AKIYM/Crypt-OpenSSL-Guess-%{V_crypt_openssl_guess}.tar.gz
+Source26:     http://www.cpan.org/authors/id/K/KM/KMX/Crypt-OpenSSL-DSA-%{V_crypt_openssl_dsa}.tar.gz
+Source27:     http://www.cpan.org/authors/id/T/TO/TODDR/Crypt-OpenSSL-RSA-%{V_crypt_openssl_rsa}.tar.gz
+Source28:     http://www.cpan.org/authors/id/J/JO/JONASBN/Crypt-OpenSSL-X509-%{V_crypt_openssl_x509}.tar.gz
+Source29:     http://www.cpan.org/authors/id/R/RJ/RJBS/Data-UUID-%{V_data_uuid}.tar.gz
+Source30:     http://www.cpan.org/authors/id/S/SO/SOENKE/String-CRC32-%{V_string_crc32}.tar.gz
+Source31:     http://www.cpan.org/authors/id/B/BD/BDFOY/Crypt-Rijndael-%{V_crypt_rijndael}.tar.gz
+Source32:     http://www.cpan.org/authors/id/O/OL/OLIMAUL/Digest-CRC-%{V_digest_crc}.tar.gz
+Source33:     http://www.cpan.org/authors/id/J/JC/JCDUQUE/Digest-EMAC-%{V_digest_emac}.tar.gz
+Source34:     http://www.cpan.org/authors/id/A/AV/AVAR/Digest-Whirlpool-%{V_digest_whirlpool}.tar.gz
+Source35:     http://www.cpan.org/authors/id/M/ML/MLEHMANN/Crypt-Twofish2-%{V_crypt_twofish2}.tar.gz
+Source36:     http://www.cpan.org/authors/id/C/CH/CHROMATIC/Crypt-CipherSaber-%{V_crypt_ciphersaber}.tar.gz
+Source37:     http://www.cpan.org/authors/id/B/BT/BTROTT/Crypt-DH-%{V_crypt_dh}.tar.gz
+Source38:     http://www.cpan.org/authors/id/V/VI/VIPUL/Crypt-Random-%{V_crypt_random}.tar.gz
+Source39:     http://www.cpan.org/authors/id/V/VI/VIPUL/Crypt-Primes-%{V_crypt_primes}.tar.gz
+Source40:     http://www.cpan.org/authors/id/D/DE/DELTA/Digest-Perl-MD5-%{V_digest_md5_perl}.tar.gz
 Patch0:       perl-crypto.patch
 
 #   build information
@@ -163,9 +165,10 @@ PreReq:       pari, pari::with_perl = yes
     - Crypt::ECB (%{V_crypt_ecb})
     - Crypt::CBC (%{V_crypt_cbc})
     - Crypt::OpenSSL::Bignum (%{V_crypt_openssl_bignum})
+    - Crypt::OpenSSL::Random (%{V_crypt_openssl_random})
+    - Crypt::OpenSSL::Guess (%{V_crypt_openssl_guess})
     - Crypt::OpenSSL::DSA (%{V_crypt_openssl_dsa})
     - Crypt::OpenSSL::RSA (%{V_crypt_openssl_rsa})
-    - Crypt::OpenSSL::Random (%{V_crypt_openssl_random})
     - Crypt::OpenSSL::X509 (%{V_crypt_openssl_x509})
     - Crypt::Rijndael (%{V_crypt_rijndael})
     - Crypt::Twofish2 (%{V_crypt_twofish2})
@@ -314,24 +317,29 @@ PreReq:       pari, pari::with_perl = yes
         url       = http://www.cpan.org/authors/id/I/IR/IROBERTS/
         regex     = Crypt-OpenSSL-Bignum-(__VER__)\.tar\.gz
     }
-    prog perl-crypto:Crypt-OpenSSL-DSA = {
-        version   = %{V_crypt_openssl_dsa}
-        url       = http://www.cpan.org/authors/id/T/TJ/TJMATHER/
-        regex     = Crypt-OpenSSL-DSA-(__VER__)\.tar\.gz
-    }
-    prog perl-crypto:Crypt-OpenSSL-RSA = {
-        version   = %{V_crypt_openssl_rsa}
-        url       = http://www.cpan.org/authors/id/I/IR/IROBERTS/
-        regex     = Crypt-OpenSSL-RSA-(__VER__)\.tar\.gz
-    }
     prog perl-crypto:Crypt-OpenSSL-Random = {
         version   = %{V_crypt_openssl_random}
         url       = http://www.cpan.org/authors/id/I/IR/IROBERTS/
         regex     = Crypt-OpenSSL-Random-(__VER__)\.tar\.gz
     }
+    prog perl-crypto:Crypt-OpenSSL-Guess = {
+        version   = %{V_crypt_openssl_guess}
+        url       = http://www.cpan.org/authors/id/A/AK/AKIYM/
+        regex     = Crypt-OpenSSL-Guess-(__VER__)\.tar\.gz
+    }
+    prog perl-crypto:Crypt-OpenSSL-DSA = {
+        version   = %{V_crypt_openssl_dsa}
+        url       = http://www.cpan.org/authors/id/K/KM/KMX/
+        regex     = Crypt-OpenSSL-DSA-(__VER__)\.tar\.gz
+    }
+    prog perl-crypto:Crypt-OpenSSL-RSA = {
+        version   = %{V_crypt_openssl_rsa}
+        url       = http://www.cpan.org/authors/id/T/TO/TODDR/
+        regex     = Crypt-OpenSSL-RSA-(__VER__)\.tar\.gz
+    }
     prog perl-crypto:Crypt-OpenSSL-X509 = {
         version   = %{V_crypt_openssl_x509}
-        url       = http://www.cpan.org/authors/id/D/DA/DANIEL/
+        url       = https://www.cpan.org/authors/id/J/JO/JONASBN/
         regex     = Crypt-OpenSSL-X509-(__VER__)\.tar\.gz
     }
     prog perl-crypto:Crypt-Rijndael = {
@@ -418,11 +426,12 @@ PreReq:       pari, pari::with_perl = yes
     %setup -q -T -D -a 34
     %setup -q -T -D -a 35
     %setup -q -T -D -a 36
-%if "%{with_pari}" == "yes"
     %setup -q -T -D -a 37
+%if "%{with_pari}" == "yes"
     %setup -q -T -D -a 38
-%endif
     %setup -q -T -D -a 39
+%endif
+    %setup -q -T -D -a 40
     %patch -p0
 
 %build
@@ -466,11 +475,12 @@ PreReq:       pari, pari::with_perl = yes
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE34} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE35} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE36} configure build install
-%if "%{with_pari}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE37} configure build install
+%if "%{with_pari}" == "yes"
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE38} configure build install
-%endif
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE39} configure build install
+%endif
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE40} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std} `cat perl-openpkg-files`
 
