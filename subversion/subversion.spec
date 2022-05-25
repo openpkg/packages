@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.14.1
-%define       V_opkg      1.14.1
+%define       V_dist      1.14.2
+%define       V_opkg      1.14.2
 
 #   package information
 Name:         subversion
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20210211
+Release:      20220525
 
 #   package options
 %option       with_fsl      yes
@@ -102,17 +102,17 @@ PreReq:       sasl
     #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags libxml2 .} -DSQLITE_THREADSAFE=1" \
+    CPPFLAGS="%{l_cppflags libxml2 openssl10 .} -DSQLITE_THREADSAFE=1" \
 %if "%{with_sasl}" == "yes" && "%{with_db}" == "yes"
-    LDFLAGS="%{l_ldflags} `pkg-config serf-1 db sasl --libs-only-L` %{l_fsl_ldflags}" \
-    LIBS="`pkg-config serf-1 db sasl --libs-only-l` -lz %{l_fsl_libs}" \
+    LDFLAGS="%{l_ldflags openssl10 .} `pkg-config serf-1 db sasl --libs-only-L` %{l_fsl_ldflags}" \
+    LIBS="`pkg-config serf-1 db sasl --libs-only-l` -lz %{l_fsl_libs} -lm" \
 %else
 %if "%{with_sasl}" == "yes"
-    LDFLAGS="%{l_ldflags} `pkg-config serf-1 sasl --libs-only-L` %{l_fsl_ldflags}" \
-    LIBS="`pkg-config serf-1 sasl --libs-only-l` `pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs}" \
+    LDFLAGS="%{l_ldflags openssl10 .} `pkg-config serf-1 sasl --libs-only-L` %{l_fsl_ldflags}" \
+    LIBS="`pkg-config serf-1 sasl --libs-only-l` `pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs} -lm" \
 %else
-    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-    LIBS="`pkg-config serf-1 apr-util-1 --libs-only-l` -lz %{l_fsl_libs}" \
+    LDFLAGS="%{l_ldflags openssl10 .} %{l_fsl_ldflags}" \
+    LIBS="`pkg-config serf-1 apr-util-1 --libs-only-l` -lz %{l_fsl_libs} -lm" \
 %endif
 %endif
     CONFIG_SHELL="%{l_bash}" \
