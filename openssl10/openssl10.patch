@@ -351,3 +351,24 @@ Index: util/perlpath.pl
  
  $#ARGV == 0 || print STDERR "usage: perlpath newpath  (eg /usr/bin)\n";
  &find(".");
+Index: crypto/engine/eng_cryptodev.c
+--- crypto/engine/eng_cryptodev.c.orig	2022-05-22 20:48:10.162907000 +0200
++++ crypto/engine/eng_cryptodev.c	2022-05-22 20:49:15.185752000 +0200
+@@ -246,7 +246,7 @@
+ 
+     if ((fd = open_dev_crypto()) == -1)
+         return (-1);
+-# ifndef CRIOGET_NOT_NEEDED
++# ifdef CRIOGET
+     if (ioctl(fd, CRIOGET, &retfd) == -1)
+         return (-1);
+ 
+@@ -263,7 +263,7 @@
+ 
+ static void put_dev_crypto(int fd)
+ {
+-# ifndef CRIOGET_NOT_NEEDED
++# ifdef CRIOGET
+     close(fd);
+ # endif
+ }
