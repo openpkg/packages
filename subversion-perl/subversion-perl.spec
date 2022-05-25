@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.14.1
-%define       V_opkg      1.14.1
+%define       V_dist      1.14.2
+%define       V_opkg      1.14.2
 
 #   package information
 Name:         subversion-perl
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20210211
+Release:      20220525
 
 #   list of sources
 Source0:      http://www.apache.org/dist/subversion/subversion-%{V_dist}.tar.bz2
@@ -72,9 +72,9 @@ PreReq:       perl
     #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags libxml2 .} -DSQLITE_THREADSAFE=1" \
-    LDFLAGS="%{l_ldflags} %{l_fsl_ldflags}" \
-    LIBS="`pkg-config serf-1 apr-util-1 --libs-only-l` -lz %{l_fsl_libs}" \
+    CPPFLAGS="%{l_cppflags libxml2 openssl10 .} -DSQLITE_THREADSAFE=1" \
+    LDFLAGS="%{l_ldflags openssl10 .} %{l_fsl_ldflags}" \
+    LIBS="`pkg-config serf-1 apr-util-1 --libs-only-l` -lz %{l_fsl_libs} -lm" \
     CONFIG_SHELL="%{l_bash}" \
     PERL="%{l_prefix}/bin/perl" \
     RUBY="false" \
