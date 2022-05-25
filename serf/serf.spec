@@ -32,17 +32,17 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      1.3.9
-Release:      20191226
+Release:      20220525
 
 #   list of sources
 Source0:      https://archive.apache.org/dist/serf/serf-%{version}.tar.bz2
 Patch0:       serf.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, scons, python2
+BuildPreReq:  OpenPKG, openpkg >= 20160101, scons, python
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  apr, openssl, zlib
-PreReq:       apr, openssl, zlib
+BuildPreReq:  apr, openssl10, zlib
+PreReq:       apr, openssl10, zlib
 
 %description
     The serf library is a C-based HTTP client library built upon the
@@ -64,12 +64,13 @@ PreReq:       apr, openssl, zlib
 
 %build
     #   build program
-    TERM=vt100 %{l_prefix}/bin/python2 %{l_prefix}/bin/scons \
+    PYTHONPATH=%{l_prefix}/lib/scons:%{l_prefix}/lib/python TERM=vt100 \
+    %{l_prefix}/bin/python %{l_prefix}/bin/scons \
         PREFIX=%{l_prefix} \
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
-        CPPFLAGS="%{l_cppflags}" \
-        LINKFLAGS="%{l_ldflags}" \
+        CPPFLAGS="%{l_cppflags openssl10 .}" \
+        LINKFLAGS="%{l_ldflags openssl10 .}" \
         APR="%{l_prefix}/bin/apr-1-config" \
         APU="%{l_prefix}/bin/apu-1-config" \
         APR_STATIC=1 \
@@ -81,7 +82,8 @@ PreReq:       apr, openssl, zlib
         serf-1.pc
 
 %install
-    TERM=vt100 %{l_prefix}/bin/python2 %{l_prefix}/bin/scons \
+    PYTHONPATH=%{l_prefix}/lib/scons:%{l_prefix}/lib/python TERM=vt100 \
+    %{l_prefix}/bin/python %{l_prefix}/bin/scons \
         install --install-sandbox=$RPM_BUILD_ROOT \
         PREFIX=%{l_prefix}
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libserf*.so* >/dev/null 2>&1 || true
