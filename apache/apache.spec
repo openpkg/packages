@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      ASF
 Version:      2.2.34
-Release:      20220523
+Release:      20220525
 
 #   package options
 %option       with_mpm_prefork          yes
@@ -143,7 +143,11 @@ BuildPreReq:  autoconf
     #   configure package
     ( echo "ac_cv_func_uuid_create=no"
     ) >config.cache
+%if "%{with_mod_ssl}" == "yes"
+    export CC="%{l_cc} %{l_cppflags openssl10 .}"
+%else
     export CC="%{l_cc}"
+%endif
     export CFLAGS="%{l_cflags -O}"
     export CPPFLAGS="%{l_cppflags openssl10 .}"
     export LDFLAGS="%{l_ldflags openssl10 .}"
