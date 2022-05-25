@@ -1,6 +1,6 @@
 Index: PyMuPDF-1.19.6/setup.py
---- PyMuPDF-1.19.6/setup.py.orig	2021-10-24 11:14:26.882131000 +0200
-+++ PyMuPDF-1.19.6/setup.py	2021-10-24 11:15:46.641458000 +0200
+--- PyMuPDF-1.19.6/setup.py.orig	2022-02-18 14:31:42.000000000 +0100
++++ PyMuPDF-1.19.6/setup.py	2022-05-25 23:41:44.157605000 +0200
 @@ -78,62 +78,12 @@
      return LIBRARIES[os_id]
  
@@ -67,3 +67,19 @@ Index: PyMuPDF-1.19.6/setup.py
  
  setup_py_cwd = os.path.dirname(__file__)
  classifiers = [
+Index: pdfrw-0.4/pdfrw/crypt.py
+--- pdfrw-0.4/pdfrw/crypt.py.orig	2017-09-14 15:27:27.000000000 +0200
++++ pdfrw-0.4/pdfrw/crypt.py	2022-05-25 23:47:27.773407000 +0200
+@@ -7,11 +7,7 @@
+ import hashlib
+ import struct
+ 
+-try:
+-    from Crypto.Cipher import ARC4, AES
+-    HAS_CRYPTO = True
+-except ImportError:
+-    HAS_CRYPTO = False
++HAS_CRYPTO = False
+ 
+ from .objects import PdfDict, PdfName
+ 
