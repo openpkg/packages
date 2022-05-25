@@ -32,10 +32,11 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      0.6.8
-Release:      20080101
+Release:      20220525
 
 #   list of sources
 Source0:      http://pinfo.sourceforge.net/pinfo-%{version}.tar.gz
+Patch0:       pinfo.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, config
@@ -58,6 +59,7 @@ PreReq:       ncurses
 
 %prep
     %setup -q
+    %patch -p0
     %{l_prefix}/bin/config install
 
 %build
