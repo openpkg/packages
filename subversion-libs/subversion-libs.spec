@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist      1.14.1
-%define       V_opkg      1.14.1
+%define       V_dist      1.14.2
+%define       V_opkg      1.14.2
 
 #   package information
 Name:         subversion-libs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache/BSD
 Version:      %{V_opkg}
-Release:      20210211
+Release:      20220525
 
 #   package options
 %option       with_sasl     no
@@ -48,8 +48,8 @@ Patch0:       subversion-libs.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, libtool, sed, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc, lz4, neon
-PreReq:       openssl, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc, lz4, neon
+BuildPreReq:  openssl10, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc, lz4, neon
+PreReq:       openssl10, zlib, libiconv, expat, serf, apr, sqlite, libutf8proc, lz4, neon
 %if "%{with_sasl}" == "yes"
 BuildPreReq:  sasl
 PreReq:       sasl
@@ -79,13 +79,13 @@ PreReq:       sasl
     #   configure package
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O} -pthread" \
-    CPPFLAGS="%{l_cppflags libxml2 .} -DSQLITE_THREADSAFE=1" \
+    CPPFLAGS="%{l_cppflags libxml2 openssl10 .} -DSQLITE_THREADSAFE=1" \
 %if "%{with_sasl}" == "yes"
-    LDFLAGS="%{l_ldflags} `pkg-config sasl --libs-only-L` -pthread" \
-    LIBS="`pkg-config sasl --libs-only-l` `pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs} -lneon -lssl -lcrypto" \
+    LDFLAGS="%{l_ldflags openssl10 .} `pkg-config sasl --libs-only-L` -pthread" \
+    LIBS="`pkg-config sasl --libs-only-l` `pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs} -lneon -lssl -lcrypto -lm" \
 %else
-    LDFLAGS="%{l_ldflags} -pthread" \
-    LIBS="`pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs} -lneon -lssl -lcrypto" \
+    LDFLAGS="%{l_ldflags openssl10 .} -pthread" \
+    LIBS="`pkg-config apr-util-1 --libs-only-l` -lz %{l_fsl_libs} -lneon -lssl -lcrypto -lm" \
 %endif
     CONFIG_SHELL="%{l_bash}" \
     ./configure \
