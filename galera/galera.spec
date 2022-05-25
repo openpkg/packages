@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RDBMS
 License:      GPL
-Version:      25.3.28
-Release:      20190906
+Version:      26.4.12
+Release:      20220525
 
 #   list of sources
-Source0:      http://releases.galeracluster.com/galera-3/source/galera-3-%{version}.tar.gz
+Source0:      http://releases.galeracluster.com/galera-4/source/galera-4-%{version}.tar.gz
 Source1:      rc.galera
 Source2:      galera.conf
 
@@ -57,7 +57,7 @@ PreReq:       boost, check
     }
 
 %prep
-    %setup -q -n galera-3-%{version}
+    %setup -q -n galera-4-%{version}
 
 %build
     #   build program
@@ -69,6 +69,7 @@ PreReq:       boost, check
     LDFLAGS="%{l_ldflags} -lboost_program_options -lboost_system" \
     LIBPATH=%{l_prefix}/lib \
     TERM=vt100 \
+    PYTHONPATH=%{l_prefix}/lib/scons \
     scons \
         -Q -j 4 \
         debug=0 \
