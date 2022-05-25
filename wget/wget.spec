@@ -31,35 +31,33 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      GPL
-Version:      1.21.3
+Version:      2.0.0
 Release:      20220525
 
 #   list of sources
-Source0:      http://ftp.gnu.org/gnu/wget/wget-%{version}.tar.gz
-Patch0:       wget.patch
+Source0:      http://ftp.gnu.org/gnu/wget/wget2-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl
-PreReq:       openssl
+BuildPreReq:  openssl, libidn2
+PreReq:       openssl, libidn2
 
 %description
-    GNU wget is a freely available network utility to retrieve files from the
-    World Wide Web using HTTP and FTP, the two most widely used Internet
-    protocols. It works non-interactively, thus enabling work in the
-    background after having logged off.
+    GNU wget is a freely available network utility to retrieve files
+    from the World Wide Web using HTTP and FTP, the two most widely used
+    Internet protocols. It works non-interactively, thus enabling work
+    in the background after having logged off.
 
 %track
     prog wget = {
         version   = %{version}
         url       = http://ftp.gnu.org/gnu/wget/
-        regex     = wget-(__VER__)\.tar\.gz
+        regex     = wget2-(__VER__)\.tar\.gz
     }
 
 %prep
-    %setup -q
-    %patch -p0
+    %setup -q -n wget2-%{version}
 
 %build
     %{l_shtool} subst \
@@ -84,6 +82,9 @@ PreReq:       openssl
         --sysconfdir=%{l_prefix}/etc/wget \
         --with-ssl=openssl \
         --without-libpsl \
+        --without-libidn \
+        --with-libidn2 \
+        --disable-shared \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
@@ -91,6 +92,7 @@ PreReq:       openssl
     %{l_shtool} mkdir -f -p -m 755 $RPM_BUILD_ROOT%{l_prefix}/etc/wget
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/wget2_noinstall >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
