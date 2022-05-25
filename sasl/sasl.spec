@@ -21,18 +21,23 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg   2.1.28
+%define       V_dist   2.1.28
+%define       V_subdir 2.1.28
+
 #   package information
 Name:         sasl
 Summary:      Simple Authentication and Security Layer (SASL)
-URL:          http://www.cyrusimap.org/
+URL:          http://www.cyrusimap.org/sasl/
 Vendor:       Cyrus Project, CMU
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        BASE
 Group:        Cryptography
 License:      BSD
-Version:      2.1.26
-Release:      20150101
+Version:      %{V_opkg}
+Release:      20220525
 
 #   package options
 %option       with_fsl      yes
@@ -49,7 +54,7 @@ Release:      20150101
 %option       with_kerberos no
 
 #   list of sources
-Source0:      ftp://ftp.cyrusimap.org/cyrus-sasl/cyrus-sasl-%{version}.tar.gz
+Source0:      https://github.com/cyrusimap/cyrus-sasl/releases/download/cyrus-sasl-%{V_dist}/cyrus-sasl-%{V_dist}.tar.gz
 Source1:      rc.sasl
 Source2:      fsl.sasl
 Source3:      saslauthd.conf
@@ -105,22 +110,19 @@ PreReq:       KERBEROS
 
 %track
     prog sasl = {
-        version   = %{version}
-        url       = ftp://ftp.cyrusimap.org/cyrus-sasl/
+        version   = %{V_dist}
+        url       = https://github.com/cyrusimap/cyrus-sasl/releases
         regex     = cyrus-sasl-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
-    %setup -q -n cyrus-sasl-%{version}
+    %setup -q -n cyrus-sasl-%{V_subdir}
     %patch -p0
 
 %build
     #   disable some unwanted configure checks
     %{l_shtool} subst \
         -e 's;\(SASL_DB_UTILS="saslpasswd2 sasldblistusers2\);\1 dbconverter-2;' \
-        -e "s;javac;javac-xxx;g" \
-        -e "s;javah;javah-xxx;g" \
-        -e "s;javadoc;javadoc-xxx;g" \
         -e "s;-lsqlite\\([^3]\\);-lsqlite3\\1;g" \
         configure
 
@@ -156,6 +158,9 @@ PreReq:       KERBEROS
 %endif
 %if "%{with_mysql}" == "yes"
     libs="$libs -lz -lm"
+%endif
+%if "%{with_sqlite}" == "yes"
+    libs="$libs -lm"
 %endif
 %if "%{with_pgsql}" == "yes"
     cflags="$cflags -I%{l_cppflags postgresql}"
@@ -257,7 +262,6 @@ PreReq:       KERBEROS
         --enable-static \
         --enable-staticdlopen \
         --enable-sample \
-        --disable-java \
         --disable-krb4 \
         --without-des
 
@@ -301,7 +305,6 @@ PreReq:       KERBEROS
     ) || exit $?
 
 %install
-
     #   install package
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
 
@@ -310,11 +313,9 @@ PreReq:       KERBEROS
         $RPM_BUILD_ROOT%{l_prefix}/lib/*.la \
         $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol] \
         $RPM_BUILD_ROOT%{l_prefix}/lib/*.s[ol].* \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/sasl2/*.a
+        $RPM_BUILD_ROOT%{l_prefix}/lib/sasl/*.a
 
     #   post-adjust installation
-    mv $RPM_BUILD_ROOT%{l_prefix}/lib/sasl2 \
-       $RPM_BUILD_ROOT%{l_prefix}/lib/sasl
     mv $RPM_BUILD_ROOT%{l_prefix}/sbin/testsaslauthd \
        $RPM_BUILD_ROOT%{l_prefix}/sbin/saslauthd-test
     mv $RPM_BUILD_ROOT%{l_prefix}/sbin/pluginviewer \
