@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python           3.10
 %define       V_pycrypto         2.6.1
-%define       V_pyopenssl        20.0.1
+%define       V_pyopenssl        21.0.0
 %define       V_cryptography     3.3.1
 %define       V_pyasn1           0.4.8
 %define       V_pyasn1_modules   0.2.8
@@ -32,8 +32,8 @@
 %define       V_pynacl           1.4.0
 %define       V_libnacl          1.8.0
 %define       V_service_identity 18.1.0
-%define       V_asn1crypto       1.4.0
-%define       V_certifi          2021.10.8
+%define       V_asn1crypto       1.5.1
+%define       V_certifi          2022.5.18.1
 %define       V_passlib          1.7.4
 
 #   package information
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20211009
+Release:      20220525
 
 #   package options
 %option       with_libnacl      no
