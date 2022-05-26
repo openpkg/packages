@@ -76,7 +76,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   configure package
     CC="%{l_cc}"; export CC
     CFLAGS="%{l_cflags}"; export CFLAGS
-    MAKEINFO="true"; export MAKEINFO
     ARGS=""
     case "%{l_platform -t}" in
         *-freebsd* ) CFLAGS="$CFLAGS -DOPENPKG_OS_FREEBSD" ;;
@@ -88,6 +87,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
     case "%{l_platform -t}" in
         amd64-sunos* ) ARGS="$ARGS --enable-64-bit-bdf" ;;
     esac
+    mkdir tools
+    ( echo "#!/bin/sh"
+      echo "echo 'makeinfo: NOTICE: dummy script called' 1>&2"
+      echo "true"
+    ) >tools/makeinfo && chmod a+x tools/makeinfo
+    PATH="`pwd`/tools:$PATH"
     ( echo "#!/bin/sh"
       echo "touch lex.yy.c"
       echo "echo 'lex.sh:WARNING: local Lex wrapper unexpectedly called.' 1>&2"
@@ -115,8 +120,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_make} %{l_mflags}
 
 %install
-
     #   build package
+    PATH="`pwd`/tools:$PATH"
     %{l_make} %{l_mflags} install \
         prefix=$RPM_BUILD_ROOT%{l_prefix} \
         exec_prefix=$RPM_BUILD_ROOT%{l_prefix} \
