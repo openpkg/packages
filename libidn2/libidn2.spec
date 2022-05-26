@@ -32,7 +32,7 @@ Class:        BASE
 Group:        DNS
 License:      LGPL
 Version:      2.3.2
-Release:      20220525
+Release:      20220526
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/libidn/libidn2-%{version}.tar.gz
@@ -62,7 +62,7 @@ PreReq:       libiconv, libunistring
     converting entire domain names to and from the ACE encoded form.
 
 %track
-    prog libidn = {
+    prog libidn2 = {
         version   = %{version}
         url       = http://ftp.gnu.org/pub/gnu/libidn/
         regex     = libidn2-(__VER__)\.tar\.gz
