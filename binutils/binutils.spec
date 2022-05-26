@@ -76,6 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   configure package
     CC="%{l_cc}"; export CC
     CFLAGS="%{l_cflags}"; export CFLAGS
+    MAKEINFO="true"; export MAKEINFO
     ARGS=""
     case "%{l_platform -t}" in
         *-freebsd* ) CFLAGS="$CFLAGS -DOPENPKG_OS_FREEBSD" ;;
@@ -96,7 +97,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
     AR="%{l_ar}" \
     MAKE="%{l_make}" \
     CONFIG_SHELL="%{l_bash}" \
-    MAKEINFO="true" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
