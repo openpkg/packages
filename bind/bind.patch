@@ -1,7 +1,7 @@
 Index: bin/Makefile.in
---- bin/Makefile.in.orig	2022-01-24 21:06:42.020720167 +0100
-+++ bin/Makefile.in	2022-01-27 00:18:02.935739000 +0100
-@@ -387,7 +387,7 @@
+--- bin/Makefile.in.orig	2022-04-11 16:03:01.898337999 +0200
++++ bin/Makefile.in	2022-05-18 13:05:11.138323000 +0200
+@@ -394,7 +394,7 @@
  top_build_prefix = @top_build_prefix@
  top_builddir = @top_builddir@
  top_srcdir = @top_srcdir@
@@ -11,9 +11,18 @@ Index: bin/Makefile.in
  
  .SUFFIXES:
 Index: bin/named/main.c
---- bin/named/main.c.orig	2022-01-24 09:28:57.461507402 +0100
-+++ bin/named/main.c	2022-01-27 00:18:02.935984000 +0100
-@@ -1104,24 +1104,6 @@
+--- bin/named/main.c.orig	2022-04-11 09:26:38.962372541 +0200
++++ bin/named/main.c	2022-05-18 13:06:55.894062000 +0200
+@@ -975,7 +975,7 @@
+ 	/*
+ 	 * Check for the number of cpu's before named_os_chroot().
+ 	 */
+-	named_g_cpus_detected = isc_os_ncpus();
++	named_g_cpus_detected = 1;
+ 
+ 	named_os_chroot(named_g_chrootdir);
+ 
+@@ -1102,24 +1102,6 @@
  		      NAMED_LOGMODULE_MAIN, ISC_LOG_NOTICE,
  		      "linked to zlib version: %s", zlibVersion());
  #endif /* if defined(HAVE_ZLIB) && defined(ZLIB_VERSION) */
@@ -39,9 +48,9 @@ Index: bin/named/main.c
  	/*
  	 * Get the initial resource limits.
 Index: bin/rndc/rndc.c
---- bin/rndc/rndc.c.orig	2022-01-24 09:28:57.465507380 +0100
-+++ bin/rndc/rndc.c	2022-01-27 00:18:02.936180000 +0100
-@@ -650,10 +650,12 @@
+--- bin/rndc/rndc.c.orig	2022-04-11 15:36:54.936251682 +0200
++++ bin/rndc/rndc.c	2022-05-18 13:05:11.138751000 +0200
+@@ -649,10 +649,12 @@
  		}
  		key_only = true;
  	} else if (!c_flag && isc_file_exists(admin_keyfile)) {
@@ -55,9 +64,9 @@ Index: bin/rndc/rndc.c
  
  	DO("create parser", cfg_parser_create(mctx, log, pctxp));
 Index: configure
---- configure.orig	2022-01-24 21:06:40.824726094 +0100
-+++ configure	2022-01-27 00:18:44.406572000 +0100
-@@ -13661,10 +13661,6 @@
+--- configure.orig	2022-04-11 16:03:00.842344670 +0200
++++ configure	2022-05-18 13:05:11.140944000 +0200
+@@ -14787,10 +14787,6 @@
  
  
  

@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  9.18.2
-%define       V_dist  9.18.2
+%define       V_opkg  9.18.3
+%define       V_dist  9.18.3
 
 #   package information
 Name:         bind
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20220420
+Release:      20220526
 
 #   package options
 %option       with_dnssec    no
@@ -58,8 +58,8 @@ Patch0:       bind.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  libuv
-PreReq:       libuv
+BuildPreReq:  libuv, jemalloc
+PreReq:       libuv, jemalloc
 %if "%{with_dnssec}" == "yes"
 BuildPreReq:  openssl, python, python-parse
 PreReq:       openssl, python, python-parse
@@ -105,7 +105,7 @@ Conflicts:    powerdns
     prog bind = {
         version   = %{V_dist}
         url       = ftp://ftp.isc.org/isc/bind9/
-        regex     = (9.1[02468]\.\d+(?:-P\d+)?)[^br]
+        regex     = (9.[12][02468]\.\d+(?:-P\d+)?)[^br]
     }
 
 %prep
@@ -135,9 +135,6 @@ Conflicts:    powerdns
         --localstatedir=%{l_prefix}/var/bind \
 %if "%{with_dnssec}" == "yes"
         --with-openssl=%{l_prefix} \
-        --with-python=%{l_prefix}/bin/python \
-%else
-        --without-python \
 %endif
 %if "%{with_pgsql}" == "yes"
         --with-dlz-postgres=%{l_prefix} \
@@ -168,14 +165,16 @@ Conflicts:    powerdns
 %else
         --disable-doh \
 %endif
-        --disable-backtrace \
+        --enable-pthread-rwlock \
+        --disable-linux-caps \
+        --with-jemalloc \
         --without-libxml2 \
         --without-gssapi \
-        --with-libtool \
+        --disable-geoip \
         --disable-shared
 
     #   build program
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags -O}
 
 %install
     #   perform standard install procedure
