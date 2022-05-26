@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_opkg}
-Release:      20220209
+Release:      20220526
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/binutils/binutils-%{V_base}.tar.bz2
@@ -96,6 +96,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     AR="%{l_ar}" \
     MAKE="%{l_make}" \
     CONFIG_SHELL="%{l_bash}" \
+    MAKEINFO="true" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
