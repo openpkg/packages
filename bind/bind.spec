@@ -36,7 +36,7 @@ Class:        BASE
 Group:        DNS
 License:      ISC
 Version:      %{V_opkg}
-Release:      20220526
+Release:      20220527
 
 #   package options
 %option       with_dnssec    no
@@ -115,7 +115,7 @@ Conflicts:    powerdns
 %build
     #   configure program
     export CC="%{l_cc}"
-    export CFLAGS="%{l_cflags -O} %{l_cppflags}"
+    export CFLAGS="%{l_cflags -O} %{l_cppflags} -Wl,-u,isc__initialize,-u,isc__shutdown"
     export LDFLAGS="%{l_ldflags}"
     export LIBS=""
 %if "%{with_pgsql}" == "yes"
