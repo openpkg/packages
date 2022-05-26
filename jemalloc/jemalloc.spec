@@ -28,11 +28,11 @@ URL:          http://www.canonware.com/jemalloc/
 Vendor:       Jason Evans
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
-Class:        EVAL
+Class:        CORE
 Group:        Libraries
 License:      BSD
 Version:      5.3.0
-Release:      20220507
+Release:      20220526
 
 #   list of sources
 Source0:      https://github.com/jemalloc/jemalloc/releases/download/%{version}/jemalloc-%{version}.tar.bz2
