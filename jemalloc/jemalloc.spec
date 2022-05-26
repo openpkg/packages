@@ -75,7 +75,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
     LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man
+        --mandir=%{l_prefix}/man \
+        --disable-lazy-lock \
+        --disable-libdl
     %{l_make} %{l_mflags} \
         build_lib_static
 
