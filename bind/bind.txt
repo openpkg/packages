@@ -110,7 +110,7 @@ include "@l_prefix@/etc/bind/rndc.key";
 <file name="named.db/db.root">
 ;;
 ;;  db.root -- Internet Root Nameservers
-;;  DO NOT EDIT, IT WAS AUTOMATICALLY CREATED ON 2018-12-29 BY db.root.sh!
+;;  DO NOT EDIT, IT WAS AUTOMATICALLY CREATED ON 2022-05-27 BY db.root.sh!
 ;;
 
 .                    99999999  IN  NS   A.ROOT-SERVERS.NET.
