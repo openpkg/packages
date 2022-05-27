@@ -4,12 +4,9 @@
 ##
 
 controls {
-    unix "@l_prefix@/var/bind/run/named.ctl"
-         perm 0600 owner @l_ruid@ group @l_rgid@
-         keys { "rndc-key"; };
-    #inet 127.0.0.1 port 953
-         #allow { 127.0.0.1;  }
-         #keys  { "rndc-key"; };
+    inet 127.0.0.1 port 953
+         allow { 127.0.0.1;  }
+         keys  { "rndc-key"; };
 };
 
 include "@l_prefix@/etc/bind/rndc.key";
@@ -98,12 +95,7 @@ zone "1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa" 
 ##
 
 options {
-    default-server localhost-unix;
-};
-
-server localhost-unix {
-    addresses { "@l_prefix@/var/bind/run/named.ctl"; };
-    key "rndc-key";
+    default-server localhost-inet;
 };
 
 server localhost-inet {
