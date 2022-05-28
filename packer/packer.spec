@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_packer_base 1.8.0
-%define       V_packer_snap 20220306
+%define       V_packer_base 1.8.1
+%define       V_packer_snap 20220528
 
 #   package information
 Name:         packer
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MPL
 Version:      %{V_packer_base}.%{V_packer_snap}
-Release:      20220306
+Release:      20220528
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/packer/packer-%{V_packer_snap}.tar.xz
