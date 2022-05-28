@@ -31,18 +31,17 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      GPL
-Version:      3.0.2
-Release:      20190222
+Version:      3.1.2
+Release:      20220528
 
 #   list of sources
 Source0:      https://github.com/fish-shell/fish-shell/releases/download/%{version}/fish-%{version}.tar.gz
-Patch0:       fish.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, cmake, make
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  libexecinfo
-PreReq:       libexecinfo
+BuildPreReq:  libexecinfo, ncurses, readline
+PreReq:       libexecinfo, ncurses, readline
 
 %description
     Fish is a smart and user-friendly command line shell providing:
@@ -58,21 +57,18 @@ PreReq:       libexecinfo
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
-    aclocal
-    autoconf
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man \
-        --without-gettext
+    cmake \
+        -Wno-dev \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        .
     %{l_make} %{l_mflags -O}
 
 %install
@@ -80,6 +76,7 @@ PreReq:       libexecinfo
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/pkgconfig
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/fish/man
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         '%config %{l_prefix}/etc/fish/*' \
