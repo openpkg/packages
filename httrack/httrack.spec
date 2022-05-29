@@ -23,8 +23,8 @@
 
 #   package versions
 %define       V_major    3
-%define       V_minor    47
-%define       V_revision 6
+%define       V_minor    49
+%define       V_revision 2
 
 #   package information
 Name:         httrack
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_revision}
-Release:      20130428
+Release:      20220529
 
 #   list of sources
 Source0:      http://download.httrack.com/httrack-%{V_major}.%{V_minor}.%{V_revision}.tar.gz
@@ -78,6 +78,7 @@ PreReq:       zlib
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS='%{l_cppflags} -DHTS_ETCPATH=\"%{l_prefix}/etc/httrack\"' \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lssl -lcrypto" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \

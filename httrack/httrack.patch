@@ -1,27 +1,36 @@
 Index: configure
---- configure.orig	2013-04-27 15:33:27.000000000 +0200
-+++ configure	2013-04-28 09:44:21.013602733 +0200
-@@ -15191,9 +15191,7 @@
+--- configure.orig	2015-03-16 17:15:53.260562000 +0100
++++ configure	2015-03-16 17:17:16.401166881 +0100
+@@ -12617,12 +12617,7 @@
+ 
  
  ### Default CFLAGS
- DEFAULT_CFLAGS=""
--DEFAULT_CFLAGS="-O -g3 -Wall -Wcast-align -Wstrict-prototypes \
---Wmissing-prototypes -Wmissing-declarations -Wpointer-arith \
---Wnested-externs -D_REENTRANT"
+-DEFAULT_CFLAGS="-Wall -Wformat -Wformat-security \
+--Wmultichar -Wwrite-strings -Wcast-qual -Wcast-align \
+--Wstrict-prototypes -Wmissing-prototypes \
+--Wmissing-declarations -Wdeclaration-after-statement \
+--Wpointer-arith -Wsequence-point -Wnested-externs \
+--D_REENTRANT"
 +DEFAULT_CFLAGS="-D_REENTRANT"
  
- 
+ DEFAULT_LDFLAGS=""
  
 Index: html/Makefile.in
---- html/Makefile.in.orig	2013-04-27 15:33:25.000000000 +0200
-+++ html/Makefile.in	2013-04-28 09:44:51.293582480 +0200
-@@ -209,8 +209,8 @@
- WebHtmldir = $(datadir)/doc/httrack/html/server
- WebHtmlimagesdir = $(datadir)/doc/httrack/html/server/images
- WebHtmlsfxdir = $(datadir)/doc/httrack/html/server/sfx
+--- html/Makefile.in.orig	2015-03-16 17:15:53.290783000 +0100
++++ html/Makefile.in	2015-03-16 17:18:30.540941699 +0100
+@@ -252,11 +252,11 @@
+ HelpHtmlTxtdir = $(HelpHtmldir)
+ WebHtmldir = $(HelpHtmldir)/server
+ WebHtmlimagesdir = $(HelpHtmldir)/server/images
 -WebPixmapdir = $(datadir)/pixmaps
+-WebIcon16x16dir = $(datadir)/icons/hicolor/16x16/apps
+-WebIcon32x32dir = $(datadir)/icons/hicolor/32x32/apps
+-WebIcon48x48dir = $(datadir)/icons/hicolor/48x48/apps
 -VFolderEntrydir = $(prefix)/share/applications
 +WebPixmapdir = $(datadir)/httrack/pixmaps
++WebIcon16x16dir = $(datadir)/httrack/icons/hicolor/16x16/apps
++WebIcon32x32dir = $(datadir)/httrack/icons/hicolor/32x32/apps
++WebIcon48x48dir = $(datadir)/httrack/icons/hicolor/48x48/apps
 +VFolderEntrydir = $(prefix)/share/httrack/applications
  HelpHtmlroot_DATA = ../httrack-doc.html ../history.txt
  HelpHtml_DATA = *.html
