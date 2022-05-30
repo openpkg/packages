@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      MIT
-Version:      1.8.2
-Release:      20210916
+Version:      1.9.1
+Release:      20220530
 
 #   list of sources
 Source0:      https://github.com/YOURLS/YOURLS/archive/%{version}.tar.gz
