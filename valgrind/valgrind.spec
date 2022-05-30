@@ -22,9 +22,7 @@
 ##
 
 #   package version
-%define       V_valgrind            3.17.0
-%define       V_valgrind_bsd        3.10.1.20160113
-%define       V_valgrind_bsd_subdir ce1acb28953f
+%define       V_valgrind  3.19.0
 
 #   package information
 Name:         valgrind
@@ -37,11 +35,10 @@ Class:        EVAL
 Group:        Debugging
 License:      Development
 Version:      %{V_valgrind}
-Release:      20210505
+Release:      20220530
 
 #   list of sources
 Source0:      ftp://sourceware.org/pub/valgrind/valgrind-%{V_valgrind}.tar.bz2
-Source1:      http://mirror.shatow.net/freebsd/valgrind/valgrind-freebsd-%{V_valgrind_bsd}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
@@ -68,42 +65,25 @@ PreReq:       OpenPKG, openpkg >= 20160101
     }
 
 %prep
-    %setup -q -c
-    %setup -q -T -D -a 1
+    %setup -q
 
 %build
-    export CC="%{l_cc}"
-    export CXX="%{l_cxx}"
-    export CFLAGS="%{l_cflags -O}"
-    export CXXFLAGS="%{l_cxxflags -O}"
-    export CPPFLAGS="%{l_cppflags}"
-    export LDFLAGS="%{l_ldflags}"
-    subdir="valgrind-%{V_valgrind}"
-    case "%{l_platform -t}" in
-        *-freebsd* )
-            CC="/usr/bin/cc"
-            CFLAGS="-O"
-            subdir="stass-valgrind-freebsd-%{V_valgrind_bsd_subdir}"
-            ;;
-    esac
-    cd $subdir
-    if [ ! -f ./configure ]; then
-        sh autogen.sh
-    fi
+    CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
+    CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --mandir=%{l_prefix}/man \
+        --disable-only32bit \
+        --enable-only64bit
     %{l_make} %{l_mflags -O}
 
 %install
-    subdir="valgrind-%{V_valgrind}"
-    case "%{l_platform -t}" in
-        *-freebsd* )
-            subdir="stass-valgrind-freebsd-%{V_valgrind_bsd_subdir}"
-            ;;
-    esac
-    ( cd $subdir
-      %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    ) || exit $?
+    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
