@@ -1,19 +1,19 @@
 Index: Makefile
---- Makefile.orig	2021-11-23 22:50:36.102487000 +0100
-+++ Makefile	2021-11-23 23:13:17.951973000 +0100
-@@ -193,7 +193,7 @@
- # We rely on signed integer wraparound on overflow, however clang think it
- # can do whatever it wants since it's an undefined behavior, so use -fwrapv
+--- Makefile.orig	2022-06-01 00:08:57.665766000 +0200
++++ Makefile	2022-06-01 00:09:13.664515000 +0200
+@@ -219,7 +219,7 @@
  # to be sure we get the intended behavior.
--SPEC_CFLAGS := -Wall -Wextra -Wundef -Wdeclaration-after-statement
+ WARN_CFLAGS := -Wtype-limits -Wshift-negative-value -Wshift-overflow=2 \
+                -Wduplicated-cond -Wnull-dereference
+-SPEC_CFLAGS := -Wall -Wextra -Wundef -Wdeclaration-after-statement -Wfatal-errors
 +SPEC_CFLAGS :=
- SPEC_CFLAGS += $(call cc-opt-alt,-fwrapv,$(call cc-opt,-fno-strict-overflow))
- SPEC_CFLAGS += $(call cc-nowarn,address-of-packed-member)
- SPEC_CFLAGS += $(call cc-nowarn,unused-label)
+ SPEC_CFLAGS += $(call cc-all-fast,$(WARN_CFLAGS))
+ 
+ SPEC_CFLAGS += $(call cc-opt-alt,-fwrapv,-fno-strict-overflow)
 Index: src/hlua_fcn.c
---- src/hlua_fcn.c.orig	2021-11-23 15:40:21.000000000 +0100
-+++ src/hlua_fcn.c	2021-11-23 22:50:36.102979000 +0100
-@@ -1539,7 +1539,8 @@
+--- src/hlua_fcn.c.orig	2022-05-31 16:58:21.000000000 +0200
++++ src/hlua_fcn.c	2022-06-01 00:08:57.666019000 +0200
+@@ -1542,7 +1542,8 @@
  			lua_pushboolean(L, 1);
  			return 1;
  		}
@@ -23,7 +23,7 @@ Index: src/hlua_fcn.c
  		int i;
  
  		for (i = 0; i < 16; i += 4) {
-@@ -1553,6 +1554,7 @@
+@@ -1556,6 +1557,7 @@
  			lua_pushboolean(L, 1);
  			return 1;
  		}
