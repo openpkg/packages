@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg          0.22.16
-%define       V_typedoc       0.22.16
+%define       V_opkg          0.22.17
+%define       V_typedoc       0.22.17
 %define       V_typedoc_snap  20220601
 
 #   package information
