@@ -1,19 +1,6 @@
-Index: arguments.c
---- arguments.c.orig	2021-01-17 18:17:08.000000000 +0100
-+++ arguments.c	2021-04-13 19:25:12.613576000 +0200
-@@ -72,7 +72,9 @@
- 
- 	args = xcalloc(1, sizeof *args);
- 
-+#ifdef __Linux__
- 	optreset = 1;
-+#endif
- 	optind = 1;
- 	optarg = NULL;
- 
 Index: compat.h
---- compat.h.orig	2021-03-02 13:07:17.000000000 +0100
-+++ compat.h	2021-04-13 19:25:12.613700000 +0200
+--- compat.h.orig	2022-04-06 15:19:51.000000000 +0200
++++ compat.h	2022-06-02 08:51:11.556854000 +0200
 @@ -289,6 +289,22 @@
  int		 getdtablecount(void);
  #endif
@@ -38,8 +25,8 @@ Index: compat.h
  /* closefrom.c */
  void		 closefrom(int);
 Index: osdep-freebsd.c
---- osdep-freebsd.c.orig	2021-03-02 13:07:17.000000000 +0100
-+++ osdep-freebsd.c	2021-04-13 19:25:12.613816000 +0200
+--- osdep-freebsd.c.orig	2022-03-18 19:11:26.000000000 +0100
++++ osdep-freebsd.c	2022-06-02 08:51:11.556981000 +0200
 @@ -28,7 +28,9 @@
  #include <stdlib.h>
  #include <string.h>
@@ -67,9 +54,9 @@ Index: osdep-freebsd.c
  }
  
 Index: tmux.1
---- tmux.1.orig	2021-04-13 07:26:00.000000000 +0200
-+++ tmux.1	2021-04-13 19:26:33.530864000 +0200
-@@ -874,7 +874,7 @@
+--- tmux.1.orig	2022-05-30 15:08:09.000000000 +0200
++++ tmux.1	2022-06-02 08:51:11.558026000 +0200
+@@ -877,7 +877,7 @@
  .Ql -
  may be followed by an offset, for example:
  .Bd -literal -offset indent
@@ -78,7 +65,7 @@ Index: tmux.1
  .Ed
  .Pp
  In addition,
-@@ -984,11 +984,11 @@
+@@ -987,11 +987,11 @@
  .Bd -literal -offset indent
  refresh-client -t/dev/ttyp2
  
@@ -92,7 +79,7 @@ Index: tmux.1
  
  bind-key R source-file ~/.tmux.conf \e; \e
  	display-message "source-file done"
-@@ -997,11 +997,11 @@
+@@ -1000,11 +1000,11 @@
  Or from
  .Xr sh 1 :
  .Bd -literal -offset indent
@@ -107,7 +94,7 @@ Index: tmux.1
  .Ed
  .Sh CLIENTS AND SESSIONS
  The
-@@ -2029,7 +2029,7 @@
+@@ -2109,7 +2109,7 @@
  and the result executed as a command.
  If
  .Ar template
@@ -116,7 +103,7 @@ Index: tmux.1
  .Pp
  .Fl O
  specifies the initial sort field: one of
-@@ -2110,7 +2110,7 @@
+@@ -2192,7 +2192,7 @@
  and the result executed as a command.
  If
  .Ar template
@@ -125,7 +112,7 @@ Index: tmux.1
  .Pp
  .Fl O
  specifies the initial sort field: one of
-@@ -2220,7 +2220,7 @@
+@@ -2303,7 +2303,7 @@
  substituted by the pane ID.
  The default
  .Ar template
@@ -134,16 +121,16 @@ Index: tmux.1
  With
  .Fl b ,
  other commands are not blocked from running until the indicator is closed.
-@@ -2567,7 +2567,7 @@
+@@ -2665,7 +2665,7 @@
  option only opens a new pipe if no previous pipe exists, allowing a pipe to
  be toggled with a single key, for example:
  .Bd -literal -offset indent
 -bind-key C-p pipe-pane -o 'cat >>~/output.#I-#P'
 +bind-key C-p pipe-pane \-o 'cat >>~/output.#I-#P'
  .Ed
+ .Tg prevl
  .It Xo Ic previous-layout
- .Op Fl t Ar target-window
-@@ -3288,16 +3288,16 @@
+@@ -3409,16 +3409,16 @@
  is appended to the existing setting.
  For example:
  .Bd -literal -offset indent
@@ -164,7 +151,7 @@ Index: tmux.1
  .Ed
  .Pp
  Will result in a red background
-@@ -3865,7 +3865,7 @@
+@@ -4008,7 +4008,7 @@
  Examples are:
  .Bd -literal -offset indent
  #(sysctl vm.loadavg)
@@ -173,7 +160,7 @@ Index: tmux.1
  .Ed
  .Pp
  The default is
-@@ -4338,8 +4338,8 @@
+@@ -4571,8 +4571,8 @@
  .Fl H .
  The following two commands are equivalent:
  .Bd -literal -offset indent.
@@ -184,7 +171,7 @@ Index: tmux.1
  .Ed
  .Pp
  Setting a hook without specifying an array index clears the hook and sets the
-@@ -4355,7 +4355,7 @@
+@@ -4588,7 +4588,7 @@
  layout after every
  .Ic split-window :
  .Bd -literal -offset indent
@@ -193,7 +180,7 @@ Index: tmux.1
  .Ed
  .Pp
  All the notifications listed in the
-@@ -5745,7 +5745,7 @@
+@@ -6097,7 +6097,7 @@
  and the result executed as a command.
  If
  .Ar template
@@ -202,7 +189,7 @@ Index: tmux.1
  .Pp
  .Fl O
  specifies the initial sort field: one of
-@@ -6407,22 +6407,22 @@
+@@ -6800,22 +6800,22 @@
  .Pp
  Changing the default prefix key:
  .Bd -literal -offset indent
