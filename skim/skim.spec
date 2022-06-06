@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      MIT
-Version:      0.9.3
-Release:      20201103
+Version:      0.9.4
+Release:      20220606
 
 #   list of sources
 Source0:      https://github.com/lotabout/skim/archive/v%{version}.tar.gz
