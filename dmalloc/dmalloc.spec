@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Debugging
 License:      GPL
-Version:      5.6.4
-Release:      20201225
+Version:      5.6.5
+Release:      20220606
 
 #   list of sources
 Source0:      http://dmalloc.com/releases/dmalloc-%{version}.tgz
+Patch0:       dmalloc.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, texinfo, make
@@ -59,10 +60,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    TEXI2HTML="texi2any --html" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-threads \
