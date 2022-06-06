@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      Apache
-Version:      1.18.11
-Release:      20220405
+Version:      1.19.0
+Release:      20220606
 
 #   list of sources
 Source0:      https://github.com/watchexec/watchexec/archive/cli-v%{version}.tar.gz
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog watchexec = {
         version   = %{version}
         url       = https://github.com/watchexec/watchexec/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\+d+\.\d+)\.tar\.gz
     }
 
 %prep
