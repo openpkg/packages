@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2020-09-30 02:30:43.000000000 +0200
-+++ configure	2020-09-30 09:02:59.218284000 +0200
-@@ -4819,9 +4819,9 @@
+--- configure.orig	2022-06-06 02:49:36.000000000 +0200
++++ configure	2022-06-06 09:49:03.608371000 +0200
+@@ -4831,9 +4831,9 @@
    CFLAGS=$ac_save_CFLAGS
  elif test $ac_cv_prog_cc_g = yes; then
    if test "$GCC" = yes; then
@@ -13,7 +13,7 @@ Index: configure
    fi
  else
    if test "$GCC" = yes; then
-@@ -5975,9 +5975,9 @@
+@@ -5987,9 +5987,9 @@
    CXXFLAGS=$ac_save_CXXFLAGS
  elif test $ac_cv_prog_cxx_g = yes; then
    if test "$GXX" = yes; then
@@ -25,7 +25,7 @@ Index: configure
    fi
  else
    if test "$GXX" = yes; then
-@@ -7214,9 +7214,9 @@
+@@ -6919,9 +6919,9 @@
    CFLAGS=$ac_save_CFLAGS
  elif test $ac_cv_prog_cc_g = yes; then
    if test "$GCC" = yes; then
@@ -37,7 +37,7 @@ Index: configure
    fi
  else
    if test "$GCC" = yes; then
-@@ -7831,7 +7831,7 @@
+@@ -7536,7 +7536,7 @@
  NO_STRICT_ALIASING_CFLAGS=""
  NO_FLOAT_EQUAL_CFLAGS=""
  NO_BAD_FUNCTION_CAST_CFLAGS=""
@@ -47,9 +47,9 @@ Index: configure
  
    { $as_echo "$as_me:${as_lineno-$LINENO}: checking if gcc supports -Wall" >&5
 Index: lib/ii.c
---- lib/ii.c.orig	2020-09-29 09:16:08.000000000 +0200
-+++ lib/ii.c	2020-09-30 09:05:21.643346000 +0200
-@@ -2468,7 +2468,7 @@
+--- lib/ii.c.orig	2022-06-06 02:43:49.000000000 +0200
++++ lib/ii.c	2022-06-06 09:49:03.609659000 +0200
+@@ -2571,7 +2571,7 @@
            "<%" GRN_FMT_SIZE ">",
            context,
            POS_LOFFSET_HEADER);
@@ -58,7 +58,7 @@ Index: lib/ii.c
      }
      if ((POS_LOFFSET_TERM % 4) != 0) {
        ERR(GRN_OPERATION_NOT_SUPPORTED,
-@@ -2476,10 +2476,10 @@
+@@ -2579,10 +2579,10 @@
            "<%" GRN_FMT_SIZE ">",
            context,
            POS_LOFFSET_TERM);
@@ -71,7 +71,7 @@ Index: lib/ii.c
  }
  
  #define POS_IS_EMBED(pos) ((pos) & 1)
-@@ -4882,11 +4882,11 @@
+@@ -4969,11 +4969,11 @@
          buffer_merge(ctx, ii, lseg, h, sb, sc, db, &dc, &merging_data);
          if (ctx->rc == GRN_SUCCESS) {
            const uint32_t actual_chunk_size = db->header.chunk_size;
@@ -85,7 +85,7 @@ Index: lib/ii.c
              }
            }
            if (ctx->rc == GRN_SUCCESS) {
-@@ -4899,8 +4899,8 @@
+@@ -4986,8 +4986,8 @@
                dc = NULL;
                buffer_segment_update(ii, lseg, ds);
                ii->header.common->total_chunk_size += actual_chunk_size;
@@ -96,7 +96,7 @@ Index: lib/ii.c
                if (scn != GRN_II_PSEG_NOT_ASSIGNED) {
                  chunk_free(ctx, ii, scn, sb->header.chunk_size);
                  ii->header.common->total_chunk_size -= sb->header.chunk_size;
-@@ -5284,11 +5284,11 @@
+@@ -5371,11 +5371,11 @@
            buffer_merge(ctx, ii, lseg, h, sb, sc, db0, &dc0, &merging_data);
            if (ctx->rc == GRN_SUCCESS) {
              const uint32_t actual_db0_chunk_size = db0->header.chunk_size;
@@ -110,7 +110,7 @@ Index: lib/ii.c
                }
              }
              if (ctx->rc == GRN_SUCCESS) {
-@@ -5303,11 +5303,11 @@
+@@ -5390,11 +5390,11 @@
                  buffer_merge(ctx, ii, lseg, h, sb, sc, db1, &dc1, &merging_data);
                  if (ctx->rc == GRN_SUCCESS) {
                    const uint32_t actual_db1_chunk_size = db1->header.chunk_size;
@@ -124,7 +124,7 @@ Index: lib/ii.c
                      }
                    }
                    if (ctx->rc == GRN_SUCCESS) {
-@@ -5328,9 +5328,9 @@
+@@ -5415,9 +5415,9 @@
                        ii->header.common->total_chunk_size +=
                          actual_db0_chunk_size +
                          actual_db1_chunk_size;
@@ -138,9 +138,9 @@ Index: lib/ii.c
                          chunk_free(ctx, ii, scn, sb->header.chunk_size);
                          ii->header.common->total_chunk_size -=
 Index: src/Makefile.in
---- src/Makefile.in.orig	2020-09-30 02:30:45.000000000 +0200
-+++ src/Makefile.in	2020-09-30 09:02:59.220541000 +0200
-@@ -561,8 +561,9 @@
+--- src/Makefile.in.orig	2022-06-06 02:49:39.000000000 +0200
++++ src/Makefile.in	2022-06-06 09:55:14.206876000 +0200
+@@ -554,8 +554,9 @@
  
  nodist_EXTRA_groonga_SOURCES = $(NONEXISTENT_CXX_SOURCE)
  groonga_CFLAGS = $(AM_CFLAGS) $(LIBEDIT_CFLAGS)
@@ -151,7 +151,7 @@ Index: src/Makefile.in
  	$(LIBEDIT_LIBS)				\
  	$(MESSAGE_PACK_LIBS)
  
-@@ -570,16 +571,18 @@
+@@ -563,24 +564,27 @@
  	grnslap.c
  
  nodist_EXTRA_grnslap_SOURCES = $(NONEXISTENT_CXX_SOURCE)
@@ -161,21 +161,31 @@ Index: src/Makefile.in
 +	$(top_builddir)/vendor/onigmo-source/libonigmo.la \
  	$(MESSAGE_PACK_LIBS)
  
- groonga_benchmark_SOURCES = \
- 	groonga_benchmark.c
+ grndb_SOURCES = \
+ 	grndb.c
  
- nodist_EXTRA_groonga_benchmark_SOURCES = $(NONEXISTENT_CXX_SOURCE)
--groonga_benchmark_LDADD = \
-+groonga_benchmark_LDADD = -static \
+ nodist_EXTRA_grndb_SOURCES = $(NONEXISTENT_CXX_SOURCE)
+-grndb_LDADD = \
++grndb_LDADD = -static \
  	$(top_builddir)/lib/libgroonga.la	\
 +	$(top_builddir)/vendor/onigmo-source/libonigmo.la \
  	$(MESSAGE_PACK_LIBS)
  
- grndb_SOURCES = \
+ groonga_mruby_SOURCES = \
+ 	groonga_mruby.c
+ 
+ nodist_EXTRA_groonga_mruby_SOURCES = $(NONEXISTENT_CXX_SOURCE)
+-groonga_mruby_LDADD = \
++groonga_mruby_LDADD = -static \
+ 	$(top_builddir)/lib/libgroonga.la	\
++	$(top_builddir)/vendor/onigmo-source/libonigmo.la \
+ 	$(MESSAGE_PACK_LIBS)
+ 
+ all: all-recursive
 Index: src/suggest/Makefile.in
---- src/suggest/Makefile.in.orig	2020-09-30 02:30:45.000000000 +0200
-+++ src/suggest/Makefile.in	2020-09-30 09:02:59.220739000 +0200
-@@ -561,8 +561,9 @@
+--- src/suggest/Makefile.in.orig	2022-06-06 02:49:39.000000000 +0200
++++ src/suggest/Makefile.in	2022-06-06 09:49:03.610010000 +0200
+@@ -563,8 +563,9 @@
  groonga_suggest_create_dataset_CFLAGS = \
  	$(AM_CFLAGS)
  
