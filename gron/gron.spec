@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.6.1
-%define       V_dist  20210126
+%define       V_opkg  0.7.1
+%define       V_dist  20220606
 
 #   package information
 Name:         gron
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20210126
+Release:      20220606
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gron/gron-%{V_dist}.tar.xz
@@ -69,14 +69,16 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -v -o gron src/github.com/tomnomnom/gron/*.go
+    cd src/github.com/tomnomnom/gron/
+    go build -v -o gron *.go
 
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        gron $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/tomnomnom/gron/gron \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
