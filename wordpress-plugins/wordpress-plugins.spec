@@ -34,7 +34,7 @@
 %define       V_plugin_stats               1.8.6
 %define       V_plugin_peterantispam       3.2.2
 %define       V_plugin_cumulus             1.23
-%define       V_plugin_optimize            3.2.3
+%define       V_plugin_optimize            3.2.5
 %define       V_plugin_dlmanager           3.2.43
 %define       V_plugin_duplicatepost       4.4
 %define       V_plugin_tablepress          1.14
@@ -74,7 +74,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20220603
+Release:      20220606
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
@@ -378,6 +378,9 @@ PreReq:       apache-php::with_mhash = yes
     rm -f "download-manager/assets/images/download-manager-16 copy.png"
     rm -f "ml-slider/admin/images/features/automatically cleans.png"
     rm -f "wp-optimize/images/features/automatically cleans.png"
+    rm -f "wp-optimize/vendor/rosell-dk/image-mime-type-guesser/tests/images/jpg-with space.jpg"
+    rm -f "wp-optimize/vendor/rosell-dk/image-mime-type-sniffer/tests/images/jpg-with space.jpg"
+    rm -f "wp-optimize/vendor/rosell-dk/webp-convert/tests/images/with space.jpg"
 
 %install
     #   install plugins
