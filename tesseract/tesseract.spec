@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      Apache
 Version:      %{V_opkg}
-Release:      20220603
+Release:      20220606
 
 #   list of sources
 Source0:      https://github.com/tesseract-ocr/tesseract/archive/%{V_dist}.tar.gz
@@ -56,7 +56,7 @@ PreReq:       leptonica, glib, freetype, pango, icu
     prog tesseract = {
         version   = %{V_dist}
         url       = https://github.com/tesseract-ocr/tesseract/releases
-        regex     = (__VER__(?:-RC\d+)?)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
