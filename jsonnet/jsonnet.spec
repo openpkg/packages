@@ -31,14 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Languages
 License:      Apache
-Version:      0.17.0
-Release:      20201125
+Version:      0.18.0
+Release:      20220606
 
 #   list of sources
 Source0:      https://github.com/google/jsonnet/archive/v%{version}.tar.gz
+Patch0:       jsonnet.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, make
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, cmake, make
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
@@ -55,20 +56,31 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
-    %{l_make} %{l_mflags -O} \
-        CC="%{l_cc}" \
-        CXX="%{l_cxx}" \
-        CFLAGS="%{l_cflags -O} -Iinclude -Ithird_party/md5 -Ithird_party/json" \
-        CXXFLAGS="%{l_cxxflags -O} -Iinclude -Ithird_party/md5 -Ithird_party/json" \
-        jsonnet
+    mkdir build
+    cd build
+    cmake \
+        -Wno-dev \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags}" \
+        -DBUILD_TESTS=OFF \
+        ..
+    %{l_make} %{l_mflags -O}
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        jsonnet $RPM_BUILD_ROOT%{l_prefix}/bin/
+        build/jsonnet \
+        build/jsonnetfmt \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
