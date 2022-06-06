@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  8.2
 %define       V_vs  82
-%define       V_pl  5053
+%define       V_pl  5061
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20220603
+Release:      20220606
 
 #   package options
 %option       with_features   normal
@@ -5105,6 +5105,14 @@ Patch5050:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.5050
 Patch5051:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.5051
 Patch5052:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.5052
 Patch5053:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.5053
+Patch5054:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.5054
+Patch5055:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.5055
+Patch5056:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.5056
+Patch5057:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.5057
+Patch5058:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.5058
+Patch5059:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.5059
+Patch5060:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.5060
+Patch5061:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.5061
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
