@@ -25,7 +25,7 @@
 %define       V_python        3.10
 %define       V_reportlab     3.6.10
 %define       V_pypdf         1.13
-%define       V_pypdf2        2.1.1
+%define       V_pypdf2        2.2.0
 %define       V_papersize     1.2.0
 %define       V_pdfrw         0.4
 %define       V_pymupdf       1.19.6
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20220612
+Release:      20220614
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/r/reportlab/reportlab-%{V_reportlab}.tar.gz
