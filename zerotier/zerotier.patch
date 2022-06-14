@@ -1,6 +1,6 @@
 Index: make-bsd.mk
---- make-bsd.mk.orig	2022-03-02 20:11:39.000000000 +0100
-+++ make-bsd.mk	2022-03-06 10:19:15.492275000 +0100
+--- make-bsd.mk.orig	2022-06-13 20:18:54.000000000 +0200
++++ make-bsd.mk	2022-06-14 11:23:02.859764000 +0200
 @@ -44,10 +44,10 @@
  	# C25519 in particular is almost UNUSABLE in heavy testing without it.
  node/Salsa20.o node/SHA512.o node/C25519.o node/Poly1305.o: CFLAGS = -Wall -O2 -g -pthread $(INCLUDES) $(DEFS)
@@ -17,28 +17,28 @@ Index: make-bsd.mk
  
  ifeq ($(ZT_TRACE),1)
 Index: make-linux.mk
---- make-linux.mk.orig	2022-03-06 10:19:15.492624000 +0100
-+++ make-linux.mk	2022-03-06 10:26:52.348801000 +0100
+--- make-linux.mk.orig	2022-06-14 11:23:02.859913000 +0200
++++ make-linux.mk	2022-06-14 11:25:18.948408000 +0200
 @@ -66,11 +66,11 @@
  	# C25519 in particular is almost UNUSABLE in -O0 even on a 3ghz box!
  node/Salsa20.o node/SHA512.o node/C25519.o node/Poly1305.o: CXXFLAGS=-Wall -O2 -g -pthread $(INCLUDES) $(DEFS)
  else
--	CFLAGS?=-O3 -fstack-protector -fPIE
+-	CFLAGS?=-O3 -fstack-protector
 -	override CFLAGS+=-Wall -Wno-deprecated -pthread $(INCLUDES) -DNDEBUG $(DEFS)
--	CXXFLAGS?=-O3 -fstack-protector -fPIE
--	override CXXFLAGS+=-Wall -Wno-deprecated -std=c++11 -pthread $(INCLUDES) -DNDEBUG $(DEFS)
+-	CXXFLAGS?=-O3 -fstack-protector
+-	override CXXFLAGS+=-Wall -Wno-deprecated -std=c++17 -pthread $(INCLUDES) -DNDEBUG $(DEFS)
 -	LDFLAGS=-pie -Wl,-z,relro,-z,now
 +	CFLAGS?=-O2
-+	override CFLAGS+=-pthread $(INCLUDES) -DNDEBUG $(DEFS)
++	override CFLAGS+=-Wno-deprecated -pthread $(INCLUDES) -DNDEBUG $(DEFS)
 +	CXXFLAGS?=-O2
-+	override CXXFLAGS+=-std=c++11 -pthread $(INCLUDES) -DNDEBUG $(DEFS)
++	override CXXFLAGS+=-Wno-deprecated -std=c++17 -pthread $(INCLUDES) -DNDEBUG $(DEFS)
 +	LDFLAGS=
  	RUSTFLAGS=--release
  endif
  
 Index: osdep/OSUtils.cpp
---- osdep/OSUtils.cpp.orig	2022-03-02 20:11:39.000000000 +0100
-+++ osdep/OSUtils.cpp	2022-03-06 10:19:15.493061000 +0100
+--- osdep/OSUtils.cpp.orig	2022-06-13 20:18:54.000000000 +0200
++++ osdep/OSUtils.cpp	2022-06-14 11:23:02.860094000 +0200
 @@ -368,75 +368,7 @@
  
  std::string OSUtils::platformDefaultHomePath()
