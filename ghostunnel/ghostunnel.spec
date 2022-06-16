@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_ghostunnel_base  1.6.0
-%define       V_ghostunnel_snap  20210801
+%define       V_ghostunnel_base  1.6.1
+%define       V_ghostunnel_snap  20220616
 
 #   package information
 Name:         ghostunnel
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Apache
 Version:      %{V_ghostunnel_base}.%{V_ghostunnel_snap}
-Release:      20210801
+Release:      20220616
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/ghostunnel/ghostunnel-%{V_ghostunnel_snap}.tar.xz
