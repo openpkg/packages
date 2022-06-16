@@ -1,7 +1,7 @@
 Index: cmake/OpenCVCompilerOptions.cmake
---- cmake/OpenCVCompilerOptions.cmake.orig	2020-12-22 19:43:26.986284000 +0100
-+++ cmake/OpenCVCompilerOptions.cmake	2020-12-22 19:44:57.634499000 +0100
-@@ -98,41 +98,6 @@
+--- cmake/OpenCVCompilerOptions.cmake.orig	2022-06-16 10:17:08.805380000 +0200
++++ cmake/OpenCVCompilerOptions.cmake	2022-06-16 10:17:39.002530000 +0200
+@@ -112,41 +112,6 @@
  endif()
  
  if(CV_GCC OR CV_CLANG)
@@ -12,12 +12,12 @@ Index: cmake/OpenCVCompilerOptions.cmake
 -    # we want.
 -    add_extra_compiler_option(-Wall)
 -  endif()
--  add_extra_compiler_option(-Werror=return-type)
--  add_extra_compiler_option(-Werror=non-virtual-dtor)
--  add_extra_compiler_option(-Werror=address)
--  add_extra_compiler_option(-Werror=sequence-point)
+-  add_extra_compiler_option(-Wreturn-type)
+-  add_extra_compiler_option(-Wnon-virtual-dtor)
+-  add_extra_compiler_option(-Waddress)
+-  add_extra_compiler_option(-Wsequence-point)
 -  add_extra_compiler_option(-Wformat)
--  add_extra_compiler_option(-Werror=format-security -Wformat)
+-  add_extra_compiler_option(-Wformat-security -Wformat)
 -  add_extra_compiler_option(-Wmissing-declarations)
 -  add_extra_compiler_option(-Wmissing-prototypes)
 -  add_extra_compiler_option(-Wstrict-prototypes)
