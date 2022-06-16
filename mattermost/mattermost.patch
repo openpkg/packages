@@ -1,7 +1,7 @@
-Index: mattermost-server-6.2.0/Makefile
---- mattermost-server-6.2.0/Makefile.orig	2021-12-18 00:03:07.683234000 +0100
-+++ mattermost-server-6.2.0/Makefile	2021-12-18 00:04:29.850744000 +0100
-@@ -21,14 +21,14 @@
+Index: mattermost-server-7.0.0/Makefile
+--- mattermost-server-7.0.0/Makefile.orig	2022-06-13 17:06:32.000000000 +0200
++++ mattermost-server-7.0.0/Makefile	2022-06-16 18:14:08.265652000 +0200
+@@ -27,14 +27,14 @@
  # Build Flags
  BUILD_NUMBER ?= $(BUILD_NUMBER:)
  BUILD_DATE = $(shell date -u)
@@ -18,22 +18,22 @@ Index: mattermost-server-6.2.0/Makefile
  BUILD_ENTERPRISE_READY = false
  BUILD_TYPE_NAME = team
  BUILD_HASH_ENTERPRISE = none
-Index: mattermost-server-6.2.0/build/release.mk
---- mattermost-server-6.2.0/build/release.mk.orig	2021-12-13 20:40:31.000000000 +0100
-+++ mattermost-server-6.2.0/build/release.mk	2021-12-18 00:03:07.683642000 +0100
+Index: mattermost-server-7.0.0/build/release.mk
+--- mattermost-server-7.0.0/build/release.mk.orig	2022-06-16 18:14:08.265785000 +0200
++++ mattermost-server-7.0.0/build/release.mk	2022-06-16 18:14:46.532372000 +0200
 @@ -82,7 +82,8 @@
  	env GOOS=windows GOARCH=amd64 $(GO) build -o $(GOBIN)/windows_amd64 $(GOFLAGS) -trimpath -ldflags '$(LDFLAGS)' ./cmd/...
  endif
  
--build: build-linux build-windows build-osx
-+build:
+-build: setup-go-work build-linux build-windows build-osx
++build: setup-go-work
 +	$(GO) build -v $(GOFLAGS) $(GO_LINKER_FLAGS) -o mattermost cmd/mattermost/*.go
  
- build-cmd: build-cmd-linux build-cmd-windows build-cmd-osx
+ build-cmd: setup-go-work build-cmd-linux build-cmd-windows build-cmd-osx
  
 Index: mattermost/config/config.json
---- mattermost/config/config.json.orig	2021-12-13 23:57:44.000000000 +0100
-+++ mattermost/config/config.json	2021-12-18 00:03:07.684023000 +0100
+--- mattermost/config/config.json.orig	2022-06-13 19:00:41.000000000 +0200
++++ mattermost/config/config.json	2022-06-16 18:15:38.169198000 +0200
 @@ -1,9 +1,9 @@
  {
    "ServiceSettings": {
@@ -46,16 +46,16 @@ Index: mattermost/config/config.json
      "ConnectionSecurity": "",
      "TLSCertFile": "",
      "TLSKeyFile": "",
-@@ -127,7 +127,7 @@
+@@ -131,7 +131,7 @@
    },
    "SqlSettings": {
      "DriverName": "postgres",
--    "DataSource": "postgres://mmuser:mostest@localhost/mattermost_test?sslmode=disable\u0026connect_timeout=10",
-+    "DataSource": "postgresql://mattermost:mattermost@127.0.0.1:5432/mattermost?sslmode=disable&connect_timeout=10",
+-    "DataSource": "postgres://mmuser:mostest@localhost/mattermost_test?sslmode=disable\u0026connect_timeout=10\u0026binary_parameters=yes",
++    "DataSource": "postgresql://mattermost:mattermost@127.0.0.1/mattermost?sslmode=disable\u0026connect_timeout=10\u0026binary_parameters=yes",
      "DataSourceReplicas": [],
      "DataSourceSearchReplicas": [],
      "MaxIdleConns": 20,
-@@ -189,7 +189,7 @@
+@@ -194,7 +194,7 @@
      "MaxFileSize": 104857600,
      "MaxImageResolution": 33177600,
      "DriverName": "local",
@@ -64,7 +64,7 @@ Index: mattermost/config/config.json
      "EnablePublicLink": false,
      "ExtractContent": true,
      "ArchiveRecursion": false,
-@@ -213,15 +213,15 @@
+@@ -218,15 +218,15 @@
      "SendEmailNotifications": false,
      "UseChannelInEmailNotifications": false,
      "RequireEmailVerification": false,
@@ -86,7 +86,7 @@ Index: mattermost/config/config.json
      "SMTPServerTimeout": 10,
      "ConnectionSecurity": "",
      "SendPushNotifications": true,
-@@ -231,7 +231,7 @@
+@@ -236,7 +236,7 @@
      "EnableEmailBatching": false,
      "EmailBatchingBufferSize": 256,
      "EmailBatchingInterval": 30,
@@ -95,7 +95,7 @@ Index: mattermost/config/config.json
      "SkipServerCertificateVerification": false,
      "EmailNotificationContentsType": "full",
      "LoginButtonColor": "#0000",
-@@ -366,7 +366,7 @@
+@@ -372,7 +372,7 @@
    },
    "ComplianceSettings": {
      "Enable": false,
@@ -104,7 +104,7 @@ Index: mattermost/config/config.json
      "EnableDaily": false,
      "BatchSize": 30000
    },
-@@ -458,9 +458,9 @@
+@@ -464,9 +464,9 @@
      "MaxUsersForStatistics": 2500
    },
    "ElasticsearchSettings": {
@@ -116,7 +116,7 @@ Index: mattermost/config/config.json
      "EnableIndexing": false,
      "EnableSearching": false,
      "EnableAutocomplete": false,
-@@ -520,8 +520,8 @@
+@@ -529,8 +529,8 @@
      "EnableUploads": false,
      "AllowInsecureDownloadURL": false,
      "EnableHealthCheck": true,
@@ -126,8 +126,8 @@ Index: mattermost/config/config.json
 +    "ClientDirectory": "@l_prefix@/etc/mattermost/plugins",
      "Plugins": {},
      "PluginStates": {
-       "com.mattermost.nps": {
-@@ -593,4 +593,4 @@
+       "com.mattermost.apps": {
+@@ -612,4 +612,4 @@
      "Directory": "./export",
      "RetentionDays": 30
    }
