@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base 108
-%define       V_snap 20220514
+%define       V_base 109
+%define       V_snap 20220616
 
 #   package information
 Name:         binaryen
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_base}
-Release:      20220514
+Release:      20220616
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/binaryen/binaryen-%{V_snap}.tar.xz
