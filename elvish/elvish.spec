@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 0.14.1
-%define       V_snap 20200831
+%define       V_dist 0.18.0
+%define       V_snap 20220619
 
 #   package information
 Name:         elvish
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Shell
 License:      BSD
 Version:      %{V_dist}.%{V_snap}
-Release:      20200831
+Release:      20220619
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/elvish/elvish-%{V_snap}.tar.xz
@@ -76,7 +76,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
     cd src/github.com/elves/elvish
-    go build -v
+    go build -v -o elvish cmd/elvish/main.go
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
