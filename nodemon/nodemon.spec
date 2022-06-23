@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_nodemon      2.0.16
-%define       V_nodemon_snap 20220429
+%define       V_nodemon      2.0.18
+%define       V_nodemon_snap 20220623
 
 #   package information
 Name:         nodemon
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_nodemon}
-Release:      20220430
+Release:      20220623
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nodemon/nodemon-%{V_nodemon}-%{V_nodemon_snap}.tar.gz
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     prog nodemon = {
         version   = %{version}
         url       = https://github.com/remy/nodemon/releases
-        regex     = v(\d+\.\d+\.\d+)
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
