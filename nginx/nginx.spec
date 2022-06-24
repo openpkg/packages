@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_nginx              1.22.0
+%define       V_nginx              1.23.0
 %define       V_nginx_headmore     0.33
 %define       V_nginx_ajp          0.3.0
 %define       V_nginx_lua          0.10.20rc1
@@ -33,7 +33,7 @@
 %define       V_nginx_davext       3.0.0
 %define       V_nginx_digest       20180103
 %define       V_nginx_fancyindex   0.5.2
-%define       V_nginx_geoip2       3.3
+%define       V_nginx_geoip2       3.4
 %define       V_nginx_njs          239f3511397b
 %define       V_nginx_brotli       20190810
 %define       V_nginx_rtmp         1.2.2
@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20220524
+Release:      20220624
 
 #   package options
 %option       with_ajp        no
@@ -217,9 +217,9 @@ PreReq:       openldap
 
 %prep
     %setup -q
-    %patch -p0
     %setup -q -T -D -a 1
     mv headers-more-nginx-module-* nginx_headers_more_module
+    %patch -p0
 %if "%{with_ajp}" == "yes"
     %setup -q -T -D -a 2
     mv nginx_ajp_module-* nginx_ajp_module
