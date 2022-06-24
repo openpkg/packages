@@ -1,7 +1,7 @@
 Index: Configurations/unix-Makefile.tmpl
---- Configurations/unix-Makefile.tmpl.orig	2021-09-07 13:46:32.000000000 +0200
-+++ Configurations/unix-Makefile.tmpl	2021-09-12 10:37:40.096558000 +0200
-@@ -303,15 +303,15 @@
+--- Configurations/unix-Makefile.tmpl.orig	2022-06-21 15:30:58.000000000 +0200
++++ Configurations/unix-Makefile.tmpl	2022-06-24 22:40:39.507929000 +0200
+@@ -304,15 +304,15 @@
  # $(libdir) is chosen to be compatible with the GNU coding standards
  libdir={- file_name_is_absolute($libdir)
            ? $libdir : '$(INSTALLTOP)/$(LIBDIR)' -}
@@ -20,7 +20,7 @@ Index: Configurations/unix-Makefile.tmpl
  HTMLDIR=$(DOCDIR)/html
  
  # MANSUFFIX is for the benefit of anyone who may want to have a suffix
-@@ -609,7 +609,7 @@
+@@ -611,7 +611,7 @@
  
  uninstall_sw: uninstall_runtime uninstall_modules uninstall_engines uninstall_dev
  
@@ -29,12 +29,12 @@ Index: Configurations/unix-Makefile.tmpl
  
  uninstall_docs: uninstall_man_docs uninstall_html_docs
  	$(RM) -r $(DESTDIR)$(DOCDIR)
-@@ -1395,7 +1395,7 @@
+@@ -1399,7 +1399,7 @@
  	        echo 'libdir=$(libdir)'; \
  	    fi; \
  	    echo 'includedir=$${prefix}/include'; \
 -	    echo 'enginesdir=$${libdir}/engines-{- $sover_dirname -}'; \
 +	    echo 'enginesdir=$${libdir}/openssl/engines'; \
+ 	    echo 'modulesdir=$${libdir}/ossl-modules'; \
  	    echo ''; \
  	    echo 'Name: OpenSSL-libcrypto'; \
- 	    echo 'Description: OpenSSL cryptography library'; \
