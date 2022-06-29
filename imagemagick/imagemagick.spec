@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 7.1.0
-%define       V_minor 37
+%define       V_minor 39
 %define       V_dist  %{V_major}-%{V_minor}
 %define       V_opkg  %{V_major}.%{V_minor}
 
@@ -38,13 +38,13 @@ Class:        BASE
 Group:        Graphics
 License:      ImageMagick
 Version:      %{V_opkg}
-Release:      20220606
+Release:      20220629
 
 #   package options
 %option       with_perl   no
 
 #   list of sources
-Source0:      https://download.imagemagick.org/ImageMagick/download/ImageMagick-%{V_dist}.tar.gz
+Source0:      https://imagemagick.org/archive/ImageMagick-%{V_dist}.tar.gz
 Patch0:       imagemagick.patch
 
 #   build information
