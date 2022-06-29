@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      1.9.1
-Release:      20220628
+Version:      1.9.2
+Release:      20220629
 
 #   list of sources
 Source0:      http://libzip.org/download/libzip-%{version}.tar.xz
