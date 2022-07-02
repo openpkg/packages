@@ -124,8 +124,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/influxdb/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/influxdb/*' \
-        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/influxdb/*/*'
+        '%attr(-,%{l_rusr},%{l_rgrp}) %{l_prefix}/var/influxdb/*'
 
 %files -f files
 
