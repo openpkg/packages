@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_influxdb_base  1.8.3
-%define       V_influxdb_snap  20201003
+%define       V_influxdb_base  2.3.0
+%define       V_influxdb_snap  20220702
 
 #   package information
 Name:         influxdb
@@ -36,15 +36,15 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_influxdb_base}.%{V_influxdb_snap}
-Release:      20201003
+Release:      20220702
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/influxdb/influxdb-%{V_influxdb_snap}.tar.xz
 Source1:      rc.influxdb
-Source2:      influxdb.conf
+Source2:      influxdb.yaml
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go, rust, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
@@ -61,12 +61,26 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %setup -q -n influxdb
 
 %build
-    #   build program
-    (   rm -f src/github.com/influxdata/influxdb/cmd/influxd/profile.go
-        export GOPATH=`pwd`
+    #   build InfluxDB pkg-config wrapper
+    (   export GOPATH=`pwd`
+        cd $GOPATH/src/github.com/influxdata/pkg-config
+        go build -v -o pkg-config .
+    ) || exit $?
+
+    #   build InfluxDB cli
+    (   export GOPATH=`pwd`
+        cd $GOPATH/src/github.com/influxdata/influx-cli
+        go build -v -o influx ./cmd/influx
+    ) || exit $?
+
+    #   build InfluxDB daemon
+    (   export GOPATH=`pwd`
+        export HOME=`pwd`
+        export PATH=$GOPATH/src/github.com/influxdata/pkg-config:$PATH
+        export PKG_CONFIG=$GOPATH/src/github.com/influxdata/pkg-config/pkg-config
         cd $GOPATH/src/github.com/influxdata/influxdb
-        go build -v -o influxd ./cmd/influxd
-        go build -v -o influx  ./cmd/influx
+        go build -v -o influxd    ./cmd/influxd
+        go build -v -o telemetryd ./cmd/telemetryd
     ) || exit $?
 
 %install
@@ -76,20 +90,26 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
         $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/influxdb \
+        $RPM_BUILD_ROOT%{l_prefix}/share/influxdb \
         $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/run \
         $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/log \
-        $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/meta \
-        $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/data \
-        $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/hint \
-        $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db/wal
+        $RPM_BUILD_ROOT%{l_prefix}/var/influxdb/db
 
     #   install program
+    %{l_shtool} install -c -s -m 755 \
+        src/github.com/influxdata/influx-cli/influx \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -s -m 755 \
         src/github.com/influxdata/influxdb/influxd \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/influxdata/influxdb/influx \
-        $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/influxdata/influxdb/telemetryd \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
+
+    #   install UI
+    %{l_shtool} install -c -m 644 \
+        src/github.com/influxdata/ui/* \
+        $RPM_BUILD_ROOT%{l_prefix}/share/influxdb/
 
     #   install run-command script
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
@@ -97,8 +117,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
-        %{SOURCE influxdb.conf} \
-        $RPM_BUILD_ROOT%{l_prefix}/etc/influxdb/
+        %{SOURCE influxdb.yaml} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/influxdb/config.yaml
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
@@ -118,28 +138,32 @@ PreReq:       OpenPKG, openpkg >= 20160101
           echo "    \$ $RPM_INSTALL_PREFIX/bin/openpkg rc influxdb start"
           echo "Then initially setup your administrator account,"
           echo "create a first database and a database user:"
-          echo "    \$ $RPM_INSTALL_PREFIX/bin/influx"
-          echo "    %{l_nil}> CREATE USER admin WITH PASSWORD 'admin' WITH ALL PRIVILEGES"
-          echo "    %{l_nil}> AUTH admin admin"
-          echo "    %{l_nil}> CREATE DATABASE example"
-          echo "    %{l_nil}> CREATE USER example WITH PASSWORD 'example'"
-          echo "    %{l_nil}> GRANT ALL ON example TO example"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/influx setup \\%{l_nil}"
+          echo "      --username example --password example-password \\%{l_nil}"
+          echo "      --token example-token --org example --bucket example --force"
           echo "You can connect to InfluxDB via both Web and CLI:"
-          echo "    \$ open http://localhost:8083/"
+          echo "    \$ open http://localhost:8086/"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/influx"
-          echo "Store values with:"
-          echo "    \$ curl -u example:example \\%{l_nil}"
-          echo "      -XPOST \"http://localhost:8086/write?db=example\" \\%{l_nil}"
-          echo "      --data-binary \"load,host=server1 load1=0.50,load2=0.10,load3=0.20\""
-          echo "Query values with:"
-          echo "    \$ curl -u example:example \\%{l_nil}"
-          echo "      -G \"http://localhost:8086/query?db=example\" \\%{l_nil}"
-          echo "      --data-urlencode \"q=SELECT * FROM load WHERE host = 'server1'\""
-          echo "Query values with (alternative):"
+          echo "Store values via HTTP:"
+          echo "    \$ curl \"http://localhost:8086/api/v2/write?org=example&bucket=example\" \\%{l_nil}"
+          echo "      -X POST -H \"Authorization: Token example-token\" \\%{l_nil}"
+          echo "      -H \"Content-Type: text/plain\" --data-binary \\%{l_nil}"
+          echo "      \"load,host=server1 load1=0.50,load2=0.10,load3=0.20\""
+          echo "Store values via CLI:"
           echo "    \$ $RPM_INSTALL_PREFIX/bin/influx \\%{l_nil}"
-          echo "      -username example -password example \\%{l_nil}"
-          echo "      -host localhost -port 8086 -database example \\%{l_nil}"
-          echo "      -execute \"SELECT * FROM load WHERE host = 'server1'\""
+          echo "      write --token example-token --org example --bucket example \\%{l_nil}"
+          echo "      \"load,host=server1 load1=0.50,load2=0.10,load3=0.20\""
+          echo "Query values via HTTP:"
+          echo "    \$ curl \"http://localhost:8086/api/v2/query?org=example\" \\%{l_nil}"
+          echo "      -X POST -H \"Authorization: Token example-token\" \\%{l_nil}"
+          echo "      -H \"Content-Type: application/vnd.flux\" --data-binary \\%{l_nil}"
+          echo "      'from(bucket: \"example\") |> range(start: -1h) |> \\%{l_nil}"
+          echo "      filter(fn: (r) => r.host == \"server1\")'"
+          echo "Query values via CLI:"
+          echo "    \$ $RPM_INSTALL_PREFIX/bin/influx \\%{l_nil}"
+          echo "      query --token example-token --org example \\%{l_nil}"
+          echo "      'from(bucket: \"example\") |> range(start: -1h) |> \\%{l_nil}"
+          echo "      filter(fn: (r) => r.host == \"server1\")'"
         ) | %{l_rpmtool} msg -b -t notice
     elif [ $1 -eq 2 ]; then
         #   after upgrade, restart service
@@ -152,9 +176,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
     if [ $1 -eq 0 ]; then
         #   before erase, stop service and remove log files
         %{l_rc} influxdb stop 2>/dev/null
-        rm -rf $RPM_INSTALL_PREFIX/var/influxdb/log/*  >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/influxdb/run/*  >/dev/null 2>&1 || true
-        rm -rf $RPM_INSTALL_PREFIX/var/influxdb/db/*/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/influxdb/log/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/influxdb/run/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/influxdb/db/*  >/dev/null 2>&1 || true
     fi
     exit 0
 

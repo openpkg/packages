@@ -13,7 +13,7 @@
     influxdb_log_complevel="9"
 
 %common
-    influxdb_cfgfile="@l_prefix@/etc/influxdb/influxdb.conf"
+    influxdb_cfgdir="@l_prefix@/etc/influxdb"
     influxdb_pidfile="@l_prefix@/var/influxdb/run/influxdb.pid"
     influxdb_logfile="@l_prefix@/var/influxdb/log/influxdb.log"
     influxdb_signal () {
@@ -34,9 +34,8 @@
     rcService influxdb active yes && exit 0
     (   GOMAXPROCS=32
         export GOMAXPROCS
+        export INFLUXD_CONFIG_PATH="$influxdb_cfgdir"
         nohup @l_prefix@/sbin/influxd run \
-           -config "$influxdb_cfgfile" \
-           -pidfile "$influxdb_pidfile" \
            $influxdb_flags \
         </dev/null >>$influxdb_logfile 2>&1 &
         echo $! >$influxdb_pidfile
