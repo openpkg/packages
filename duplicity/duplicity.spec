@@ -37,17 +37,17 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      %{V_full}
-Release:      20200320
+Release:      20220703
 
 #   list of sources
 Source0:      https://launchpad.net/duplicity/%{V_base}-series/%{V_full}/+download/duplicity-%{V_full}.%{V_build}.tar.gz
 Patch0:       duplicity.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, cmake, python2-setup
+BuildPreReq:  OpenPKG, openpkg >= 20160101, cmake, python-setup
 PreReq:       OpenPKG, openpkg >= 20160101, gnupg
-BuildPreReq:  python2, librsync
-PreReq:       python2, librsync
+BuildPreReq:  python, librsync
+PreReq:       python, librsync
 
 %description
     Duplicity backs directories by producing encrypted tar-format
@@ -70,11 +70,11 @@ PreReq:       python2, librsync
     %patch -p0
 
 %build
-    %{l_prefix}/bin/python2 setup.py build \
+    %{l_prefix}/bin/python setup.py build \
         --librsync-dir=%{l_prefix}
 
 %install
-    %{l_prefix}/bin/python2 setup.py install \
+    %{l_prefix}/bin/python setup.py install \
         --root=$RPM_BUILD_ROOT \
         --prefix=%{l_prefix}
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
