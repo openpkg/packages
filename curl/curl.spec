@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      7.84.0
-Release:      20220628
+Release:      20220703
 
 #   package options
 %option       with_ssl       yes
@@ -68,8 +68,8 @@ BuildPreReq:  zlib
 PreReq:       zlib
 %endif
 %if "%{with_idn}" == "yes"
-BuildPreReq:  libidn, pkgconfig
-PreReq:       libidn
+BuildPreReq:  libidn2, pkgconfig
+PreReq:       libidn2
 %endif
 %if "%{with_ares}" == "yes"
 BuildPreReq:  ares
@@ -130,8 +130,8 @@ PreReq:       libpsl
     export LDFLAGS="%{l_ldflags}"
     export LIBS=""
 %if "%{with_idn}" == "yes"
-    CFLAGS="$CFLAGS `pkg-config --cflags libidn`"
-    LIBS="$LIBS `pkg-config --libs libidn`"
+    CFLAGS="$CFLAGS `pkg-config --cflags libidn2`"
+    LIBS="$LIBS `pkg-config --libs libidn2`"
 %endif
 %if "%{with_ldap}" == "yes"
     LIBS="-lldap -llber -lssl -lcrypto"
@@ -158,9 +158,9 @@ PreReq:       libpsl
         --without-zlib \
 %endif
 %if "%{with_idn}" == "yes"
-        --with-libidn=%{l_prefix} \
+        --with-libidn2=%{l_prefix} \
 %else
-        --without-libidn \
+        --without-libidn2 \
 %endif
 %if "%{with_ares}" == "yes"
         --enable-ares=%{l_prefix} \
