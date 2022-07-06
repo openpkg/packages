@@ -1,32 +1,15 @@
 Index: configure
---- configure.orig	2015-01-21 18:27:50.000000000 +0100
-+++ configure	2015-05-15 19:43:06.865162402 +0200
-@@ -2525,23 +2525,19 @@
-   *i386)
-     mybits="32"
-     ;;
--  *86_64)
-+  *86_64|*amd64*)
-     mybits="64"
--    mybits_install="64"
-     ;;
-   *sparc*)
-     mybits="64"
--    mybits_install="64"
-     is_sparc="yes"
-     ;;
-   *aix*)
-     mybits="64"
--    mybits_install="64"
-     is_aix="yes"
-     ;;
-   *powerpc*)
-     mybits="64"
--    mybits_install="64"
-     is_aix="yes"
-     ;;
-   *)
-@@ -15283,6 +15279,11 @@
+--- configure.orig	2018-09-24 18:16:55.000000000 +0200
++++ configure	2020-09-07 19:53:21.948628000 +0200
+@@ -13789,7 +13789,6 @@
+ fi
+ 
+ old_cflags=$CFLAGS
+-CFLAGS="$CFLAGS -Werror"
+ 
+ { $as_echo "$as_me:${as_lineno-$LINENO}: checking checking for -Werror support" >&5
+ $as_echo_n "checking checking for -Werror support... " >&6; };
+@@ -15867,6 +15866,11 @@
  		enablemysql=no
  	fi
  
@@ -38,7 +21,7 @@ Index: configure
     if ! [ "${enablemysql}" = "no" ] ; then
  
  
-@@ -15457,6 +15458,11 @@
+@@ -16041,6 +16045,11 @@
  		enablepg=no
  	fi
  
@@ -50,19 +33,20 @@ Index: configure
     if ! [ "${enablepg}" = "no" ] ; then
  
  # Check whether --with-pg-prefix was given.
-@@ -16278,7 +16284,7 @@
+@@ -17372,9 +17381,6 @@
+   sys_cflags="-DHPUX"
+ fi
  
- 		{ $as_echo "$as_me:${as_lineno-$LINENO}: result: Searching OpenSSL Version: $library_includes" >&5
- $as_echo "Searching OpenSSL Version: $library_includes" >&6; };
--		ver=`grep "#define SHLIB_VERSION_NUMBER" $library_includes | sed 's/[#_a-zA-Z" ]//g' | sed 's|\.|0|g'`;
-+		ver=`grep "# define SHLIB_VERSION_NUMBER" $library_includes | sed 's/[#_a-zA-Z" ]//g' | sed 's|\.|0|g'`;
- 		my_ver=`echo $_version | sed "s|\.|0|g"`;
+-if ! [ "$strict_compile" = "no" ] ; then
+-	sys_cflags="${sys_cflags} -Wall -Werror"
+-fi
  
- 		{ $as_echo "$as_me:${as_lineno-$LINENO}: result: Detected Version: $ver (required > $my_ver )" >&5
+ 
+ 
 Index: contrib/libpki.spec
 Index: src/libpki/net/sock.h
---- src/libpki/net/sock.h.orig	2015-01-21 18:27:50.000000000 +0100
-+++ src/libpki/net/sock.h	2015-05-15 19:39:35.085104462 +0200
+--- src/libpki/net/sock.h.orig	2018-09-24 18:16:55.000000000 +0200
++++ src/libpki/net/sock.h	2020-09-07 19:53:21.948776000 +0200
 @@ -15,12 +15,9 @@
  #ifndef __OPENCA_SOCK_WRAP_H
  #define __OPENCA_SOCK_WRAP_H
@@ -77,9 +61,9 @@ Index: src/libpki/net/sock.h
  #include <netdb.h>
  
 Index: src/net/dns.c
---- src/net/dns.c.orig	2015-01-21 18:27:50.000000000 +0100
-+++ src/net/dns.c	2015-05-15 19:39:35.085104462 +0200
-@@ -245,6 +245,7 @@
+--- src/net/dns.c.orig	2018-09-24 18:16:55.000000000 +0200
++++ src/net/dns.c	2020-09-07 19:53:21.948903000 +0200
+@@ -246,6 +246,7 @@
  
  #ifdef HAVE_LIBRESOLV
  
@@ -87,7 +71,7 @@ Index: src/net/dns.c
  	if (strncmp_nocase(str, "AAAA", 4) == 0) {
  		ret = T_AAAA;
  	} else if (strncmp_nocase(str, "A", 1) == 0) {
-@@ -263,6 +264,9 @@
+@@ -264,6 +265,9 @@
  		ret = T_CERT;
  	} else if (strncmp_nocase(str, "ANY", 3) == 0) {
  		ret = T_ANY;
