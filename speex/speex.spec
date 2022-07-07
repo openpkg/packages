@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg          1.2.0
-%define       V_dist_speex    1.2.0
-%define       V_dist_speexdsp 1.2.0
+%define       V_opkg          1.2.1
+%define       V_dist_speex    1.2.1
+%define       V_dist_speexdsp 1.2.1
 
 #   package information
 Name:         speex
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Audio
 License:      BSD-style
 Version:      %{V_opkg}
-Release:      20190608
+Release:      20220707
 
 #   list of sources
 Source0:      http://downloads.xiph.org/releases/speex/speex-%{V_dist_speex}.tar.gz
