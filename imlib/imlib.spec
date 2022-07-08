@@ -25,7 +25,7 @@
 %define       V_imlib1_major 1.9
 %define       V_imlib1_minor 15
 %define       V_imlib2_major 1.9
-%define       V_imlib2_minor 0
+%define       V_imlib2_minor 1
 
 #   package information
 Name:         imlib
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        XWindow
 License:      GPL
 Version:      %{V_imlib2_major}.%{V_imlib2_minor}
-Release:      20220423
+Release:      20220708
 
 #   list of sources
 Source0:      ftp://ftp.gnome.org/pub/GNOME/sources/imlib/%{V_imlib1_major}/imlib-%{V_imlib1_major}.%{V_imlib1_minor}.tar.gz
