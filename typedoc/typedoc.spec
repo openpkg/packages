@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg          0.23.6
-%define       V_typedoc       0.23.6
-%define       V_typedoc_snap  20220708
+%define       V_opkg          0.23.7
+%define       V_typedoc       0.23.7
+%define       V_typedoc_snap  20220710
 
 #   package information
 Name:         typedoc
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_opkg}
-Release:      20220708
+Release:      20220710
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/typedoc/typedoc-%{V_typedoc}-%{V_typedoc_snap}.tar.xz
