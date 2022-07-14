@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_zed_base  1.1.0
-%define       V_zed_snap  20220515
+%define       V_zed_base  1.2.0
+%define       V_zed_snap  20220714
 
 #   package information
 Name:         zed
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      BSD
 Version:      %{V_zed_base}.%{V_zed_snap}
-Release:      20220515
+Release:      20220714
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/zed/zed-%{V_zed_snap}.tar.xz
