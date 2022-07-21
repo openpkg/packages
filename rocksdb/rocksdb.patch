@@ -120,17 +120,6 @@ Index: tools/ldb_cmd.cc
  #else
        max_keys_ = std::stoi(itr->second);
  #endif
-Index: util/cleanable.cc
---- util/cleanable.cc.orig	2022-06-08 23:08:16.000000000 +0200
-+++ util/cleanable.cc	2022-06-24 20:12:21.022711000 +0200
-@@ -11,6 +11,7 @@
- 
- #include <atomic>
- #include <cassert>
-+#include <utility>
- 
- namespace ROCKSDB_NAMESPACE {
- 
 Index: util/string_util.cc
 --- util/string_util.cc.orig	2022-06-08 23:08:16.000000000 +0200
 +++ util/string_util.cc	2022-06-24 18:21:55.197881000 +0200
