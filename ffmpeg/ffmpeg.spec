@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 5.0.1
-%define       V_subdir  5.0.1
+%define       V_tarball 5.1
+%define       V_subdir  5.1
 
 #   package information
 Name:         ffmpeg
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20220405
+Release:      20220723
 
 #   list of sources
 Source0:      https://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.xz
@@ -72,6 +72,7 @@ PreReq:       libnut, gsm, zlib, bzip2, openjpeg, libvpx, opus, webp, aom, srt, 
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags} -pthread" \
     LIBS="-lm" \
+    TERM="vt100" \
     ./configure \
         --cc="%{l_cc}" \
         --cxx="%{l_cxx}" \
