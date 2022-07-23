@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      0.2.6
-Release:      20211228
+Version:      0.2.7
+Release:      20220723
 
 #   list of sources
 Source0:      https://code.videolan.org/rist/librist/-/archive/v%{version}/librist-v%{version}.tar.gz
