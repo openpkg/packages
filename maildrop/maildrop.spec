@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      3.0.3
-Release:      20210321
+Version:      3.0.8
+Release:      20220724
 
 #   list of sources
-Source0:      http://vorboss.dl.sourceforge.net/courier/maildrop-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/courier/maildrop-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
