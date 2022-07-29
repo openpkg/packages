@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.6.2
-%define       V_dist 1.6.2
+%define       V_opkg 1.7.1
+%define       V_dist 1.7.1
 
 #   package information
 Name:         sbt
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      GPL
 Version:      %{V_opkg}
-Release:      20220201
+Release:      20220729
 
 #   list of sources
 Source0:      https://github.com/sbt/sbt/releases/download/v%{V_dist}/sbt-%{V_dist}.tgz
