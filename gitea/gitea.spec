@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MIT
-Version:      1.16.9
-Release:      20220714
+Version:      1.17.0
+Release:      20220731
 
 #   list of sources
 Source0:      https://github.com/go-gitea/gitea/releases/download/v%{version}/gitea-src-%{version}.tar.gz
@@ -61,7 +61,8 @@ PreReq:       git
 
 %build
     #   build program
-    (   export HOME=`pwd`
+    (   cd gitea-src-*
+        export HOME=`pwd`
         echo "%{version}" >VERSION
         STORED_VERSION=1 \
         TAGS="bindata sqlite sqlite_unlock_notify" \
@@ -96,14 +97,17 @@ PreReq:       git
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        gitea $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        gitea-src-*/gitea $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install setuid wrapper script
     %{l_shtool} install -c -s -m 755 \
         gitea-serv $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   install run-time files
-    cp -r assets options public templates \
+    cp -r gitea-src-*/assets \
+        gitea-src-*/options \
+        gitea-src-*/public \
+        gitea-src-*/templates \
         $RPM_BUILD_ROOT%{l_prefix}/share/gitea/
 
     #   install default configuration
