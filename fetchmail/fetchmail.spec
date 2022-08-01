@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      GPL
-Version:      6.4.31
-Release:      20220721
+Version:      6.4.32
+Release:      20220801
 
 #   package options
 %option       with_conf  no
