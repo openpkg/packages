@@ -1,7 +1,7 @@
 Index: base/stdint_.h
---- base/stdint_.h.orig	2020-09-10 17:36:49.000000000 +0200
-+++ base/stdint_.h	2020-09-12 10:27:25.834031000 +0200
-@@ -70,6 +70,13 @@
+--- base/stdint_.h.orig	2022-04-04 15:48:49.000000000 +0200
++++ base/stdint_.h	2022-08-02 00:06:02.371583000 +0200
+@@ -71,6 +71,13 @@
     typedef unsigned long long uint64_t;
  #  define STDINT_TYPES_DEFINED
  # endif
@@ -16,12 +16,12 @@ Index: base/stdint_.h
        or use the fallbacks in std.h */
  #endif
 Index: configure
---- configure.orig	2020-09-12 10:27:25.837955000 +0200
-+++ configure	2020-09-12 14:13:18.419667000 +0200
-@@ -4684,9 +4684,7 @@
+--- configure.orig	2022-08-02 00:06:02.374334000 +0200
++++ configure	2022-08-02 00:06:55.858526000 +0200
+@@ -4693,9 +4693,7 @@
  
  
- if test $GCC = yes; then
+ if test x"$GCC" = x"yes"; then
 -    cflags_to_try="-Wall -Wstrict-prototypes -Wundef \
 --Wmissing-declarations -Wmissing-prototypes -Wwrite-strings \
 --fno-strict-aliasing -Werror=declaration-after-statement \
