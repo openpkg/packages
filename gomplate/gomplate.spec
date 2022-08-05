@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
 License:      MIT
-Version:      3.11.1
-Release:      20220629
+Version:      3.11.2
+Release:      20220805
 
 #   list of sources
 Source0:      https://github.com/hairyhenderson/gomplate/archive/v%{version}.tar.gz
