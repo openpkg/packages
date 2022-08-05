@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tmuxp    1.9.2
-%define       V_libtmux  0.10.1
+%define       V_tmuxp    1.12.1
+%define       V_libtmux  0.13.0
 
 #   package information
 Name:         tmuxp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      BSD
 Version:      %{V_tmuxp}
-Release:      20210617
+Release:      20220805
 
 #   list of sources
 Source0:      https://github.com/tony/libtmux/archive/v%{V_libtmux}.tar.gz
@@ -71,17 +71,21 @@ PreReq:       OpenPKG, openpkg >= 20160101, python
 %install
     ( cd libtmux-%{V_libtmux}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` \
+      %{l_prefix}/bin/pip \
+          install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          .
     ) || exit $?
     ( cd tmuxp-%{V_tmuxp}
       PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` \
+      %{l_prefix}/bin/pip \
+          install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          .
     ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
