@@ -45,6 +45,8 @@ Source1:      https://github.com/tony/tmuxp/archive/v%{V_tmuxp}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python
 PreReq:       OpenPKG, openpkg >= 20160101, python
+BuildPreReq:  python-setup
+PreReq:       python-setup
 
 %description
     tmuxp(1) is a session manager for tmux(1), the terminal multiplexing
