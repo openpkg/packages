@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      1.0.1
-Release:      20120605
+Version:      1.0.3
+Release:      20220808
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/shishi/shishi-%{version}.tar.gz
@@ -58,8 +58,12 @@ PreReq:       libtasn1, libidn, gcrypt
     %setup -q
 
 %build
+    %{l_shtool} subst -e 's;memxor *(;my_memxor(;g' gl/*.[ch]
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
+    LIBS="-lgcrypt -lidn -ltasn1" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
@@ -68,7 +72,6 @@ PreReq:       libtasn1, libidn, gcrypt
         --with-libidn-prefix=%{l_prefix} \
         --with-libgcrypt-prefix=%{l_prefix} \
         --without-libgnutls-prefix \
-        --disable-shared \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
