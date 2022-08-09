@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Mail
 License:      BSD
 Version:      2.2.7
-Release:      20220809
+Release:      20220810
 
 #   build options
 %option       with_pop       yes
