@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      CC0
 Version:      1.4.0
-Release:      20220809
+Release:      20220810
 
 #   list of sources
 Source0:      https://github.com/casey/just/archive/%{version}.tar.gz
