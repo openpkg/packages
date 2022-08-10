@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  9.0
 %define       V_vs  90
-%define       V_pl  0163
+%define       V_pl  0181
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20220808
+Release:      20220810
 
 #   package options
 %option       with_features   normal
@@ -216,6 +216,24 @@ Patch0160:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0160
 Patch0161:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0161
 Patch0162:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0162
 Patch0163:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0163
+Patch0164:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0164
+Patch0165:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0165
+Patch0166:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0166
+Patch0167:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0167
+Patch0168:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0168
+Patch0169:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0169
+Patch0170:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0170
+Patch0171:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0171
+Patch0172:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0172
+Patch0173:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0173
+Patch0174:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0174
+Patch0175:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0175
+Patch0176:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0176
+Patch0177:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0177
+Patch0178:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0178
+Patch0179:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0179
+Patch0180:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0180
+Patch0181:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0181
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
