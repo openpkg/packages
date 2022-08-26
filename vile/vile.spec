@@ -45,7 +45,8 @@
 %define       V_patch20 t
 %define       V_patch21 u
 %define       V_patch22 v
-%define       V_patchL  %{V_patch22}
+%define       V_patch23 w
+%define       V_patchL  %{V_patch23}
 
 #   package information
 Name:         vile
@@ -58,7 +59,7 @@ Class:        PLUS
 Group:        Editor
 License:      GPL
 Version:      %{V_base}%{V_patchL}
-Release:      20211213
+Release:      20220826
 
 #   list of sources
 Source0:      ftp://ftp.invisible-island.net/vile/vile-%{V_base}.tgz
@@ -85,6 +86,7 @@ Patch19:      ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patc
 Patch20:      ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch20}.patch.gz
 Patch21:      ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch21}.patch.gz
 Patch22:      ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch22}.patch.gz
+Patch23:      ftp://ftp.invisible-island.net/vile/patches/vile-%{V_base}%{V_patch23}.patch.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, flex
@@ -137,6 +139,7 @@ PreReq:       ncurses
     %patch -p1 -P 20
     %patch -p1 -P 21
     %patch -p1 -P 22
+    %patch -p1 -P 23
     find . -name "*.orig" -print | xargs rm -f
     %patch -p0 -P 0
     chmod u+w filters/sql-filt.l*
