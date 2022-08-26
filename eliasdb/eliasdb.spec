@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.3.0
-%define       V_dist  20220320
+%define       V_opkg  1.4.0
+%define       V_dist  20220826
 
 #   package information
 Name:         eliasdb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MPL
 Version:      %{V_opkg}.%{V_dist}
-Release:      20220320
+Release:      20220826
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/eliasdb/eliasdb-%{V_dist}.tar.xz
