@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MIT
-Version:      1.17.0
-Release:      20220731
+Version:      1.17.1
+Release:      20220826
 
 #   list of sources
 Source0:      https://github.com/go-gitea/gitea/releases/download/v%{version}/gitea-src-%{version}.tar.gz
