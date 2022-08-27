@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Typesetting
 License:      GPL
-Version:      1.3
-Release:      20190222
+Version:      2.1.1
+Release:      20220827
 
 #   list of sources
 Source0:      https://github.com/ascii-boxes/boxes/archive/v%{version}.tar.gz
@@ -41,6 +41,8 @@ Patch0:       boxes.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, bison, flex
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  libunistring, libiconv, pcre2
+PreReq:       libunistring, libiconv, pcre2
 
 %description
     Boxes is a text filter which can draw ASCII art boxes around its
@@ -65,12 +67,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
         -e 's;^\(LEX =\).*$;\1 %{l_prefix}/bin/flex;' \
         -e 's;^\(GLOBALCONF =\).*$;\1 %{l_prefix}/etc/boxes/boxes.conf;' \
         Makefile
-    %{l_shtool} subst \
-        -e 's;-traditional;;' \
-        src/regexp/Makefile
 
 %build
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags} \
+        CFLAGS_ADDTL="%{l_cflags -O} %{l_cppflags} `pkg-config --cflags libpcre2-32`" \
+        LDFLAGS_ADDTL="%{l_ldflags} `pkg-config --libs libpcre2-32` -liconv"
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -78,7 +79,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/etc/boxes \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
-        src/boxes $RPM_BUILD_ROOT%{l_prefix}/bin/
+        out/boxes $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         boxes-config $RPM_BUILD_ROOT%{l_prefix}/etc/boxes/boxes.conf
     %{l_shtool} install -c -m 644 \
