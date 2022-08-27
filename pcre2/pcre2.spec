@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        RegExp
 License:      BSD
 Version:      10.40
-Release:      20220416
+Release:      20220827
 
 #   package options
 %option       with_utf8  yes
@@ -70,6 +70,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %else
         --disable-unicode \
 %endif
+        --enable-pcre2-8 \
+        --enable-pcre2-16 \
+        --enable-pcre2-32 \
         --disable-shared
     %{l_make} %{l_mflags}
 
