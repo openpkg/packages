@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      BSD
-Version:      1.9.3
-Release:      20201117
+Version:      1.9.4
+Release:      20220827
 
 #   list of sources
 Source0:      https://github.com/lz4/lz4/archive/v%{version}.tar.gz
