@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   4.6.10
-%define       V_dist   4.6.patch10
-%define       V_subdir 4.6.patch10
+%define       V_opkg   4.7
+%define       V_dist   4.7
+%define       V_subdir 4.7
 
 #   package information
 Name:         clex
@@ -37,10 +37,10 @@ Class:        EVAL
 Group:        Terminal
 License:      GPL
 Version:      %{V_opkg}
-Release:      20201003
+Release:      20220901
 
 #   list of sources
-Source0:      http://www.clex.sk/download/clex-%{V_dist}.tar.gz
+Source0:      https://github.com/xitop/clex/releases/download/v%{V_dist}/clex-%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
