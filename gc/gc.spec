@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   8.2.0
-%define       V_dist   8.2.0
-%define       V_subdir 8.2.0
+%define       V_opkg   8.2.2
+%define       V_dist   8.2.2
+%define       V_subdir 8.2.2
 
 #   package information
 Name:         gc
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Libraries
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20211022
+Release:      20220908
 
 #   package version
 %option       with_threads no
