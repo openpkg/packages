@@ -31,14 +31,13 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      Apache-style
-Version:      3.1.1
-Release:      20160501
+Version:      3.1.2
+Release:      20220909
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/openca/openca-ocspd-%{version}.tar.gz
 Source1:      ocspd.xml
 Source2:      rc.ocspd
-Patch0:       ocspd.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -61,7 +60,6 @@ PreReq:       openssl, libpki, zlib, libxml
 
 %prep
     %setup -q -n openca-ocspd-%{version}
-    %patch -p0
 
 %build
     #   configure program
