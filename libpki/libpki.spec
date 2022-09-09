@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL
 Version:      0.9.0
-Release:      20220706
+Release:      20220909
 
 #   package options
 %option       with_ldap   no
@@ -99,6 +99,7 @@ PreReq:       mysql
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
+        --with-libdir=%{l_prefix}/lib \
         --enable-openssl \
         --with-openssl-prefix=%{l_prefix} \
         --enable-openssl-engine \
