@@ -31,14 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      Apache
-Version:      10.6.3
-Release:      20220314
+Version:      11.0.0
+Release:      20220911
 
 #   list of sources
-Source0:      https://github.com/qpdf/qpdf/releases/download/release-qpdf-%{version}/qpdf-%{version}.tar.gz
+Source0:      https://github.com/qpdf/qpdf/releases/download/v%{version}/qpdf-%{version}.tar.gz
+Patch0:       qpdf.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, cmake
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  jpeg, zlib
 PreReq:       jpeg, zlib
@@ -69,32 +70,38 @@ PreReq:       jpeg, zlib
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst \
         -e 's;/bin/bash;%{l_bash};g' \
         appimage/build-appimage \
-        appimage/entrypoint \
-        make/libtool.mk
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --mandir=%{l_prefix}/man \
-        --disable-werror \
-        --disable-doc-maintenance \
-        --disable-html-doc \
-        --disable-pdf-doc \
-        --disable-validate-doc \
-        --disable-crypto-gnutls \
-        --disable-crypto-openssl \
-        --disable-shared
-    %{l_make} %{l_mflags -O}
+        appimage/entrypoint
+    mkdir build
+    cd build
+    cmake \
+        -Wno-dev \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DCMAKE_CXX_STANDARD_LIBRARIES="-lhogweed -lnettle -lgmp" \
+        -DDEFAULT_CRYPTO="openssl" \
+        -DBUILD_SHARED_LIBS=OFF \
+        -DBUILD_STATIC_LIBS=ON \
+        -DBUILD_DOC_HTML=ON \
+        -DBUILD_DOC_PDF=OFF \
+        -DINSTALL_EXAMPLES=OFF \
+        ..
+    %{l_make} %{l_mflags}
 
 %install
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    (   cd build
+        %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
+    ) || exit $?
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
