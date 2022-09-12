@@ -32,10 +32,11 @@ Class:        BASE
 Group:        Searching
 License:      GPL
 Version:      3.8
-Release:      20220903
+Release:      20220912
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/grep/grep-%{version}.tar.xz
+Patch0:       grep.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make
@@ -57,6 +58,7 @@ PreReq:       pcre
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     ( echo "ac_cv_header_libintl_h=no"
