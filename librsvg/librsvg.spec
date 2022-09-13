@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major   2.54
-%define       V_minor   5
+%define       V_major   2.55
+%define       V_minor   1
 
 #   package information
 Name:         librsvg
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20220827
+Release:      20220913
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/librsvg/%{V_major}/librsvg-%{version}.tar.xz
@@ -68,16 +68,16 @@ PreReq:       libxml, cairo, libcroco, glib, pango, popt, gdk-pixbuf
     %patch -p0
 
 %build
+    export HOME=`pwd`
+    cargo update
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     GI_DOCGEN="true" \
     ./configure \
-        --cache-file=./config.cache \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
-        --disable-tools \
         --disable-pixbuf-loader \
         --disable-gtk-doc \
         --disable-introspection \
@@ -85,6 +85,7 @@ PreReq:       libxml, cairo, libcroco, glib, pango, popt, gdk-pixbuf
     %{l_make} %{l_mflags}
 
 %install
+    export HOME=`pwd`
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
