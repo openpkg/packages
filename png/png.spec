@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      BSD
-Version:      1.6.37
-Release:      20190416
+Version:      1.6.38
+Release:      20220916
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.xz

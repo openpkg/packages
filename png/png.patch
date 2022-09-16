@@ -1,6 +1,6 @@
 Index: libpng-config.in
---- libpng-config.in.orig	2017-07-27 12:25:32.000000000 +0200
-+++ libpng-config.in	2017-08-04 08:06:14.255315000 +0200
+--- libpng-config.in.orig	2022-09-14 21:42:00.000000000 +0200
++++ libpng-config.in	2022-09-16 18:43:27.116720000 +0200
 @@ -16,8 +16,8 @@
  exec_prefix="@exec_prefix@"
  libdir="@libdir@"
@@ -13,12 +13,12 @@ Index: libpng-config.in
  L_opts="-L${libdir}"
  R_opts=""
 Index: libpng.pc.in
---- libpng.pc.in.orig	2017-07-27 12:25:32.000000000 +0200
-+++ libpng.pc.in	2017-08-04 08:06:14.255426000 +0200
+--- libpng.pc.in.orig	2022-09-16 18:43:27.116800000 +0200
++++ libpng.pc.in	2022-09-16 20:33:10.371902000 +0200
 @@ -7,6 +7,6 @@
  Description: Loads and saves PNG files
  Version: @PNGLIB_VERSION@
- Requires: zlib
+ Requires.private: zlib
 -Libs: -L${libdir} -lpng@PNGLIB_MAJOR@@PNGLIB_MINOR@
 +Libs: -L${libdir} -lpng
  Libs.private: @LIBS@
