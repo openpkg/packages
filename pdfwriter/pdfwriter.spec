@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Print
 License:      Apache
-Version:      4.0
-Release:      20181226
+Version:      4.1
+Release:      20220918
 
 #   list of sources
 Source0:      https://github.com/galkahana/PDF-Writer/archive/%{version}.tar.gz
