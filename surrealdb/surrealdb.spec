@@ -41,7 +41,8 @@ Release:      20220917
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/surrealdb/surrealdb-%{V_snap}.tar.xz
 Source1:      surrealdb.conf
-Source2:      rc.surrealdb
+Source2:      surrealdb-tls.sh
+Source3:      rc.surrealdb
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, rust
@@ -103,6 +104,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE surrealdb.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/surrealdb/
 
+    #   install TLS support file
+    %{l_shtool} install -c -m 644 %{l_value -s -a} \
+        %{SOURCE surrealdb-tls.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/surrealdb/
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
@@ -114,18 +120,34 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %clean
 
 %post
-    #   after upgrade, restart service
-    [ $1 -eq 2 ] || exit 0
-    eval `%{l_rc} surrealdb status 2>/dev/null`
-    [ ".$surrealdb_active" = .yes ] && %{l_rc} surrealdb restart
+    if [ $1 -eq 1 ]; then
+        #   on initial installation, generate initial credentials
+        echo "Generate initial TLS credentials..." | %{l_rpmtool} msg -b -t notice
+        ( cd $RPM_INSTALL_PREFIX/etc/surrealdb && %{l_bash} surrealdb-tls.sh ) || exit $?
+
+        #   on initial installation, display information about first steps
+        ( echo "Your next steps should be:"
+          echo "1. optionally (re)configure and (re)generate your TLS credentials:"
+          echo "   \$ cd $RPM_INSTALL_PREFIX/etc/surrealdb"
+          echo "   \$ vi surrealdb-tls.sh"
+          echo "   \$ sh surrealdb-tls.sh"
+          echo "2. start SurrealDB server:"
+          echo "   \$ $RPM_INSTALL_PREFIX/bin/openpkg rc surrealdb start"
+        ) | %{l_rpmtool} msg -b -t notice
+    elif [ $1 -eq 2 ]; then
+        #   after upgrade, restart service
+        eval `%{l_rc} surrealdb status 2>/dev/null`
+        [ ".$surrealdb_active" = .yes ] && %{l_rc} surrealdb restart
+    fi
     exit 0
 
 %preun
-    #   before erase, stop service and remove log files
-    [ $1 -eq 0 ] || exit 0
-    %{l_rc} surrealdb stop 2>/dev/null
-    rm -rf $RPM_INSTALL_PREFIX/var/surrealdb/log/* >/dev/null 2>&1 || true
-    rm -rf $RPM_INSTALL_PREFIX/var/surrealdb/run/* >/dev/null 2>&1 || true
-    rm -rf $RPM_INSTALL_PREFIX/var/surrealdb/db/*  >/dev/null 2>&1 || true
+    if [ $1 -eq 0 ]; then
+        #   before erase, stop service and remove log files
+        %{l_rc} surrealdb stop 2>/dev/null
+        rm -rf $RPM_INSTALL_PREFIX/var/surrealdb/log/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/surrealdb/run/* >/dev/null 2>&1 || true
+        rm -rf $RPM_INSTALL_PREFIX/var/surrealdb/db/*  >/dev/null 2>&1 || true
+    fi
     exit 0
 
