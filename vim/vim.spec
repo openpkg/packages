@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  9.0
 %define       V_vs  90
-%define       V_pl  0475
+%define       V_pl  0483
 
 #   package information
 Name:         vim
@@ -528,6 +528,14 @@ Patch0472:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0472
 Patch0473:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0473
 Patch0474:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0474
 Patch0475:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0475
+Patch0476:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0476
+Patch0477:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0477
+Patch0478:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0478
+Patch0479:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0479
+Patch0480:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0480
+Patch0481:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0481
+Patch0482:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0482
+Patch0483:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0483
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
