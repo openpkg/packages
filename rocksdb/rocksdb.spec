@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache/GPL
 Version:      7.5.3
-Release:      20220826
+Release:      20220917
 
 #   package options
 %option       with_java  no
@@ -62,7 +62,7 @@ PreReq:       java, JAVA-JDK
     prog rocksdb = {
         version   = %{version}
         url       = https://github.com/facebook/rocksdb/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
