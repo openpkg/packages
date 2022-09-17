@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major  0.20
-%define       V_minor  5
+%define       V_minor  6
 
 #   package information
 Name:         gee
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20220515
+Release:      20220918
 
 #   list of sources
 Source0:      http://download.gnome.org/sources/libgee/%{V_major}/libgee-%{version}.tar.xz
