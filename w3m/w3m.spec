@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      BSD
 Version:      0.5.3
-Release:      20110115
+Release:      20220918
 
 #   list of sources
 Source0:      http://download.sourceforge.net/w3m/w3m-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       w3m.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  ncurses, openssl, zlib, gc >= 7.2
-PreReq:       ncurses, openssl, zlib, gc >= 7.2
+BuildPreReq:  ncurses, openssl10, zlib, gc >= 7.2
+PreReq:       ncurses, openssl10, zlib, gc >= 7.2
 
 %description
     W3M is a text-based web browser as well as a pager like `more'
@@ -64,9 +64,9 @@ PreReq:       ncurses, openssl, zlib, gc >= 7.2
 
 %build
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    CFLAGS="%{l_cppflags openssl10 .} %{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags openssl10 .}" \
+    LDFLAGS="%{l_ldflags openssl10 .}" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
