@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  9.0
 %define       V_vs  90
-%define       V_pl  0483
+%define       V_pl  0494
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20220917
+Release:      20220918
 
 #   package options
 %option       with_features   normal
@@ -536,6 +536,17 @@ Patch0480:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0480
 Patch0481:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0481
 Patch0482:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0482
 Patch0483:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0483
+Patch0484:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0484
+Patch0485:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0485
+Patch0486:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0486
+Patch0487:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0487
+Patch0488:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0488
+Patch0489:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0489
+Patch0490:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0490
+Patch0491:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0491
+Patch0492:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0492
+Patch0493:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0493
+Patch0494:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0494
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
