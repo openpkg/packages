@@ -24,7 +24,6 @@
 #   package versions
 %define       V_base    6.3
 %define       V_patches 46
-%define       V_patchL  %{V_patch46}
 %define       V_patch0  20211026
 %define       V_patch1  20211030
 %define       V_patch2  20211106
@@ -72,6 +71,7 @@
 %define       V_patch44 20220903
 %define       V_patch45 20220910
 %define       V_patch46 20220917
+%define       V_patchL  %{V_patch46}
 
 #   package information
 Name:         ncurses
@@ -84,7 +84,7 @@ Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20220918
+Release:      20220919
 
 #   package options
 %option       with_widechar  no
