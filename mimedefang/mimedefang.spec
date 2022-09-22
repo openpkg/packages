@@ -31,16 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      2.84
-Release:      20180321
+Version:      3.1
+Release:      20220922
 
 #   package options
 %option       with_clamav    no
 
 #   list of sources
-Source0:      http://www.mimedefang.org/static/mimedefang-%{version}.tar.gz
+Source0:      https://www.mimedefang.org/releases/mimedefang-%{version}.tar.gz
 Source1:      rc.mimedefang
-Patch0:       mimedefang.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, perl-openpkg
@@ -66,7 +65,6 @@ PreReq:       clamav
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     #   configure program
