@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      3.3.2
-Release:      20211222
+Version:      3.3.3
+Release:      20220925
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pdftk/pdftk-all-%{version}.jar
