@@ -42,7 +42,7 @@
 %define       V_plugin_externallinks       6.8.1
 %define       V_plugin_youtube             14.1.4
 %define       V_plugin_youtubeadvanced     5.5
-%define       V_plugin_woocommerce         6.9.3
+%define       V_plugin_woocommerce         6.9.4
 %define       V_plugin_buddypress          10.4.0
 %define       V_plugin_bbpress             2.6.9
 %define       V_plugin_jetpack             11.3.2
@@ -58,7 +58,7 @@
 %define       V_plugin_wordpressimporter   0.7
 %define       V_plugin_metaslider          3.27.12
 %define       V_plugin_wpseo               19.7.1
-%define       V_plugin_wpsso               13.4.0
+%define       V_plugin_wpsso               13.4.1
 %define       V_plugin_contactform7        5.6.3
 %define       V_plugin_yarpp               5.27.8
 %define       V_plugin_gdpr_core           2.1.1
