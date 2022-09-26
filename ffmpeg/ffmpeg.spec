@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 5.1.1
-%define       V_subdir  5.1.1
+%define       V_tarball 5.1.2
+%define       V_subdir  5.1.2
 
 #   package information
 Name:         ffmpeg
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Video
 License:      GPL/LGPL
 Version:      %{V_tarball}
-Release:      20220911
+Release:      20220926
 
 #   list of sources
 Source0:      https://ffmpeg.org/releases/ffmpeg-%{V_tarball}.tar.xz
