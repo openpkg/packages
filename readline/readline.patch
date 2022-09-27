@@ -1,6 +1,6 @@
 Index: xmalloc.h
---- xmalloc.h.orig	2009-01-04 20:32:34.000000000 +0100
-+++ xmalloc.h	2019-01-07 20:05:54.821108000 +0100
+--- xmalloc.h.orig	2022-09-27 20:11:19.468988000 +0200
++++ xmalloc.h	2022-09-27 20:12:02.080190000 +0200
 @@ -38,6 +38,10 @@
  
  #endif /* !PTR_T */
@@ -9,6 +9,6 @@ Index: xmalloc.h
 +#define xrealloc readline_xrealloc
 +#define xfree    readline_xfree
 +
- extern PTR_T xmalloc PARAMS((size_t));
- extern PTR_T xrealloc PARAMS((void *, size_t));
- extern void xfree PARAMS((void *));
+ extern PTR_T xmalloc (size_t);
+ extern PTR_T xrealloc (void *, size_t);
+ extern void xfree (void *);
