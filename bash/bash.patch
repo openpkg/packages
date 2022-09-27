@@ -92,74 +92,21 @@ Index: externs.h
 
 -----------------------------------------------------------------------------
 
-Fix building with disabled NLS.
-
-Index: locale.c
---- locale.c.orig	2020-02-24 21:08:43.000000000 +0100
-+++ locale.c	2022-01-01 12:13:02.457102000 +0100
-@@ -91,7 +91,7 @@
- #if defined (HANDLE_MULTIBYTE)
-   locale_shiftstates = mblen ((char *)NULL, 0);
- #else
--  local_shiftstates = 0;
-+  locale_shiftstates = 0;
- #endif
- }
- 
-@@ -117,7 +117,7 @@
- #    if defined (HANDLE_MULTIBYTE)
-       locale_shiftstates = mblen ((char *)NULL, 0);
- #    else
--      local_shiftstates = 0;
-+      locale_shiftstates = 0;
- #    endif
- 
-       u32reset ();
-@@ -226,7 +226,7 @@
- #  if defined (HANDLE_MULTIBYTE)
-       locale_shiftstates = mblen ((char *)NULL, 0);
- #  else
--      local_shiftstates = 0;
-+      locale_shiftstates = 0;
- #  endif
-       u32reset ();
-       return r;
-@@ -250,7 +250,7 @@
- #if defined (HANDLE_MULTIBYTE)
- 	  locale_shiftstates = mblen ((char *)NULL, 0);
- #else
--	  local_shiftstates = 0;
-+	  locale_shiftstates = 0;
- #endif
- 	  u32reset ();
- 	}
-@@ -391,7 +391,7 @@
- #  if defined (HANDLE_MULTIBYTE)
-   locale_shiftstates = mblen ((char *)NULL, 0);
- #  else
--  local_shiftstates = 0;
-+  locale_shiftstates = 0;
- #  endif
-   u32reset ();
- #endif
-
------------------------------------------------------------------------------
-
 Fix static/non-static conflict.
 
 Index: lib/glob/glob.c
---- lib/glob/glob.c.orig	2020-10-30 19:49:00.000000000 +0100
-+++ lib/glob/glob.c	2022-01-01 12:18:32.796180000 +0100
-@@ -122,7 +122,7 @@
- #else
- #  define dequote_pathname udequote_pathname
- #endif
+--- lib/glob/glob.c.orig	2022-04-27 20:40:10.000000000 +0200
++++ lib/glob/glob.c	2022-09-27 20:14:05.569876000 +0200
+@@ -119,7 +119,7 @@
+ #if HANDLE_MULTIBYTE
+ void wcdequote_pathname PARAMS((wchar_t *));
+ static void wdequote_pathname PARAMS((char *));
 -static void dequote_pathname PARAMS((char *));
 +void dequote_pathname PARAMS((char *));
- static int glob_testdir PARAMS((char *, int));
- static char **glob_dir_to_array PARAMS((char *, char **, int));
- 
-@@ -496,7 +496,7 @@
+ #else
+ #  define dequote_pathname(p) udequote_pathname(p)
+ #endif
+@@ -537,7 +537,7 @@
    free (orig_wpathname);
  }
  
@@ -168,3 +115,4 @@ Index: lib/glob/glob.c
  dequote_pathname (pathname)
       char *pathname;
  {
+
