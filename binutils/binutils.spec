@@ -36,14 +36,14 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_opkg}
-Release:      20220805
+Release:      20220927
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/binutils/binutils-%{V_base}.tar.bz2
 Patch0:       binutils.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, bison
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
