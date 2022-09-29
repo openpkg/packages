@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   4.2
-%define       V_dist   4.2
-%define       V_subdir 4.2
+%define       V_opkg   4.3
+%define       V_dist   4.3
+%define       V_subdir 4.3
 
 #   package information
 Name:         highlight
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20220323
+Release:      20220929
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.bz2
@@ -89,7 +89,7 @@ PreReq:       boost, lua
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/highlight/doc
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_shtool} install -c -m 644 \
-        %{SOURCE rse.theme} $RPM_BUILD_ROOT%{l_prefix}/share/highlight/themes/
+        %{SOURCE rse.theme} $RPM_BUILD_ROOT%{l_prefix}/share/highlight/highlight/themes/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
         '%config %{l_prefix}/etc/highlight/*'
