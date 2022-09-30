@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  9.0
 %define       V_vs  90
-%define       V_pl  0626
+%define       V_pl  0628
 
 #   package information
 Name:         vim
@@ -679,6 +679,8 @@ Patch0623:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0623
 Patch0624:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0624
 Patch0625:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0625
 Patch0626:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0626
+Patch0627:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0627
+Patch0628:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0628
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
