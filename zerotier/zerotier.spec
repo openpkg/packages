@@ -32,10 +32,11 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      1.10.1
-Release:      20220701
+Release:      20221001
 
 #   list of sources
 Source0:      https://github.com/zerotier/ZeroTierOne/archive/%{version}.tar.gz
+Source1:      rc.zerotier
 Patch0:       zerotier.patch
 
 #   build information
@@ -70,6 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/sbin \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man8 \
         $RPM_BUILD_ROOT%{l_prefix}/var/zerotier/db \
@@ -92,6 +94,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} install -c -m 644 \
         doc/zerotier-cli.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
 
+    #   install run-command script
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE rc.zerotier} $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d/
+
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
         %{l_files_std} \
@@ -100,4 +106,20 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %files -f files
 
 %clean
+
+%post
+    #   after upgrade, restart service
+    [ $1 -eq 2 ] || exit 0
+    eval `%{l_rc} zerotier status 2>/dev/null`
+    [ ".$zerotier_active" = .yes ] && %{l_rc} zerotier restart
+    exit 0
+
+%preun
+    #   before erase, stop service and remove log files
+    [ $1 -eq 0 ] || exit 0
+    %{l_rc} zerotier stop 2>/dev/null
+    rm -rf $RPM_INSTALL_PREFIX/var/zerotier/db/*  >/dev/null 2>&1 || true
+    rm -f  $RPM_INSTALL_PREFIX/var/zerotier/log/* >/dev/null 2>&1 || true
+    rm -f  $RPM_INSTALL_PREFIX/var/zerotier/run/* >/dev/null 2>&1 || true
+    exit 0
 
