@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      2.2.0
-Release:      20210927
+Version:      2.3.0
+Release:      20221005
 
 #   list of sources
 Source0:      https://download.sourceforge.net/s3tools/s3cmd-%{version}.tar.gz
