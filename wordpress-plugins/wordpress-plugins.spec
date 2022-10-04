@@ -58,7 +58,7 @@
 %define       V_plugin_wordpressimporter   0.8
 %define       V_plugin_metaslider          3.27.13
 %define       V_plugin_wpseo               19.7.1
-%define       V_plugin_wpsso               13.4.1
+%define       V_plugin_wpsso               13.5.0
 %define       V_plugin_contactform7        5.6.3
 %define       V_plugin_yarpp               5.27.8
 %define       V_plugin_gdpr_core           2.1.1
@@ -74,7 +74,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20220929
+Release:      20221005
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
