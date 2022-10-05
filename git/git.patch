@@ -1,7 +1,7 @@
 Index: Documentation/Makefile
---- Documentation/Makefile.orig	2021-11-15 08:28:57.000000000 +0100
-+++ Documentation/Makefile	2021-11-15 22:12:05.586982000 +0100
-@@ -153,12 +153,12 @@
+--- Documentation/Makefile.orig	2022-10-03 01:02:46.000000000 +0200
++++ Documentation/Makefile	2022-10-05 00:05:46.248714000 +0200
+@@ -165,12 +165,12 @@
  
  MAKEINFO = makeinfo
  INSTALL_INFO = install-info
@@ -17,9 +17,9 @@ Index: Documentation/Makefile
  
  -include ../config.mak.autogen
 Index: Makefile
---- Makefile.orig	2021-11-15 08:28:57.000000000 +0100
-+++ Makefile	2021-11-15 22:31:29.998433000 +0100
-@@ -517,15 +517,15 @@
+--- Makefile.orig	2022-10-03 01:02:46.000000000 +0200
++++ Makefile	2022-10-05 20:00:57.816779000 +0200
+@@ -542,16 +542,16 @@
  
  prefix = $(HOME)
  bindir = $(prefix)/bin
@@ -31,6 +31,7 @@ Index: Makefile
  mergetoolsdir = $(gitexecdir)/mergetools
  sharedir = $(prefix)/share
  gitwebdir = $(sharedir)/gitweb
+ gitwebstaticdir = $(gitwebdir)/static
  perllibdir = $(sharedir)/perl5
  localedir = $(sharedir)/locale
 -template_dir = share/git-core/templates
@@ -38,7 +39,7 @@ Index: Makefile
  htmldir = $(prefix)/share/doc/git-doc
  ETC_GITCONFIG = $(sysconfdir)/gitconfig
  ETC_GITATTRIBUTES = $(sysconfdir)/gitattributes
-@@ -3016,6 +3016,11 @@
+@@ -3239,6 +3239,11 @@
  	$(INSTALL) -m 644 $(SCRIPT_LIB) '$(DESTDIR_SQ)$(gitexec_instdir_SQ)'
  	$(INSTALL) $(INSTALL_STRIP) $(install_bindir_xprograms) '$(DESTDIR_SQ)$(bindir_SQ)'
  	$(INSTALL) $(BINDIR_PROGRAMS_NO_X) '$(DESTDIR_SQ)$(bindir_SQ)'
@@ -51,8 +52,8 @@ Index: Makefile
  ifdef MSVC
  	# We DO NOT install the individual foo.o.pdb files because they
 Index: config.mak.in
---- config.mak.in.orig	2021-11-15 08:28:57.000000000 +0100
-+++ config.mak.in	2021-11-15 22:12:05.587629000 +0100
+--- config.mak.in.orig	2022-10-03 01:02:46.000000000 +0200
++++ config.mak.in	2022-10-05 00:05:46.249328000 +0200
 @@ -14,9 +14,9 @@
  prefix = @prefix@
  exec_prefix = @exec_prefix@
@@ -66,9 +67,9 @@ Index: config.mak.in
  docdir = @docdir@
  
 Index: templates/Makefile
---- templates/Makefile.orig	2021-11-15 08:28:57.000000000 +0100
-+++ templates/Makefile	2021-11-15 22:12:05.587737000 +0100
-@@ -8,7 +8,7 @@
+--- templates/Makefile.orig	2022-10-03 01:02:46.000000000 +0200
++++ templates/Makefile	2022-10-05 00:05:46.249399000 +0200
+@@ -6,7 +6,7 @@
  TAR ?= tar
  RM ?= rm -f
  prefix ?= $(HOME)
