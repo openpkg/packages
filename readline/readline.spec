@@ -24,8 +24,8 @@
 #   package version
 %define       V_base_real 8.2
 %define       V_base_comp 82
-%define       V_plvl_raw  0
-%define       V_plvl_pad  000
+%define       V_plvl_raw  1
+%define       V_plvl_pad  001
 
 #   package information
 Name:         readline
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20220927
+Release:      20221007
 
 #   package options
 %option       with_ncurses   yes
@@ -48,6 +48,7 @@ Release:      20220927
 Source0:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}.tar.gz
 Source1:      readline.pc
 Patch0:       readline.patch
+Patch1:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-001
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -79,6 +80,7 @@ PreReq:       libiconv
 %prep
     %setup -q -n readline-%{V_base_real}
     %patch -p0
+    %patch -p0 -P 1
 
 %build
     #   configure package
