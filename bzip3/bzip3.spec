@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      LGPL
-Version:      1.1.5
-Release:      20220905
+Version:      1.1.6
+Release:      20221007
 
 #   list of sources
 Source0:      https://github.com/kspalaiologos/bzip3/releases/download/%{version}/bzip3-%{version}.tar.gz
