@@ -1,18 +1,18 @@
 Index: src/k8s.io/helm/Makefile
---- src/k8s.io/helm/Makefile.orig	2021-01-16 19:54:55.575070000 +0100
-+++ src/k8s.io/helm/Makefile	2021-01-16 19:55:38.126831000 +0100
+--- src/k8s.io/helm/Makefile.orig	2022-10-13 22:18:25.000000000 +0200
++++ src/k8s.io/helm/Makefile	2022-10-14 21:07:10.534754000 +0200
 @@ -22,8 +22,8 @@
- TAGS       :=
- TESTS      := .
- TESTFLAGS  :=
--LDFLAGS    := -w -s
--GOFLAGS    :=
-+LDFLAGS    :=
-+GOFLAGS    := -v
+ TAGS        :=
+ TESTS       := .
+ TESTFLAGS   :=
+-LDFLAGS     := -w -s
+-GOFLAGS     :=
++LDFLAGS     :=
++GOFLAGS     := -v
+ CGO_ENABLED ?= 0
  
- # Rebuild the buinary if any of these files change
- SRC := $(shell find . -type f -name '*.go' -print) go.mod go.sum
-@@ -31,10 +31,10 @@
+ # Rebuild the binary if any of these files change
+@@ -32,10 +32,10 @@
  # Required for globs to work correctly
  SHELL      = /usr/bin/env bash
  
