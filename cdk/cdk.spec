@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_maj 5.0
-%define       V_min 20211216
+%define       V_min 20221018
 
 #   package information
 Name:         cdk
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Terminal
 License:      BSD
 Version:      %{V_maj}.%{V_min}
-Release:      20211217
+Release:      20221023
 
 #   list of sources
 Source0:      ftp://ftp.invisible-island.net/cdk/cdk-%{V_maj}-%{V_min}.tgz
