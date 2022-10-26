@@ -28,7 +28,7 @@
 %define       V_curses_ui_dtv   0.10
 %define       V_curses_widgets  1.997
 %define       V_curses_forms    1.997
-%define       V_cdk_perl        20211216
+%define       V_cdk_perl        20221025
 
 #   package information
 Name:         perl-curses
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20211217
+Release:      20221026
 
 #   list of sources
 Source0:      http://www.cpan.org/modules/by-module/Curses/Curses-%{V_curses}.tgz
