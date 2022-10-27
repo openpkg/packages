@@ -51,7 +51,7 @@
 %define       V_cgi_session                           4.48
 %define       V_cgi_session_id_uuid                   0.03
 %define       V_cgi_session_submitted                 1.07
-%define       V_cgi_paramcomposite                    0.02
+%define       V_cgi_paramcomposite                    0.011
 %define       V_cgi_gurumeditation                    1.10
 %define       V_cgi_builder                           1.36
 %define       V_cgi_builder_session                   1.26
@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20220204
+Release:      20221027
 
 #   package options
 %option       with_curl  no
