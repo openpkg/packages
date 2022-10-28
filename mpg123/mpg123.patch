@@ -1,10 +1,10 @@
 Index: Makefile.in
---- Makefile.in.orig	2020-05-27 09:11:29.751437000 +0200
-+++ Makefile.in	2020-05-27 09:14:10.397360000 +0200
-@@ -2503,14 +2503,14 @@
-   src/libsyn123/libsyn123.la \
-   @PROG_LIBS@
- 
+--- Makefile.in.orig	2022-10-28 23:40:01.952913000 +0200
++++ Makefile.in	2022-10-28 23:40:24.619396000 +0200
+@@ -2887,14 +2887,14 @@
+ 	src/libout123/libout123.la src/libsyn123/libsyn123.la \
+ 	@PROG_LIBS@ $(am__append_104) $(am__append_106) \
+ 	$(am__append_109)
 -src_mpg123_LDFLAGS = @EXEC_LT_LDFLAGS@
 +src_mpg123_LDFLAGS = @EXEC_LT_LDFLAGS@ -static
  src_out123_LDADD = \
