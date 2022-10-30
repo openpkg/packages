@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        3.10
+%define       V_python        3.11
 %define       V_dialog        3.5.3
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20211127
+Release:      20221030
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pythondialog/pythondialog-%{V_dialog}.tar.gz
