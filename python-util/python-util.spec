@@ -30,7 +30,7 @@
 %define       V_zope_hookable  5.2
 %define       V_attrs          22.1.0
 %define       V_constantly     15.1.0
-%define       V_automat        20.2.0
+%define       V_automat        22.10.0
 %define       V_monk           0.13.2
 %define       V_pluginbase     1.0.1
 
@@ -58,7 +58,6 @@ Source6:      https://files.pythonhosted.org/packages/source/c/constantly/consta
 Source7:      https://files.pythonhosted.org/packages/source/A/Automat/Automat-%{V_automat}.tar.gz
 Source8:      https://files.pythonhosted.org/packages/source/m/monk/monk-%{V_monk}.tar.gz
 Source9:      https://files.pythonhosted.org/packages/source/p/pluginbase/pluginbase-%{V_pluginbase}.tar.gz
-Patch0:       python-util.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -131,7 +130,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
-    %patch -p0
 
 %build
 
