@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python           3.10
+%define       V_python           3.11
 %define       V_pycrypto         2.6.1
 %define       V_pyopenssl        22.1.0
 %define       V_cryptography     3.3.1
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20220926
+Release:      20221030
 
 #   package options
 %option       with_libnacl      no
@@ -159,14 +159,14 @@ PreReq:       python::with_ctypes = yes
 
 %install
     export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
-    ( cd pycrypto-%{V_pycrypto}
-      %{l_prefix}/bin/python setup.py build_ext \
-          %{l_cppflags openssl .} %{l_ldflags}
-      %{l_prefix}/bin/python \
-          setup.py install \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
-    ) || exit $?
+    #   (   cd pycrypto-%{V_pycrypto}
+    #       %{l_prefix}/bin/python setup.py build_ext \
+    #           %{l_cppflags openssl .} %{l_ldflags}
+    #       %{l_prefix}/bin/python \
+    #           setup.py install \
+    #           --root=$RPM_BUILD_ROOT \
+    #           --prefix=%{l_prefix}
+    #   ) || exit $?
     ( cd pyOpenSSL-%{V_pyopenssl}
       %{l_prefix}/bin/python setup.py build_ext \
           %{l_cppflags openssl .} %{l_ldflags}
