@@ -22,17 +22,18 @@
 ##
 
 #   package version
-%define       V_python          3.11
-%define       V_setuptools      65.5.0
-%define       V_setuptools_git  1.2
-%define       V_setuptools_rust 1.5.2
-%define       V_pip             22.2.2
-%define       V_pbr             5.11.0
-%define       V_cython          0.29.32
-%define       V_incremental     21.3.0
-%define       V_dev             0.4.0
-%define       V_wheel           0.37.1
-%define       V_packaging       21.3
+%define       V_python           3.11
+%define       V_semantic_version 2.10.0
+%define       V_setuptools       65.5.0
+%define       V_setuptools_git   1.2
+%define       V_setuptools_rust  1.5.2
+%define       V_pip              22.2.2
+%define       V_pbr              5.11.0
+%define       V_cython           0.29.32
+%define       V_incremental      21.3.0
+%define       V_dev              0.4.0
+%define       V_wheel            0.37.1
+%define       V_packaging        21.3
 
 #   package information
 Name:         python-setup
@@ -58,6 +59,7 @@ Source6:      https://files.pythonhosted.org/packages/source/i/incremental/incre
 Source7:      https://files.pythonhosted.org/packages/source/d/dev/dev-%{V_dev}.tar.gz
 Source8:      https://files.pythonhosted.org/packages/source/w/wheel/wheel-%{V_wheel}.tar.gz
 Source9:      https://files.pythonhosted.org/packages/source/p/packaging/packaging-%{V_packaging}.tar.gz
+Source10:     https://files.pythonhosted.org/packages/source/s/semantic_version/semantic_version-%{V_semantic_version}.tar.gz
 Patch0:       python-setup.patch
 
 #   build information
@@ -118,6 +120,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         url       = http://pypi.python.org/pypi/packaging/
         regex     = packaging-(__VER__)\.tar\.gz
     }
+    prog python-setup:semantic_version = {
+        version   = %{V_semantic_version}
+        url       = http://pypi.python.org/pypi/semantic_version/
+        regex     = semantic_version-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -130,6 +137,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
+    %setup -q -T -D -a 10
     %patch -p0
 
 %build
@@ -142,6 +150,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 %install
     export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
     (   cd setuptools-%{V_setuptools}
+        %{l_prefix}/bin/python setup.py install \
+            --root=$RPM_BUILD_ROOT \
+            --prefix=%{l_prefix}
+    ) || exit $?
+    (   cd semantic_version-%{V_semantic_version}
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
