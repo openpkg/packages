@@ -25,7 +25,7 @@
 %define       V_python           3.11
 %define       V_pycrypto         2.6.1
 %define       V_pyopenssl        22.1.0
-%define       V_cryptography     3.3.1
+%define       V_cryptography     38.0.1
 %define       V_pyasn1           0.4.8
 %define       V_pyasn1_modules   0.2.8
 %define       V_ndg_httpsclient  0.5.1
@@ -67,10 +67,10 @@ Source10:     https://files.pythonhosted.org/packages/source/c/certifi/certifi-%
 Source11:     https://files.pythonhosted.org/packages/source/p/passlib/passlib-%{V_passlib}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
+BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}, rust
 PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
-BuildPreReq:  openssl, gmp, libsodium, python-sys, python-parse
-PreReq:       openssl, gmp, libsodium, python-sys, python-parse
+BuildPreReq:  openssl, gmp, libsodium, python-sys, python-parse, python-setup
+PreReq:       openssl, gmp, libsodium, python-sys, python-parse, python-setup
 %if "%{with_libnacl}" == "yes"
 BuildPreReq:  python::with_ctypes = yes
 PreReq:       python::with_ctypes = yes
@@ -175,6 +175,7 @@ PreReq:       python::with_ctypes = yes
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd cryptography-%{V_cryptography}
+      export HOME=`pwd`
       %{l_prefix}/bin/python setup.py build_ext \
           %{l_cppflags openssl .} %{l_ldflags}
       %{l_prefix}/bin/python setup.py install \
