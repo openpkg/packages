@@ -1,6 +1,6 @@
-Index: scipy-1.9.2/scipy/_lib/boost/boost/math/tools/promotion.hpp
---- scipy-1.9.2/scipy/_lib/boost/boost/math/tools/promotion.hpp.orig	2021-06-02 18:00:57.049771300 +0200
-+++ scipy-1.9.2/scipy/_lib/boost/boost/math/tools/promotion.hpp	2021-10-23 10:19:28.330129000 +0200
+Index: scipy-1.9.3/scipy/_lib/boost/boost/math/tools/promotion.hpp
+--- scipy-1.9.3/scipy/_lib/boost/boost/math/tools/promotion.hpp.orig	2021-06-02 18:00:57.049771300 +0200
++++ scipy-1.9.3/scipy/_lib/boost/boost/math/tools/promotion.hpp	2021-10-23 10:19:28.330129000 +0200
 @@ -140,13 +140,6 @@
                 >::type
              >::type
@@ -15,9 +15,9 @@ Index: scipy-1.9.2/scipy/_lib/boost/boost/math/tools/promotion.hpp
        };
  
        //
-Index: scipy-1.9.2/scipy/optimize/rectangular_lsap/rectangular_lsap.cpp
---- scipy-1.9.2/scipy/optimize/rectangular_lsap/rectangular_lsap.cpp.orig	2021-08-01 22:54:35.569044600 +0200
-+++ scipy-1.9.2/scipy/optimize/rectangular_lsap/rectangular_lsap.cpp	2021-10-20 23:59:54.594891000 +0200
+Index: scipy-1.9.3/scipy/optimize/rectangular_lsap/rectangular_lsap.cpp
+--- scipy-1.9.3/scipy/optimize/rectangular_lsap/rectangular_lsap.cpp.orig	2021-08-01 22:54:35.569044600 +0200
++++ scipy-1.9.3/scipy/optimize/rectangular_lsap/rectangular_lsap.cpp	2021-10-20 23:59:54.594891000 +0200
 @@ -41,6 +41,7 @@
  */
  

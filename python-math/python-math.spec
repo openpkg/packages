@@ -22,15 +22,15 @@
 ##
 
 #   package versions
-%define       V_python        3.10
+%define       V_python        3.11
 %define       V_pythran       0.12.0
 %define       V_gast          0.5.3
 %define       V_beniget       0.4.1
-%define       V_numpy         1.22.4
-%define       V_scipy         1.9.2
+%define       V_numpy         1.23.4
+%define       V_scipy         1.9.3
 %define       V_scikit        1.1.3
 %define       V_theano        1.0.5
-%define       V_pandas        1.5.0
+%define       V_pandas        1.5.1
 
 #   package information
 Name:         python-math
@@ -43,10 +43,10 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20221027
+Release:      20221030
 
 #   list of sources
-Source0:      https://files.pythonhosted.org/packages/source/n/numpy/numpy-%{V_numpy}.zip
+Source0:      https://files.pythonhosted.org/packages/source/n/numpy/numpy-%{V_numpy}.tar.gz
 Source1:      https://files.pythonhosted.org/packages/source/p/pythran/pythran-%{V_pythran}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/g/gast/gast-%{V_gast}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/b/beniget/beniget-%{V_beniget}.tar.gz
@@ -61,8 +61,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gcc, gcc::with_fortran = yes
 PreReq:       gcc, gcc::with_fortran = yes
-BuildPreReq:  python >= %{V_python}, python-sys
-PreReq:       python >= %{V_python}, python-sys
+BuildPreReq:  python >= %{V_python}, python-sys, python-parse
+PreReq:       python >= %{V_python}, python-sys, python-parse
 BuildPreReq:  openblas
 PreReq:       openblas
 
