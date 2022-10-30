@@ -22,16 +22,17 @@
 ##
 
 #   package version
-%define       V_python         3.11
-%define       V_setuptools     65.4.1
-%define       V_setuptools_git 1.2
-%define       V_pip            22.2.2
-%define       V_pbr            5.11.0
-%define       V_cython         0.29.32
-%define       V_incremental    21.3.0
-%define       V_dev            0.4.0
-%define       V_wheel          0.37.1
-%define       V_packaging      21.3
+%define       V_python          3.11
+%define       V_setuptools      65.4.1
+%define       V_setuptools_git  1.2
+%define       V_setuptools_rust 1.5.2
+%define       V_pip             22.2.2
+%define       V_pbr             5.11.0
+%define       V_cython          0.29.32
+%define       V_incremental     21.3.0
+%define       V_dev             0.4.0
+%define       V_wheel           0.37.1
+%define       V_packaging       21.3
 
 #   package information
 Name:         python-setup
@@ -52,10 +53,11 @@ Source1:      https://files.pythonhosted.org/packages/source/p/pip/pip-%{V_pip}.
 Source2:      https://files.pythonhosted.org/packages/source/p/pbr/pbr-%{V_pbr}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/C/Cython/Cython-%{V_cython}.tar.gz
 Source4:      https://files.pythonhosted.org/packages/source/s/setuptools-git/setuptools-git-%{V_setuptools_git}.tar.gz
-Source5:      https://files.pythonhosted.org/packages/source/i/incremental/incremental-%{V_incremental}.tar.gz
-Source6:      https://files.pythonhosted.org/packages/source/d/dev/dev-%{V_dev}.tar.gz
-Source7:      https://files.pythonhosted.org/packages/source/w/wheel/wheel-%{V_wheel}.tar.gz
-Source8:      https://files.pythonhosted.org/packages/source/p/packaging/packaging-%{V_packaging}.tar.gz
+Source5:      https://files.pythonhosted.org/packages/source/s/setuptools-rust/setuptools-rust-%{V_setuptools_rust}.tar.gz
+Source6:      https://files.pythonhosted.org/packages/source/i/incremental/incremental-%{V_incremental}.tar.gz
+Source7:      https://files.pythonhosted.org/packages/source/d/dev/dev-%{V_dev}.tar.gz
+Source8:      https://files.pythonhosted.org/packages/source/w/wheel/wheel-%{V_wheel}.tar.gz
+Source9:      https://files.pythonhosted.org/packages/source/p/packaging/packaging-%{V_packaging}.tar.gz
 Patch0:       python-setup.patch
 
 #   build information
@@ -91,6 +93,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         url       = http://pypi.python.org/pypi/setuptools-git/
         regex     = setuptools-git-(__VER__)\.tar\.gz
     }
+    prog python-setup:setuptools-rust = {
+        version   = %{V_setuptools_rust}
+        url       = http://pypi.python.org/pypi/setuptools-rust/
+        regex     = setuptools-rust-(__VER__)\.tar\.gz
+    }
     prog python-setup:incremental = {
         version   = %{V_incremental}
         url       = http://pypi.python.org/pypi/incremental/
@@ -122,6 +129,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
+    %setup -q -T -D -a 9
     %patch -p0
 
 %build
@@ -154,6 +162,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd setuptools-git-%{V_setuptools_git}
+        %{l_prefix}/bin/python setup.py install \
+            --root=$RPM_BUILD_ROOT \
+            --prefix=%{l_prefix}
+    ) || exit $?
+    (   cd setuptools-rust-%{V_setuptools_rust}
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
