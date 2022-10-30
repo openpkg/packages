@@ -22,16 +22,16 @@
 ##
 
 #   package versions
-%define       V_python        3.10
+%define       V_python        3.11
 %define       V_cheetah3      3.1.0
-%define       V_genshi        0.7
+%define       V_genshi        0.7.7
 %define       V_html5lib      1.1
-%define       V_django        3.2
+%define       V_django        4.0.3
 %define       V_meld3         0.6.5
-%define       V_requests      2.25.1
-%define       V_werkzeug      2.0.1
+%define       V_requests      2.26.0
+%define       V_werkzeug      2.0.2
 %define       V_tornado       4.5.1
-%define       V_bottle        0.12.19
+%define       V_bottle        0.12.23
 
 #   package information
 Name:         python-www
@@ -44,11 +44,11 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20211008
+Release:      20221030
 
 #   list of sources
 Source0:      https://pypi.python.org/packages/source/C/Cheetah3/Cheetah3-%{V_cheetah3}.tar.gz
-Source1:      http://ftp.edgewall.com/pub/genshi/Genshi-%{V_genshi}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/G/Genshi/Genshi-%{V_genshi}.tar.gz
 Source2:      https://github.com/html5lib/html5lib-python/archive/%{V_html5lib}.tar.gz
 Source3:      https://github.com/django/django/archive/%{V_django}.tar.gz
 Source4:      http://www.plope.com/software/meld3/meld3-%{V_meld3}.tar.gz
