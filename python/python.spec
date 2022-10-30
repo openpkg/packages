@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      3.11.0
-Release:      20221025
+Release:      20221030
 
 #   package options
 %option       with_readline      no
