@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Charset
 License:      GPL
-Version:      20210218
-Release:      20210219
+Version:      20221028
+Release:      20221030
 
 #   list of sources
-Source0:      ftp://ftp.invisible-island.net/luit/luit-%{version}.tgz
+Source0:      http://invisible-island.net/archives/luit/luit-%{version}.tgz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog luit = {
         version   = %{version}
-        url       = ftp://ftp.invisible-island.net/luit/
+        url       = https://invisible-island.net/luit/luit.html
         regex     = luit-(__VER__)\.tgz
     }
 
