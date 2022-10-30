@@ -22,16 +22,17 @@
 ##
 
 #   package versions
-%define       V_python         3.11
-%define       V_psutil         5.9.2
-%define       V_setproctitle   1.3.2
-%define       V_cffi           1.15.1
-%define       V_funcsigs       1.0.2
-%define       V_six            1.16.0
-%define       V_shutilwhich    1.1.0
-%define       V_watchdog       2.1.9
-%define       V_pathtools      0.1.2
-%define       V_pybind11       2.10.0
+%define       V_python            3.11
+%define       V_psutil            5.9.2
+%define       V_setproctitle      1.3.2
+%define       V_cffi              1.15.1
+%define       V_funcsigs          1.0.2
+%define       V_six               1.16.0
+%define       V_shutilwhich       1.1.0
+%define       V_watchdog          2.1.9
+%define       V_pathtools         0.1.2
+%define       V_pybind11          2.10.0
+%define       V_typing_extensions 4.4.0
 
 #   package information
 Name:         python-sys
@@ -56,6 +57,7 @@ Source5:      https://files.pythonhosted.org/packages/source/s/shutilwhich/shuti
 Source6:      https://files.pythonhosted.org/packages/source/w/watchdog/watchdog-%{V_watchdog}.tar.gz
 Source7:      https://files.pythonhosted.org/packages/source/p/pathtools/pathtools-%{V_pathtools}.tar.gz
 Source8:      https://files.pythonhosted.org/packages/source/p/pybind11/pybind11-%{V_pybind11}.tar.gz
+Source9:      https://files.pythonhosted.org/packages/source/t/typing-extensions/typing_extensions-%{V_typing_extensions}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -115,6 +117,11 @@ PreReq:       libffi
         url       = https://pypi.python.org/pypi/pybind11
         regex     = pybind11-(__VER__)\.tar\.gz
     }
+    prog python-sys:typing-extensions = {
+        version   = %{V_typing_extensions}
+        url       = https://pypi.python.org/pypi/typing-extensions
+        regex     = typing-extensions-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -126,6 +133,7 @@ PreReq:       libffi
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
+    %setup -q -T -D -a 9
     chmod -R a+rx shutilwhich-%{V_shutilwhich}
 
 %build
@@ -185,6 +193,13 @@ PreReq:       libffi
           setup.py install \
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
+    ) || exit $?
+    ( cd typing_extensions-%{V_typing_extensions}
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix} \
+          .
     ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
