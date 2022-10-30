@@ -22,10 +22,10 @@
 ##
 
 #   package versions
-%define       V_python        3.10
+%define       V_python        3.11
 %define       V_py3dns        3.2.1
 %define       V_dnspython     1.15.0
-%define       V_twisted_major 18.9
+%define       V_twisted_major 22.8
 %define       V_twisted_minor 0
 %define       V_celery        5.2.7
 %define       V_carrot        0.10.7
@@ -35,7 +35,7 @@
 %define       V_autobahn      22.6.1
 %define       V_ipaddress     1.0.23
 %define       V_idna          3.4
-%define       V_wsaccel       0.6.3
+%define       V_wsaccel       0.6.4
 %define       V_treq          22.2.0
 %define       V_txaio         22.2.1
 %define       V_txtorcon      22.0.0
@@ -58,12 +58,12 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20221027
+Release:      20221030
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/py3dns/py3dns-%{V_py3dns}.tar.gz
 Source1:      http://www.dnspython.org/kits/%{V_dnspython}/dnspython-%{V_dnspython}.tar.gz
-Source2:      https://files.pythonhosted.org/packages/source/T/Twisted/Twisted-%{V_twisted_major}.%{V_twisted_minor}.tar.bz2
+Source2:      https://files.pythonhosted.org/packages/source/T/Twisted/Twisted-%{V_twisted_major}.%{V_twisted_minor}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/c/celery/celery-%{V_celery}.tar.gz
 Source4:      https://files.pythonhosted.org/packages/source/c/carrot/carrot-%{V_carrot}.tar.gz
 Source5:      https://files.pythonhosted.org/packages/source/g/ghettoq/ghettoq-%{V_ghettoq}.tar.gz
@@ -361,6 +361,7 @@ PreReq:       python-setup, python-util
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/carrot
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
