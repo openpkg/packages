@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major  1.7.4
-%define       V_minor  3
+%define       V_minor  4
 
 #   package information
 Name:         socat
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Networking
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20220109
+Release:      20221030
 
 #   package options
 %option       with_readline yes
