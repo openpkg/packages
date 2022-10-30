@@ -31,6 +31,7 @@
 %define       V_incremental    21.3.0
 %define       V_dev            0.4.0
 %define       V_wheel          0.37.1
+%define       V_packaging      21.3
 
 #   package information
 Name:         python-setup
@@ -54,6 +55,7 @@ Source4:      https://files.pythonhosted.org/packages/source/s/setuptools-git/se
 Source5:      https://files.pythonhosted.org/packages/source/i/incremental/incremental-%{V_incremental}.tar.gz
 Source6:      https://files.pythonhosted.org/packages/source/d/dev/dev-%{V_dev}.tar.gz
 Source7:      https://files.pythonhosted.org/packages/source/w/wheel/wheel-%{V_wheel}.tar.gz
+Source8:      https://files.pythonhosted.org/packages/source/p/packaging/packaging-%{V_packaging}.tar.gz
 Patch0:       python-setup.patch
 
 #   build information
@@ -104,6 +106,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         url       = http://pypi.python.org/pypi/wheel/
         regex     = wheel-(__VER__)\.tar\.gz
     }
+    prog python-setup:packaging = {
+        version   = %{V_packaging}
+        url       = http://pypi.python.org/pypi/packaging/
+        regex     = packaging-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -114,6 +121,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %setup -q -T -D -a 5
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
+    %setup -q -T -D -a 8
     %patch -p0
 
 %build
@@ -161,6 +169,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd wheel-%{V_wheel}
+        %{l_prefix}/bin/python setup.py install \
+            --root=$RPM_BUILD_ROOT \
+            --prefix=%{l_prefix}
+    ) || exit $?
+    (   cd packaging-%{V_packaging}
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
