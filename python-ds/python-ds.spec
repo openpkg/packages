@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python           3.10
+%define       V_python           3.11
 %define       V_pytrie           0.4.0
 %define       V_bitstring        3.1.5
 %define       V_sortedcontainers 2.4.0
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20211007
+Release:      20221030
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/P/PyTrie/PyTrie-%{V_pytrie}.tar.gz
