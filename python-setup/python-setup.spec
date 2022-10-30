@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_python          3.11
-%define       V_setuptools      65.4.1
+%define       V_setuptools      65.5.0
 %define       V_setuptools_git  1.2
 %define       V_setuptools_rust 1.5.2
 %define       V_pip             22.2.2
