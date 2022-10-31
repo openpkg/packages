@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        3.11
 %define       V_py3dns        3.2.1
-%define       V_dnspython     1.15.0
+%define       V_dnspython     1.16.0
 %define       V_twisted_major 22.8
 %define       V_twisted_minor 0
 %define       V_celery        5.2.7
@@ -32,7 +32,7 @@
 %define       V_ghettoq       0.4.5
 %define       V_ipy           1.01
 %define       V_netaddr       0.8.0
-%define       V_autobahn      22.6.1
+%define       V_autobahn      22.7.1
 %define       V_ipaddress     1.0.23
 %define       V_idna          3.4
 %define       V_wsaccel       0.6.4
@@ -43,7 +43,7 @@
 %define       V_priority      1.3.0
 %define       V_hpack         4.0.0
 %define       V_hyperframe    6.0.1
-%define       V_h2            4.0.0
+%define       V_h2            4.1.0
 %define       V_hyperlink     21.0.0
 %define       V_urllib3       1.26.12
 
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20221030
+Release:      20221031
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/py3dns/py3dns-%{V_py3dns}.tar.gz
