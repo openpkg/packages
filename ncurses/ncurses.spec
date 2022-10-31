@@ -62,19 +62,24 @@
 %define       V_patch36 20220625
 %define       V_patch37 20220703
 %define       V_patch38 20220709
-%define       V_patch39 20220724
-%define       V_patch40 20220729
-%define       V_patch41 20220806
-%define       V_patch42 20220820
-%define       V_patch43 20220827
-%define       V_patch44 20220903
-%define       V_patch45 20220910
-%define       V_patch46 20220917
-%define       V_patch47 20220924
-%define       V_patch48 20221001
-%define       V_patch49 20221008
-%define       V_patchL  %{V_patch49}
-%define       V_patches 49
+%define       V_patch39 20220716
+%define       V_patch40 20220724
+%define       V_patch41 20220729
+%define       V_patch42 20220806
+%define       V_patch43 20220813
+%define       V_patch44 20220820
+%define       V_patch45 20220827
+%define       V_patch46 20220903
+%define       V_patch47 20220910
+%define       V_patch48 20220917
+%define       V_patch49 20220924
+%define       V_patch50 20221001
+%define       V_patch51 20221008
+%define       V_patch52 20221015
+%define       V_patch53 20221023
+%define       V_patch54 20221029
+%define       V_patchL  %{V_patch54}
+%define       V_patches 54
 
 #   package information
 Name:         ncurses
@@ -87,7 +92,7 @@ Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20221010
+Release:      20221031
 
 #   package options
 %option       with_widechar  no
@@ -144,6 +149,11 @@ Patch46:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{
 Patch47:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch47}.patch.gz
 Patch48:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch48}.patch.gz
 Patch49:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch49}.patch.gz
+Patch50:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch50}.patch.gz
+Patch51:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch51}.patch.gz
+Patch52:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch52}.patch.gz
+Patch53:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch53}.patch.gz
+Patch54:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch54}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
