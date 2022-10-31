@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
-Version:      1.9.4
-Release:      20210828
+Version:      1.10.1
+Release:      20221031
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libgcrypt/libgcrypt-%{version}.tar.gz
@@ -61,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, gpg-error
       echo "ac_cv_lib_pth_pth_version=no"
     ) >config.cache
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags}" \
     GREP="grep" \
     ./configure \
         --cache-file=./config.cache \
