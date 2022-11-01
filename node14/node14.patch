@@ -1,6 +1,6 @@
 Index: common.gypi
---- common.gypi.orig	2022-02-01 14:01:43.000000000 +0100
-+++ common.gypi	2022-02-03 08:54:51.533420000 +0100
+--- common.gypi.orig	2022-11-01 12:19:57.000000000 +0100
++++ common.gypi	2022-11-02 00:46:59.711070000 +0100
 @@ -177,7 +177,7 @@
              }],
            ],
@@ -31,9 +31,29 @@ Index: common.gypi
            ],
          },
          'target_conditions': [
+Index: configure
+--- configure.orig	2022-11-02 00:46:59.711163000 +0100
++++ configure	2022-11-02 00:47:31.693386000 +0100
+@@ -5,6 +5,7 @@
+ # as is the fact that the ] goes on a new line.
+ _=[ 'exec' '/bin/sh' '-c' '''
+ test ${FORCE_PYTHON2} && exec python2 "$0" "$@"  # workaround for gclient
++command -v python3.11 >/dev/null && exec python3.11 "$0" "$@"
+ command -v python3.10 >/dev/null && exec python3.10 "$0" "$@"
+ command -v python3.9 >/dev/null && exec python3.9 "$0" "$@"
+ command -v python3.8 >/dev/null && exec python3.8 "$0" "$@"
+@@ -25,7 +26,7 @@
+   from distutils.spawn import find_executable as which
+ 
+ print('Node.js configure: Found Python {0}.{1}.{2}...'.format(*sys.version_info))
+-acceptable_pythons = ((3,10), (3, 9), (3, 8), (3, 7), (3, 6), (3, 5), (2, 7))
++acceptable_pythons = ((3,11), (3,10), (3, 9), (3, 8), (3, 7), (3, 6), (3, 5), (2, 7))
+ if sys.version_info[:2] in acceptable_pythons:
+   import configure
+ else:
 Index: deps/uv/common.gypi
---- deps/uv/common.gypi.orig	2022-02-01 14:01:44.000000000 +0100
-+++ deps/uv/common.gypi	2022-02-03 08:54:51.533577000 +0100
+--- deps/uv/common.gypi.orig	2022-11-01 12:19:59.000000000 +0100
++++ deps/uv/common.gypi	2022-11-02 00:46:59.711290000 +0100
 @@ -46,7 +46,7 @@
        'Release': {
          'defines': [ 'NDEBUG' ],
@@ -44,8 +64,8 @@ Index: deps/uv/common.gypi
          'msvs_settings': {
            'VCCLCompilerTool': {
 Index: deps/uv/uv.gyp
---- deps/uv/uv.gyp.orig	2022-02-01 14:01:44.000000000 +0100
-+++ deps/uv/uv.gyp	2022-02-03 08:54:51.533725000 +0100
+--- deps/uv/uv.gyp.orig	2022-11-01 12:19:59.000000000 +0100
++++ deps/uv/uv.gyp	2022-11-02 00:46:59.711381000 +0100
 @@ -178,7 +178,7 @@
              'src/unix/udp.c',
            ],
@@ -56,8 +76,8 @@ Index: deps/uv/uv.gyp
                ['OS=="solaris"', {
                  'ldflags': [ '-pthreads' ],
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2022-02-01 14:01:45.000000000 +0100
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2022-02-03 08:54:51.533862000 +0100
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2022-11-01 12:19:59.000000000 +0100
++++ deps/v8/src/base/platform/platform-freebsd.cc	2022-11-02 00:46:59.711463000 +0100
 @@ -28,6 +28,7 @@
  #include <strings.h>    // index
  
@@ -67,8 +87,8 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  #undef MAP_TYPE
  
 Index: deps/v8/src/builtins/base.tq
---- deps/v8/src/builtins/base.tq.orig	2022-02-01 14:01:45.000000000 +0100
-+++ deps/v8/src/builtins/base.tq	2022-02-03 08:54:51.534133000 +0100
+--- deps/v8/src/builtins/base.tq.orig	2022-11-01 12:19:59.000000000 +0100
++++ deps/v8/src/builtins/base.tq	2022-11-02 00:46:59.711672000 +0100
 @@ -1089,10 +1089,6 @@
    return UnsafeCast<Map>(LoadNativeContext(
        context)[NativeContextSlot::JS_ARRAY_PACKED_ELEMENTS_MAP_INDEX]);
@@ -81,8 +101,8 @@ Index: deps/v8/src/builtins/base.tq
    return UnsafeCast<Map>(LoadNativeContext(
        context)[NativeContextSlot::PROXY_REVOCABLE_RESULT_MAP_INDEX]);
 Index: deps/v8/src/objects/js-array.tq
---- deps/v8/src/objects/js-array.tq.orig	2022-02-01 14:01:45.000000000 +0100
-+++ deps/v8/src/objects/js-array.tq	2022-02-03 08:54:51.534283000 +0100
+--- deps/v8/src/objects/js-array.tq.orig	2022-11-01 12:19:59.000000000 +0100
++++ deps/v8/src/objects/js-array.tq	2022-11-02 00:46:59.711768000 +0100
 @@ -9,9 +9,6 @@
  }
  
@@ -110,8 +130,8 @@ Index: deps/v8/src/objects/js-array.tq
  // holey elements when the global NoElementsProtector is not invalidated.
  transient type FastJSArray extends JSArray;
 Index: deps/v8/src/wasm/wasm-result.cc
---- deps/v8/src/wasm/wasm-result.cc.orig	2022-02-01 14:01:45.000000000 +0100
-+++ deps/v8/src/wasm/wasm-result.cc	2022-02-03 08:54:51.534405000 +0100
+--- deps/v8/src/wasm/wasm-result.cc.orig	2022-11-01 12:19:59.000000000 +0100
++++ deps/v8/src/wasm/wasm-result.cc	2022-11-02 00:46:59.711844000 +0100
 @@ -2,6 +2,8 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -122,8 +142,8 @@ Index: deps/v8/src/wasm/wasm-result.cc
  
  #include "src/execution/isolate-inl.h"
 Index: lib/dns.js
---- lib/dns.js.orig	2022-02-01 14:01:46.000000000 +0100
-+++ lib/dns.js	2022-02-03 08:54:51.534546000 +0100
+--- lib/dns.js.orig	2022-11-01 12:20:01.000000000 +0100
++++ lib/dns.js	2022-11-02 00:46:59.711925000 +0100
 @@ -150,6 +150,10 @@
    req.hostname = hostname;
    req.oncomplete = all ? onlookupall : onlookup;
@@ -136,8 +156,8 @@ Index: lib/dns.js
      req, toASCII(hostname), family, hints, verbatim
    );
 Index: lib/internal/modules/cjs/loader.js
---- lib/internal/modules/cjs/loader.js.orig	2022-02-01 14:01:46.000000000 +0100
-+++ lib/internal/modules/cjs/loader.js	2022-02-03 08:54:51.534767000 +0100
+--- lib/internal/modules/cjs/loader.js.orig	2022-11-01 12:20:01.000000000 +0100
++++ lib/internal/modules/cjs/loader.js	2022-11-02 00:46:59.712081000 +0100
 @@ -1202,7 +1202,10 @@
      path.resolve(process.execPath, '..') :
      path.resolve(process.execPath, '..', '..');
@@ -151,8 +171,8 @@ Index: lib/internal/modules/cjs/loader.js
    if (homeDir) {
      ArrayPrototypeUnshift(paths, path.resolve(homeDir, '.node_libraries'));
 Index: src/inspector_socket_server.cc
---- src/inspector_socket_server.cc.orig	2022-02-01 14:01:46.000000000 +0100
-+++ src/inspector_socket_server.cc	2022-02-03 08:54:51.534934000 +0100
+--- src/inspector_socket_server.cc.orig	2022-11-01 12:20:01.000000000 +0100
++++ src/inspector_socket_server.cc	2022-11-02 00:46:59.712178000 +0100
 @@ -20,7 +20,7 @@
                              bool include_protocol);
  namespace {
@@ -163,8 +183,8 @@ Index: src/inspector_socket_server.cc
  };
  
 Index: src/node_constants.cc
---- src/node_constants.cc.orig	2022-02-01 14:01:46.000000000 +0100
-+++ src/node_constants.cc	2022-02-03 08:54:51.535116000 +0100
+--- src/node_constants.cc.orig	2022-11-01 12:20:01.000000000 +0100
++++ src/node_constants.cc	2022-11-02 00:46:59.712305000 +0100
 @@ -36,10 +36,10 @@
  
  
@@ -180,8 +200,8 @@ Index: src/node_constants.cc
  #endif  // HAVE_OPENSSL
  
 Index: src/node_crypto.cc
---- src/node_crypto.cc.orig	2022-02-03 08:54:51.536138000 +0100
-+++ src/node_crypto.cc	2022-02-03 08:57:18.577972000 +0100
+--- src/node_crypto.cc.orig	2022-11-01 12:20:01.000000000 +0100
++++ src/node_crypto.cc	2022-11-02 00:46:59.712864000 +0100
 @@ -40,22 +40,22 @@
  #include "util-inl.h"
  #include "v8.h"
@@ -216,8 +236,8 @@ Index: src/node_crypto.cc
  #include <cerrno>
  #include <climits>  // INT_MAX
 Index: src/tls_wrap.h
---- src/tls_wrap.h.orig	2022-02-01 14:01:46.000000000 +0100
-+++ src/tls_wrap.h	2022-02-03 08:54:51.536549000 +0100
+--- src/tls_wrap.h.orig	2022-11-01 12:20:01.000000000 +0100
++++ src/tls_wrap.h	2022-11-02 00:46:59.712948000 +0100
 @@ -31,7 +31,7 @@
  #include "stream_wrap.h"
  #include "v8.h"
@@ -228,8 +248,8 @@ Index: src/tls_wrap.h
  #include <string>
  
 Index: src/util.h
---- src/util.h.orig	2022-02-01 14:01:46.000000000 +0100
-+++ src/util.h	2022-02-03 08:54:51.536706000 +0100
+--- src/util.h.orig	2022-11-01 12:20:01.000000000 +0100
++++ src/util.h	2022-11-02 00:46:59.713055000 +0100
 @@ -157,14 +157,23 @@
      }                                                                         \
    } while (0)
@@ -263,8 +283,8 @@ Index: src/util.h
    ERROR_AND_ABORT("Unreachable code reached" __VA_OPT__(": ") __VA_ARGS__)
  
 Index: tools/install.py
---- tools/install.py.orig	2022-02-01 14:01:47.000000000 +0100
-+++ tools/install.py	2022-02-03 08:54:51.536834000 +0100
+--- tools/install.py.orig	2022-11-01 12:20:02.000000000 +0100
++++ tools/install.py	2022-11-02 00:46:59.713131000 +0100
 @@ -156,10 +156,7 @@
    action(['deps/v8/tools/gdbinit'], 'share/doc/node/')
    action(['deps/v8/tools/lldb_commands.py'], 'share/doc/node/')
@@ -278,8 +298,8 @@ Index: tools/install.py
    if 'true' == variables.get('node_install_npm'):
      npm_files(action)
 Index: tools/v8_gypfiles/toolchain.gypi
---- tools/v8_gypfiles/toolchain.gypi.orig	2022-02-01 14:01:47.000000000 +0100
-+++ tools/v8_gypfiles/toolchain.gypi	2022-02-03 08:54:51.537044000 +0100
+--- tools/v8_gypfiles/toolchain.gypi.orig	2022-11-01 12:20:02.000000000 +0100
++++ tools/v8_gypfiles/toolchain.gypi	2022-11-02 00:46:59.713282000 +0100
 @@ -1080,12 +1080,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
@@ -316,8 +336,8 @@ Index: tools/v8_gypfiles/toolchain.gypi
                  'cflags': ['-O2'],
                  'cflags!': ['-O3'],
 Index: tools/v8_gypfiles/v8.gyp
---- tools/v8_gypfiles/v8.gyp.orig	2022-02-01 14:01:47.000000000 +0100
-+++ tools/v8_gypfiles/v8.gyp	2022-02-03 08:54:51.537270000 +0100
+--- tools/v8_gypfiles/v8.gyp.orig	2022-11-01 12:20:02.000000000 +0100
++++ tools/v8_gypfiles/v8.gyp	2022-11-02 00:46:59.713445000 +0100
 @@ -173,7 +173,6 @@
        "<(V8_ROOT)/src/objects/template-objects.tq",
        "<(V8_ROOT)/src/objects/template.tq",
