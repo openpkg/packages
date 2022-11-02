@@ -25,7 +25,7 @@
 %define       V_python           3.11
 %define       V_pycrypto         2.6.1
 %define       V_pyopenssl        22.1.0
-%define       V_cryptography     38.0.1
+%define       V_cryptography     38.0.3
 %define       V_pyasn1           0.4.8
 %define       V_pyasn1_modules   0.2.8
 %define       V_ndg_httpsclient  0.5.1
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20221030
+Release:      20221102
 
 #   package options
 %option       with_libnacl      no
