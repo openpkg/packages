@@ -1,7 +1,7 @@
 Index: common.gypi
---- common.gypi.orig	2021-09-10 19:25:10.000000000 +0200
-+++ common.gypi	2021-09-10 23:37:08.005336000 +0200
-@@ -177,7 +177,7 @@
+--- common.gypi.orig	2022-11-04 12:22:04.000000000 +0100
++++ common.gypi	2022-11-04 22:31:02.077234000 +0100
+@@ -189,7 +189,7 @@
              }],
            ],
          },
@@ -10,7 +10,7 @@ Index: common.gypi
          'conditions': [
            ['enable_lto=="true"', {
              'cflags': ['<(lto)'],
-@@ -384,7 +384,7 @@
+@@ -405,7 +405,7 @@
          'ldflags': [ '-pthread' ],
        }],
        [ 'OS in "linux freebsd openbsd solaris android aix cloudabi"', {
@@ -19,7 +19,7 @@ Index: common.gypi
          'cflags_cc': [ '-fno-rtti', '-fno-exceptions', '-std=gnu++14' ],
          'defines': [ '__STDC_FORMAT_MACROS' ],
          'ldflags': [ '-rdynamic' ],
-@@ -496,10 +496,7 @@
+@@ -513,10 +513,7 @@
              '-fno-strict-aliasing',
            ],
            'WARNING_CFLAGS': [
@@ -31,9 +31,29 @@ Index: common.gypi
            ],
          },
          'target_conditions': [
+Index: configure
+--- configure.orig	2022-11-04 22:31:02.077333000 +0100
++++ configure	2022-11-04 22:31:20.044996000 +0100
+@@ -4,6 +4,7 @@
+ # Note that the mix of single and double quotes is intentional,
+ # as is the fact that the ] goes on a new line.
+ _=[ 'exec' '/bin/sh' '-c' '''
++command -v python3.11 >/dev/null && exec python3.11 "$0" "$@"
+ command -v python3.10 >/dev/null && exec python3.10 "$0" "$@"
+ command -v python3.9 >/dev/null && exec python3.9 "$0" "$@"
+ command -v python3.8 >/dev/null && exec python3.8 "$0" "$@"
+@@ -22,7 +23,7 @@
+   from distutils.spawn import find_executable as which
+ 
+ print('Node.js configure: Found Python {}.{}.{}...'.format(*sys.version_info))
+-acceptable_pythons = ((3, 10), (3, 9), (3, 8), (3, 7), (3, 6))
++acceptable_pythons = ((3, 11), (3, 10), (3, 9), (3, 8), (3, 7), (3, 6))
+ if sys.version_info[:2] in acceptable_pythons:
+   import configure
+ else:
 Index: deps/uv/common.gypi
---- deps/uv/common.gypi.orig	2021-09-10 19:25:12.000000000 +0200
-+++ deps/uv/common.gypi	2021-09-10 23:37:08.005487000 +0200
+--- deps/uv/common.gypi.orig	2022-11-04 12:22:05.000000000 +0100
++++ deps/uv/common.gypi	2022-11-04 22:31:02.077466000 +0100
 @@ -46,7 +46,7 @@
        'Release': {
          'defines': [ 'NDEBUG' ],
@@ -44,8 +64,8 @@ Index: deps/uv/common.gypi
          'msvs_settings': {
            'VCCLCompilerTool': {
 Index: deps/uv/uv.gyp
---- deps/uv/uv.gyp.orig	2021-09-10 19:25:12.000000000 +0200
-+++ deps/uv/uv.gyp	2021-09-10 23:37:08.005626000 +0200
+--- deps/uv/uv.gyp.orig	2022-11-04 12:22:05.000000000 +0100
++++ deps/uv/uv.gyp	2022-11-04 22:31:02.077561000 +0100
 @@ -178,7 +178,7 @@
              'src/unix/udp.c',
            ],
@@ -56,8 +76,8 @@ Index: deps/uv/uv.gyp
                ['OS=="solaris"', {
                  'ldflags': [ '-pthreads' ],
 Index: deps/v8/src/base/numbers/bignum.cc
---- deps/v8/src/base/numbers/bignum.cc.orig	2021-09-10 19:25:12.000000000 +0200
-+++ deps/v8/src/base/numbers/bignum.cc	2021-09-10 23:37:08.005799000 +0200
+--- deps/v8/src/base/numbers/bignum.cc.orig	2022-11-04 12:22:05.000000000 +0100
++++ deps/v8/src/base/numbers/bignum.cc	2022-11-04 22:31:02.077685000 +0100
 @@ -5,6 +5,7 @@
  #include "src/base/numbers/bignum.h"
  
@@ -67,8 +87,8 @@ Index: deps/v8/src/base/numbers/bignum.cc
  namespace v8 {
  namespace base {
 Index: deps/v8/src/base/platform/platform-freebsd.cc
---- deps/v8/src/base/platform/platform-freebsd.cc.orig	2021-09-10 19:25:12.000000000 +0200
-+++ deps/v8/src/base/platform/platform-freebsd.cc	2021-09-10 23:37:08.005938000 +0200
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2022-11-04 12:22:05.000000000 +0100
++++ deps/v8/src/base/platform/platform-freebsd.cc	2022-11-04 22:31:02.077756000 +0100
 @@ -28,6 +28,7 @@
  #include <strings.h>    // index
  
@@ -78,8 +98,8 @@ Index: deps/v8/src/base/platform/platform-freebsd.cc
  #undef MAP_TYPE
  
 Index: deps/v8/src/base/strings.h
---- deps/v8/src/base/strings.h.orig	2021-09-10 19:25:12.000000000 +0200
-+++ deps/v8/src/base/strings.h	2021-09-10 23:39:13.614609000 +0200
+--- deps/v8/src/base/strings.h.orig	2022-11-04 12:22:05.000000000 +0100
++++ deps/v8/src/base/strings.h	2022-11-04 22:31:02.077832000 +0100
 @@ -8,6 +8,7 @@
  #include "src/base/base-export.h"
  #include "src/base/macros.h"
@@ -89,8 +109,8 @@ Index: deps/v8/src/base/strings.h
  namespace v8 {
  namespace base {
 Index: deps/v8/src/wasm/wasm-result.cc
---- deps/v8/src/wasm/wasm-result.cc.orig	2021-09-10 19:25:12.000000000 +0200
-+++ deps/v8/src/wasm/wasm-result.cc	2021-09-10 23:37:08.006059000 +0200
+--- deps/v8/src/wasm/wasm-result.cc.orig	2022-11-04 12:22:06.000000000 +0100
++++ deps/v8/src/wasm/wasm-result.cc	2022-11-04 22:31:02.077905000 +0100
 @@ -2,6 +2,8 @@
  // Use of this source code is governed by a BSD-style license that can be
  // found in the LICENSE file.
@@ -101,9 +121,9 @@ Index: deps/v8/src/wasm/wasm-result.cc
  
  #include "src/base/platform/platform.h"
 Index: lib/dns.js
---- lib/dns.js.orig	2021-09-10 19:25:14.000000000 +0200
-+++ lib/dns.js	2021-09-10 23:37:08.006184000 +0200
-@@ -154,6 +154,10 @@
+--- lib/dns.js.orig	2022-11-04 12:22:08.000000000 +0100
++++ lib/dns.js	2022-11-04 22:31:02.077992000 +0100
+@@ -198,6 +198,10 @@
    req.hostname = hostname;
    req.oncomplete = all ? onlookupall : onlookup;
  
@@ -115,9 +135,9 @@ Index: lib/dns.js
      req, toASCII(hostname), family, hints, verbatim
    );
 Index: lib/internal/modules/cjs/loader.js
---- lib/internal/modules/cjs/loader.js.orig	2021-09-10 19:25:14.000000000 +0200
-+++ lib/internal/modules/cjs/loader.js	2021-09-10 23:37:08.006399000 +0200
-@@ -1234,7 +1234,10 @@
+--- lib/internal/modules/cjs/loader.js.orig	2022-11-04 12:22:08.000000000 +0100
++++ lib/internal/modules/cjs/loader.js	2022-11-04 22:31:02.078154000 +0100
+@@ -1290,7 +1290,10 @@
      path.resolve(process.execPath, '..') :
      path.resolve(process.execPath, '..', '..');
  
@@ -130,9 +150,9 @@ Index: lib/internal/modules/cjs/loader.js
    if (homeDir) {
      ArrayPrototypeUnshift(paths, path.resolve(homeDir, '.node_libraries'));
 Index: src/crypto/crypto_aes.cc
---- src/crypto/crypto_aes.cc.orig	2021-09-10 19:25:14.000000000 +0200
-+++ src/crypto/crypto_aes.cc	2021-09-10 23:37:08.006540000 +0200
-@@ -10,8 +10,8 @@
+--- src/crypto/crypto_aes.cc.orig	2022-11-04 12:22:08.000000000 +0100
++++ src/crypto/crypto_aes.cc	2022-11-04 22:31:02.078254000 +0100
+@@ -9,8 +9,8 @@
  #include "threadpoolwork-inl.h"
  #include "v8.h"
  
@@ -144,10 +164,10 @@ Index: src/crypto/crypto_aes.cc
  #include <vector>
  
 Index: src/crypto/crypto_bio.cc
---- src/crypto/crypto_bio.cc.orig	2021-09-10 19:25:14.000000000 +0200
-+++ src/crypto/crypto_bio.cc	2021-09-10 23:37:08.006664000 +0200
-@@ -25,7 +25,7 @@
- #include "allocated_buffer-inl.h"
+--- src/crypto/crypto_bio.cc.orig	2022-11-04 12:22:08.000000000 +0100
++++ src/crypto/crypto_bio.cc	2022-11-04 22:31:02.078343000 +0100
+@@ -24,7 +24,7 @@
+ #include "memory_tracker-inl.h"
  #include "util-inl.h"
  
 -#include <openssl/bio.h>
@@ -156,8 +176,8 @@ Index: src/crypto/crypto_bio.cc
  #include <climits>
  #include <cstring>
 Index: src/crypto/crypto_common.cc
---- src/crypto/crypto_common.cc.orig	2021-09-10 19:25:14.000000000 +0200
-+++ src/crypto/crypto_common.cc	2021-09-10 23:37:08.006848000 +0200
+--- src/crypto/crypto_common.cc.orig	2022-11-04 12:22:08.000000000 +0100
++++ src/crypto/crypto_common.cc	2022-11-04 22:31:02.078496000 +0100
 @@ -11,14 +11,14 @@
  #include "memory_tracker-inl.h"
  #include "v8.h"
@@ -182,8 +202,8 @@ Index: src/crypto/crypto_common.cc
  #include <string>
  #include <unordered_map>
 Index: src/crypto/crypto_common.h
---- src/crypto/crypto_common.h.orig	2021-09-10 19:25:14.000000000 +0200
-+++ src/crypto/crypto_common.h	2021-09-10 23:37:08.006952000 +0200
+--- src/crypto/crypto_common.h.orig	2022-11-04 12:22:08.000000000 +0100
++++ src/crypto/crypto_common.h	2022-11-04 22:31:02.078559000 +0100
 @@ -5,8 +5,8 @@
  
  #include "node_crypto.h"
@@ -194,10 +214,10 @@ Index: src/crypto/crypto_common.h
 +#include "openssl/x509v3.h"
  
  #include <string>
- #include <unordered_map>
+ 
 Index: src/crypto/crypto_context.cc
---- src/crypto/crypto_context.cc.orig	2021-09-10 19:25:14.000000000 +0200
-+++ src/crypto/crypto_context.cc	2021-09-10 23:37:08.007152000 +0200
+--- src/crypto/crypto_context.cc.orig	2022-11-04 12:22:08.000000000 +0100
++++ src/crypto/crypto_context.cc	2022-11-04 22:31:02.078692000 +0100
 @@ -11,11 +11,11 @@
  #include "util.h"
  #include "v8.h"
@@ -215,8 +235,8 @@ Index: src/crypto/crypto_context.cc
  
  namespace node {
 Index: src/crypto/crypto_dsa.cc
---- src/crypto/crypto_dsa.cc.orig	2021-09-10 19:25:14.000000000 +0200
-+++ src/crypto/crypto_dsa.cc	2021-09-10 23:37:08.007261000 +0200
+--- src/crypto/crypto_dsa.cc.orig	2022-11-04 12:22:08.000000000 +0100
++++ src/crypto/crypto_dsa.cc	2022-11-04 22:31:02.078753000 +0100
 @@ -7,8 +7,8 @@
  #include "threadpoolwork-inl.h"
  #include "v8.h"
@@ -229,8 +249,8 @@ Index: src/crypto/crypto_dsa.cc
  #include <cstdio>
  
 Index: src/crypto/crypto_keys.h
---- src/crypto/crypto_keys.h.orig	2021-09-10 19:25:14.000000000 +0200
-+++ src/crypto/crypto_keys.h	2021-09-10 23:37:08.007378000 +0200
+--- src/crypto/crypto_keys.h.orig	2022-11-04 12:22:08.000000000 +0100
++++ src/crypto/crypto_keys.h	2022-11-04 22:31:02.078835000 +0100
 @@ -11,7 +11,7 @@
  #include "node_worker.h"
  #include "v8.h"
@@ -241,9 +261,9 @@ Index: src/crypto/crypto_keys.h
  #include <memory>
  #include <string>
 Index: src/crypto/crypto_rsa.cc
---- src/crypto/crypto_rsa.cc.orig	2021-09-10 19:25:14.000000000 +0200
-+++ src/crypto/crypto_rsa.cc	2021-09-10 23:37:08.007511000 +0200
-@@ -10,8 +10,8 @@
+--- src/crypto/crypto_rsa.cc.orig	2022-11-04 12:22:08.000000000 +0100
++++ src/crypto/crypto_rsa.cc	2022-11-04 22:31:02.078932000 +0100
+@@ -9,8 +9,8 @@
  #include "threadpoolwork-inl.h"
  #include "v8.h"
  
@@ -255,8 +275,8 @@ Index: src/crypto/crypto_rsa.cc
  namespace node {
  
 Index: src/crypto/crypto_spkac.h
---- src/crypto/crypto_spkac.h.orig	2021-09-10 19:25:14.000000000 +0200
-+++ src/crypto/crypto_spkac.h	2021-09-10 23:37:08.007605000 +0200
+--- src/crypto/crypto_spkac.h.orig	2022-11-04 12:22:08.000000000 +0100
++++ src/crypto/crypto_spkac.h	2022-11-04 22:31:02.078985000 +0100
 @@ -6,7 +6,7 @@
  #include "env.h"
  #include "v8.h"
@@ -267,8 +287,8 @@ Index: src/crypto/crypto_spkac.h
  namespace node {
  namespace crypto {
 Index: src/crypto/crypto_timing.cc
---- src/crypto/crypto_timing.cc.orig	2021-09-10 19:25:14.000000000 +0200
-+++ src/crypto/crypto_timing.cc	2021-09-10 23:37:08.007701000 +0200
+--- src/crypto/crypto_timing.cc.orig	2022-11-04 12:22:08.000000000 +0100
++++ src/crypto/crypto_timing.cc	2022-11-04 22:31:02.079039000 +0100
 @@ -5,7 +5,7 @@
  #include "v8.h"
  #include "node.h"
@@ -279,9 +299,9 @@ Index: src/crypto/crypto_timing.cc
  namespace node {
  
 Index: src/crypto/crypto_tls.h
---- src/crypto/crypto_tls.h.orig	2021-09-10 19:25:14.000000000 +0200
-+++ src/crypto/crypto_tls.h	2021-09-10 23:37:08.007813000 +0200
-@@ -32,7 +32,7 @@
+--- src/crypto/crypto_tls.h.orig	2022-11-04 12:22:08.000000000 +0100
++++ src/crypto/crypto_tls.h	2022-11-04 22:31:02.079117000 +0100
+@@ -31,7 +31,7 @@
  #include "stream_wrap.h"
  #include "v8.h"
  
@@ -291,11 +311,11 @@ Index: src/crypto/crypto_tls.h
  #include <string>
  
 Index: src/crypto/crypto_util.h
---- src/crypto/crypto_util.h.orig	2021-09-10 19:25:14.000000000 +0200
-+++ src/crypto/crypto_util.h	2021-09-10 23:37:08.007956000 +0200
+--- src/crypto/crypto_util.h.orig	2022-11-04 12:22:08.000000000 +0100
++++ src/crypto/crypto_util.h	2022-11-04 22:31:02.079238000 +0100
 @@ -12,15 +12,15 @@
+ #include "util.h"
  #include "v8.h"
- #include "string_bytes.h"
  
 -#include <openssl/err.h>
 -#include <openssl/evp.h>
@@ -318,8 +338,8 @@ Index: src/crypto/crypto_util.h
  // The FIPS-related functions are only available
  // when the OpenSSL itself was compiled with FIPS support.
 Index: src/inspector_socket_server.cc
---- src/inspector_socket_server.cc.orig	2021-09-10 19:25:14.000000000 +0200
-+++ src/inspector_socket_server.cc	2021-09-10 23:37:08.008101000 +0200
+--- src/inspector_socket_server.cc.orig	2022-11-04 12:22:08.000000000 +0100
++++ src/inspector_socket_server.cc	2022-11-04 22:31:02.079329000 +0100
 @@ -20,7 +20,7 @@
                              bool include_protocol);
  namespace {
@@ -330,8 +350,8 @@ Index: src/inspector_socket_server.cc
  };
  
 Index: src/node_constants.cc
---- src/node_constants.cc.orig	2021-09-10 19:25:14.000000000 +0200
-+++ src/node_constants.cc	2021-09-10 23:37:08.008272000 +0200
+--- src/node_constants.cc.orig	2022-11-04 12:22:08.000000000 +0100
++++ src/node_constants.cc	2022-11-04 22:31:02.079461000 +0100
 @@ -36,10 +36,10 @@
  
  
@@ -347,8 +367,8 @@ Index: src/node_constants.cc
  #endif  // HAVE_OPENSSL
  
 Index: src/node_metadata.cc
---- src/node_metadata.cc.orig	2021-09-10 19:25:14.000000000 +0200
-+++ src/node_metadata.cc	2021-09-10 23:37:08.008376000 +0200
+--- src/node_metadata.cc.orig	2022-11-04 12:22:08.000000000 +0100
++++ src/node_metadata.cc	2022-11-04 22:31:02.079521000 +0100
 @@ -10,7 +10,7 @@
  #include "zlib.h"
  
@@ -359,9 +379,9 @@ Index: src/node_metadata.cc
  
  #ifdef OPENSSL_INFO_QUIC
 Index: src/util.h
---- src/util.h.orig	2021-09-10 19:25:14.000000000 +0200
-+++ src/util.h	2021-09-10 23:37:08.008541000 +0200
-@@ -150,14 +150,23 @@
+--- src/util.h.orig	2022-11-04 12:22:08.000000000 +0100
++++ src/util.h	2022-11-04 22:31:02.079628000 +0100
+@@ -153,14 +153,23 @@
      }                                                                         \
    } while (0)
  
@@ -385,7 +405,7 @@ Index: src/util.h
  #define CHECK_IMPLIES(a, b) CHECK(!(a) || (b))
  
  #ifdef DEBUG
-@@ -185,6 +194,7 @@
+@@ -188,6 +197,7 @@
  #endif
  
  
@@ -394,9 +414,9 @@ Index: src/util.h
    ERROR_AND_ABORT("Unreachable code reached" __VA_OPT__(": ") __VA_ARGS__)
  
 Index: tools/install.py
---- tools/install.py.orig	2021-09-10 19:25:14.000000000 +0200
-+++ tools/install.py	2021-09-10 23:37:08.008658000 +0200
-@@ -156,10 +156,7 @@
+--- tools/install.py.orig	2022-11-04 12:22:08.000000000 +0100
++++ tools/install.py	2022-11-04 22:31:02.079708000 +0100
+@@ -181,10 +181,7 @@
    action(['deps/v8/tools/gdbinit'], 'share/doc/node/')
    action(['deps/v8/tools/lldb_commands.py'], 'share/doc/node/')
  
@@ -409,9 +429,9 @@ Index: tools/install.py
    if 'true' == variables.get('node_install_npm'):
      npm_files(action)
 Index: tools/v8_gypfiles/toolchain.gypi
---- tools/v8_gypfiles/toolchain.gypi.orig	2021-09-10 19:25:15.000000000 +0200
-+++ tools/v8_gypfiles/toolchain.gypi	2021-09-10 23:37:08.008871000 +0200
-@@ -1117,12 +1117,6 @@
+--- tools/v8_gypfiles/toolchain.gypi.orig	2022-11-04 12:22:09.000000000 +0100
++++ tools/v8_gypfiles/toolchain.gypi	2022-11-04 22:31:02.079873000 +0100
+@@ -1102,12 +1102,6 @@
        ['OS=="solaris"', {
          'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
        }],
@@ -424,7 +444,7 @@ Index: tools/v8_gypfiles/toolchain.gypi
        ['OS=="aix"', {
          'defines': [
            # Support for malloc(0)
-@@ -1265,8 +1259,8 @@
+@@ -1250,8 +1244,8 @@
                    # Don't use -O3 with sanitizers.
                    ['asan==0 and msan==0 and lsan==0 \
                  and tsan==0 and ubsan==0 and ubsan_vptr==0', {
@@ -435,7 +455,7 @@ Index: tools/v8_gypfiles/toolchain.gypi
                    }, {
                       'cflags': ['-O2'],
                       'cflags!': ['-O3'],
-@@ -1313,8 +1307,8 @@
+@@ -1298,8 +1292,8 @@
                # Don't use -O3 with sanitizers.
                ['asan==0 and msan==0 and lsan==0 \
                  and tsan==0 and ubsan==0 and ubsan_vptr==0', {
