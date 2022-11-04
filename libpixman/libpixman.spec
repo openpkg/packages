@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      MIT-style
-Version:      0.40.0
-Release:      20200420
+Version:      0.42.2
+Release:      20221104
 
 #   list of sources
 Source0:      http://cairographics.org/releases/pixman-%{version}.tar.gz
