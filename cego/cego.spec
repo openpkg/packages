@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_cego     2.47.35
-%define       V_lfcbase  1.16.6
+%define       V_lfcbase  1.16.7
 %define       V_lfcxml   1.3.5
 %define       V_jdbc     1.10.1
 
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_cego}
-Release:      20221025
+Release:      20221104
 
 #   package options
 %option       with_jdbc   no
