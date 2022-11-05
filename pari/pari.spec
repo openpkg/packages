@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major 2.15
-%define       V_minor 0
+%define       V_minor 1
 %define       V_perl  2.03052201
 
 #   package information
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Algorithm
 License:      GPL
 Version:      %{V_major}.%{V_minor}
-Release:      20220921
+Release:      20221105
 
 #   package options
 %option       with_perl  no
