@@ -24,8 +24,8 @@
 #   package version
 %define       V_base_real 5.2
 %define       V_base_comp 52
-%define       V_plvl_raw  2
-%define       V_plvl_pad  002
+%define       V_plvl_raw  9
+%define       V_plvl_pad  009
 
 #   package information
 Name:         bash
@@ -38,17 +38,24 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20221007
+Release:      20221107
 
 #   package options
 %option       with_multibyte yes
 
 #   list of sources
-Source0:      ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}.tar.gz
+Source0:      https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}.tar.gz
 Source1:      bash.txt
 Patch0:       bash.patch
-Patch1:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-001
-Patch2:       ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-002
+Patch1:       https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-001
+Patch2:       https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-002
+Patch3:       https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-003
+Patch4:       https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-004
+Patch5:       https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-005
+Patch6:       https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-006
+Patch7:       https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-007
+Patch8:       https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-008
+Patch9:       https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-009
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -71,13 +78,13 @@ PreReq:       libiconv, readline::with_multibyte = yes
 %track
     prog bash = {
         version   = %{V_base_real}
-        url       = ftp://ftp.cwru.edu/pub/bash/
+        url       = https://ftp.gnu.org/gnu/bash/
         regex     = bash-(\d+\.\d+)\.tar\.gz
     }
     prog bash:patches = {
         version   = %{V_base_comp}-%{V_plvl_pad}
-        url       = ftp://ftp.cwru.edu/pub/bash/bash-%{V_base_real}-patches/
-        regex     = bash(\S+-\d+)
+        url       = https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/
+        regex     = bash(\d+-\d+)
     }
 
 %prep
@@ -86,6 +93,13 @@ PreReq:       libiconv, readline::with_multibyte = yes
     %patch -p0
     %patch -p0 -P 1
     %patch -p0 -P 2
+    %patch -p0 -P 3
+    %patch -p0 -P 4
+    %patch -p0 -P 5
+    %patch -p0 -P 6
+    %patch -p0 -P 7
+    %patch -p0 -P 8
+    %patch -p0 -P 9
 
     #   ensure generated data is not re-generated on-the-fly
     sleep 1
