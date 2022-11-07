@@ -30,7 +30,7 @@
 #   package information
 Name:         bash
 Summary:      Bourne-Again Shell
-URL:          https://www.gnu.org/software/bash/
+URL:          https://tiswww.case.edu/php/chet/bash/bashtop.html
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
