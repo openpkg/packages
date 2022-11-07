@@ -30,7 +30,7 @@
 #   package information
 Name:         readline
 Summary:      Terminal Line Editing Library
-URL:          http://cnswww.cns.cwru.edu/~chet/readline/rltop.html
+URL:          https://tiswww.case.edu/php/chet/readline/rltop.html
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -38,17 +38,17 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20221007
+Release:      20221107
 
 #   package options
 %option       with_ncurses   yes
 %option       with_multibyte yes
 
 #   list of sources
-Source0:      ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}.tar.gz
+Source0:      https://ftp.gnu.org/gnu/readline/readline-%{V_base_real}.tar.gz
 Source1:      readline.pc
 Patch0:       readline.patch
-Patch1:       ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/readline%{V_base_comp}-001
+Patch1:       https://ftp.gnu.org/gnu/readline/readline-%{V_base_real}-patches/readline%{V_base_comp}-001
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -68,13 +68,13 @@ PreReq:       libiconv
 %track
     prog readline = {
         version   = %{V_base_real}
-        url       = ftp://ftp.cwru.edu/pub/bash/
+        url       = https://ftp.gnu.org/gnu/readline/
         regex     = readline-(\d+\.\d+)\.tar\.gz
     }
     prog readline:patches = {
         version   = %{V_base_comp}-%{V_plvl_pad}
-        url       = ftp://ftp.cwru.edu/pub/bash/readline-%{V_base_real}-patches/
-        regex     = readline(\S+-\d+)
+        url       = https://ftp.gnu.org/gnu/readline/readline-%{V_base_real}-patches/
+        regex     = readline(\d+-\d+)
     }
 
 %prep
