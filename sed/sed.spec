@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
-Version:      4.8
-Release:      20200115
+Version:      4.9
+Release:      20221107
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/sed/sed-%{version}.tar.gz
