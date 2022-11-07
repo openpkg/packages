@@ -30,7 +30,7 @@
 #   package information
 Name:         bash
 Summary:      Bourne-Again Shell
-URL:          http://cnswww.cns.cwru.edu/~chet/bash/bashtop.html
+URL:          https://www.gnu.org/software/bash/
 Vendor:       Free Software Foundation
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
