@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   4.3
-%define       V_dist   4.3
-%define       V_subdir 4.3
+%define       V_opkg   4.4
+%define       V_dist   4.4
+%define       V_subdir 4.4
 
 #   package information
 Name:         highlight
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Typesetting
 License:      GPL
 Version:      %{V_opkg}
-Release:      20220929
+Release:      20221115
 
 #   list of sources
 Source0:      http://www.andre-simon.de/zip/highlight-%{V_dist}.tar.bz2
