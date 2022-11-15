@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Libraries
 License:      GPL
-Version:      2.2.4
-Release:      20220703
+Version:      2.2.5
+Release:      20221115
 
 #   list of sources
-Source0:      http://vorboss.dl.sourceforge.net/courier/courier-unicode-%{version}.tar.bz2
+Source0:      http://download.sourceforge.net/courier/courier-unicode-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
