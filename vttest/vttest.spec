@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      MIT
-Version:      20220827
-Release:      20220901
+Version:      20221111
+Release:      20221115
 
 #   list of sources
 Source0:      ftp://ftp.invisible-island.net/vttest/vttest-%{version}.tgz
