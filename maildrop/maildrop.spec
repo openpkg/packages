@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      3.0.8
-Release:      20220724
+Version:      3.0.9
+Release:      20221115
 
 #   list of sources
 Source0:      http://download.sourceforge.net/courier/maildrop-%{version}.tar.bz2
