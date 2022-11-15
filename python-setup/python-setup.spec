@@ -32,7 +32,7 @@
 %define       V_cython           0.29.32
 %define       V_incremental      21.3.0
 %define       V_dev              0.4.0
-%define       V_wheel            0.38.2
+%define       V_wheel            0.38.4
 %define       V_packaging        21.3
 
 #   package information
@@ -46,7 +46,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20221105
+Release:      20221115
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
