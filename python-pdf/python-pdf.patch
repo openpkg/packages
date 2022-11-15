@@ -1,12 +1,12 @@
-Index: PyMuPDF-1.20.2/setup.py
---- PyMuPDF-1.20.2/setup.py.orig	2022-08-13 08:07:49.000000000 +0200
-+++ PyMuPDF-1.20.2/setup.py	2022-10-30 13:41:36.711008000 +0100
+Index: PyMuPDF-1.21.0/setup.py
+--- PyMuPDF-1.21.0/setup.py.orig	2022-11-08 13:16:44.000000000 +0100
++++ PyMuPDF-1.21.0/setup.py	2022-11-15 21:56:39.421440000 +0100
 @@ -1,3 +1,4 @@
 +
  '''
  Overview:
  
-@@ -471,200 +472,13 @@
+@@ -515,245 +516,13 @@
      # Create local mupdf.tgz, for inclusion in sdist.
      get_mupdf_tgz()
  
@@ -28,7 +28,7 @@ Index: PyMuPDF-1.20.2/setup.py
 -        if not mupdf_local.endswith( '/'):
 -            mupdf_local += '/'
 -    log( f'mupdf_local={mupdf_local!r}')
--    unix_build_type = None
+-    unix_build_dir = None
 -    
 -    # Force clean build of MuPDF.
 -    #
@@ -69,6 +69,8 @@ Index: PyMuPDF-1.20.2/setup.py
 -                    )
 -        else:
 -            # Unix build.
+-            #
+-            
 -            flags = 'HAVE_X11=no HAVE_GLFW=no HAVE_GLUT=no HAVE_LEPTONICA=yes HAVE_TESSERACT=yes'
 -            flags += ' verbose=yes'
 -            env = ''
@@ -78,12 +80,41 @@ Index: PyMuPDF-1.20.2/setup.py
 -            if os.uname()[0] in ('OpenBSD', 'FreeBSD'):
 -                make = 'gmake'
 -                env += ' CFLAGS="-fPIC" CXX=clang++'
+-            
 -            unix_build_type = os.environ.get( 'PYMUPDF_SETUP_MUPDF_BUILD_TYPE', 'release')
 -            assert unix_build_type in ('debug', 'memento', 'release')
 -            flags += f' build={unix_build_type}'
+-            
+-            # This is for MacOS cross-compilation, where ARCHFLAGS can be
+-            # '-arch arm64'.
+-            #
+-            archflags = os.environ.get( 'ARCHFLAGS')
+-            if archflags:
+-                flags += f' XCFLAGS="{archflags}" XLIBS="{archflags}"'
+-            
+-            # We specify a build directory path containing 'pymupdf' so that we
+-            # coexist with non-pymupdf builds (because pymupdf builds have a
+-            # different config.h).
+-            #
+-            # We also append further text to try to allow different builds to
+-            # work if they reuse the mupdf directory.
+-            #
+-            # Using platform.machine() (e.g. 'amd64') ensures that different
+-            # builds of mupdf on a shared filesystem can coexist. Using
+-            # $_PYTHON_HOST_PLATFORM allows cross-compiled cibuildwheel builds
+-            # to coexist, e.g. on github.
+-            #
+-            build_prefix = f'pymupdf-{platform.machine()}-'
+-            build_prefix_extra = os.environ.get( '_PYTHON_HOST_PLATFORM')
+-            if build_prefix_extra:
+-                build_prefix += f'{build_prefix_extra}-'
+-            flags += f' build_prefix={build_prefix}'
+-            
+-            unix_build_dir = f'{mupdf_local}build/{build_prefix}{unix_build_type}'
+-            
 -            command = f'cd {mupdf_local} && {env} {make} {flags}'
--            command += f' && echo "build/{unix_build_type}:"'
--            command += f' && ls -l build/{unix_build_type}'
+-            command += f' && echo {unix_build_dir}:'
+-            command += f' && ls -l build/{build_prefix}{unix_build_type}'
 -        
 -        log( f'Building MuPDF by running: {command}')
 -        subprocess.run( command, shell=True, check=True)
@@ -99,8 +130,8 @@ Index: PyMuPDF-1.20.2/setup.py
 -        include_dirs.append( f'{mupdf_local}include')
 -        include_dirs.append( f'{mupdf_local}include/mupdf')
 -        include_dirs.append( f'{mupdf_local}thirdparty/freetype/include')
--        if unix_build_type:
--            library_dirs.append( f'{mupdf_local}build/{unix_build_type}')
+-        if unix_build_dir:
+-            library_dirs.append( unix_build_dir)
 -
 -    log( f'sys.platform={sys.platform!r}')
 -    
@@ -119,8 +150,8 @@ Index: PyMuPDF-1.20.2/setup.py
 -        # So we force linking with our mupdf libraries by specifying
 -        # them in <extra_link_args>.
 -        #
--        extra_link_args.append( f'{mupdf_local}build/{unix_build_type}/libmupdf.a')
--        extra_link_args.append( f'{mupdf_local}build/{unix_build_type}/libmupdf-third.a')
+-        extra_link_args.append( f'{unix_build_dir}/libmupdf.a')
+-        extra_link_args.append( f'{unix_build_dir}/libmupdf-third.a')
 -        library_dirs = []
 -        libraries = []
 -        if openbsd or freebsd:
@@ -128,7 +159,7 @@ Index: PyMuPDF-1.20.2/setup.py
 -                extra_link_args.append( f'-lexecinfo')
 -    
 -    elif mupdf_local and darwin:
--        library_dirs.append(f'{mupdf_local}build/{unix_build_type}')
+-        library_dirs.append(f'{unix_build_dir}')
 -        libraries = [
 -                f'mupdf',
 -                f'mupdf-third',
@@ -180,6 +211,15 @@ Index: PyMuPDF-1.20.2/setup.py
 -            "libthirdparty",
 -        ]
 -        extra_link_args = ["/NODEFAULTLIB:MSVCRT"]
+-    
+-    if linux or openbsd or freebsd or darwin:
+-        extra_compile_args.append( '-Wno-incompatible-pointer-types')
+-        extra_compile_args.append( '-Wno-pointer-sign')
+-        extra_compile_args.append( '-Wno-sign-compare')
+-        if unix_build_type == 'memento':
+-            extra_compile_args.append( '-DMEMENTO')
+-    if openbsd:
+-        extra_compile_args.append( '-Wno-deprecated-declarations')
 -
 -    # add any local include and library folders
 -    pymupdf_dirs = os.environ.get("PYMUPDF_DIRS", None)
@@ -196,6 +236,11 @@ Index: PyMuPDF-1.20.2/setup.py
 -        log( f'include_dirs={include_dirs}')
 -        log( f'extra_link_args={extra_link_args}')
 -
+-log( f'include_dirs={include_dirs}')
+-log( f'library_dirs={library_dirs}')
+-log( f'libraries={libraries}')
+-log( f'extra_compile_args={extra_compile_args}')
+-log( f'extra_link_args={extra_link_args}')
 -
  module = Extension(
      "fitz._fitz",
@@ -207,12 +252,12 @@ Index: PyMuPDF-1.20.2/setup.py
 +    include_dirs=[ "@l_prefix@/include/mupdf", "@l_prefix@/include/freetype", "@l_prefix@/include", ],
 +    library_dirs=[ "@l_prefix@/lib/", ],
 +    libraries=[ "mupdf", "mupdf-third", ],
+     extra_compile_args=extra_compile_args,
      extra_link_args=extra_link_args,
  )
- 
 Index: pdfrw-0.4/pdfrw/crypt.py
 --- pdfrw-0.4/pdfrw/crypt.py.orig	2017-09-14 15:27:27.000000000 +0200
-+++ pdfrw-0.4/pdfrw/crypt.py	2022-10-30 13:40:48.185642000 +0100
++++ pdfrw-0.4/pdfrw/crypt.py	2022-11-15 21:47:43.127708000 +0100
 @@ -7,11 +7,7 @@
  import hashlib
  import struct
