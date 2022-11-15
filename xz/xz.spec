@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 5.2.7
-%define       V_dist 5.2.7
+%define       V_opkg 5.2.8
+%define       V_dist 5.2.8
 
 #   package information
 Name:         xz
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Compression
 License:      PD/GPL
 Version:      %{V_opkg}
-Release:      20220930
+Release:      20221115
 
 #   list of sources
 Source0:      http://tukaani.org/xz/xz-%{V_dist}.tar.gz
