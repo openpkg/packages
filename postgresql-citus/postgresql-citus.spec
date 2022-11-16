@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      11.0.7
+Version:      11.1.4
 Release:      20221116
 
 #   list of sources
