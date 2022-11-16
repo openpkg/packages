@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      2.16
-Release:      20210910
+Version:      2.17
+Release:      20221116
 
 #   list of sources
 Source0:      https://github.com/citusdata/postgresql-hll/archive/v%{version}.tar.gz
