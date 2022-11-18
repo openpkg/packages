@@ -27,7 +27,7 @@
 %define       V_cego     2.48.2
 %define       V_lfcbase  1.17.2
 %define       V_lfcxml   1.3.5
-%define       V_jdbc     1.10.1
+%define       V_jdbc     1.10.2
 
 #   package information
 Name:         cego
