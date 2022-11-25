@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  6.24.01
-%define       V_base  6.24.01
+%define       V_opkg  6.24.02
+%define       V_base  6.24.02
 
 #   package information
 Name:         tcsh
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Shell
 License:      BSD
 Version:      %{V_opkg}
-Release:      20220514
+Release:      20221125
 
 #   list of sources
 Source0:      ftp://ftp.funet.fi/pub/unix/shells/tcsh/tcsh-%{V_base}.tar.gz
