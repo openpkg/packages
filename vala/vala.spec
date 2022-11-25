@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_major 0.42
+%define       V_major 0.56
 %define       V_minor 3
 
 #   package information
 Name:         vala
 Summary:      C#-Style High-Level Language for C/GObject
-URL:          http://www.vala-project.org/
+URL:          https://vala.dev/
 Vendor:       Joerg Billeter, Raffaele Sandrini
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20181107
+Release:      20221125
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/vala/%{V_major}/vala-%{version}.tar.xz
@@ -71,10 +71,10 @@ PreReq:       glib
     API of the Vala library as usual.
 
 %track
-    prog vala = {
-        version   = %{version}
-        url       = https://wiki.gnome.org/Projects/Vala/Release
-        regex     = vala-(__VER__)\.tar\.xz
+    prog vala:major = {
+        version   = %{V_major}
+        url       = https://download.gnome.org/sources/vala/
+        regex     = (\d+\.\d+)/
     }
 
 %prep
@@ -89,7 +89,8 @@ PreReq:       glib
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --enable-vapigen \
-        --disable-shared
+        --disable-shared \
+        --disable-valadoc
     %{l_make} %{l_mflags -O}
 
 %install
