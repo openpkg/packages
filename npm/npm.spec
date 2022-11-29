@@ -23,6 +23,7 @@
 
 #   package version
 %define       V_npm     9.1.1
+%define       V_node19  19.2.0
 %define       V_node18  18.12.1
 %define       V_node16  16.18.1
 %define       V_node14  14.21.1
@@ -38,13 +39,14 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20221115
+Release:      20221129
 
 #   list of sources
 Source0:      https://github.com/npm/cli/archive/v%{V_npm}.tar.gz
-Source1:      http://nodejs.org/download/release/v%{V_node18}/node-v%{V_node18}-headers.tar.gz
-Source2:      http://nodejs.org/download/release/v%{V_node16}/node-v%{V_node16}-headers.tar.gz
-Source3:      http://nodejs.org/download/release/v%{V_node14}/node-v%{V_node14}-headers.tar.gz
+Source1:      http://nodejs.org/download/release/v%{V_node19}/node-v%{V_node19}-headers.tar.gz
+Source2:      http://nodejs.org/download/release/v%{V_node18}/node-v%{V_node18}-headers.tar.gz
+Source3:      http://nodejs.org/download/release/v%{V_node16}/node-v%{V_node16}-headers.tar.gz
+Source4:      http://nodejs.org/download/release/v%{V_node14}/node-v%{V_node14}-headers.tar.gz
 Patch0:       npm.patch
 
 #   build information
@@ -60,6 +62,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         version   = %{V_npm}
         url       = https://github.com/npm/cli/releases
         regex     = v(__VER__)\.tar\.gz
+    }
+    prog npm:node19 = {
+        version   = %{V_node19}
+        url       = https://nodejs.org/download/release/
+        regex     = v(19.\d+\.\d+)
     }
     prog npm:node18 = {
         version   = %{V_node18}
@@ -149,10 +156,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
     #   provide an unpacked verson of the Node sources
     (   cd $RPM_BUILD_ROOT%{l_prefix}/share/npm/node-gyp
         %{l_gzip} -d -c %{SOURCE1} | %{l_tar} xf -
-        mv node-v%{V_node18} %{V_node18}
+        mv node-v%{V_node19} %{V_node19}
         %{l_gzip} -d -c %{SOURCE2} | %{l_tar} xf -
-        mv node-v%{V_node16} %{V_node16}
+        mv node-v%{V_node18} %{V_node18}
         %{l_gzip} -d -c %{SOURCE3} | %{l_tar} xf -
+        mv node-v%{V_node16} %{V_node16}
+        %{l_gzip} -d -c %{SOURCE4} | %{l_tar} xf -
         mv node-v%{V_node14} %{V_node14}
     ) || exit $?
 
