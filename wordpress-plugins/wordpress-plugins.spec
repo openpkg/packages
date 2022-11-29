@@ -47,7 +47,7 @@
 %define       V_plugin_bbpress             2.6.9
 %define       V_plugin_jetpack             11.5.1
 %define       V_plugin_jetpackmarkdown     3.9.6
-%define       V_plugin_googlesitemaps      4.1.6
+%define       V_plugin_googlesitemaps      4.1.7
 %define       V_plugin_twitterwidget       1.3
 %define       V_plugin_twitterconnect      1.6.2
 %define       V_plugin_twitterstream       2.7.1
