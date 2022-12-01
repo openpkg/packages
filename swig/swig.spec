@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        CompilerCompiler
 License:      BSD-style
-Version:      4.1.0
-Release:      20221025
+Version:      4.1.1
+Release:      20221201
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/swig/swig-%{version}.tar.gz
