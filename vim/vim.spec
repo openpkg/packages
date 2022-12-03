@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  9.0
 %define       V_vs  90
-%define       V_pl  0975
+%define       V_pl  0996
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20221130
+Release:      20221203
 
 #   package options
 %option       with_features   normal
@@ -1028,6 +1028,27 @@ Patch0972:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0972
 Patch0973:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0973
 Patch0974:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0974
 Patch0975:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0975
+Patch0976:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0976
+Patch0977:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0977
+Patch0978:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0978
+Patch0979:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0979
+Patch0980:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0980
+Patch0981:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0981
+Patch0982:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0982
+Patch0983:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0983
+Patch0984:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0984
+Patch0985:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0985
+Patch0986:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0986
+Patch0987:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0987
+Patch0988:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0988
+Patch0989:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0989
+Patch0990:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0990
+Patch0991:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0991
+Patch0992:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0992
+Patch0993:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0993
+Patch0994:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0994
+Patch0995:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0995
+Patch0996:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.0996
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
