@@ -27,7 +27,7 @@
 %define       V_net_ipv4addr          0.10
 %define       V_net_ipv6addr          0.2
 %define       V_net_daemon            0.49
-%define       V_net_server            2.012
+%define       V_net_server            2.013
 %define       V_net_ext               1.011
 %define       V_libnet                1.22_01
 %define       V_net_netmask           2.0002
