@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_prometheus_base 2.2.1
-%define       V_prometheus_snap 20180314
+%define       V_prometheus_base 2.40.6
+%define       V_prometheus_snap 20221210
 
 #   package information
 Name:         prometheus
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_prometheus_base}.%{V_prometheus_snap}
-Release:      20180314
+Release:      20221210
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/prometheus/prometheus-%{V_prometheus_snap}.tar.xz
@@ -79,6 +79,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
+    export HOME=`pwd`
     cd src/github.com/prometheus/prometheus
     %{l_make} %{l_mflags} build
 
