@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg 20.10.21
-%define       V_snap 20221026
+%define       V_snap 20221210
 
 #   package information
 Name:         docker
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20221026
+Release:      20221210
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker/docker-%{V_snap}.tar.xz
@@ -85,6 +85,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         %{l_shtool} subst -e 's;/tmp/go-md2man;md2man;g' scripts/docs/generate-man.sh
         export DISABLE_WARN_OUTSIDE_CONTAINER=1
         %{l_make} %{l_mflags} manpages
+        rm -f /tmp/gen-manpages
     ) || exit $?
 
 %install
