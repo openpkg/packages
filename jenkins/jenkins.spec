@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Building
 License:      MIT
-Version:      2.381
-Release:      20221207
+Version:      2.382
+Release:      20221214
 
 #   list of sources
 Source0:      http://repo.jenkins-ci.org/public/org/jenkins-ci/main/jenkins-war/%{version}/jenkins-war-%{version}.war
