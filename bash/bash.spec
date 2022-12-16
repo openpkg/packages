@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20221214
+Release:      20221216
 
 #   package options
 %option       with_multibyte yes
