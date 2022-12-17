@@ -1,18 +1,18 @@
 Index: CPAN-2.34/Makefile.PL
---- CPAN-2.34/Makefile.PL.orig	2019-07-03 22:04:52.000000000 +0200
-+++ CPAN-2.34/Makefile.PL	2019-12-25 17:56:03.793693000 +0100
-@@ -165,7 +165,7 @@
+--- CPAN-2.34/Makefile.PL.orig	2022-04-17 18:50:06.000000000 +0200
++++ CPAN-2.34/Makefile.PL	2022-12-17 10:45:37.464400000 +0100
+@@ -168,7 +168,7 @@
      my $cmd;
      if ($cmd = MM->maybe_command($abs)) {
        print "Importing PAUSE public key into your GnuPG keychain... ";
 -      system($cmd, '--quiet', '--import', <PAUSE*.pub>);
 +      # system($cmd, '--quiet', '--import', <PAUSE*.pub>);
        print "done!\n";
-       print "(You may wish to trust it locally with 'gpg --lsign-key 450F89EC')\n";
+       print "(You may wish to trust it locally with 'gpg --lsign-key $FINGERPRINT')\n";
        last;
 Index: ExtUtils-PkgConfig-1.16/Makefile.PL
 --- ExtUtils-PkgConfig-1.16/Makefile.PL.orig	2013-02-05 00:47:10.000000000 +0100
-+++ ExtUtils-PkgConfig-1.16/Makefile.PL	2019-12-25 17:56:03.793833000 +0100
++++ ExtUtils-PkgConfig-1.16/Makefile.PL	2022-12-17 10:45:37.464512000 +0100
 @@ -5,19 +5,6 @@
  # don't go any further if pkg-config cannot be found.
  my $have_pkg_config = `pkg-config --version`;
@@ -33,9 +33,9 @@ Index: ExtUtils-PkgConfig-1.16/Makefile.PL
  my %meta_merge = (
          q(meta-spec)          => {
              version => '2',
-Index: Module-Build-0.4231/Build.PL
---- Module-Build-0.4231/Build.PL.orig	2019-04-16 00:51:33.000000000 +0200
-+++ Module-Build-0.4231/Build.PL	2019-12-25 17:58:10.322190000 +0100
+Index: Module-Build-0.4232/Build.PL
+--- Module-Build-0.4232/Build.PL.orig	2022-12-09 00:24:31.000000000 +0100
++++ Module-Build-0.4232/Build.PL	2022-12-17 10:45:37.464602000 +0100
 @@ -55,7 +55,6 @@
      'Text::Abbrev'          => 0,
      'Text::ParseWords'      => 0,
@@ -53,18 +53,18 @@ Index: Module-Build-0.4231/Build.PL
      'Parse::CPAN::Meta'     => '1.4401',
      'CPAN::Meta::YAML'      => 0.003,
    },
-Index: Module-Build-0.4231/META.json
---- Module-Build-0.4231/META.json.orig	2019-04-16 00:51:33.000000000 +0200
-+++ Module-Build-0.4231/META.json	2019-12-25 17:57:44.898841000 +0100
-@@ -51,7 +51,6 @@
+Index: Module-Build-0.4232/META.json
+--- Module-Build-0.4232/META.json.orig	2022-12-09 00:24:31.000000000 +0100
++++ Module-Build-0.4232/META.json	2022-12-17 10:45:59.052229000 +0100
+@@ -50,7 +50,6 @@
+             "Getopt::Long" : "0",
              "Module::Metadata" : "1.000002",
              "Perl::OSType" : "1",
-             "Pod::Man" : "2.17",
 -            "TAP::Harness" : "3.29",
              "Text::Abbrev" : "0",
              "Text::ParseWords" : "0",
              "perl" : "5.006001",
-@@ -62,9 +61,7 @@
+@@ -61,9 +60,7 @@
           "requires" : {
              "CPAN::Meta::YAML" : "0.003",
              "File::Temp" : "0.15",
@@ -75,9 +75,9 @@ Index: Module-Build-0.4231/META.json
           }
        }
     },
-Index: Module-Build-0.4231/META.yml
---- Module-Build-0.4231/META.yml.orig	2019-04-16 00:51:33.000000000 +0200
-+++ Module-Build-0.4231/META.yml	2019-12-25 17:57:15.031949000 +0100
+Index: Module-Build-0.4232/META.yml
+--- Module-Build-0.4232/META.yml.orig	2022-12-09 00:24:31.000000000 +0100
++++ Module-Build-0.4232/META.yml	2022-12-17 10:45:37.464810000 +0100
 @@ -7,8 +7,6 @@
    CPAN::Meta::YAML: '0.003'
    File::Temp: '0.15'
