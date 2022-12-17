@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20221212
+Release:      20221217
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kubectx/kubectx-%{V_dist}.tar.xz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog kubectx:release = {
         version   = %{V_opkg}
         url       = https://github.com/ahmetb/kubectx/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
     }
     prog kubectx:snapshot = {
         version   = %{V_dist}
