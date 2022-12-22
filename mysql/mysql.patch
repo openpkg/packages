@@ -60,7 +60,7 @@ Index: cmake/boost.cmake
 +IF(NOT BOOST_MINOR_VERSION EQUAL 71)
    MESSAGE(WARNING "Boost minor version found is ${BOOST_MINOR_VERSION} "
 -    "we need 59"
-+    "we need 71"
++    "we need 81"
      )
    COULD_NOT_FIND_BOOST()
  ENDIF()
