@@ -31,12 +31,12 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      ASL
-Version:      1.26
-Release:      20210330
+Version:      2.6.0
+Release:      20221222
 
 #   list of sources
-Source0:      http://www.apache.org/dist/tika/tika-app-%{version}.jar
-Source1:      http://www.apache.org/dist/tika/tika-server-%{version}.jar
+Source0:      http://www.apache.org/dist/tika/%{version}/tika-app-%{version}.jar
+Source1:      http://www.apache.org/dist/tika/%{version}/tika-server-standard-%{version}.jar
 Source2:      tika.sh
 Source3:      tika-server.sh
 Source4:      rc.tika
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, java, JAVA-JDK
     prog tika = {
         version   = %{version}
         url       = http://www.apache.org/dist/tika/
-        regex     = tika-app-(\d+\.\d+(\.\d+)?)\.jar
+        regex     = (\d+\.\d+(\.\d+)?)/
     }
 
 %prep
