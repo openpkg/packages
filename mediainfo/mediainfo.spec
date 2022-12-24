@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      GPL
-Version:      22.09
-Release:      20221007
+Version:      22.12
+Release:      20221224
 
 #   list of sources
 Source0:      http://mediaarea.net/download/binary/mediainfo/%{version}/MediaInfo_CLI_%{version}_GNU_FromSource.tar.bz2
