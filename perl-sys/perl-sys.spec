@@ -39,7 +39,7 @@
 %define       V_file_tail           1.3
 %define       V_file_temp           0.23
 %define       V_file_remove         1.52
-%define       V_file_rename         1.90_3
+%define       V_file_rename         1.90_5
 %define       V_file_slurp          9999.19
 %define       V_freezethaw          0.5001
 %define       V_authen_sasl         2.16
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20221223
+Release:      20221225
 
 #   package options
 %option       with_pam   no
