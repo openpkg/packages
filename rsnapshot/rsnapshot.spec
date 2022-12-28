@@ -32,10 +32,10 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      1.4.4
-Release:      20210617
+Release:      20221228
 
 #   list of sources
-Source0:      http://rsnapshot.org/downloads/rsnapshot-%{version}.tar.gz
+Source0:      https://rsnapshot.org/downloads/rsnapshot-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -53,7 +53,7 @@ PreReq:       perl, rsync
 %track
     prog rsnapshot = {
         version   = %{version}
-        url       = http://rsnapshot.org/downloads/
+        url       = https://rsnapshot.org/downloads/
         regex     = rsnapshot-(__VER__)\.tar\.gz
     }
 
