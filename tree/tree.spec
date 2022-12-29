@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        ShellUtils
 License:      GPL
-Version:      2.0.4
-Release:      20220908
+Version:      2.1.0
+Release:      20221229
 
 #   list of sources
 Source0:      http://mama.indstate.edu/users/ice/tree/src/tree-%{version}.tgz
