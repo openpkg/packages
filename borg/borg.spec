@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_borg_base  1.2.2
-%define       V_borg_snap  20220826
+%define       V_borg_base  1.2.3
+%define       V_borg_snap  20221228
 %define       V_python     3.10
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      BSD
 Version:      %{V_borg_base}.%{V_borg_snap}
-Release:      20220826
+Release:      20221229
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/borg/borg-%{V_borg_snap}.tar.xz
