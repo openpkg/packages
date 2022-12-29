@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2022-09-13 20:48:04.000000000 +0200
-+++ configure	2022-09-16 20:36:18.656778000 +0200
-@@ -3769,7 +3769,7 @@
+--- configure.orig	2022-12-26 19:24:43.000000000 +0100
++++ configure	2022-12-28 11:06:37.478808000 +0100
+@@ -3412,7 +3412,7 @@
  fi
  
  
@@ -11,8 +11,8 @@ Index: configure
  
   if test x$fsect = x5; then
 Index: src/apprentice.c
---- src/apprentice.c.orig	2022-09-13 20:46:07.000000000 +0200
-+++ src/apprentice.c	2022-09-16 20:36:18.657175000 +0200
+--- src/apprentice.c.orig	2022-12-26 19:19:11.000000000 +0100
++++ src/apprentice.c	2022-12-28 11:06:37.479133000 +0100
 @@ -1473,7 +1473,7 @@
  		return 0;
  	}
@@ -23,18 +23,18 @@ Index: src/apprentice.c
  		file_oomem(ms, slen);
  		return -1;
 Index: src/compress.c
---- src/compress.c.orig	2022-09-13 20:34:42.000000000 +0200
-+++ src/compress.c	2022-09-16 20:38:14.614336000 +0200
-@@ -380,7 +380,7 @@
+--- src/compress.c.orig	2022-12-26 19:00:48.000000000 +0100
++++ src/compress.c	2022-12-29 01:25:55.215702000 +0100
+@@ -405,7 +405,7 @@
   * `safe' read for sockets and pipes.
   */
- protected ssize_t
+ file_protected ssize_t
 -sread(int fd, void *buf, size_t n, int canbepipe __attribute__((__unused__)))
 +file_sread(int fd, void *buf, size_t n, int canbepipe __attribute__((__unused__)))
  {
  	ssize_t rv;
  #ifdef FIONREAD
-@@ -495,7 +495,7 @@
+@@ -520,7 +520,7 @@
  	if (swrite(tfd, startbuf, nbytes) != CAST(ssize_t, nbytes))
  		r = 1;
  	else {
@@ -43,35 +43,35 @@ Index: src/compress.c
  			if (swrite(tfd, buf, CAST(size_t, r)) != r)
  				break;
  	}
-@@ -990,7 +990,7 @@
+@@ -1152,7 +1152,7 @@
  	}
+ 
  	rv = OKDATA;
- 	errno = 0;
 -	r = sread(fdp[STDOUT_FILENO][0], *newch, bytes_max, 0);
 +	r = file_sread(fdp[STDOUT_FILENO][0], *newch, bytes_max, 0);
- 	if (r == 0 && errno == 0)
- 		goto ok;
- 	if (r <= 0) {
-@@ -999,7 +999,7 @@
- 
+ 	if (r < 0) {
  		rv = ERRDATA;
- 		if (r == 0 &&
--		    (r = sread(fdp[STDERR_FILENO][0], *newch, bytes_max, 0)) > 0)
-+		    (r = file_sread(fdp[STDERR_FILENO][0], *newch, bytes_max, 0)) > 0)
- 		{
- 			r = filter_error(*newch, r);
- 			goto ok;
+ 		DPRINTF("Read stdout failed %d (%s)\n", fdp[STDOUT_FILENO][0],
+@@ -1168,7 +1168,7 @@
+ 		closefd(fdp[STDOUT_FILENO], 0);
+ 		goto ok;
+ 	}
+-	if ((r = sread(fdp[STDERR_FILENO][0], *newch, bytes_max, 0)) > 0) {
++	if ((r = file_sread(fdp[STDERR_FILENO][0], *newch, bytes_max, 0)) > 0) {
+ 		rv = ERRDATA;
+ 		r = filter_error(*newch, r);
+ 		goto ok;
 Index: src/file.h
---- src/file.h.orig	2022-09-13 20:35:30.000000000 +0200
-+++ src/file.h	2022-09-16 20:36:18.657488000 +0200
+--- src/file.h.orig	2022-12-26 19:00:48.000000000 +0100
++++ src/file.h	2022-12-29 01:26:05.920891000 +0100
 @@ -570,7 +570,7 @@
- protected void file_showstr(FILE *, const char *, size_t);
- protected size_t file_mbswidth(struct magic_set *, const char *);
- protected const char *file_getbuffer(struct magic_set *);
--protected ssize_t sread(int, void *, size_t, int);
-+protected ssize_t file_sread(int, void *, size_t, int);
- protected int file_check_mem(struct magic_set *, unsigned int);
- protected int file_looks_utf8(const unsigned char *, size_t, file_unichar_t *,
+ file_protected void file_showstr(FILE *, const char *, size_t);
+ file_protected size_t file_mbswidth(struct magic_set *, const char *);
+ file_protected const char *file_getbuffer(struct magic_set *);
+-file_protected ssize_t sread(int, void *, size_t, int);
++file_protected ssize_t file_sread(int, void *, size_t, int);
+ file_protected int file_check_mem(struct magic_set *, unsigned int);
+ file_protected int file_looks_utf8(const unsigned char *, size_t, file_unichar_t *,
      size_t *);
 @@ -619,9 +619,11 @@
  ssize_t pread(int, void *, size_t, off_t);
@@ -86,8 +86,8 @@ Index: src/file.h
  #endif
  #ifndef HAVE_DPRINTF
 Index: src/funcs.c
---- src/funcs.c.orig	2022-09-13 20:46:07.000000000 +0200
-+++ src/funcs.c	2022-09-16 20:36:18.657630000 +0200
+--- src/funcs.c.orig	2022-12-26 19:00:48.000000000 +0100
++++ src/funcs.c	2022-12-28 11:06:37.479679000 +0100
 @@ -35,6 +35,7 @@
  #include <stdarg.h>
  #include <stdlib.h>
@@ -96,7 +96,7 @@ Index: src/funcs.c
  #include <ctype.h>
  #ifdef HAVE_UNISTD_H
  #include <unistd.h>	/* for pipe2() */
-@@ -882,3 +883,108 @@
+@@ -916,3 +917,108 @@
  	*++last = '\0';
  	return str;
  }
@@ -206,8 +206,8 @@ Index: src/funcs.c
 +#endif
 +
 Index: src/getopt_long.h
---- src/getopt_long.h.orig	2022-09-16 20:36:18.657692000 +0200
-+++ src/getopt_long.h	2022-09-16 20:36:18.657686000 +0200
+--- src/getopt_long.h.orig	2022-12-28 11:06:37.479741000 +0100
++++ src/getopt_long.h	2022-12-28 11:06:37.479734000 +0100
 @@ -0,0 +1,14 @@
 +#ifndef __GETOPT_LONG_H
 +#define __GETOPT_LONG_H 1
@@ -224,8 +224,8 @@ Index: src/getopt_long.h
 +
 +#endif
 Index: src/magic.c
---- src/magic.c.orig	2022-09-13 20:37:57.000000000 +0200
-+++ src/magic.c	2022-09-16 20:36:18.657788000 +0200
+--- src/magic.c.orig	2022-12-26 19:00:48.000000000 +0100
++++ src/magic.c	2022-12-28 11:06:37.479832000 +0100
 @@ -122,7 +122,7 @@
  _w32_get_magic_relative_to(char **hmagicpath, HINSTANCE module)
  {
