@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      1.4.5
-Release:      20221231
+Release:      20230101
 
 #   list of sources
 Source0:      https://rsnapshot.org/downloads/rsnapshot-%{version}.tar.gz
