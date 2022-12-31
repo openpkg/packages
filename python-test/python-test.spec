@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20221231
+Release:      20230101
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/m/mock/mock-%{V_mock}.tar.gz
