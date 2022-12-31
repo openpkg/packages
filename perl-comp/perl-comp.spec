@@ -33,7 +33,7 @@
 %define       V_io_compress_lzf      2.201
 %define       V_io_compress_lzma     2.201
 %define       V_compress_bzip2       2.28
-%define       V_io_zlib              1.11
+%define       V_io_zlib              1.12
 
 #   package information
 Name:         perl-comp
@@ -46,7 +46,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20220629
+Release:      20221231
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/P/PM/PMQS/Compress-Raw-Zlib-%{V_compress_raw_zlib}.tar.gz
