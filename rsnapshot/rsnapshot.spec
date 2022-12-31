@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      1.4.4
-Release:      20221228
+Version:      1.4.5
+Release:      20221231
 
 #   list of sources
 Source0:      https://rsnapshot.org/downloads/rsnapshot-%{version}.tar.gz
