@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_wabt_js}
-Release:      20210105
+Release:      20230104
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/wabt-js/wabt-js-%{V_wabt_js}-%{V_wabt_js_snap}.tar.gz
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     This is a Node port of the WebAssembly Binary Toolkit (WABT).
 
 %track
-    prog upd = {
+    prog wabst-js = {
         version   = %{V_wabt_js}-%{V_wabt_js_snap}
         url       = http://download.openpkg.org/components/versioned/wabt-js/
         regex     = wabt-js-(__VER__)\.tar\.gz
