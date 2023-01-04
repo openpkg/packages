@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_wasmer_js}
-Release:      20210105
+Release:      20230104
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/wasmer-js/wasmer-js-%{V_wasmer_js}-%{V_wasmer_js_snap}.tar.gz
@@ -51,7 +51,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     Node.js WebAssembly runtime.
 
 %track
-    prog upd = {
+    prog wasmer-js = {
         version   = %{V_wasmer_js}-%{V_wasmer_js_snap}
         url       = http://download.openpkg.org/components/versioned/wasmer-js/
         regex     = wasmer-js-(__VER__)\.tar\.gz
