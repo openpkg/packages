@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      1.5.0
-Release:      20221204
+Version:      1.5.1
+Release:      20230105
 
 #   list of sources
 Source0:      http://www.kokkonen.net/tjko/src/jpegoptim-%{version}.tar.gz
