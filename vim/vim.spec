@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  9.0
 %define       V_vs  90
-%define       V_pl  1136
+%define       V_pl  1148
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20230103
+Release:      20230105
 
 #   package options
 %option       with_features   normal
@@ -1189,6 +1189,18 @@ Patch1133:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1133
 Patch1134:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1134
 Patch1135:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1135
 Patch1136:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1136
+Patch1137:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1137
+Patch1138:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1138
+Patch1139:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1139
+Patch1140:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1140
+Patch1141:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1141
+Patch1142:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1142
+Patch1143:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1143
+Patch1144:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1144
+Patch1145:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1145
+Patch1146:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1146
+Patch1147:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1147
+Patch1148:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1148
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
