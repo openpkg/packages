@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_base     0.5.10.2
+%define       V_base     0.5.12
 
 #   package information
 Name:         dash
@@ -35,7 +35,7 @@ Class:        EVAL
 Group:        Shell
 License:      BSD
 Version:      %{V_base}
-Release:      20180905
+Release:      20230106
 
 #   package options
 %option       with_libedit  no
