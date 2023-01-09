@@ -25,7 +25,7 @@
 %define       V_base    6.4
 %define       V_patch0  20221231
 %define       V_patch1  20230107
-%define       V_patchL  1
+%define       V_patchL  %{V_patch1}
 %define       V_patches 1
 
 #   package information
