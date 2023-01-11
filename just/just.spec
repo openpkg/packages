@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      CC0
-Version:      1.5.0
-Release:      20220916
+Version:      1.11.0
+Release:      20230112
 
 #   list of sources
 Source0:      https://github.com/casey/just/archive/%{version}.tar.gz
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog just = {
         version   = %{version}
         url       = https://github.com/casey/just/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = (\d+\.\d+\.\d+)\.tar\.gz
     }
 
 %prep
