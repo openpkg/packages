@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.66.0
-%define       V_dist 1.66.0
+%define       V_opkg 1.66.1
+%define       V_dist 1.66.1
 
 #   package information
 Name:         rust
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT/Apache
 Version:      %{V_opkg}
-Release:      20221217
+Release:      20230112
 
 #   list of sources
 Source0:      https://static.rust-lang.org/dist/rust-%{V_dist}-x86_64-unknown-linux-gnu.tar.gz
