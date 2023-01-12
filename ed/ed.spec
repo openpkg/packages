@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dist 1.18
-%define       V_opkg 1.18
+%define       V_dist 1.19
+%define       V_opkg 1.19
 
 #   package information
 Name:         ed
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        ShellUtils
 License:      GPL
 Version:      %{V_opkg}
-Release:      20220205
+Release:      20230112
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/ed/ed-%{V_dist}.tar.lz
