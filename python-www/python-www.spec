@@ -28,7 +28,7 @@
 %define       V_html5lib      1.1
 %define       V_django        4.1.5
 %define       V_meld3         0.6.5
-%define       V_requests      2.28.1
+%define       V_requests      2.28.2
 %define       V_werkzeug      2.2.2
 %define       V_tornado       4.5.1
 %define       V_bottle        0.12.23
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20230104
+Release:      20230113
 
 #   list of sources
 Source0:      https://pypi.python.org/packages/source/C/Cheetah3/Cheetah3-%{V_cheetah3}.tar.gz
