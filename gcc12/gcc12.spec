@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         12
 %define       V_comp         12
-%define       V_snap         20230107
+%define       V_snap         20230114
 
 #   package information
 Name:         gcc12
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20230109
+Release:      20230115
 
 #   package options
 %option       with_binutils  yes
