@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Patching
 License:      GPL
-Version:      3.8
-Release:      20210802
+Version:      3.9
+Release:      20230116
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/diffutils/diffutils-%{version}.tar.xz
