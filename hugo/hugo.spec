@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_hugo_base  0.109.0
-%define       V_hugo_snap  20221224
+%define       V_hugo_base  0.110.0
+%define       V_hugo_snap  20230118
 
 #   package information
 Name:         hugo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_hugo_base}.%{V_hugo_snap}
-Release:      20221225
+Release:      20230118
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hugo/hugo-%{V_hugo_snap}.tar.xz
