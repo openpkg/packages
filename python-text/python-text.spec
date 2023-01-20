@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        3.11
 %define       V_pygments      2.13.0
-%define       V_configobj     5.0.7
+%define       V_configobj     5.0.8
 %define       V_python_gflags 2.0
 %define       V_jinja2        3.1.2
 %define       V_mistune       2.0.4
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20230118
+Release:      20230120
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/P/Pygments/Pygments-%{V_pygments}.tar.gz
