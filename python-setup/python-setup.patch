@@ -1,6 +1,6 @@
-Index: setuptools-66.0.0/setup.py
---- setuptools-66.0.0/setup.py.orig	2016-07-25 20:18:02.942942000 +0200
-+++ setuptools-66.0.0/setup.py	2016-07-25 20:21:11.382150187 +0200
+Index: setuptools-66.1.1/setup.py
+--- setuptools-66.1.1/setup.py.orig	2016-07-25 20:18:02.942942000 +0200
++++ setuptools-66.1.1/setup.py	2016-07-25 20:21:11.382150187 +0200
 @@ -51,7 +51,7 @@
      long_description = readme_file.read()
  
