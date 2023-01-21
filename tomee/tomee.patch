@@ -1,6 +1,6 @@
 Index: conf/server.xml
---- conf/server.xml.orig	2022-04-13 17:06:12.000000000 +0200
-+++ conf/server.xml	2022-04-22 11:49:15.197738000 +0200
+--- conf/server.xml.orig	2023-01-03 09:44:06.000000000 +0100
++++ conf/server.xml	2023-01-21 10:05:37.014629000 +0100
 @@ -19,7 +19,7 @@
       define subcomponents such as "Valves" at this level.
       Documentation at /docs/config/server.html
@@ -10,8 +10,8 @@ Index: conf/server.xml
    <!-- TomEE plugin for Tomcat -->
    <Listener className="org.apache.tomee.catalina.ServerListener" />
    <Listener className="org.apache.catalina.startup.VersionLoggerListener" />
-@@ -68,13 +68,13 @@
-          APR (HTTP/AJP) Connector: /docs/apr.html
+@@ -67,13 +67,13 @@
+          AJP  Connector: /docs/config/ajp.html
           Define a non-SSL/TLS HTTP/1.1 Connector on port 8080
      -->
 -    <Connector port="8080" protocol="HTTP/1.1"
@@ -26,25 +26,16 @@ Index: conf/server.xml
                 connectionTimeout="20000"
                 redirectPort="8443" />
      -->
-@@ -86,7 +86,7 @@
+@@ -85,7 +85,7 @@
           the SSLImplementation selected. JSSE style configuration is used below.
      -->
      <!--
 -    <Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol"
 +    <Connector address="127.0.0.1" port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol"
                 maxThreads="150" SSLEnabled="true" xpoweredBy="false" server="Apache TomEE" >
-         <SSLHostConfig>
-             <Certificate certificateKeystoreFile="conf/localhost-rsa.jks"
-@@ -101,7 +101,7 @@
-          configuration is used below.
-     -->
-     <!--
--    <Connector port="8443" protocol="org.apache.coyote.http11.Http11AprProtocol"
-+    <Connector address="127.0.0.1" port="8443" protocol="org.apache.coyote.http11.Http11AprProtocol"
-                maxThreads="150" SSLEnabled="true"  xpoweredBy="false" server="Apache TomEE" >
          <UpgradeProtocol className="org.apache.coyote.http2.Http2Protocol" />
          <SSLHostConfig>
-@@ -116,7 +116,7 @@
+@@ -98,7 +98,7 @@
      <!-- Define an AJP 1.3 Connector on port 8009 -->
      <!--
      <Connector protocol="AJP/1.3"
@@ -53,7 +44,7 @@ Index: conf/server.xml
                 port="8009"
                 redirectPort="8443" />
      -->
-@@ -162,7 +162,7 @@
+@@ -144,7 +144,7 @@
          <!-- Access log processes all example.
               Documentation at: /docs/config/valve.html
               Note: The pattern used is equivalent to using pattern="common" -->
@@ -63,8 +54,8 @@ Index: conf/server.xml
                 pattern="%h %l %u %t &quot;%r&quot; %s %b" />
  
 Index: conf/tomcat-users.xml
---- conf/tomcat-users.xml.orig	2022-04-13 17:06:12.000000000 +0200
-+++ conf/tomcat-users.xml	2022-04-22 11:26:51.216661000 +0200
+--- conf/tomcat-users.xml.orig	2023-01-03 09:44:06.000000000 +0100
++++ conf/tomcat-users.xml	2023-01-21 10:05:37.014735000 +0100
 @@ -19,44 +19,12 @@
                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                xsi:schemaLocation="http://tomcat.apache.org/xml tomcat-users.xsd"
