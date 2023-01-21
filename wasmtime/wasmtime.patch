@@ -1,20 +1,33 @@
-Index: .cargo/registry/src/github.com-1ecc6299db9ec823/openvino-finder-0.3.1/src/lib.rs
---- .cargo/registry/src/github.com-1ecc6299db9ec823/openvino-finder-0.3.1/src/lib.rs.orig	1970-01-01 01:00:01.000000000 +0100
-+++ .cargo/registry/src/github.com-1ecc6299db9ec823/openvino-finder-0.3.1/src/lib.rs	2021-08-06 21:47:34.751066000 +0200
-@@ -71,14 +71,14 @@
- 
- const ENV_INTEL_OPENVINO_DIR: &'static str = "INTEL_OPENVINO_DIR";
- 
--#[cfg(target_os = "linux")]
-+#[cfg(any(target_os = "linux", target_os = "freebsd"))]
- const ENV_LIBRARY_PATH: &'static str = "LD_LIBRARY_PATH";
- #[cfg(target_os = "macos")]
- const ENV_LIBRARY_PATH: &'static str = "DYLD_LIBRARY_PATH";
- #[cfg(target_os = "windows")]
- const ENV_LIBRARY_PATH: &'static str = "PATH";
- 
--#[cfg(any(target_os = "linux", target_os = "macos"))]
-+#[cfg(any(target_os = "linux", target_os = "freebsd", target_os = "macos"))]
- const DEFAULT_INSTALLATION_DIRECTORIES: &'static [&'static str] =
-     &["/opt/intel/openvino", "/opt/intel/openvino_2021"];
- #[cfg(target_os = "windows")]
+Index: crates/runtime/src/cow.rs
+--- crates/runtime/src/cow.rs.orig	2022-11-15 21:47:20.903707000 +0100
++++ crates/runtime/src/cow.rs	2022-11-15 21:58:02.485021000 +0100
+@@ -205,7 +205,7 @@
+                     (base + self.linear_memory_offset) as *mut c_void,
+                     self.len,
+                     rustix::mm::ProtFlags::READ | rustix::mm::ProtFlags::WRITE,
+-                    rustix::mm::MapFlags::PRIVATE | rustix::mm::MapFlags::FIXED,
++                    rustix::mm::MapFlags::PRIVATE,
+                     self.fd.as_file(),
+                     self.fd_offset,
+                 )?;
+@@ -224,7 +224,7 @@
+                     (base + self.linear_memory_offset) as *mut c_void,
+                     self.len,
+                     rustix::mm::ProtFlags::READ | rustix::mm::ProtFlags::WRITE,
+-                    rustix::mm::MapFlags::PRIVATE | rustix::mm::MapFlags::FIXED,
++                    rustix::mm::MapFlags::PRIVATE,
+                 )?;
+                 assert_eq!(ptr as usize, base + self.linear_memory_offset);
+                 Ok(())
+Index: crates/runtime/src/instance/allocator/pooling/unix.rs
+--- crates/runtime/src/instance/allocator/pooling/unix.rs.orig	2022-11-15 21:47:20.904010000 +0100
++++ crates/runtime/src/instance/allocator/pooling/unix.rs	2022-11-15 21:58:23.032024000 +0100
+@@ -25,7 +25,7 @@
+                     addr as _,
+                     len,
+                     ProtFlags::READ | ProtFlags::WRITE,
+-                    MapFlags::PRIVATE | MapFlags::FIXED,
++                    MapFlags::PRIVATE,
+                 )
+                 .context("mmap failed to remap pages: {}")?;
+             }
