@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_clojure    1.10.1
+%define       V_clojure    1.11.1
 %define       V_spec_alpha 0.2.176
 %define       V_jline      1.0
 
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      EPL
 Version:      %{V_clojure}
-Release:      20190606
+Release:      20230126
 
 #   list of sources
 Source0:      https://repo1.maven.org/maven2/org/clojure/clojure/%{V_clojure}/clojure-%{V_clojure}.jar
