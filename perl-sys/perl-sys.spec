@@ -49,7 +49,7 @@
 %define       V_filehandle_rollback 1.06
 %define       V_filehandle_unget    0.1634
 %define       V_spiffy              0.46
-%define       V_io                  1.50
+%define       V_io                  1.51
 %define       V_io_all              0.86
 %define       V_io_multiplex        1.16
 %define       V_io_interface        1.09
@@ -75,7 +75,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20230121
+Release:      20230125
 
 #   package options
 %option       with_pam   no
