@@ -39,7 +39,7 @@
 %define       V_treq          22.2.0
 %define       V_txaio         23.1.1
 %define       V_txtorcon      22.0.0
-%define       V_paramiko      2.12.0
+%define       V_paramiko      3.0.0
 %define       V_priority      1.3.0
 %define       V_hpack         4.0.0
 %define       V_hyperframe    6.0.1
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20230116
+Release:      20230125
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/py3dns/py3dns-%{V_py3dns}.tar.gz
