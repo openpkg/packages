@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      freely distributable
-Version:      6.2.4
-Release:      20230125
+Version:      6.2.5
+Release:      20230126
 
 #   list of sources
 Source0:      http://www.rarlab.com/rar/unrarsrc-%{version}.tar.gz
