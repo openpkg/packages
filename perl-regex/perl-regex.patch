@@ -22,9 +22,9 @@ Index: re-engine-PCRE-0.17/Makefile.PL
    'LICENSE' => 'perl',
    'NAME' => 're::engine::PCRE',
    'PREREQ_PM' => {
-Index: re-engine-RE2-0.14/Makefile.PL
---- re-engine-RE2-0.14/Makefile.PL.orig	2012-04-01 11:28:59.000000000 +0200
-+++ re-engine-RE2-0.14/Makefile.PL	2012-05-31 23:12:35.000000000 +0200
+Index: re-engine-RE2-0.17/Makefile.PL
+--- re-engine-RE2-0.17/Makefile.PL.orig	2012-04-01 11:28:59.000000000 +0200
++++ re-engine-RE2-0.17/Makefile.PL	2012-05-31 23:12:35.000000000 +0200
 @@ -4,14 +4,11 @@
  
  use Config;
