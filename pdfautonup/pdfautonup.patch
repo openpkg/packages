@@ -1,11 +1,9 @@
-Index: bin/pdfautonup
---- bin/pdfautonup.orig	2017-05-25 22:09:45.000000000 +0200
-+++ bin/pdfautonup	2018-10-10 10:18:54.224277000 +0200
-@@ -1,5 +1,2 @@
--#!/bin/bash
--
--# Helper file for development tests: call `pdfautonup`.
--export PYTHONPATH="$(cd $(dirname $0)/.. && pwd):$PYTHONPATH"
--python3 -m pdfautonup $*
-+#!/bin/sh
-+exec @l_prefix@/bin/python -m pdfautonup "$@"
+Index: pdfautonup/__main__.py
+--- pdfautonup/__main__.py.orig	2023-01-28 08:44:42.332626000 +0100
++++ pdfautonup/__main__.py	2023-01-28 08:45:12.649915000 +0100
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env python3
++#@l_prefix@/bin/python
+ 
+ # Copyright Louis Paternault 2014-2022
+ #

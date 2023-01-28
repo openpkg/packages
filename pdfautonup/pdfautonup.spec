@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        3.11
-%define       V_pdfautonup    1.6.0
+%define       V_pdfautonup    1.6.1
 
 #   package information
 Name:         pdfautonup
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_pdfautonup}
-Release:      20221121
+Release:      20230128
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pdfautonup/pdfautonup-%{V_pdfautonup}.tar.gz
@@ -67,7 +67,7 @@ PreReq:       python, python-pdf
 
 %install
     %{l_shtool} subst %{l_value -s -a} \
-        bin/pdfautonup
+        pdfautonup/__main__.py
     %{l_prefix}/bin/python setup.py install \
         --root=$RPM_BUILD_ROOT \
         --prefix=%{l_prefix}
