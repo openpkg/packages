@@ -36,7 +36,7 @@
 %define       V_pdf_extract             3.04b
 %define       V_pdf_create              1.06
 %define       V_pdf_reuse               0.35
-%define       V_pdf_table               0.9.12
+%define       V_pdf_table               1.005
 
 #   package information
 Name:         perl-gfx
@@ -49,7 +49,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20160606
+Release:      20230129
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SR/SREZIC/Image-Info-%{V_image_info}.tar.gz
