@@ -24,18 +24,18 @@
 #   package information
 Name:         vfu
 Summary:      Visual File Utility
-URL:          http://cdata.datamax.bg/vfu/
+URL:          https://cade.noxrun.com/projects/vfu/
 Vendor:       Vladi Belperchinov-Shabanski
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      GPL
-Version:      4.21
-Release:      20200908
+Version:      5.00
+Release:      20230131
 
 #   list of sources
-Source0:      http://cade.datamax.bg/vfu/vfu-%{version}.tar.gz
+Source0:      https://cade.noxrun.com/projects/vfu/vfu-%{version}.tar.gz
 Patch0:       vfu.patch
 
 #   build information
