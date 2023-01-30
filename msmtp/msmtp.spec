@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      1.8.22
-Release:      20220808
+Version:      1.8.23
+Release:      20230131
 
 #   list of sources
 Source0:      https://marlam.de/msmtp/releases/msmtp-%{version}.tar.xz
