@@ -31,26 +31,6 @@ Index: common.gypi
            ],
          },
          'target_conditions': [
-Index: configure
---- configure.orig	2022-10-25 19:08:58.000000000 +0200
-+++ configure	2022-11-02 00:48:19.908854000 +0100
-@@ -4,6 +4,7 @@
- # Note that the mix of single and double quotes is intentional,
- # as is the fact that the ] goes on a new line.
- _=[ 'exec' '/bin/sh' '-c' '''
-+command -v python3.11 >/dev/null && exec python3.11 "$0" "$@"
- command -v python3.10 >/dev/null && exec python3.10 "$0" "$@"
- command -v python3.9 >/dev/null && exec python3.9 "$0" "$@"
- command -v python3.8 >/dev/null && exec python3.8 "$0" "$@"
-@@ -22,7 +23,7 @@
-   from distutils.spawn import find_executable as which
- 
- print('Node.js configure: Found Python {}.{}.{}...'.format(*sys.version_info))
--acceptable_pythons = ((3, 10), (3, 9), (3, 8), (3, 7), (3, 6))
-+acceptable_pythons = ((3, 11), (3, 10), (3, 9), (3, 8), (3, 7), (3, 6))
- if sys.version_info[:2] in acceptable_pythons:
-   import configure
- else:
 Index: deps/uv/common.gypi
 --- deps/uv/common.gypi.orig	2022-10-25 19:08:59.000000000 +0200
 +++ deps/uv/common.gypi	2022-11-02 00:48:03.150953000 +0100

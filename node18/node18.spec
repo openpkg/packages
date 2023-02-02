@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       18.12.1
-%define       V_dist       18.12.1
+%define       V_opkg       18.14.0
+%define       V_dist       18.14.0
 
 #   package information
 Name:         node18
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20221105
+Release:      20230203
 
 #   package options
 %option       with_icu   yes
@@ -63,7 +63,7 @@ Provides:     node = %{version}
 %description
     Node.js (V18) provides an easy way to build scalable network
     servers in JavaScript. It is an event-driven I/O environment based
-    on Google V8 JavaScript virtual machine version 10.2.154.15.
+    on Google V8 JavaScript virtual machine version 10.2.154.23.
 
 %track
     prog node18 = {
