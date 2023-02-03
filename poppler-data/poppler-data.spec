@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      Open Source
-Version:      0.4.11
-Release:      20210907
+Version:      0.4.12
+Release:      20230203
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-data-%{version}.tar.gz
