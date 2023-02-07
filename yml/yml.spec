@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      GPL
-Version:      2.7.2
-Release:      20230203
+Version:      2.7.4
+Release:      20230207
 
 #   list of sources
 Source0:      https://gitea.pep.foundation/fdik/yml2/archive/%{version}.tar.gz
