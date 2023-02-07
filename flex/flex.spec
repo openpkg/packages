@@ -25,7 +25,7 @@
 %define       V_new        2.6.0
 %define       V_old        2.5.4a
 %define       V_old_maj    2.5.4
-%define       V_reflex     20221012
+%define       V_reflex     20230206
 
 #   package information
 Name:         flex
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        CompilerCompiler
 License:      BSD
 Version:      %{V_new}
-Release:      20221013
+Release:      20230207
 
 #   package options
 %option       with_old     no
