@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg  71.1
-%define       V_dist  71_1
-%define       V_tag   71-1
+%define       V_opkg  72.1
+%define       V_dist  72_1
+%define       V_tag   72-1
 
 #   package information
 Name:         icu
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Charset
 License:      IBM Open Source
 Version:      %{V_opkg}
-Release:      20220408
+Release:      20230221
 
 #   list of sources
 Source0:      https://github.com/unicode-org/icu/releases/download/release-%{V_tag}/icu4c-%{V_dist}-src.tgz
