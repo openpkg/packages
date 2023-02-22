@@ -22,10 +22,10 @@
 ##
 
 #   package version
-%define       V_openpkg  15
-%define       V_freebsd  15
-%define       V_linux    15
-%define       V_macos    15
+%define       V_openpkg  15.1
+%define       V_freebsd  15.1
+%define       V_linux    15.1
+%define       V_macos    15.1
 
 #   package information
 Name:         prince
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      Commercial
 Version:      %{V_openpkg}
-Release:      20221124
+Release:      20230222
 
 #   list of sources
 Source0:      http://www.princexml.com/download/prince-%{V_freebsd}-freebsd-13.0-amd64.tar.gz
