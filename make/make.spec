@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Building
 License:      GPL
-Version:      4.4
-Release:      20221031
+Version:      4.4.1
+Release:      20230227
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/make/make-%{version}.tar.gz
