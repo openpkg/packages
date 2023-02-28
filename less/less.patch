@@ -1,7 +1,7 @@
 Index: configure.ac
---- configure.ac.orig	2018-12-17 17:30:13.000000000 +0100
-+++ configure.ac	2019-02-11 07:40:08.120768000 +0100
-@@ -51,10 +51,10 @@
+--- configure.ac.orig	2023-02-27 00:27:54.000000000 +0100
++++ configure.ac	2023-02-28 20:41:53.362398000 +0100
+@@ -63,10 +63,10 @@
  
  if test $curses_broken = 0; then
  
@@ -14,8 +14,8 @@ Index: configure.ac
 +    TERMLIBS="-ltermcap"
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
-     AC_TRY_LINK(, [tgetent(0,0); tgetflag(0); tgetnum(0); tgetstr(0,0);],
-@@ -64,10 +64,10 @@
+     AC_LINK_IFELSE([AC_LANG_PROGRAM([[$include_termcap_h]], [[tgetent(0,0); tgetflag(0); tgetnum(0); tgetstr(0,0);]])],[termok=yes],[termok=no])
+@@ -87,10 +87,10 @@
    fi
  fi
  
@@ -28,8 +28,8 @@ Index: configure.ac
 +    TERMLIBS="-lcurses -ltermlib"
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
-     AC_TRY_LINK(, [tgetent(0,0); tgetflag(0); tgetnum(0); tgetstr(0,0);],
-@@ -77,10 +77,10 @@
+     AC_LINK_IFELSE([AC_LANG_PROGRAM([[$include_termcap_h]], [[tgetent(0,0); tgetflag(0); tgetnum(0); tgetstr(0,0);]])],[termok=yes],[termok=no])
+@@ -99,10 +99,10 @@
    fi
  fi
  
@@ -42,8 +42,8 @@ Index: configure.ac
 +    TERMLIBS="-ltinfo"
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
-     AC_TRY_LINK(, [tgetent(0,0); tgetflag(0); tgetnum(0); tgetstr(0,0);],
-@@ -90,10 +90,10 @@
+     AC_LINK_IFELSE([AC_LANG_PROGRAM([[$include_termcap_h]], [[tgetent(0,0); tgetflag(0); tgetnum(0); tgetstr(0,0);]])],[termok=yes],[termok=no])
+@@ -111,10 +111,10 @@
    fi
  fi
  
@@ -56,8 +56,8 @@ Index: configure.ac
 +    TERMLIBS="-lncursesw"
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
-     AC_TRY_LINK(, [tgetent(0,0); tgetflag(0); tgetnum(0); tgetstr(0,0);],
-@@ -103,10 +103,10 @@
+     AC_LINK_IFELSE([AC_LANG_PROGRAM([[$include_termcap_h]], [[tgetent(0,0); tgetflag(0); tgetnum(0); tgetstr(0,0);]])],[termok=yes],[termok=no])
+@@ -123,10 +123,10 @@
    fi
  fi
  
@@ -70,8 +70,8 @@ Index: configure.ac
 +    TERMLIBS="-lncurses"
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
-     AC_TRY_LINK(, [tgetent(0,0); tgetflag(0); tgetnum(0); tgetstr(0,0);],
-@@ -130,12 +130,11 @@
+     AC_LINK_IFELSE([AC_LANG_PROGRAM([[$include_termcap_h]], [[tgetent(0,0); tgetflag(0); tgetnum(0); tgetstr(0,0);]])],[termok=yes],[termok=no])
+@@ -148,12 +148,11 @@
    fi
    fi
  fi
@@ -86,8 +86,8 @@ Index: configure.ac
 +    TERMLIBS="-lcurses"
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
-     AC_TRY_LINK(, [tgetent(0,0); tgetflag(0); tgetnum(0); tgetstr(0,0);],
-@@ -145,10 +144,10 @@
+     AC_LINK_IFELSE([AC_LANG_PROGRAM([[$include_termcap_h]], [[tgetent(0,0); tgetflag(0); tgetnum(0); tgetstr(0,0);]])],[termok=yes],[termok=no])
+@@ -162,10 +161,10 @@
    fi
  fi
  
@@ -100,8 +100,8 @@ Index: configure.ac
 +    TERMLIBS="-lxcurses"
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
-     AC_TRY_LINK(, [tgetent(0,0); tgetflag(0); tgetnum(0); tgetstr(0,0);],
-@@ -158,6 +157,8 @@
+     AC_LINK_IFELSE([AC_LANG_PROGRAM([[$include_termcap_h]], [[tgetent(0,0); tgetflag(0); tgetnum(0); tgetstr(0,0);]])],[termok=yes],[termok=no])
+@@ -174,6 +173,8 @@
    fi
  fi
  
@@ -111,9 +111,9 @@ Index: configure.ac
    AC_MSG_RESULT(Cannot find terminal libraries - configure failed)
    exit 1
 Index: configure
---- configure.orig	2018-12-17 17:30:13.000000000 +0100
-+++ configure	2019-02-11 07:40:08.121464000 +0100
-@@ -4011,10 +4011,10 @@
+--- configure.orig	2023-02-27 00:27:55.000000000 +0100
++++ configure	2023-02-28 20:41:53.362962000 +0100
+@@ -4339,10 +4339,10 @@
  
  if test $curses_broken = 0; then
  
@@ -127,7 +127,7 @@ Index: configure
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
      cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-@@ -4040,10 +4040,10 @@
+@@ -4397,10 +4397,10 @@
    fi
  fi
  
@@ -141,7 +141,7 @@ Index: configure
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
      cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-@@ -4069,10 +4069,10 @@
+@@ -4426,10 +4426,10 @@
    fi
  fi
  
@@ -155,7 +155,7 @@ Index: configure
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
      cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-@@ -4098,10 +4098,10 @@
+@@ -4455,10 +4455,10 @@
    fi
  fi
  
@@ -169,7 +169,7 @@ Index: configure
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
      cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-@@ -4127,10 +4127,10 @@
+@@ -4484,10 +4484,10 @@
    fi
  fi
  
@@ -183,7 +183,7 @@ Index: configure
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
      cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-@@ -4186,12 +4186,11 @@
+@@ -4543,12 +4543,11 @@
    fi
    fi
  fi
@@ -199,7 +199,7 @@ Index: configure
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
      cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-@@ -4217,10 +4216,10 @@
+@@ -4574,10 +4573,10 @@
    fi
  fi
  
@@ -213,7 +213,7 @@ Index: configure
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
      cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-@@ -4246,6 +4245,8 @@
+@@ -4603,6 +4602,8 @@
    fi
  fi
  
@@ -222,3 +222,16 @@ Index: configure
  if test "x$TERMLIBS" = x; then
    { $as_echo "$as_me:${as_lineno-$LINENO}: result: Cannot find terminal libraries - configure failed" >&5
  $as_echo "Cannot find terminal libraries - configure failed" >&6; }
+Index: edit.c
+--- edit.c.orig	2023-02-27 00:27:54.000000000 +0100
++++ edit.c	2023-02-28 20:42:56.749961000 +0100
+@@ -16,9 +16,7 @@
+ #if HAVE_SYS_WAIT_H
+ #include <sys/wait.h>
+ #endif
+-#if OS2
+ #include <signal.h>
+-#endif
+ 
+ public int fd0 = 0;
+ 
