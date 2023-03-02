@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.7u
-%define       V_dist 4.7u
+%define       V_opkg 4.7v
+%define       V_dist 4.7v
 
 #   package information
 Name:         cproto
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Development
 License:      Public Domain
 Version:      %{V_opkg}
-Release:      20230226
+Release:      20230302
 
 #   list of sources
 Source0:      ftp://ftp.invisible-island.net/cproto/cproto-%{V_dist}.tgz
