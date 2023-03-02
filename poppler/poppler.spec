@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
-Version:      23.02.0
-Release:      20230203
+Version:      23.03.0
+Release:      20230302
 
 #   package options
 %option       with_svg  no
