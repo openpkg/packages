@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       18.14.2
-%define       V_dist       18.14.2
+%define       V_opkg       18.15.0
+%define       V_dist       18.15.0
 
 #   package information
 Name:         node18
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20230221
+Release:      20230308
 
 #   package options
 %option       with_icu   yes
