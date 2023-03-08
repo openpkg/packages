@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Web
 License:      Apache Software License 2.0
-Version:      9.0.72
-Release:      20230224
+Version:      9.0.73
+Release:      20230308
 
 #   list of sources
 Source0:      http://www.apache.org/dist/tomcat/tomcat-9/v%{version}/bin/apache-tomcat-%{version}.tar.gz
