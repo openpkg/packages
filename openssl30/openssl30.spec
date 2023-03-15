@@ -37,7 +37,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_opkg}
-Release:      20230207
+Release:      20230315
 
 #   package options
 %option       with_zlib     no
@@ -71,7 +71,7 @@ PreReq:       zlib
     prog openssl30:openssl = {
         version   = %{V_openssl}
         url       = https://www.openssl.org/source/
-        regex     = openssl-(3\.\d+\.\d+[a-z]?)\.tar\.gz
+        regex     = openssl-(3\.0\.\d+[a-z]?)\.tar\.gz
     }
     prog openssl30:zlib = {
         version   = %{V_zlib}
