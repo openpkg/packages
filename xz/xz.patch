@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2014-12-21 19:50:06.000000000 +0100
-+++ Makefile.in	2015-01-01 10:53:49.524272145 +0100
-@@ -407,8 +407,8 @@
+--- Makefile.in.orig	2023-03-18 17:08:48.000000000 +0100
++++ Makefile.in	2023-03-19 23:10:11.515939000 +0100
+@@ -427,8 +427,8 @@
  
  # Use -n to prevent gzip from adding a timestamp to the .gz headers.
  GZIP_ENV = -9n
@@ -13,42 +13,65 @@ Index: Makefile.in
  @COND_DOC_TRUE@	AUTHORS \
  @COND_DOC_TRUE@	COPYING \
 Index: configure
---- configure.orig	2014-12-21 19:50:04.000000000 +0100
-+++ configure	2015-01-01 10:53:49.534035397 +0100
-@@ -19056,27 +19056,7 @@
- 	#     don't seem so useful here; at least the last one gives some
- 	#     warnings which are not bugs.
+--- configure.orig	2023-03-19 23:10:11.518442000 +0100
++++ configure	2023-03-20 23:00:18.591058000 +0100
+@@ -21832,50 +21832,7 @@
+ 	# are supported by Clang too. The flags after the empty line are
+ 	# for Clang.
  	for NEW_FLAG in \
 -			-Wall \
 -			-Wextra \
 -			-Wvla \
+-			-Wc99-c11-compat \
 -			-Wformat=2 \
 -			-Winit-self \
 -			-Wmissing-include-dirs \
--			-Wstrict-aliasing \
+-			-Wshift-overflow=2 \
+-			-Wstrict-overflow=3 \
+-			-Walloc-zero \
+-			-Wduplicated-cond \
 -			-Wfloat-equal \
 -			-Wundef \
 -			-Wshadow \
 -			-Wpointer-arith \
 -			-Wbad-function-cast \
 -			-Wwrite-strings \
+-			-Wdate-time \
+-			-Wsign-conversion \
+-			-Wfloat-conversion \
 -			-Wlogical-op \
 -			-Waggregate-return \
 -			-Wstrict-prototypes \
 -			-Wold-style-definition \
 -			-Wmissing-prototypes \
 -			-Wmissing-declarations \
--			-Wmissing-noreturn \
--			-Wredundant-decls
-+			none
+-			-Wredundant-decls \
+-			\
+-			-Wc99-compat \
+-			-Wc11-extensions \
+-			-Wc2x-compat \
+-			-Wc2x-extensions \
+-			-Wpre-c2x-compat \
+-			-Warray-bounds-pointer-arithmetic \
+-			-Wassign-enum \
+-			-Wconditional-uninitialized \
+-			-Wdocumentation \
+-			-Wduplicate-enum \
+-			-Wempty-translation-unit \
+-			-Wflexible-array-extensions \
+-			-Wmissing-variable-declarations \
+-			-Wnewline-eof \
+-			-Wshift-sign-overflow \
+-			-Wstring-conversion
++        none
  	do
- 		{ $as_echo "$as_me:${as_lineno-$LINENO}: checking if $CC accepts $NEW_FLAG" >&5
- $as_echo_n "checking if $CC accepts $NEW_FLAG... " >&6; }
+ 		{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking if $CC accepts $NEW_FLAG" >&5
+ printf %s "checking if $CC accepts $NEW_FLAG... " >&6; }
 Index: src/common/tuklib_cpucores.c
---- src/common/tuklib_cpucores.c.orig	2015-09-29 12:57:36.000000000 +0200
-+++ src/common/tuklib_cpucores.c	2016-03-23 10:10:09.562569550 +0100
-@@ -19,7 +19,7 @@
- #	include <windows.h>
+--- src/common/tuklib_cpucores.c.orig	2023-03-18 17:08:22.000000000 +0100
++++ src/common/tuklib_cpucores.c	2023-03-19 23:10:11.518911000 +0100
+@@ -23,7 +23,7 @@
+ #	include <sched.h>
  
  // FreeBSD
 -#elif defined(TUKLIB_CPUCORES_CPUSET)
@@ -56,9 +79,9 @@ Index: src/common/tuklib_cpucores.c
  #	include <sys/param.h>
  #	include <sys/cpuset.h>
  
-@@ -49,7 +49,7 @@
- 	GetSystemInfo(&sysinfo);
- 	ret = sysinfo.dwNumberOfProcessors;
+@@ -58,7 +58,7 @@
+ 	if (sched_getaffinity(0, sizeof(cpu_mask), &cpu_mask) == 0)
+ 		ret = (uint32_t)CPU_COUNT(&cpu_mask);
  
 -#elif defined(TUKLIB_CPUCORES_CPUSET)
 +#elif defined(TUKLIB_CPUCORES_CPUSET) && !defined(__FreeBSD__)
