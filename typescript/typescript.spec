@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg             4.8.3
-%define       V_typescript       4.8.3
-%define       V_typescript_snap  20220909
+%define       V_opkg             5.0.2
+%define       V_typescript       5.0.2
+%define       V_typescript_snap  20230327
 
 #   package information
 Name:         typescript
@@ -37,11 +37,12 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_opkg}
-Release:      20220909
+Release:      20230327
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/typescript/typescript-%{V_typescript}-%{V_typescript_snap}.tar.gz
 Source1:      tsc.sh
+Source2:      ts.sh
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, node-openpkg
@@ -76,6 +77,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE tsc.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/tsc
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE ts.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/ts
+    %{l_shtool} install -c -m 755 %{l_value -s -a} \
+        %{SOURCE ts.sh} \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/ts-node
     %{l_prefix}/bin/node-openpkg install \
         %{l_prefix}/lib/typescript/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
