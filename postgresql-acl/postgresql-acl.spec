@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      1.0.2
-Release:      20160617
+Version:      1.0.3
+Release:      20230331
 
 #   list of sources
 Source0:      https://github.com/arkhipov/acl/archive/%{version}.tar.gz
