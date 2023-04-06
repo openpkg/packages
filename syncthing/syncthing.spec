@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_syncthing_base  1.23.3
-%define       V_syncthing_snap  20230405
+%define       V_syncthing_base  1.23.4
+%define       V_syncthing_snap  20230406
 
 #   package information
 Name:         syncthing
