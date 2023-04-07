@@ -1,0 +1,11 @@
+Index: sqlite3.pc.in
+--- sqlite3.pc.in.orig	2023-03-28 09:08:08.000000000 +0200
++++ sqlite3.pc.in	2023-04-07 17:22:18.879318000 +0200
+@@ -8,6 +8,5 @@
+ Name: SQLite
+ Description: SQL database engine
+ Version: @PACKAGE_VERSION@
+-Libs: -L${libdir} -lsqlite3
+-Libs.private: @LIBS@
++Libs: -L${libdir} -lsqlite3 @LIBS@
+ Cflags: -I${includedir}
