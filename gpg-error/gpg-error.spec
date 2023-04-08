@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Cryptography
 License:      LGPL
-Version:      1.46
-Release:      20221007
+Version:      1.47
+Release:      20230408
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/libgpg-error/libgpg-error-%{version}.tar.gz
