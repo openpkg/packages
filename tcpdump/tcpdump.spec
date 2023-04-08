@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 4.99.3
-%define       V_subdir  4.99.3
+%define       V_tarball 4.99.4
+%define       V_subdir  4.99.4
 
 #   package information
 Name:         tcpdump
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Capturing
 License:      GPL
 Version:      %{V_tarball}
-Release:      20230113
+Release:      20230408
 
 #   list of sources
 Source0:      http://www.tcpdump.org/release/tcpdump-%{V_tarball}.tar.gz
