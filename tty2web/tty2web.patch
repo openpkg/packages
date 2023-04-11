@@ -1,7 +1,7 @@
 Index: src/github.com/kost/tty2web/js/src/xterm.ts
 --- src/github.com/kost/tty2web/js/src/xterm.ts.orig	2020-06-07 11:54:28.000000000 +0200
 +++ src/github.com/kost/tty2web/js/src/xterm.ts	2020-06-07 14:57:41.197860000 +0200
-@@ -18,7 +18,35 @@
+@@ -18,7 +18,37 @@
  
      constructor(elem: HTMLElement) {
          this.elem = elem;
@@ -16,7 +16,9 @@ Index: src/github.com/kost/tty2web/js/src/xterm.ts
 +                background:    "#e5f0ff",
 +                cursor:        "#70a0d080",
 +                cursorAccent:  "#70a0d080",
-+                selection:     "#a0d0ff80",
++                selectionForeground: "#000000",
++                selectionBackground: "#a0d0ff80",
++                selectionInactiveBackground: "#a0d0ff80",
 +                black:         "#000000",
 +                red:           "#a88000",
 +                green:         "#008040",

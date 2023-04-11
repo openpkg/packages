@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tty2web_base 2.6.0
-%define       V_tty2web_snap 20211128
+%define       V_tty2web_base 2.9.5
+%define       V_tty2web_snap 20230411
 
 #   package information
 Name:         tty2web
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_tty2web_base}.%{V_tty2web_snap}
-Release:      20211128
+Release:      20230411
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tty2web/tty2web-%{V_tty2web_snap}.tar.xz
@@ -72,7 +72,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, openssh, tmux
     #   build program
     export GOPATH=`pwd`
     cd src/github.com/kost/tty2web
-    HOME=`pwd`
+    export HOME=`pwd`
+    export NODE_OPTIONS="--openssl-legacy-provider"
     %{l_make} ${l_mflags} asset
     go build -v .
 
