@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      BSD
-Version:      4.5.2
-Release:      20211024
+Version:      4.6.2
+Release:      20230412
 
 #   list of sources
 Source0:      https://github.com/coturn/coturn/archive/%{version}.tar.gz
@@ -43,8 +43,8 @@ Patch0:       coturn.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, gcc, make
 PreReq:       OpenPKG, openpkg >= 20140101, x509
-BuildPreReq:  openssl, sqlite, libevent
-PreReq:       openssl, sqlite, libevent
+BuildPreReq:  openssl-threads, sqlite, libevent
+PreReq:       openssl-threads, sqlite, libevent
 
 %description
     CoTURN is a combined TURN, STUN and ICE server providing a network
@@ -65,8 +65,8 @@ PreReq:       openssl, sqlite, libevent
     #   configure program
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags} -lssl -lcrypto" \
+    CPPFLAGS="%{l_cppflags openssl-threads .}" \
+    LDFLAGS="%{l_ldflags openssl-threads .} -lssl -lcrypto" \
     ./configure \
         --prefix=%{l_prefix} \
         --disable-shared \
