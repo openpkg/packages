@@ -1,7 +1,7 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2021-10-04 15:30:52.000000000 +0200
-+++ CMakeLists.txt	2021-10-04 19:53:20.119029000 +0200
-@@ -790,9 +790,9 @@
+--- CMakeLists.txt.orig	2022-05-17 18:53:27.000000000 +0200
++++ CMakeLists.txt	2023-04-15 17:01:21.417771000 +0200
+@@ -797,9 +797,9 @@
  
  	# always warn all and generate debug info
  	if (UNIX AND NOT LWS_PLAT_FREERTOS)
@@ -12,8 +12,8 @@ Index: CMakeLists.txt
 +		set(CMAKE_C_FLAGS "${VISIBILITY_FLAG} ${GCOV_FLAGS} ${CMAKE_C_FLAGS}" )
  	endif()
  
- 	if ("${DISABLE_WERROR}" STREQUAL "OFF")
-@@ -1035,8 +1035,6 @@
+ 	if (PICO_SDK_PATH)
+@@ -1056,8 +1056,6 @@
  # Installation preparations.
  #
  
@@ -23,9 +23,9 @@ Index: CMakeLists.txt
  	DESTINATION "${LWS_INSTALL_INCLUDE_DIR}" COMPONENT dev)
  install(FILES ${PROJECT_BINARY_DIR}/include/libwebsockets.h ${PROJECT_BINARY_DIR}/include/lws_config.h
 Index: lib/CMakeLists.txt
---- lib/CMakeLists.txt.orig	2021-10-04 15:30:52.000000000 +0200
-+++ lib/CMakeLists.txt	2021-10-04 19:50:08.800283000 +0200
-@@ -308,7 +308,7 @@
+--- lib/CMakeLists.txt.orig	2022-05-17 18:53:27.000000000 +0200
++++ lib/CMakeLists.txt	2023-04-15 17:02:17.810491000 +0200
+@@ -318,7 +318,7 @@
  Description: Websockets server and client library
  Version: ${CPACK_PACKAGE_VERSION_MAJOR}.${CPACK_PACKAGE_VERSION_MINOR}.${CPACK_PACKAGE_VERSION_PATCH}
  
@@ -34,12 +34,12 @@ Index: lib/CMakeLists.txt
  Cflags: -I\${includedir}
  "
  )
-@@ -330,7 +330,7 @@
+@@ -340,7 +340,7 @@
  Description: Websockets server and client static library
  Version: ${CPACK_PACKAGE_VERSION_MAJOR}.${CPACK_PACKAGE_VERSION_MINOR}.${CPACK_PACKAGE_VERSION_PATCH}
  
--Libs: -L\${libdir} -lwebsockets_static
-+Libs: -L\${libdir} -lwebsockets_static -lssl -lcrypto -lz
+-Libs: -L\${libdir} -l:libwebsockets${CMAKE_STATIC_LIBRARY_SUFFIX}
++Libs: -L\${libdir} -llibwebsockets -lssl -lcrypto -lz
  Libs.private:
  Cflags: -I\${includedir}
  "
