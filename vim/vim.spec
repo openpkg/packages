@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  9.0
 %define       V_vs  90
-%define       V_pl  1454
+%define       V_pl  1456
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20230415
+Release:      20230416
 
 #   package options
 %option       with_features   normal
@@ -1507,6 +1507,8 @@ Patch1451:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1451
 Patch1452:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1452
 Patch1453:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1453
 Patch1454:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1454
+Patch1455:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1455
+Patch1456:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1456
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
