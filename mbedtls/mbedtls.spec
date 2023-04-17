@@ -24,18 +24,18 @@
 #   package information
 Name:         mbedtls
 Summary:      Secure Sockets Layer (SSL) Library
-URL:          http://tls.mbed.org/
-Vendor:       Christophe Devine
+URL:          https://www.trustedfirmware.org/projects/mbed-tls
+Vendor:       Christophe Devine et al.
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SSL
 License:      GPL
-Version:      1.3.10
-Release:      20150516
+Version:      3.4.0
+Release:      20230417
 
 #   list of sources
-Source0:      https://tls.mbed.org/download/mbedtls-%{version}-gpl.tgz
+Source0:      https://github.com/Mbed-TLS/mbedtls/archive/refs/tags/v%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, cmake
@@ -49,8 +49,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog mbedtls = {
         version   = %{version}
-        url       = http://tls.mbed.org/
-        regex     = mbedtls-(__VER__)-gpl\.tgz
+        url       = https://github.com/Mbed-TLS/mbedtls/
+        regex     = v(__VER__)\.tar\.gz
     }
 
 %prep
@@ -63,19 +63,12 @@ PreReq:       OpenPKG, openpkg >= 20160101
         -DCMAKE_C_COMPILER="%{l_cc}" \
         -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
-        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
         .
     cd library
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags -O}
 
 %install
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/include/mbedtls \
-        $RPM_BUILD_ROOT%{l_prefix}/lib
-    %{l_shtool} install -c -m 644 \
-        include/polarssl/* $RPM_BUILD_ROOT%{l_prefix}/include/mbedtls/
-    %{l_shtool} install -c -m 644 \
-        library/libmbedtls.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
