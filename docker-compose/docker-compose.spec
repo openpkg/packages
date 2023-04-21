@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_docker_compose_base  2.17.2
-%define       V_docker_compose_snap  20230327
+%define       V_docker_compose_base  2.17.3
+%define       V_docker_compose_snap  20230421
 
 #   package information
 Name:         docker-compose
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_docker_compose_base}.%{V_docker_compose_snap}
-Release:      20230327
+Release:      20230421
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker-compose/docker-compose-%{V_docker_compose_snap}.tar.xz
