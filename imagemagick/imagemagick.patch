@@ -15,3 +15,19 @@ Index: PerlMagick/Makefile.PL.in
  
  if (($^O eq 'MSWin32') && ($Config{cc} =~ /gcc/)) {
    my($Ipaths, $Lpaths) = AutodetectWin32gcc();
+Index: MagickCore/distribute-cache.c
+--- MagickCore/distribute-cache.c.orig	2023-04-22 13:09:49.000000000 +0200
++++ MagickCore/distribute-cache.c	2023-04-22 23:37:45.493269000 +0200
+@@ -110,6 +110,12 @@
+ #define send(file,buffer,length,flags)  0
+ #define recv(file,buffer,length,flags)  0
+ #endif
++#ifndef CLOSE_SOCKET
++#define CLOSE_SOCKET(socket) (void) close(socket)
++#endif
++#ifndef LENGTH_TYPE
++#define LENGTH_TYPE int
++#endif
+ 
+ /*
+   Define declarations.
