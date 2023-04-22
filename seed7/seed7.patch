@@ -1,6 +1,6 @@
 Index: src/config.h
---- src/config.h.orig	2021-06-21 23:34:28.000000000 +0200
-+++ src/config.h	2021-10-11 08:13:05.171131000 +0200
+--- src/config.h.orig	2022-12-25 09:25:33.000000000 +0100
++++ src/config.h	2023-04-22 23:33:43.270364000 +0200
 @@ -31,7 +31,7 @@
  
  #define WITH_FLOAT 1
@@ -11,11 +11,11 @@ Index: src/config.h
  #define WITH_STATISTIC 0
  #define WITH_COMPILATION_INFO 1
 Index: src/heaputl.c
---- src/heaputl.c.orig	2021-09-25 09:18:50.000000000 +0200
-+++ src/heaputl.c	2021-10-11 08:13:05.171348000 +0200
+--- src/heaputl.c.orig	2023-03-21 19:25:05.000000000 +0100
++++ src/heaputl.c	2023-04-22 23:33:43.270472000 +0200
 @@ -38,8 +38,8 @@
  #include "stdio.h"
- #if HAS_GETRLIMIT && defined STACK_SIZE
+ #if HAS_GETRLIMIT
  /* In FreeBSD it is necessary to include <sys/types.h> before <sys/resource.h> */
 -#include "sys/types.h"
 -#include "sys/resource.h"
@@ -25,8 +25,8 @@ Index: src/heaputl.c
  
  #include "common.h"
 Index: src/makefile
---- src/makefile.orig	2021-09-24 17:38:04.000000000 +0200
-+++ src/makefile	2021-10-11 08:14:53.766506000 +0200
+--- src/makefile.orig	2023-03-05 12:58:17.000000000 +0100
++++ src/makefile	2023-04-22 23:33:43.270591000 +0200
 @@ -4,7 +4,7 @@
  #   make
  # If you are under windows you should use MinGW with mk_mingw.mak, mk_nmake.mak or mk_msys.mak instead.
@@ -35,7 +35,7 @@ Index: src/makefile
 +CFLAGS =
  # CFLAGS = -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
  # CFLAGS = -O2 -fomit-frame-pointer -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith
- # CFLAGS = -O2 -g -ffunction-sections -fdata-sections $(INCLUDE_OPTIONS) -Wall -Wextra -Wswitch-default -Wswitch-enum -Wcast-qual -Waggregate-return -Wwrite-strings -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith -Wmissing-noreturn -Wno-multichar -Wc++-compat
+ # CFLAGS = -O2 -g -ffunction-sections -fdata-sections $(INCLUDE_OPTIONS) $(CC_OPT_LINK_TIME_OPTIMIZATION) -Wall -Wextra -Wswitch-default -Wswitch-enum -Wcast-qual -Waggregate-return -Wwrite-strings -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith -Wmissing-noreturn -Wno-multichar -Wc++-compat
 @@ -13,7 +13,7 @@
  # CFLAGS = -O2 -g -Wall -Wstrict-prototypes -Winline -Wconversion -Wshadow -Wpointer-arith -ftrapv
  # CFLAGS = -O2 -g -x c++ -Wall -Winline -Wconversion -Wshadow -Wpointer-arith
@@ -76,11 +76,11 @@ Index: src/makefile
 -DRAW_LIB_OBJ = gkb_rtl.o drw_x11.o gkb_x11.o fwd_x11.o
 +DRAW_LIB_OBJ =
  CONSOLE_LIB_OBJ = kbd_rtl.o con_inf.o kbd_inf.o kbd_poll.o trm_inf.o trm_cap.o fwd_term.o
- DATABASE_LIB_OBJ = sql_base.o sql_db2.o sql_fire.o sql_lite.o sql_my.o sql_oci.o sql_odbc.o \
-                    sql_post.o sql_srv.o sql_tds.o
+ DATABASE_LIB_OBJ = sql_base.o sql_db2.o sql_fire.o sql_ifx.o sql_lite.o sql_my.o sql_oci.o \
+                    sql_odbc.o sql_post.o sql_srv.o sql_tds.o
 Index: src/objutl.c
 --- src/objutl.c.orig	2021-06-19 23:13:16.000000000 +0200
-+++ src/objutl.c	2021-10-11 08:13:05.171965000 +0200
++++ src/objutl.c	2023-04-22 23:33:43.270707000 +0200
 @@ -768,7 +768,9 @@
              object->value.winValue->usage_count != 0) {
            object->value.winValue->usage_count--;
@@ -91,3 +91,14 @@ Index: src/objutl.c
            } /* if */
          } /* if */
          SET_UNUSED_FLAG(object);
+Index: src/s7.c
+--- src/s7.c.orig	2023-03-21 19:38:39.000000000 +0100
++++ src/s7.c	2023-04-22 23:39:22.513305000 +0200
+@@ -439,7 +439,6 @@
+         } else {
+           setupFloat();
+           setupBig();
+-          drawInit();
+           /* printf("sourceFileArgument: \"");
+              prot_stri(option.sourceFileArgument);
+              printf("\"\n");
