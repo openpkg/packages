@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      20150609
-Release:      20150611
+Version:      20230423
+Release:      20230425
 
 #   list of sources
 Source0:      http://miniupnp.free.fr/files/libnatpmp-%{version}.tar.gz
