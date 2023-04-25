@@ -37,8 +37,9 @@
 %define       V_patch11 20230415
 %define       V_patch12 20230418
 %define       V_patch13 20230423
-%define       V_patchL  %{V_patch13}
-%define       V_patches 13
+%define       V_patch14 20230424
+%define       V_patchL  %{V_patch14}
+%define       V_patches 14
 
 #   package information
 Name:         ncurses
@@ -72,6 +73,7 @@ Patch10:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{
 Patch11:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch11}.patch.gz
 Patch12:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch12}.patch.gz
 Patch13:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch13}.patch.gz
+Patch14:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch14}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
