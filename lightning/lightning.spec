@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL/LGPL
-Version:      2.2.1
-Release:      20230218
+Version:      2.2.2
+Release:      20230427
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/lightning/lightning-%{version}.tar.gz
