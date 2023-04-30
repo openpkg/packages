@@ -1,6 +1,6 @@
 Index: src/Makefile
---- src/Makefile.orig	2020-04-15 15:00:29.000000000 +0200
-+++ src/Makefile	2020-07-01 15:28:09.403488000 +0200
+--- src/Makefile.orig	2023-02-03 11:43:14.000000000 +0100
++++ src/Makefile	2023-04-30 10:48:27.554705000 +0200
 @@ -20,10 +20,10 @@
  SYSLDFLAGS=
  SYSLIBS=
@@ -15,8 +15,8 @@ Index: src/Makefile
 +MYOBJS?=
  
  # Special flags for compiler modules; -Os reduces code size.
- CMCFLAGS= -Os
-@@ -111,20 +111,20 @@
+ CMCFLAGS= 
+@@ -113,7 +113,7 @@
  	@echo ''
  
  FreeBSD NetBSD OpenBSD freebsd:
@@ -25,6 +25,7 @@ Index: src/Makefile
  
  generic: $(ALL)
  
+@@ -123,13 +123,13 @@
  Linux linux:	linux-noreadline
  
  linux-noreadline:
@@ -32,7 +33,8 @@ Index: src/Makefile
 +	$(MAKE) $(ALL) SYSCFLAGS="-DLUA_USE_LINUX"
  
  linux-readline:
- 	$(MAKE) $(ALL) SYSCFLAGS="-DLUA_USE_LINUX -DLUA_USE_READLINE" SYSLIBS="-Wl,-E -ldl -lreadline"
+-	$(MAKE) $(ALL) SYSCFLAGS="-DLUA_USE_LINUX -DLUA_USE_READLINE" SYSLIBS="-Wl,-E -ldl -lreadline"
++	$(MAKE) $(ALL) SYSCFLAGS="-DLUA_USE_LINUX"
  
  Darwin macos macosx:
 -	$(MAKE) $(ALL) SYSCFLAGS="-DLUA_USE_MACOSX -DLUA_USE_READLINE" SYSLIBS="-lreadline"
