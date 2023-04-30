@@ -33,9 +33,9 @@ Index: ExtUtils-PkgConfig-1.16/Makefile.PL
  my %meta_merge = (
          q(meta-spec)          => {
              version => '2',
-Index: Module-Build-0.4232/Build.PL
---- Module-Build-0.4232/Build.PL.orig	2022-12-09 00:24:31.000000000 +0100
-+++ Module-Build-0.4232/Build.PL	2022-12-17 10:45:37.464602000 +0100
+Index: Module-Build-0.4234/Build.PL
+--- Module-Build-0.4234/Build.PL.orig	2022-12-09 00:24:31.000000000 +0100
++++ Module-Build-0.4234/Build.PL	2022-12-17 10:45:37.464602000 +0100
 @@ -55,7 +55,6 @@
      'Text::Abbrev'          => 0,
      'Text::ParseWords'      => 0,
@@ -53,9 +53,9 @@ Index: Module-Build-0.4232/Build.PL
      'Parse::CPAN::Meta'     => '1.4401',
      'CPAN::Meta::YAML'      => 0.003,
    },
-Index: Module-Build-0.4232/META.json
---- Module-Build-0.4232/META.json.orig	2022-12-09 00:24:31.000000000 +0100
-+++ Module-Build-0.4232/META.json	2022-12-17 10:45:59.052229000 +0100
+Index: Module-Build-0.4234/META.json
+--- Module-Build-0.4234/META.json.orig	2022-12-09 00:24:31.000000000 +0100
++++ Module-Build-0.4234/META.json	2022-12-17 10:45:59.052229000 +0100
 @@ -50,7 +50,6 @@
              "Getopt::Long" : "0",
              "Module::Metadata" : "1.000002",
@@ -75,9 +75,9 @@ Index: Module-Build-0.4232/META.json
           }
        }
     },
-Index: Module-Build-0.4232/META.yml
---- Module-Build-0.4232/META.yml.orig	2022-12-09 00:24:31.000000000 +0100
-+++ Module-Build-0.4232/META.yml	2022-12-17 10:45:37.464810000 +0100
+Index: Module-Build-0.4234/META.yml
+--- Module-Build-0.4234/META.yml.orig	2022-12-09 00:24:31.000000000 +0100
++++ Module-Build-0.4234/META.yml	2022-12-17 10:45:37.464810000 +0100
 @@ -7,8 +7,6 @@
    CPAN::Meta::YAML: '0.003'
    File::Temp: '0.15'
