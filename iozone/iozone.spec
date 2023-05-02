@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_logic  3.492
-%define       V_real   3_492
+%define       V_logic  3.506
+%define       V_real   3_506
 
 #   package information
 Name:         iozone
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Benchmark
 License:      Open Source
 Version:      %{V_logic}
-Release:      20210526
+Release:      20230502
 
 #   list of sources
 Source0:      http://www.iozone.org/src/current/iozone%{V_real}.tar
@@ -60,8 +60,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n iozone%{V_real}
-    %patch -p0
+    chmod 644 src/current/iozone.c
     chmod 644 src/current/makefile
+    %patch -p0
     %{l_shtool} subst -e 's;-Dlinux;-Dlinux $(MADV);' src/current/makefile
 
 %build
