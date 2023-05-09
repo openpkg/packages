@@ -80,6 +80,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %install
     (   cd build
         cmake -DCMAKE_INSTALL_PREFIX=$RPM_BUILD_ROOT%{l_prefix} -P cmake_install.cmake
+        %{l_shtool} subst \
+            -e 's;^prefix=.*;prefix=%{l_prefix};g' \
+            $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig/*.pc
     ) || exit $?
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
