@@ -85,7 +85,7 @@
 %define       V_hash_merge               0.12
 %define       V_readonly                 1.03
 %define       V_params_util              1.07
-%define       V_data_optlist             0.113
+%define       V_data_optlist             0.114
 %define       V_sub_uplevel              0.2800
 %define       V_sub_install              0.929
 %define       V_sub_exporter             0.989
@@ -109,7 +109,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20230422
+Release:      20230509
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SB/SBURKE/Test-%{V_test}.tar.gz
