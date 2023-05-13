@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_z3_base 4.12.1
-%define       V_z3_snap 20230120
+%define       V_z3_base 4.12.2
+%define       V_z3_snap 20230513
 
 #   package information
 Name:         z3
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_z3_base}.%{V_z3_snap}
-Release:      20230120
+Release:      20230513
 
 #   package options
 %option       with_python  no
