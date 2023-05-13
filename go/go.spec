@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Language
 License:      BSD
 Version:      1.20.4
-Release:      20230503
+Release:      20230513
 
 #   list of sources
 Source0:      http://golang.org/dl/go%{version}.src.tar.gz
@@ -80,12 +80,14 @@ PreReq:       go-cc
     export GOROOT_FINAL="%{l_prefix}/lib/go"
     if [ -x %{l_prefix}/lib/go/bin/go ]; then
         export GOROOT_BOOTSTRAP="%{l_prefix}/lib/go"
+    elif [ -x %{l_prefix}/lib/go117/bin/go ]; then
+        export GOROOT_BOOTSTRAP="%{l_prefix}/lib/go117"
     elif [ -x %{l_prefix}/lib/go-bootstrap/bin/go ]; then
         export GOROOT_BOOTSTRAP="%{l_prefix}/lib/go-bootstrap"
     else
-        ( echo "ATTENTION! Because Go version 1.5 and higher is written in Go itself"
-          echo "you either need an already (older) installed \"go\" package or you have"
-          echo "to install at least once the \"go-bootstrap\" package for bootstrapping."
+        ( echo "ATTENTION! Because Go version 1.5 and higher is written in Go itself you"
+          echo "either need an already (older) installed \"go\" package or you have to install"
+          echo "at least once the \"go117\" or \"go-bootstrap\" package for bootstrapping."
         ) | %{l_rpmtool} msg -b -t error
         exit 1
     fi
