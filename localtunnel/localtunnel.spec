@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      20221017
-Release:      20221017
+Version:      20230518
+Release:      20230518
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/rlt/rlt-%{version}.tar.xz
@@ -64,7 +64,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        target/release/localtunnel-cli $RPM_BUILD_ROOT%{l_prefix}/bin/lt
+        target/release/localtunnel $RPM_BUILD_ROOT%{l_prefix}/bin/localtunnel
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
