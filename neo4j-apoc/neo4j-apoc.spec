@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      4.4.0.17
-Release:      20230509
+Version:      4.4.0.18
+Release:      20230518
 
 #   list of sources
 Source0:      https://github.com/neo4j-contrib/neo4j-apoc-procedures/releases/download/%{version}/apoc-%{version}-all.jar
