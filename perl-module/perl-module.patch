@@ -1,6 +1,6 @@
-Index: CPAN-2.35/Makefile.PL
---- CPAN-2.35/Makefile.PL.orig	2022-04-17 18:50:06.000000000 +0200
-+++ CPAN-2.35/Makefile.PL	2022-12-17 10:45:37.464400000 +0100
+Index: CPAN-2.36/Makefile.PL
+--- CPAN-2.36/Makefile.PL.orig	2022-04-17 18:50:06.000000000 +0200
++++ CPAN-2.36/Makefile.PL	2022-12-17 10:45:37.464400000 +0100
 @@ -168,7 +168,7 @@
      my $cmd;
      if ($cmd = MM->maybe_command($abs)) {
