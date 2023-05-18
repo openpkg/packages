@@ -27,7 +27,7 @@
 %define       V_collections   3.2.2
 %define       V_configuration 1.6
 %define       V_httpclient    3.1
-%define       V_io            2.10.0
+%define       V_io            2.12.0
 %define       V_lang          2.6
 %define       V_launcher      1.1
 %define       V_logging       1.2
@@ -44,7 +44,7 @@ Class:        EVAL
 Group:        Libraries
 License:      Apache
 Version:      0
-Release:      20211029
+Release:      20230518
 
 #   list of sources
 Source0:      http://www.apache.org/dist/commons/beanutils/binaries/commons-beanutils-%{V_beanutils}-bin.tar.gz
