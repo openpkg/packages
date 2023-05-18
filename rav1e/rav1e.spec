@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      0.6.5
-Release:      20230509
+Version:      0.6.6
+Release:      20230518
 
 #   list of sources
 Source0:      https://github.com/xiph/rav1e/archive/refs/tags/v%{version}.tar.gz
@@ -63,7 +63,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin
+        $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
     %{l_shtool} install -c -s -m 755 \
         target/release/rav1e $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
