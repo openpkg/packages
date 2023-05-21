@@ -1,12 +1,12 @@
 Index: ndiff/setup.py
---- ndiff/setup.py.orig	2015-11-21 10:18:11.818932000 +0100
-+++ ndiff/setup.py	2015-11-21 10:51:50.298943280 +0100
-@@ -309,7 +309,7 @@
+--- ndiff/setup.py.orig	2023-05-21 09:52:26.100700000 +0200
++++ ndiff/setup.py	2023-05-21 09:54:19.519107000 +0200
+@@ -306,7 +306,7 @@
  
- distutils.core.setup(name=u"ndiff", scripts=[u"scripts/ndiff"],
-     py_modules=[u"ndiff"],
--    data_files=[(u"share/man/man1", [u"docs/ndiff.1"])],
-+    data_files=[(u"man/man1", [u"docs/ndiff.1"])],
+ distutils.core.setup(name="ndiff", scripts=["scripts/ndiff"],
+     py_modules=["ndiff"],
+-    data_files=[("share/man/man1", ["docs/ndiff.1"])],
++    data_files=[("man/man1", ["docs/ndiff.1"])],
      cmdclass={
          "install_egg_info": null_command,
          "install": checked_install,
