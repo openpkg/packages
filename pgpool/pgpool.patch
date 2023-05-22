@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2022-05-18 04:54:14.000000000 +0200
-+++ Makefile.in	2022-05-24 08:46:38.639261000 +0200
+--- Makefile.in.orig	2023-05-17 14:22:42.000000000 +0200
++++ Makefile.in	2023-05-22 06:32:39.770826000 +0200
 @@ -59,10 +59,10 @@
    test $$has_opt = yes
  am__make_dryrun = (target_option=n; $(am__make_running_with_option))
@@ -17,8 +17,8 @@ Index: Makefile.in
  install_sh_DATA = $(install_sh) -c -m 644
  install_sh_PROGRAM = $(install_sh) -c
 Index: configure
---- configure.orig	2022-05-18 04:54:14.000000000 +0200
-+++ configure	2022-05-24 08:46:38.640544000 +0200
+--- configure.orig	2023-05-17 14:22:41.000000000 +0200
++++ configure	2023-05-22 06:32:39.772115000 +0200
 @@ -12551,7 +12551,7 @@
  
  
@@ -29,8 +29,8 @@ Index: configure
  $as_echo_n "checking for -Wall option... " >&6; }
  if ${ac_cv_wall+:} false; then :
 Index: src/auth/pool_hba.c
---- src/auth/pool_hba.c.orig	2022-05-18 04:54:14.000000000 +0200
-+++ src/auth/pool_hba.c	2022-05-24 08:46:38.640873000 +0200
+--- src/auth/pool_hba.c.orig	2023-05-17 14:21:50.000000000 +0200
++++ src/auth/pool_hba.c	2023-05-22 06:32:39.772390000 +0200
 @@ -29,6 +29,8 @@
  #include <string.h>
  #include <errno.h>
@@ -41,8 +41,8 @@ Index: src/auth/pool_hba.c
  #ifdef __FreeBSD__
  #include <netinet/in.h>
 Index: src/include/utils/fe_ports.h
---- src/include/utils/fe_ports.h.orig	2022-05-18 04:52:38.000000000 +0200
-+++ src/include/utils/fe_ports.h	2022-05-24 17:51:16.667219000 +0200
+--- src/include/utils/fe_ports.h.orig	2023-05-17 14:21:16.000000000 +0200
++++ src/include/utils/fe_ports.h	2023-05-22 06:32:39.772467000 +0200
 @@ -29,6 +29,7 @@
  #endif
  
@@ -51,9 +51,21 @@ Index: src/include/utils/fe_ports.h
  #ifndef FE_PORTS
  #define FE_PORTS
  #include "parser/pg_config_manual.h"
+Index: src/include/utils/pqexpbuffer.h
+--- src/include/utils/pqexpbuffer.h.orig	2023-05-17 14:20:43.000000000 +0200
++++ src/include/utils/pqexpbuffer.h	2023-05-22 06:34:49.735204000 +0200
+@@ -25,6 +25,8 @@
+ #ifndef PQEXPBUFFER_H
+ #define PQEXPBUFFER_H
+ 
++#include <stdarg.h>
++
+ /*-------------------------
+  * PQExpBufferData holds information about an extensible string.
+  *		data	is the current buffer for the string (allocated with malloc).
 Index: src/parser/copyfuncs.c
---- src/parser/copyfuncs.c.orig	2022-05-18 04:54:14.000000000 +0200
-+++ src/parser/copyfuncs.c	2022-05-24 08:46:38.641225000 +0200
+--- src/parser/copyfuncs.c.orig	2023-05-17 14:22:24.000000000 +0200
++++ src/parser/copyfuncs.c	2023-05-22 06:32:39.772814000 +0200
 @@ -23,6 +23,7 @@
  
  #include "pool.h"
@@ -63,8 +75,8 @@ Index: src/parser/copyfuncs.c
  #include <stddef.h>
  #include "utils/palloc.h"
 Index: src/watchdog/wd_escalation.c
---- src/watchdog/wd_escalation.c.orig	2022-05-18 04:52:38.000000000 +0200
-+++ src/watchdog/wd_escalation.c	2022-05-24 08:46:38.641303000 +0200
+--- src/watchdog/wd_escalation.c.orig	2023-05-17 14:22:25.000000000 +0200
++++ src/watchdog/wd_escalation.c	2023-05-22 06:32:39.772892000 +0200
 @@ -26,6 +26,7 @@
  #include <stdlib.h>
  #include <unistd.h>
@@ -74,8 +86,8 @@ Index: src/watchdog/wd_escalation.c
  #ifdef __FreeBSD__
  #include <sys/wait.h>
 Index: src/watchdog/wd_if.c
---- src/watchdog/wd_if.c.orig	2022-05-18 04:52:38.000000000 +0200
-+++ src/watchdog/wd_if.c	2022-05-24 08:46:38.641397000 +0200
+--- src/watchdog/wd_if.c.orig	2023-05-17 14:22:25.000000000 +0200
++++ src/watchdog/wd_if.c	2023-05-22 06:32:39.772981000 +0200
 @@ -48,6 +48,7 @@
  #endif							/* __linux__ */
  #include <arpa/inet.h>
