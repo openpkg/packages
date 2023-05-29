@@ -1,0 +1,68 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.mediamtx -- Run-Commands
+##
+
+%config
+    mediamtx_enable="$openpkg_rc_def"
+    mediamtx_flags=""
+    mediamtx_log_prolog="true"
+    mediamtx_log_epilog="true"
+    mediamtx_log_numfiles="10"
+    mediamtx_log_minsize="1M"
+    mediamtx_log_complevel="9"
+
+%common
+    mediamtx_cfgdir="@l_prefix@/etc/mediamtx"
+    mediamtx_pidfile="@l_prefix@/var/mediamtx/run/mediamtx.pid"
+    mediamtx_logfile="@l_prefix@/var/mediamtx/log/mediamtx.log"
+    mediamtx_signal () {
+        [ -f $mediamtx_pidfile ] && kill -$1 `cat $mediamtx_pidfile`
+    }
+
+%status -u @l_rusr@ -o
+    mediamtx_usable="unknown"
+    mediamtx_active="no"
+    rcService mediamtx enable yes && \
+        mediamtx_signal 0 && mediamtx_active="yes"
+    echo "mediamtx_enable=\"$mediamtx_enable\""
+    echo "mediamtx_usable=\"$mediamtx_usable\""
+    echo "mediamtx_active=\"$mediamtx_active\""
+
+%start -u @l_rusr@
+    rcService mediamtx enable yes || exit 0
+    rcService mediamtx active yes && exit 0
+    (   GOMAXPROCS=32
+        export GOMAXPROCS
+        nohup @l_prefix@/sbin/mediamtx \
+            "$mediamtx_cfgdir/mediamtx.yaml" \
+            $mediamtx_flags \
+        </dev/null >>$mediamtx_logfile 2>&1 &
+        echo $! >$mediamtx_pidfile
+    ) >/dev/null 2>&1
+
+%stop -u @l_rusr@
+    rcService mediamtx enable yes || exit 0
+    rcService mediamtx active no  && exit 0
+    mediamtx_signal TERM
+    rm -f $mediamtx_pidfile >/dev/null 2>&1 || true
+
+%restart -u @l_rusr@
+    rcService mediamtx enable yes || exit 0
+    rcService mediamtx active no  && exit 0
+    rc mediamtx stop start
+
+%reload -u @l_rusr@
+    rcService mediamtx enable yes || exit 0
+    rcService mediamtx active no  && exit 0
+    rc mediamtx stop start
+
+%daily -u @l_rusr@
+    rcService mediamtx enable yes || exit 0
+    shtool rotate -f \
+        -n ${mediamtx_log_numfiles} -s ${mediamtx_log_minsize} -d \
+        -z ${mediamtx_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
+        -P "${mediamtx_log_prolog}" \
+        -E "${mediamtx_log_epilog}; rc mediamtx reload" \
+        $mediamtx_logfile
+
