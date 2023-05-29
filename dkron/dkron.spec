@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dkron_base 3.2.3
-%define       V_dkron_snap 20230319
+%define       V_dkron_base 3.2.4
+%define       V_dkron_snap 20230529
 
 #   package information
 Name:         dkron
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      LGPL
 Version:      %{V_dkron_base}.%{V_dkron_snap}
-Release:      20230320
+Release:      20230529
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dkron/dkron-%{V_dkron_snap}.tar.xz
