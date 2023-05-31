@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        SSH
 License:      BSD-style
-Version:      1.10.0
-Release:      20210830
+Version:      1.11.0
+Release:      20230531
 
 #   list of sources
 Source0:      http://www.libssh2.org/download/libssh2-%{version}.tar.gz
