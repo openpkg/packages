@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2023.02
-%define       V_dist  2023.02
+%define       V_opkg  2023.05
+%define       V_dist  2023.05
 
 #   package information
 Name:         nqp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20230224
+Release:      20230603
 
 #   package options
 %option       with_parrot  no
@@ -49,8 +49,8 @@ Prefix:       %{l_prefix}
 BuildRoot:    %{l_buildroot}
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  moarvm >= 2018.12
-PreReq:       moarvm >= 2018.12
+BuildPreReq:  moarvm >= 2023.05
+PreReq:       moarvm >= 2023.05
 %if "%{with_parrot}" == "yes"
 BuildPreReq:  parrot
 PreReq:       parrot
