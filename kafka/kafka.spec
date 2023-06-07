@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_kafka  3.4.0
+%define       V_kafka  3.4.1
 %define       V_scala  2.13
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_kafka}
-Release:      20230207
+Release:      20230607
 
 #   list of sources
 Source0:      https://www.apache.org/dist/kafka/%{V_kafka}/kafka_%{V_scala}-%{V_kafka}.tgz
@@ -44,7 +44,7 @@ Source1:      rc.kafka
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
-PreReq:       OpenPKG, openpkg >= 20160101, zookeeper
+PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  java, JAVA-JDK
 PreReq:       java, JAVA-JDK
 
@@ -103,6 +103,7 @@ PreReq:       java, JAVA-JDK
     for prog in \
         kafka-acls \
         kafka-broker-api-versions \
+        kafka-cluster \
         kafka-configs \
         kafka-console-consumer \
         kafka-console-producer \
@@ -110,15 +111,24 @@ PreReq:       java, JAVA-JDK
         kafka-consumer-perf-test \
         kafka-delegation-tokens \
         kafka-delete-records \
+        kafka-dump-log \
+        kafka-features \
+        kafka-get-offsets \
+        kafka-leader-election \
+        kafka-log-dirs \
+        kafka-metadata-quorum \
+        kafka-metadata-shell \
         kafka-mirror-maker \
-        kafka-preferred-replica-election \
         kafka-producer-perf-test \
         kafka-reassign-partitions \
-        kafka-replay-log-producer \
         kafka-replica-verification \
-        kafka-simple-consumer-shell \
+        kafka-run-class \
+        kafka-server-start \
+        kafka-server-stop \
+        kafka-storage \
         kafka-streams-application-reset \
         kafka-topics \
+        kafka-transactions \
         kafka-verifiable-consumer \
         kafka-verifiable-producer; do
         (   echo "#!/bin/sh"
