@@ -1,26 +1,9 @@
-Index: Include/pymacro.h
---- Include/pymacro.h.orig	2022-10-24 19:35:39.000000000 +0200
-+++ Include/pymacro.h	2022-10-30 15:54:50.099246000 +0100
-@@ -1,15 +1,6 @@
- #ifndef Py_PYMACRO_H
- #define Py_PYMACRO_H
- 
--// gh-91782: On FreeBSD 12, if the _POSIX_C_SOURCE and _XOPEN_SOURCE macros are
--// defined, <sys/cdefs.h> disables C11 support and <assert.h> does not define
--// the static_assert() macro. Define the static_assert() macro in Python until
--// <sys/cdefs.h> suports C11:
--// https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=255290
--#if defined(__FreeBSD__) && !defined(static_assert)
--#  define static_assert _Static_assert
--#endif
--
- // static_assert is defined in glibc from version 2.16. Before it requires
- // compiler support (gcc >= 4.6) and is called _Static_assert.
- // In C++ 11 static_assert is a keyword, redefining is undefined behaviour.
+[34m++ modifications as known to underlying OSSP svs VCS[0m
+[34m$ svs diff[0m
 Index: configure
---- configure.orig	2022-10-24 19:35:39.000000000 +0200
-+++ configure	2022-10-30 15:53:47.607866000 +0100
-@@ -4779,9 +4779,9 @@
+--- configure.orig	2023-06-07 00:00:27.000000000 +0200
++++ configure	2023-06-07 20:15:13.098954000 +0200
+@@ -5336,9 +5336,9 @@
    CFLAGS=$ac_save_CFLAGS
  elif test $ac_cv_prog_cc_g = yes; then
    if test "$GCC" = yes; then
@@ -32,7 +15,7 @@ Index: configure
    fi
  else
    if test "$GCC" = yes; then
-@@ -7931,7 +7931,7 @@
+@@ -8854,7 +8854,7 @@
  	    if test "$Py_DEBUG" = 'true' ; then
  		OPT="-g $PYDEBUG_CFLAGS -Wall"
  	    else
@@ -41,7 +24,7 @@ Index: configure
  	    fi
  	    ;;
  	*)
-@@ -10870,7 +10870,7 @@
+@@ -12336,7 +12336,7 @@
  		then
  			LINKFORSHARED="-Wl,--export-dynamic"
  		fi;;
@@ -51,8 +34,8 @@ Index: configure
  		    if $CC -Xlinker --help 2>&1 | grep export-dynamic >/dev/null
  		    then
 Index: setup.py
---- setup.py.orig	2022-10-24 19:35:39.000000000 +0200
-+++ setup.py	2022-10-30 15:53:47.608071000 +0100
+--- setup.py.orig	2023-06-07 00:00:27.000000000 +0200
++++ setup.py	2023-06-07 20:15:13.099145000 +0200
 @@ -843,12 +843,6 @@
                          add_dir_to_list(dir_list, directory)
  
