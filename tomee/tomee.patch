@@ -1,6 +1,6 @@
 Index: conf/server.xml
---- conf/server.xml.orig	2023-01-03 09:44:06.000000000 +0100
-+++ conf/server.xml	2023-01-21 10:05:37.014629000 +0100
+--- conf/server.xml.orig	2023-06-06 12:03:06.000000000 +0200
++++ conf/server.xml	2023-06-12 22:36:23.224231000 +0200
 @@ -19,7 +19,7 @@
       define subcomponents such as "Valves" at this level.
       Documentation at /docs/config/server.html
@@ -17,7 +17,7 @@ Index: conf/server.xml
 -    <Connector port="8080" protocol="HTTP/1.1"
 +    <Connector address="127.0.0.1" port="8080" protocol="HTTP/1.1"
                 connectionTimeout="20000"
-                redirectPort="8443" xpoweredBy="false" server="Apache TomEE" />
+                redirectPort="8443"  maxParameterCount="1000" xpoweredBy="false" server="Apache TomEE" />
      <!-- A "Connector" using the shared thread pool-->
      <!--
      <Connector executor="tomcatThreadPool"
@@ -32,7 +32,7 @@ Index: conf/server.xml
      <!--
 -    <Connector port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol"
 +    <Connector address="127.0.0.1" port="8443" protocol="org.apache.coyote.http11.Http11NioProtocol"
-                maxThreads="150" SSLEnabled="true" xpoweredBy="false" server="Apache TomEE" >
+                maxThreads="150" SSLEnabled="true" maxParameterCount="1000" xpoweredBy="false" server="Apache TomEE" >
          <UpgradeProtocol className="org.apache.coyote.http2.Http2Protocol" />
          <SSLHostConfig>
 @@ -98,7 +98,7 @@
@@ -54,8 +54,8 @@ Index: conf/server.xml
                 pattern="%h %l %u %t &quot;%r&quot; %s %b" />
  
 Index: conf/tomcat-users.xml
---- conf/tomcat-users.xml.orig	2023-01-03 09:44:06.000000000 +0100
-+++ conf/tomcat-users.xml	2023-01-21 10:05:37.014735000 +0100
+--- conf/tomcat-users.xml.orig	2023-06-06 12:03:06.000000000 +0200
++++ conf/tomcat-users.xml	2023-06-12 22:35:41.220953000 +0200
 @@ -19,44 +19,12 @@
                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                xsi:schemaLocation="http://tomcat.apache.org/xml tomcat-users.xsd"
