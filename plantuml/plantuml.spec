@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.2022.10
-%define       V_dist  1.2022.10
+%define       V_opkg  1.2023.7
+%define       V_dist  1.2023.7
 
 #   package information
 Name:         plantuml
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      GPL
 Version:      %{V_opkg}
-Release:      20221023
+Release:      20230613
 
 #   list of sources
 Source0:      http://download.sourceforge.net/plantuml/plantuml.%{V_dist}.jar
