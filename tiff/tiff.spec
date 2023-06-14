@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      4.5.0
-Release:      20221217
+Version:      4.5.1
+Release:      20230614
 
 #   package options
 %option       with_cxx  no
