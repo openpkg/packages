@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  9.0
 %define       V_vs  90
-%define       V_pl  1628
+%define       V_pl  1631
 
 #   package information
 Name:         vim
@@ -1681,6 +1681,9 @@ Patch1625:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1625
 Patch1626:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1626
 Patch1627:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1627
 Patch1628:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1628
+Patch1629:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1629
+Patch1630:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1630
+Patch1631:    ftp://ftp.vim.org/pub/vim/patches/%{V_vl}/%{V_vl}.1631
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, ncurses
