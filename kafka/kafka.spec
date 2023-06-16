@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_kafka  3.4.1
+%define       V_kafka  3.5.0
 %define       V_scala  2.13
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_kafka}
-Release:      20230607
+Release:      20230617
 
 #   list of sources
 Source0:      https://www.apache.org/dist/kafka/%{V_kafka}/kafka_%{V_scala}-%{V_kafka}.tgz
