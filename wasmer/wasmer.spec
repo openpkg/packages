@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.0.0
-%define       V_dist  1.0.0
+%define       V_opkg  3.3.0
+%define       V_dist  3.3.0
 
 #   package information
 Name:         wasmer
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_opkg}
-Release:      20210106
+Release:      20230618
 
 #   list of sources
-Source0:      https://github.com/wasmerio/wasmer/archive/%{V_dist}.tar.gz
+Source0:      https://github.com/wasmerio/wasmer/archive/refs/tags/v%{V_dist}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, rust, make
@@ -71,20 +71,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build Wasmer C API
     %{l_make} %{l_mflags} build-capi
 
-    #   build WAPM
-    %{l_make} %{l_mflags} build-wapm
-
     #   package everything locally
     %{l_make} %{l_mflags} package
 
     #   strip down binaries
     strip package/bin/* >/dev/null 2>&1 || true
-
-    #   replace wax(1) binary with a working one
-    (   echo "#!/bin/sh"
-        echo "exec %{l_prefix}/bin/wapm execute \"\$@\""
-    ) >package/bin/wax
-    chmod 755 package/bin/wax
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -92,11 +83,15 @@ PreReq:       OpenPKG, openpkg >= 20160101
         $RPM_BUILD_ROOT%{l_prefix}/include \
         $RPM_BUILD_ROOT%{l_prefix}/lib
     %{l_shtool} install -c -m 755 \
-        package/bin/* $RPM_BUILD_ROOT%{l_prefix}/bin/
+        package/bin/* \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
-        package/include/* $RPM_BUILD_ROOT%{l_prefix}/include/
+        package/include/*.h \
+        package/include/*.hh \
+        $RPM_BUILD_ROOT%{l_prefix}/include/
     %{l_shtool} install -c -m 644 \
-        package/lib/* $RPM_BUILD_ROOT%{l_prefix}/lib/
+        package/lib/* \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
