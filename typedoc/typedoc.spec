@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg          0.23.15
-%define       V_typedoc       0.23.15
-%define       V_typedoc_snap  20220919
+%define       V_opkg          0.24.8
+%define       V_typedoc       0.24.8
+%define       V_typedoc_snap  20230618
 
 #   package information
 Name:         typedoc
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_opkg}
-Release:      20220919
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/typedoc/typedoc-%{V_typedoc}-%{V_typedoc_snap}.tar.xz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     prog typedoc:release = {
         version   = %{V_typedoc}
         url       = https://github.com/TypeStrong/typedoc/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = tree/v(__VER__)
     }
     prog typedoc:snapshot = {
         version   = %{V_typedoc_snap}
