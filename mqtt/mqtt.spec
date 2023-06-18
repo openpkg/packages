@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_mqtt      4.3.7
-%define       V_mqtt_snap 20220317
+%define       V_mqtt_snap 20230618
 
 #   package information
 Name:         mqtt
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_mqtt}
-Release:      20220317
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mqtt/mqtt-%{V_mqtt}-%{V_mqtt_snap}.tar.xz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     prog mqtt = {
         version   = %{version}
         url       = https://github.com/mqttjs/MQTT.js/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
