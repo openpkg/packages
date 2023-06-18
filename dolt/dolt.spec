@@ -29,7 +29,7 @@
 Name:         dolt
 Summary:      SQL/Git Database Server
 URL:          https://github.com/dolthub/dolt/
-Vendor:       ?
+Vendor:       Dolt Community
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
@@ -43,7 +43,7 @@ Source0:      http://download.openpkg.org/components/versioned/dolt/dolt-%{V_dol
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
-PreReq:       OpenPKG, openpkg >= 20160101, rsync
+PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Dolt is a SQL database that you can fork, clone, branch, merge, push
