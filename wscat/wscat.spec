@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_wscat      5.0.0
-%define       V_wscat_snap 20210807
+%define       V_wscat      5.2.0
+%define       V_wscat_snap 20230618
 
 #   package information
 Name:         wscat
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_wscat}
-Release:      20210807
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/wscat/wscat-%{V_wscat}-%{V_wscat_snap}.tar.gz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     prog wscat = {
         version   = %{version}
         url       = https://github.com/websockets/wscat/releases
-        regex     = (\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/(\d+\.\d+\.\d+)
     }
 
 %prep
