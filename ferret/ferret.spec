@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.16.7
-%define       V_dist  20220731
+%define       V_dist  20230618
 
 #   package information
 Name:         ferret
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20220731
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/ferret/ferret-%{V_dist}.tar.xz
