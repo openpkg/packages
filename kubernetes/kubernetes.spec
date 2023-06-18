@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_kubernetes_base 1.25.3
-%define       V_kubernetes_snap 20221210
+%define       V_kubernetes_base 1.28.0
+%define       V_kubernetes_snap 20230618
 
 #   package information
 Name:         kubernetes
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_kubernetes_base}.%{V_kubernetes_snap}
-Release:      20221210
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kubernetes/kubernetes-%{V_kubernetes_snap}.tar.xz
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog kubernetes:release = {
         version   = %{V_kubernetes_base}
         url       = https://github.com/kubernetes/kubernetes/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
     prog kubernetes:snapshot = {
         version   = %{V_kubernetes_snap}
