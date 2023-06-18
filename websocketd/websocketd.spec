@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_websocketd_base 0.4.1
-%define       V_websocketd_snap 20210126
+%define       V_websocketd_snap 20230618
 
 #   package information
 Name:         websocketd
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_websocketd_base}.%{V_websocketd_snap}
-Release:      20210126
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/websocketd/websocketd-%{V_websocketd_snap}.tar.xz
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog websocketd:release = {
         version   = %{V_websocketd_base}
         url       = https://github.com/joewalnes/websocketd/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = tree/v(__VER__)
     }
     prog websocketd:snapshot = {
         version   = %{V_websocketd_snap}
