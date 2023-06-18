@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_skopeo_base 1.9.2
-%define       V_skopeo_snap 20220803
+%define       V_skopeo_base 1.12.0
+%define       V_skopeo_snap 20230618
 
 #   package information
 Name:         skopeo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_skopeo_base}.%{V_skopeo_snap}
-Release:      20220803
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/skopeo/skopeo-%{V_skopeo_snap}.tar.xz
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog skopeo:release = {
         version   = %{V_skopeo_base}
         url       = https://github.com/containers/skopeo/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
     prog skopeo:snapshot = {
         version   = %{V_skopeo_snap}

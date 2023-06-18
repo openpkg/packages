@@ -1,21 +1,21 @@
 Index: src/github.com/containers/skopeo/Makefile
---- src/github.com/containers/skopeo/Makefile.orig	2022-07-14 09:28:57.000000000 +0200
-+++ src/github.com/containers/skopeo/Makefile	2022-07-14 22:54:55.437152000 +0200
-@@ -31,7 +31,7 @@
- # Multiple scripts are sensitive to this value, make sure it's exported/available
- # N/B: Need to use 'command -v' here for compatibility with MacOS.
- export CONTAINER_RUNTIME ?= $(if $(shell command -v podman),podman,docker)
--GOMD2MAN ?= $(if $(shell command -v go-md2man),go-md2man,$(GOBIN)/go-md2man)
+--- src/github.com/containers/skopeo/Makefile.orig	2023-06-18 18:08:09.128529000 +0200
++++ src/github.com/containers/skopeo/Makefile	2023-06-18 18:10:56.320077000 +0200
+@@ -36,7 +36,7 @@
+ #   $(shell … ;) defeats that heuristic (recommended in
+ #   https://savannah.gnu.org/bugs/index.php?57625 ).
+ export CONTAINER_RUNTIME ?= $(if $(shell command -v podman ;),podman,docker)
+-GOMD2MAN ?= $(if $(shell command -v go-md2man ;),go-md2man,$(GOBIN)/go-md2man)
 +GOMD2MAN ?= md2man
  
- # Go module support: set `-mod=vendor` to use the vendored sources.
- # See also hack/make.sh.
-@@ -136,7 +136,7 @@
- # Build w/o using containers
- .PHONY: bin/skopeo
- bin/skopeo:
--	$(GO) build $(MOD_VENDOR) ${GO_DYN_FLAGS} ${SKOPEO_LDFLAGS} -gcflags "$(GOGCFLAGS)" -tags "$(BUILDTAGS)" -o $@ ./cmd/skopeo
-+	$(GO) build -v $(MOD_VENDOR) ${GO_DYN_FLAGS} ${SKOPEO_LDFLAGS} -gcflags "$(GOGCFLAGS)" -tags "$(BUILDTAGS)" -o $@ ./cmd/skopeo
- bin/skopeo.%:
- 	GOOS=$(word 2,$(subst ., ,$@)) GOARCH=$(word 3,$(subst ., ,$@)) $(GO) build $(MOD_VENDOR) ${SKOPEO_LDFLAGS} -tags "containers_image_openpgp $(BUILDTAGS)" -o $@ ./cmd/skopeo
- local-cross: bin/skopeo.darwin.amd64 bin/skopeo.linux.arm bin/skopeo.linux.arm64 bin/skopeo.windows.386.exe bin/skopeo.windows.amd64.exe
+ ifeq ($(DEBUG), 1)
+   override GOGCFLAGS += -N -l
+@@ -48,6 +48,8 @@
+   endif
+ endif
+ 
++GO_DYN_FLAGS="-v"
++
+ # If $TESTFLAGS is set, it is passed as extra arguments to 'go test'.
+ # You can select certain tests to run, with `-run <regex>` for example:
+ #
