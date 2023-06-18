@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_assemblyscript      0.21.3
-%define       V_assemblyscript_snap 20220901
+%define       V_assemblyscript      0.27.5
+%define       V_assemblyscript_snap 20230618
 
 #   package information
 Name:         assemblyscript
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_assemblyscript}
-Release:      20220901
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/assemblyscript/assemblyscript-%{V_assemblyscript}-%{V_assemblyscript_snap}.tar.gz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, binaryen
     prog assemblyscript:release = {
         version   = %{V_assemblyscript}
         url       = https://github.com/AssemblyScript/assemblyscript/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
     prog assemblyscript:snapshot = {
         version   = %{V_assemblyscript}-%{V_assemblyscript_snap}
