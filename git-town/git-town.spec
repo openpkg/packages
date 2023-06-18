@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base  7.8.0
-%define       V_snap  20220809
+%define       V_base  9.0.0
+%define       V_snap  20230618
 
 #   package information
 Name:         git-town
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      MIT
 Version:      %{V_base}.%{V_snap}
-Release:      20220810
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/git-town/git-town-%{V_snap}.tar.xz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, git
     prog git-town:base = {
         version   = %{V_base}
         url       = https://github.com/Originate/git-town/releases
-        regex     = (\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
     prog git-town:snap = {
         version   = %{V_snap}
