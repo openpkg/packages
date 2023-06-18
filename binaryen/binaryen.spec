@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base 110
-%define       V_snap 20220901
+%define       V_base 113
+%define       V_snap 20230618
 
 #   package information
 Name:         binaryen
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_base}
-Release:      20220901
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/binaryen/binaryen-%{V_snap}.tar.xz
@@ -61,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog binaryen = {
         version   = %{V_base}
         url       = https://github.com/WebAssembly/binaryen/releases
-        regex     = version_(\d+)\.tar\.gz
+        regex     = tree/version_(\d+)
     }
 
 %prep
