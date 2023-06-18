@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_svgo      2.8.0
-%define       V_svgo_snap 20211102
+%define       V_svgo      3.0.2
+%define       V_svgo_snap 20230618
 
 #   package information
 Name:         svgo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_svgo}
-Release:      20211102
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/svgo/svgo-%{V_svgo}-%{V_svgo_snap}.tar.xz
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
     prog svgo = {
         version   = %{version}
         url       = https://github.com/svg/svgo/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
