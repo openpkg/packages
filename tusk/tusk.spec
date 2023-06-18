@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.6.4
-%define       V_dist  20220928
+%define       V_dist  20230618
 
 #   package information
 Name:         tusk
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20220928
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tusk/tusk-%{V_dist}.tar.xz
@@ -63,7 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog tusk:release = {
         version   = %{V_opkg}
         url       = https://github.com/rliebz/tusk/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = tree/v(__VER__)
     }
     prog tusk:snapshot = {
         version   = %{V_dist}
