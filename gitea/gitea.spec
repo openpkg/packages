@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      1.19.3
-Release:      20230505
+Release:      20230618
 
 #   list of sources
 Source0:      https://github.com/go-gitea/gitea/releases/download/v%{version}/gitea-src-%{version}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       git
     prog gitea = {
         version   = %{version}
         url       = https://github.com/go-gitea/gitea/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
