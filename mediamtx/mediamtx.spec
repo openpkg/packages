@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_mediamtx_base  0.23.3
-%define       V_mediamtx_snap  20230529
+%define       V_mediamtx_base  0.23.5
+%define       V_mediamtx_snap  20230618
 
 #   package information
 Name:         mediamtx
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Multimedia
 License:      MIT
 Version:      %{V_mediamtx_base}.%{V_mediamtx_snap}
-Release:      20230529
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mediamtx/mediamtx-%{V_mediamtx_snap}.tar.xz
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog mediamtx:base = {
         version   = %{V_mediamtx_base}
         url       = https://github.com/bluenviron/mediamtx/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
     prog mediamtx:snap = {
         version   = %{V_mediamtx_snap}
