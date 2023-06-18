@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_tty2web_base 3.0.0
-%define       V_tty2web_snap 20230512
+%define       V_tty2web_snap 20230618
 
 #   package information
 Name:         tty2web
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_tty2web_base}.%{V_tty2web_snap}
-Release:      20230512
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tty2web/tty2web-%{V_tty2web_snap}.tar.xz
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, openssh, tmux
     prog tty2web:release = {
         version   = %{V_tty2web_base}
         url       = https://github.com/kost/tty2web/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = tree/v(__VER__)
     }
     prog tty2web:snapshot = {
         version   = %{V_tty2web_snap}
