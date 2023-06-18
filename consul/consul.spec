@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_consul_opkg 1.13.1
-%define       V_consul_base 1.13.1
-%define       V_consul_snap 20220812
+%define       V_consul_opkg 1.16.0
+%define       V_consul_base 1.16.0
+%define       V_consul_snap 20230618
 
 #   package information
 Name:         consul
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_consul_opkg}.%{V_consul_snap}
-Release:      20220812
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-%{V_consul_snap}.tar.xz
@@ -65,7 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, uuid, jq, curl, sed
     prog consul:release = {
         version   = %{V_consul_base}
         url       = https://github.com/hashicorp/consul/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
     prog consul:snapshot = {
         version   = %{V_consul_snap}
