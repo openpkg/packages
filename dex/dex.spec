@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_dex_base 2.34.0
-%define       V_dex_snap 20220916
+%define       V_dex_base 2.36.0
+%define       V_dex_snap 20230618
 
 #   package information
 Name:         dex
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_dex_base}.%{V_dex_snap}
-Release:      20220916
+Release:      20230618
 
 #   package options
 %option       with_pgsql  no
@@ -64,7 +64,7 @@ PreReq:       postgresql
     prog dex:release = {
         version   = %{V_dex_base}
         url       = https://github.com/dexidp/dex/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
     prog dex:snapshot = {
         version   = %{V_dex_snap}
