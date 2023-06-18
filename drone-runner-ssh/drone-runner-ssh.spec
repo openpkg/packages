@@ -24,7 +24,7 @@
 #   package version
 %define       V_opkg    1.0.1
 %define       V_release 1.0.1
-%define       V_dist    20210902
+%define       V_dist    20230618
 
 #   package information
 Name:         drone-runner-ssh
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20210902
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/drone/drone-runner-ssh-%{V_dist}.tar.xz
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog drone-runner-ssh:release = {
         version   = %{V_release}
         url       = https://github.com/drone-runners/drone-runner-ssh/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = tree/v(__VER__)
     }
     prog drone-runner-ssh:snapshot = {
         version   = %{V_dist}
