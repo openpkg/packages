@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_yaya_base 0.19
-%define       V_yaya_snap 20220526
+%define       V_yaya_snap 20230618
 
 #   package information
 Name:         yaya
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_yaya_base}.%{V_yaya_snap}
-Release:      20220722
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yaya/yaya-%{V_yaya_snap}.tar.xz
@@ -55,7 +55,7 @@ PreReq:       yara
     prog yaya:release = {
         version   = %{V_yaya_base}
         url       = https://github.com/EFForg/yaya/releases
-        regex     = (\d+\.\d+)-beta\.tar\.gz
+        regex     = tree/(\d+\.\d+)-beta
     }
     prog yaya:snapshot = {
         version   = %{V_yaya_snap}
