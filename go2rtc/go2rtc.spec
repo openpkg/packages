@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_go2rtc_base  1.5.0
-%define       V_go2rtc_snap  20230529
+%define       V_go2rtc_snap  20230618
 
 #   package information
 Name:         go2rtc
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Multimedia
 License:      MIT
 Version:      %{V_go2rtc_base}.%{V_go2rtc_snap}
-Release:      20230529
+Release:      20230618
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/go2rtc/go2rtc-%{V_go2rtc_snap}.tar.xz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, ffmpeg
     prog go2rtc:base = {
         version   = %{V_go2rtc_base}
         url       = https://github.com/AlexxIT/go2rtc/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
     prog go2rtc:snap = {
         version   = %{V_go2rtc_snap}
