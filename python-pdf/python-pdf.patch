@@ -1,12 +1,12 @@
-Index: PyMuPDF-1.22.3/setup.py
---- PyMuPDF-1.22.3/setup.py.orig	2023-04-26 10:18:21.000000000 +0200
-+++ PyMuPDF-1.22.3/setup.py	2023-04-30 13:59:00.230525000 +0200
+Index: PyMuPDF-1.22.5/setup.py
+--- PyMuPDF-1.22.5/setup.py.orig	2023-06-21 20:22:28.000000000 +0200
++++ PyMuPDF-1.22.5/setup.py	2023-06-22 09:45:45.630844000 +0200
 @@ -1,3 +1,4 @@
 +
  '''
  Overview:
  
-@@ -580,271 +581,6 @@
+@@ -576,271 +577,6 @@
      # Create local mupdf.tgz, for inclusion in sdist.
      get_mupdf_tgz()
  
@@ -46,12 +46,12 @@ Index: PyMuPDF-1.22.3/setup.py
 -        # Copy PyMuPDF's config file into mupdf. For example it #define's TOFU,
 -        # which excludes various fonts in the MuPDF binaries.
 -        if os.environ.get('PYMUPDF_SETUP_MUPDF_OVERWRITE_CONFIG') == '0':
--            # Use MuPDF default config eventually, but not yet. Eventually we'd
--            # like to do this by default.
--            log( f'Not copying fitz/_config.h to {mupdf_local}/include/mupdf/fitz/config.h because PYMUPDF_SETUP_MUPDF_OVERWRITE_CONFIG=0.')
+-            # Use MuPDF default config.
+-            log( f'Not copying fitz/_config.h to {mupdf_local}/include/mupdf/fitz/config.h.')
 -            s = os.stat( f'{mupdf_local}/include/mupdf/fitz/config.h')
 -            log( f'{mupdf_local}/include/mupdf/fitz/config.h: {s} mtime={time.strftime("%F-%T", time.gmtime(s.st_mtime))}')
 -        else:
+-            # Use our special config in MuPDF.
 -            log( f'Copying fitz/_config.h to {mupdf_local}/include/mupdf/fitz/config.h')
 -            shutil.copy2( 'fitz/_config.h', f'{mupdf_local}/include/mupdf/fitz/config.h')
 -    
@@ -278,7 +278,7 @@ Index: PyMuPDF-1.22.3/setup.py
  # Disable bogus SWIG warning 509, 'Overloaded method ... effectively ignored,
  # as it is shadowed by ...'.
  extra_swig_args.append( '-w509')
-@@ -860,9 +596,9 @@
+@@ -856,9 +592,9 @@
      "fitz._fitz",
      ["fitz/fitz.i"],
      language="c++",
@@ -293,7 +293,7 @@ Index: PyMuPDF-1.22.3/setup.py
      swig_opts=extra_swig_args,
 Index: pdfrw-0.4/pdfrw/crypt.py
 --- pdfrw-0.4/pdfrw/crypt.py.orig	2017-09-14 15:27:27.000000000 +0200
-+++ pdfrw-0.4/pdfrw/crypt.py	2023-04-30 13:58:25.867355000 +0200
++++ pdfrw-0.4/pdfrw/crypt.py	2023-06-22 09:45:15.362164000 +0200
 @@ -7,11 +7,7 @@
  import hashlib
  import struct
