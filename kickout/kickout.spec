@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_kickout      1.3.14
-%define       V_kickout_snap 20220326
+%define       V_kickout      1.3.15
+%define       V_kickout_snap 20230623
 
 #   package information
 Name:         kickout
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Development
 License:      MIT
 Version:      %{V_kickout}
-Release:      20220326
+Release:      20230623
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kickout/kickout-%{V_kickout}-%{V_kickout_snap}.tar.gz
