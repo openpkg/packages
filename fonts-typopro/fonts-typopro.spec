@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Open Source
 Version:      4.2.6
-Release:      20211011
+Release:      20230624
 
 #   list of sources
 Source0:      https://github.com/rse/typopro-dtp/archive/%{version}.tar.gz
@@ -54,8 +54,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, fontconfig
 %track
     prog fonts-typopro = {
         version   = %{version}
-        url       = https://github.com/rse/typopro-dtp/releases
-        regex     = (\d+\.\d+\.\d+)\.tar\.gz
+        url       = https://github.com/rse/typopro-dtp/tags
+        regex     = tag/(\d+\.\d+\.\d+)
     }
 
 %prep
