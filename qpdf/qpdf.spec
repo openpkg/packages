@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      Apache
-Version:      11.1.0
-Release:      20220915
+Version:      11.4.0
+Release:      20230624
 
 #   list of sources
 Source0:      https://github.com/qpdf/qpdf/releases/download/v%{version}/qpdf-%{version}.tar.gz
@@ -41,8 +41,8 @@ Patch0:       qpdf.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, cmake
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  jpeg, zlib
-PreReq:       jpeg, zlib
+BuildPreReq:  jpeg, zlib, openssl
+PreReq:       jpeg, zlib, openssl
 
 %description
      QPDF is a command-line program that does structural,
@@ -65,7 +65,7 @@ PreReq:       jpeg, zlib
     prog qpdf = {
         version   = %{version}
         url       = https://github.com/qpdf/qpdf/releases
-        regex     = qpdf-(__VER__)\.tar\.gz
+        regex     = tree/v(__VER__)
     }
 
 %prep
@@ -88,12 +88,16 @@ PreReq:       jpeg, zlib
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
         -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags}" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
-        -DCMAKE_CXX_STANDARD_LIBRARIES="-lhogweed -lnettle -lgmp" \
         -DDEFAULT_CRYPTO="openssl" \
         -DBUILD_SHARED_LIBS=OFF \
         -DBUILD_STATIC_LIBS=ON \
         -DBUILD_DOC_HTML=ON \
         -DBUILD_DOC_PDF=OFF \
+        -DREQUIRE_CRYPTO_OPENSSL=ON \
+        -DREQUIRE_CRYPTO_GNUTLS=OFF \
+        -DUSE_IMPLICIT_CRYPTO=OFF \
+        -DALLOW_CRYPTO_NATIVE=ON \
+        -DDEFAULT_CRYPTO="openssl" \
         -DINSTALL_EXAMPLES=OFF \
         ..
     %{l_make} %{l_mflags}
