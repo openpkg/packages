@@ -36,7 +36,7 @@ Class:        BASE
 Group:        XML
 License:      MIT/X11-style
 Version:      %{V_expat}
-Release:      20221026
+Release:      20230624
 
 #   list of sources
 Source0:      https://github.com/libexpat/libexpat/releases/download/R_%{V_expat_tag}/expat-%{V_expat}.tar.xz
@@ -53,9 +53,9 @@ PreReq:       zlib
 
 %track
     prog expat = {
-        version   = %{V_expat}
+        version   = %{V_expat_tag}
         url       = https://github.com/libexpat/libexpat/releases
-        regex     = expat-(__VER__)\.tar\.xz
+        regex     = tree/R_(\d+_\d+_\d+)
     }
 
 %prep
