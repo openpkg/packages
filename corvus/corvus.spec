@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      0.2.7
-Release:      20171031
+Release:      20230624
 
 #   list of sources
 Source0:      https://github.com/eleme/corvus/releases/download/v%{version}/corvus-%{version}.tar.bz2
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog corvus = {
         version   = %{version}
         url       = https://github.com/eleme/corvus/releases
-        regex     = corvus-(__VER__)\.tar\.bz2
+        regex     = tree/v(__VER__)
     }
 
 %prep
