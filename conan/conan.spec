@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_conan_base  1.52.0
-%define       V_conan_snap  20220901
+%define       V_conan_base  2.0.7
+%define       V_conan_snap  20230624
 
 #   package information
 Name:         conan
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT
 Version:      %{V_conan_base}.%{V_conan_snap}
-Release:      20220901
+Release:      20230624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/conan/conan-%{V_conan_snap}.tar.xz
@@ -55,7 +55,7 @@ PreReq:       python, python-setup
     prog conan:base = {
         version   = %{V_conan_base}
         url       = https://github.com/conan-io/conan/releases
-        regex     = (\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/(\d+\.\d+\.\d+)
     }
     prog conan:snap = {
         version   = %{V_conan_snap}
