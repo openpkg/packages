@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      1.7.15
-Release:      20210827
+Release:      20230624
 
 #   list of sources
 Source0:      https://github.com/DaveGamble/cJSON/archive/v%{version}.tar.gz
@@ -50,7 +50,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog cjson = {
         version   = %{version}
         url       = https://github.com/DaveGamble/cJSON/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = tree/v(__VER__)
     }
 
 %prep
