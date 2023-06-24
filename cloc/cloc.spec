@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      1.94
-Release:      20220706
+Version:      1.96
+Release:      20230624
 
 #   list of sources
 Source0:      https://github.com/AlDanial/cloc/releases/download/v%{version}/cloc-%{version}.pl
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-crypto, perl-regex
     prog cloc = {
         version   = %{version}
         url       = https://github.com/AlDanial/cloc/releases
-        regex     = cloc-(__VER__)\.tar\.gz
+        regex     = tree/v(__VER__)
     }
 
 %prep
