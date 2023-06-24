@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base 1.0
-%define       V_snap 20210110
+%define       V_snap 20230624
 
 #   package information
 Name:         lzfse
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compression
 License:      BSD
 Version:      %{V_base}.%{V_snap}
-Release:      20210110
+Release:      20230624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/lzfse/lzfse-%{V_snap}.tar.xz
@@ -56,8 +56,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog lzfse:base = {
         version   = %{V_base}
-        url       = https://github.com/lzfse/lzfse/releases
-        regex     = lzfse-(__VER__)\.tar\.gz
+        url       = https://github.com/lzfse/lzfse/tags
+        regex     = tag/lzfse-(__VER__)
     }
     prog lzfse:snap = {
         version   = %{V_snap}
