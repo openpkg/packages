@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      MIT
-Version:      1.78.0
-Release:      20190323
+Version:      1.83.1
+Release:      20230624
 
 #   list of sources
-Source0:      http://leptonica.com/source/leptonica-%{version}.tar.gz
+Source0:      https://github.com/DanBloomberg/leptonica/releases/download/%{version}/leptonica-%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -55,8 +55,8 @@ PreReq:       zlib, png, jpeg, tiff
 %track
     prog leptonica = {
         version   = %{version}
-        url       = http://leptonica.com/download.html
-        regex     = leptonica-(__VER__)\.tar\.gz
+        url       = https://github.com/DanBloomberg/leptonica/releases
+        regex     = tree/(\d+\.\d+\.\d+)
     }
 
 %prep
