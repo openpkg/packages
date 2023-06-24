@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      GPL
-Version:      9.1.1
-Release:      20210920
+Version:      10.2.0
+Release:      20230624
 
 #   list of sources
 Source0:      https://github.com/asciidoc-py/asciidoc-py/releases/download/%{version}/asciidoc-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, autoconf
 PreReq:       OpenPKG, openpkg >= 20160101, bash, python, docbook, libxml, libxslt
 
 %description
@@ -53,13 +53,14 @@ PreReq:       OpenPKG, openpkg >= 20160101, bash, python, docbook, libxml, libxs
     prog asciidoc = {
         version   = %{version}
         url       = https://github.com/asciidoc-py/asciidoc-py/releases
-        regex     = asciidoc-(__VER__)\.tar\.gz
+        regex     = tree/(__VER__)
     }
 
 %prep
     %setup -q
 
 %build
+    autoconf
     ./configure \
         --prefix=%{l_prefix} \
         --sysconfdir=%{l_prefix}/etc \
