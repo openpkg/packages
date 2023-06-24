@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.6
-%define       V_dist  20220616
+%define       V_dist  20230624
 
 #   package information
 Name:         pdftilecut
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      BSD
 Version:      %{V_opkg}.%{V_dist}
-Release:      20220616
+Release:      20230624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/pdftilecut/pdftilecut-%{V_dist}.tar.xz
@@ -57,7 +57,7 @@ PreReq:       qpdf
     prog pdftilecut:release = {
         version   = %{V_opkg}
         url       = https://github.com/oxplot/pdftilecut/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = tree/v(__VER__)
     }
     prog pdftilecut:snapshot = {
         version   = %{V_dist}
@@ -71,6 +71,9 @@ PreReq:       qpdf
 %build
     #   build program
     export GOPATH=`pwd`
+    export CGO_CFLAGS="%{l_cflags -O}"
+    export CGO_CPPFLAGS="%{l_cppflags}"
+    export CGO_LDFLAGS="%{l_ldflags} -lssl -lcrypto"
     cd src/github.com/oxplot/pdftilecut
     go build -v
 
