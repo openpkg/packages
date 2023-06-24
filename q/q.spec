@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_q_base  0.11.1
-%define       V_q_snap  20230331
+%define       V_q_snap  20230624
 
 #   package information
 Name:         q
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      GPL
 Version:      %{V_q_base}.%{V_q_snap}
-Release:      20230331
+Release:      20230624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/q/q-%{V_q_snap}.tar.xz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog q:base = {
         version   = %{V_q_base}
         url       = https://github.com/natesales/q/releases
-        regex     = (\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
     prog q:snap = {
         version   = %{V_q_snap}
