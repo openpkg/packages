@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_z3_base 4.12.2
-%define       V_z3_snap 20230513
+%define       V_z3_snap 20230624
 
 #   package information
 Name:         z3
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_z3_base}.%{V_z3_snap}
-Release:      20230513
+Release:      20230624
 
 #   package options
 %option       with_python  no
@@ -65,7 +65,7 @@ PreReq:       python
     prog z3:base = {
         version   = %{V_z3_base}
         url       = https://github.com/Z3Prover/z3/releases
-        regex     = z3-(__VER__)\.tar\.gz
+        regex     = tree/z3-(__VER__)
     }
     prog z3:snap = {
         version   = %{V_z3_snap}
