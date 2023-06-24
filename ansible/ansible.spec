@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.11.6
-%define       V_dist  2.11.6
+%define       V_opkg  2.15.1
+%define       V_dist  2.15.1
 
 #   package information
 Name:         ansible
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_opkg}
-Release:      20211012
+Release:      20230624
 
 #   list of sources
 Source0:      https://github.com/ansible/ansible/archive/v%{V_dist}.tar.gz
@@ -60,7 +60,7 @@ PreReq:       python, python-net, python-text, python-yaml, python-setup, python
     prog ansible = {
         version   = %{V_dist}
         url       = https://github.com/ansible/ansible/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
