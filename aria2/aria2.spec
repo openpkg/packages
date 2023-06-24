@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Web
 License:      GPL
 Version:      1.36.0
-Release:      20210828
+Release:      20230624
 
 #   list of sources
 Source0:      https://github.com/tatsuhiro-t/aria2/releases/download/release-%{version}/aria2-%{version}.tar.xz
@@ -54,7 +54,7 @@ PreReq:       openssl, libxml, ares
     prog aria2 = {
         version   = %{version}
         url       = https://github.com/tatsuhiro-t/aria2/releases
-        regex     = aria2-(\d(\.\d+)+)\.tar\.xz
+        regex     = tree/release-(\d(\.\d+)+)
     }
 
 %prep
