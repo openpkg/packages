@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base 0.8.4
-%define       V_snap 20201221
+%define       V_snap 20230624
 
 #   package information
 Name:         vcdiff
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Patching
 License:      Apache
 Version:      %{V_base}.%{V_snap}
-Release:      20201221
+Release:      20230624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vcdiff/vcdiff-%{V_snap}.tar.xz
@@ -57,8 +57,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog vcdiff:base = {
         version   = %{V_base}
-        url       = https://github.com/google/open-vcdiff/releases
-        regex     = open-vcdiff-(__VER__)\.tar\.gz
+        url       = https://github.com/google/open-vcdiff/tags
+        regex     = tag/openvcdiff-(__VER__)
     }
     prog vcdiff:snap = {
         version   = %{V_snap}
