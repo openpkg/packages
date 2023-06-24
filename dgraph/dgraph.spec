@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_dgraph_base}.%{V_dgraph_snap}
-Release:      20230618
+Release:      20230624
 
 #   package options
 %option       with_zero    yes
@@ -66,7 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog dgraph = {
         version   = %{V_dgraph_base}
         url       = https://github.com/dgraph-io/dgraph/releases
-        regex     = v(\d+\.\d+(?:\.\d+)?)\.tar\.gz
+        regex     = tree/v(\d+\.\d+(?:\.\d+)?)
     }
 
 %prep
