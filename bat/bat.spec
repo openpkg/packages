@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      0.23.0
-Release:      20230327
+Release:      20230624
 
 #   list of sources
 Source0:      https://github.com/sharkdp/bat/archive/v%{version}.tar.gz
@@ -51,7 +51,7 @@ PreReq:       libgit2
     prog bat = {
         version   = %{version}
         url       = https://github.com/sharkdp/bat/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = tree/v(__VER__)
     }
 
 %prep
