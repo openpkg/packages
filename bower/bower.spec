@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_bower}
-Release:      20210119
+Release:      20230624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/bower/bower-%{V_bower}-%{V_bower_snap}.tar.gz
@@ -61,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, git
     prog bower = {
         version   = %{version}
         url       = https://github.com/bower/bower/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
