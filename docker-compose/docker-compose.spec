@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_docker_compose_base}.%{V_docker_compose_snap}
-Release:      20230622
+Release:      20230624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker-compose/docker-compose-%{V_docker_compose_snap}.tar.xz
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, docker
     prog docker-compose = {
         version   = %{V_docker_compose_base}
         url       = https://github.com/docker/compose/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
