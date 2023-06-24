@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      3.0.0
-Release:      20211123
+Version:      3.1.42
+Release:      20230624
 
 #   list of sources
 Source0:      https://github.com/kripken/emscripten/archive/%{version}.tar.gz
@@ -53,8 +53,8 @@ PreReq:       llvm, node, python
 %track
     prog emscripten = {
         version   = %{version}
-        url       = https://github.com/kripken/emscripten/releases
-        regex     = (\d+\.\d+\.\d+)\.tar\.gz
+        url       = https://github.com/emscripten-core/emscripten/tags
+        regex     = tag/(\d+\.\d+\.\d+)
     }
 
 %prep
