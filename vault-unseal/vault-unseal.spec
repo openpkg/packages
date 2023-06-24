@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.3.0
-%define       V_dist  20230102
+%define       V_dist  20230624
 
 #   package information
 Name:         vault-unseal
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20230102
+Release:      20230624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vault-unseal/vault-unseal-%{V_dist}.tar.xz
@@ -65,7 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog vault-unseal:release = {
         version   = %{V_opkg}
         url       = https://github.com/lrstanley/vault-unseal/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
     prog vault-unseal:snapshot = {
         version   = %{V_dist}
