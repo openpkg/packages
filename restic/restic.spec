@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  0.15.2
-%define       V_dist  20230425
+%define       V_dist  20230624
 
 #   package information
 Name:         restic
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20230425
+Release:      20230624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/restic/restic-%{V_dist}.tar.xz
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog restic:release = {
         version   = %{V_opkg}
         url       = https://github.com/restic/restic/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
     prog restic:snapshot = {
         version   = %{V_dist}
