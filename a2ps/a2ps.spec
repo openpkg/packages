@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Postscript
 License:      GPL
-Version:      4.14
-Release:      20150117
+Version:      4.15.5
+Release:      20230624
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/a2ps/a2ps-%{version}.tar.gz
@@ -40,6 +40,8 @@ Source0:      http://ftp.gnu.org/gnu/a2ps/a2ps-%{version}.tar.gz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, psutils, flex, bison
 PreReq:       OpenPKG, openpkg >= 20160101, psutils
+BuildPreReq:  libpaper
+PreReq:       libpaper
 
 %description
     a2ps is an Any to PostScript filter. It started as a Text to
@@ -61,6 +63,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, psutils
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
