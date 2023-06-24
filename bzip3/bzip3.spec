@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Compression
 License:      LGPL
 Version:      1.3.1
-Release:      20230521
+Release:      20230624
 
 #   list of sources
 Source0:      https://github.com/kspalaiologos/bzip3/releases/download/%{version}/bzip3-%{version}.tar.gz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog bzip3 = {
         version   = %{version}
         url       = https://github.com/kspalaiologos/bzip3/releases
-        regex     = bzip3-(__VER__)\.tar\.gz
+        regex     = tree/(__VER__)
     }
 
 %prep
