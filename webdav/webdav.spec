@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  4.2.0
-%define       V_dist  20220601
+%define       V_dist  20230624
 
 #   package information
 Name:         webdav
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20220601
+Release:      20230624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/webdav/webdav-%{V_dist}.tar.xz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog webdav:release = {
         version   = %{V_opkg}
         url       = https://github.com/hacdias/webdav/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = tree/v(__VER__)
     }
     prog webdav:snapshot = {
         version   = %{V_dist}
