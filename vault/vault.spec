@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_vault_opkg 1.11.3
-%define       V_vault_base 1.11.3
-%define       V_vault_snap 20220901
+%define       V_vault_opkg 1.14.0
+%define       V_vault_base 1.14.0
+%define       V_vault_snap 20230624
 
 #   package information
 Name:         vault
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_vault_opkg}.%{V_vault_snap}
-Release:      20220901
+Release:      20230624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vault/vault-%{V_vault_snap}.tar.xz
@@ -60,7 +60,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, cfssl
     prog vault:release = {
         version   = %{V_vault_base}
         url       = https://github.com/hashicorp/vault/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
     prog vault:snapshot = {
         version   = %{V_vault_snap}
