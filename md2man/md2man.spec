@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  2.0.2
-%define       V_snap  20220425
+%define       V_snap  20230624
 
 #   package information
 Name:         md2man
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      %{V_base}
-Release:      20220425
+Release:      20230624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/md2man/md2man-%{V_snap}.tar.xz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog md2man:base = {
         version   = %{V_base}
         url       = https://github.com/cpuguy83/go-md2man/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = tree/v(__VER__)
     }
     prog md2man:snap = {
         version   = %{V_snap}
