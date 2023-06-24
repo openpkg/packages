@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      0.8.1
-Release:      20230614
+Release:      20230624
 
 #   list of sources
 Source0:      https://github.com/duckdb/duckdb/archive/refs/tags/v%{version}.tar.gz
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog duckdb = {
         version   = %{version}
         url       = https://github.com/duckdb/duckdb/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = tree/v(__VER__)
     }
 
 %prep
