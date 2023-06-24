@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Audio
 License:      Fraunhofer
 Version:      2.0.2
-Release:      20210429
+Release:      20230624
 
 #   list of sources
 Source0:      https://github.com/mstorsjo/fdk-aac/archive/v%{version}.tar.gz
@@ -49,8 +49,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog fdk-aac = {
         version   = %{version}
-        url       = https://github.com/mstorsjo/fdk-aac/releases
-        regex     = v(__VER__)\.tar\.gz
+        url       = https://github.com/mstorsjo/fdk-aac/tags
+        regex     = tag/v(__VER__)
     }
 
 %prep
