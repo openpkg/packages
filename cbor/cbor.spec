@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_cbor      8.1.0
-%define       V_cbor_snap 20230618
+%define       V_cbor      9.0.0
+%define       V_cbor_snap 20230624
 
 #   package information
 Name:         cbor
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Libraries
 License:      MIT
 Version:      %{V_cbor}
-Release:      20230618
+Release:      20230624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cbor/cbor-%{V_cbor}-%{V_cbor_snap}.tar.gz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, git
     prog cbor:release = {
         version   = %{V_cbor}
         url       = https://github.com/hildjj/node-cbor/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = tree/v(__VER__)
     }
     prog cbor:snapshot = {
         version   = %{V_cbor_snap}
