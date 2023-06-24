@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      MIT
-Version:      1.6.5
-Release:      20210902
+Version:      1.6.6
+Release:      20230624
 
 #   list of sources
 Source0:      https://github.com/rse/dotfiles/archive/%{version}.tar.gz
@@ -54,8 +54,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, bash, tmux, vim, vifm, less, git
 %track
     prog dotfiles = {
         version   = %{version}
-        url       = https://github.com/rse/dotfiles/releases
-        regex     = (__VER__)\.tar\.gz
+        url       = https://github.com/rse/dotfiles/tags
+        regex     = tag/(__VER__)
     }
 
 %prep
