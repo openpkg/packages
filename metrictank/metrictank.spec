@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.1.0
-%define       V_dist  20210114
+%define       V_opkg  1.1
+%define       V_dist  20230624
 
 #   package information
 Name:         metrictank
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}.%{V_dist}
-Release:      20210114
+Release:      20230624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/metrictank/metrictank-%{V_dist}.tar.xz
@@ -55,7 +55,7 @@ PreReq:       cassandra
     prog metrictank:release = {
         version   = %{V_opkg}
         url       = https://github.com/grafana/metrictank/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = tree/v(\d+\.\d+)
     }
     prog metrictank:snapshot = {
         version   = %{V_dist}
