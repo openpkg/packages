@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   1.21.0
-%define       V_dist   20211107
-%define       V_python 3.10
+%define       V_opkg   2.6.0
+%define       V_dist   20230624
+%define       V_python 3.11
 
 #   package information
 Name:         certbot
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Apache
 Version:      %{V_opkg}
-Release:      20211107
+Release:      20230624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/certbot/certbot-%{V_dist}.tar.xz
@@ -66,7 +66,7 @@ PreReq:       python-setup, python-crypto
     prog certbot = {
         version   = %{V_dist}
         url       = https://github.com/certbot/certbot/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
@@ -125,6 +125,7 @@ PreReq:       python-setup, python-crypto
 
     #   create run-time directories
     %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/etc/rc.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/apache/apache.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/nginx/nginx.d \
         $RPM_BUILD_ROOT%{l_prefix}/etc/certbot/renewal-hooks/pre \
