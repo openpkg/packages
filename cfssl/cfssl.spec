@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20230618
+Release:      20230624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/cfssl/cfssl-%{V_dist}.tar.xz
@@ -60,7 +60,7 @@ PreReq:       libtool
     prog cfssl:release = {
         version   = %{V_opkg}
         url       = https://github.com/cloudflare/cfssl/releases
-        regex     = (\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
     prog cfssl:snapshot = {
         version   = %{V_dist}
