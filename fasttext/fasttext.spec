@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base  0.9.2
-%define       V_snap  20210829
+%define       V_snap  20230625
 
 #   package information
 Name:         fasttext
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      BSD
 Version:      %{V_base}.%{V_snap}
-Release:      20210829
+Release:      20230625
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fasttext/fasttext-%{V_snap}.tar.xz
@@ -62,7 +62,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog fasttext:base = {
         version   = %{V_base}
         url       = https://github.com/facebookresearch/fastText/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = tree/v(__VER__)
     }
     prog fasttext:snap = {
         version   = %{V_snap}
