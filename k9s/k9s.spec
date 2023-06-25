@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_k9s_base  0.27.4
-%define       V_k9s_snap  20230509
+%define       V_k9s_snap  20230625
 
 #   package information
 Name:         k9s
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_k9s_base}.%{V_k9s_snap}
-Release:      20230509
+Release:      20230625
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/k9s/k9s-%{V_k9s_snap}.tar.xz
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog k9s = {
         version   = %{V_k9s_base}
         url       = https://github.com/derailed/k9s/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
