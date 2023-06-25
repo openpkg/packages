@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg 0.6.22
-%define       V_dist 0.6.22
-%define       V_snap 20220812
+%define       V_opkg 0.6.25
+%define       V_dist 0.6.25
+%define       V_snap 20230625
 
 #   package information
 Name:         fn
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20220812
+Release:      20230625
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fn/fn-%{V_snap}.tar.xz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog fn = {
         version   = %{V_dist}
         url       = https://github.com/fnproject/cli/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = tree/(__VER__)
     }
 
 %prep
