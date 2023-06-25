@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      GPL
-Version:      2.13.0
-Release:      20230211
+Version:      2.13.1
+Release:      20230625
 
 #   list of sources
 Source0:      http://download-mirror.savannah.gnu.org/releases/freetype/freetype-%{version}.tar.gz
