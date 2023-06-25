@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Development
 License:      GPL
 Version:      1.96
-Release:      20230624
+Release:      20230625
 
 #   list of sources
 Source0:      https://github.com/AlDanial/cloc/releases/download/v%{version}/cloc-%{version}.pl
@@ -49,7 +49,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, perl, perl-crypto, perl-regex
     prog cloc = {
         version   = %{version}
         url       = https://github.com/AlDanial/cloc/releases
-        regex     = tree/v(__VER__)
+        regex     = tree/v(\d+\.\d+)
     }
 
 %prep
