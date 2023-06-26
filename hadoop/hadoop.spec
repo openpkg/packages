@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.3.5
-%define       V_dist 3.3.5
+%define       V_opkg 3.3.6
+%define       V_dist 3.3.6
 
 #   package information
 Name:         hadoop
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}
-Release:      20230324
+Release:      20230626
 
 #   list of sources
 Source0:      http://www.apache.org/dist/hadoop/common/hadoop-%{V_dist}/hadoop-%{V_dist}.tar.gz
