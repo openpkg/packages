@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Typesetting
 License:      GPL
-Version:      1.22.4
-Release:      20181223
+Version:      1.23.0
+Release:      20230708
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/groff/groff-%{version}.tar.gz
