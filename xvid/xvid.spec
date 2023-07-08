@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      1.3.5
-Release:      20171212
+Version:      1.3.7
+Release:      20230708
 
 #   package options
 %option       with_asm  no
 
 #   list of sources
-Source0:      http://downloads.xvid.org/downloads/xvidcore-%{version}.tar.bz2
+Source0:      https://downloads.xvid.org/downloads/xvidcore-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
@@ -54,7 +54,7 @@ BuildPreReq:  nasm
 %track
     prog xvid = {
         version   = %{version}
-        url       = http://www.xvid.org/downloads.html
+        url       = https://labs.xvid.com/source/
         regex     = xvidcore-(\d+\.\d+\.\d+)\.tar\.bz2
     }
 
