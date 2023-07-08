@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   23.1
-%define       V_real   23.1
-%define       V_subdir 23.1
+%define       V_opkg   26.0
+%define       V_real   26.0
+%define       V_subdir 26.0
 
 #   package information
 Name:         erlang
@@ -37,7 +37,10 @@ Class:        PLUS
 Group:        Language
 License:      Erlang Public License
 Version:      %{V_opkg}
-Release:      20200925
+Release:      20230708
+
+#   package options
+%option       with_jit no
 
 #   list of sources
 Source0:      http://www.erlang.org/download/otp_src_%{V_real}.tar.gz
@@ -45,7 +48,7 @@ Source1:      http://www.erlang.org/download/otp_doc_man_%{V_real}.tar.gz
 Patch0:       erlang.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, m4
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, m4
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl
 PreReq:       openssl
@@ -69,14 +72,21 @@ PreReq:       openssl
 
 %build
     CC="%{l_cc}" \
+    CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
+    CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="-I`pwd`/erts/emulator/pcre -I`pwd`/erts/emulator/beam %{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     JAVAC="false" \
     ./configure \
         --prefix=%{l_prefix} \
-        --with-ssl=%{l_prefix}
-    %{l_make} %{l_mflags}
+        --with-ssl=%{l_prefix} \
+%if "%{with_jit}" == "yes"
+        --enable-jit
+%else
+        --disable-jit
+%endif
+    %{l_make} %{l_mflags -O}
 
 %install
     %{l_make} %{l_mflags} install INSTALL_PREFIX=$RPM_BUILD_ROOT

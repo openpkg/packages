@@ -24,17 +24,6 @@ Index: lib/erl_interface/src/connect/ei_resolve.c
  #ifdef HAVE_GETHOSTBYNAME_R
  
  int ei_init_resolve(void)
-Index: lib/hipe/regalloc/Makefile
---- lib/hipe/regalloc/Makefile.orig	2019-09-17 11:26:03.000000000 +0200
-+++ lib/hipe/regalloc/Makefile	2019-09-17 20:25:43.718075000 +0200
-@@ -47,7 +47,6 @@
- 	  hipe_node_sets hipe_spillcost hipe_reg_worklists \
- 	  hipe_adj_list \
- 	  hipe_temp_map \
--	  hipe_optimistic_regalloc \
- 	  hipe_coalescing_regalloc \
- 	  hipe_graph_coloring_regalloc \
- 	  hipe_range_split \
 Index: lib/wx/configure
 --- lib/wx/configure.orig	2019-09-17 20:25:43.719094000 +0200
 +++ lib/wx/configure	2019-09-17 20:26:42.878662000 +0200
