@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_opkg 24.0.3
+%define       V_opkg 24.0.4
 %define       V_snap 20230708
 
 #   package information
