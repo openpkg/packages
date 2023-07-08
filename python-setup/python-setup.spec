@@ -29,11 +29,12 @@
 %define       V_setuptools_rust  1.6.0
 %define       V_pip              23.1.2
 %define       V_pbr              5.11.1
-%define       V_cython           0.29.35
+%define       V_cython           0.29.36
 %define       V_incremental      21.3.0
 %define       V_dev              0.4.0
 %define       V_wheel            0.40.0
 %define       V_packaging        21.3
+%define       V_flit             3.9.0
 
 #   package information
 Name:         python-setup
@@ -46,7 +47,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20230619
+Release:      20230708
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
@@ -60,6 +61,8 @@ Source7:      https://files.pythonhosted.org/packages/source/d/dev/dev-%{V_dev}.
 Source8:      https://files.pythonhosted.org/packages/source/w/wheel/wheel-%{V_wheel}.tar.gz
 Source9:      https://files.pythonhosted.org/packages/source/p/packaging/packaging-%{V_packaging}.tar.gz
 Source10:     https://files.pythonhosted.org/packages/source/s/semantic_version/semantic_version-%{V_semantic_version}.tar.gz
+Source11:     https://files.pythonhosted.org/packages/source/f/flit/flit-%{V_flit}.tar.gz
+Source12:     https://files.pythonhosted.org/packages/source/f/flit_core/flit_core-%{V_flit}.tar.gz
 Patch0:       python-setup.patch
 
 #   build information
@@ -125,6 +128,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         url       = http://pypi.python.org/pypi/semantic_version/
         regex     = semantic_version-(__VER__)\.tar\.gz
     }
+    prog python-setup:flit = {
+        version   = %{V_flit}
+        url       = http://pypi.python.org/pypi/flit/
+        regex     = flit-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -138,6 +146,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
+    %setup -q -T -D -a 11
+    %setup -q -T -D -a 12
     %patch -p0
 
 %build
@@ -203,6 +213,24 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
+    ) || exit $?
+    (   cd flit_core-%{V_flit}
+        HOME=`pwd` %{l_prefix}/bin/python \
+            -m pip install \
+            --root=$RPM_BUILD_ROOT \
+            --prefix=%{l_prefix} \
+            --ignore-installed \
+            --no-deps \
+            .
+    ) || exit $?
+    (   cd flit-%{V_flit}
+        HOME=`pwd` %{l_prefix}/bin/python \
+            -m pip install \
+            --root=$RPM_BUILD_ROOT \
+            --prefix=%{l_prefix} \
+            --ignore-installed \
+            --no-deps \
+            .
     ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
