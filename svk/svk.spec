@@ -29,7 +29,7 @@
 %define       V_perlio_via_dynamic     0.13
 %define       V_perlio_via_symlink     0.05
 %define       V_perlio_via_trap        0.09
-%define       V_perlio_eol             0.18
+%define       V_perlio_eol             0.19
 %define       V_io_digest              0.11
 %define       V_algorithm_annotate     0.10
 %define       V_file_type              0.22
@@ -47,7 +47,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_svk}
-Release:      20230430
+Release:      20230709
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/C/CL/CLKAO/SVK-v%{V_svk}.tar.gz
