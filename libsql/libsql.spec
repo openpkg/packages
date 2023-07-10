@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      0.2.1
-Release:      20230407
+Release:      20230710
 
 #   package options
 %option       with_debug           no
@@ -74,7 +74,7 @@ Conflicts:    sqlite
     prog libsql = {
         version   = %{version}
         url       = https://github.com/libsql/libsql/releases
-        regex     = libsql-(\d+)\.tar\.gz
+        regex     = tree/libsql-(\d+\.\d+\.\d+)
     }
 
 %prep
