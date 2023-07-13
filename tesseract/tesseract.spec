@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  5.3.1
-%define       V_dist  5.3.1
+%define       V_opkg  5.3.2
+%define       V_dist  5.3.2
 
 #   package information
 Name:         tesseract
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      Apache
 Version:      %{V_opkg}
-Release:      20230624
+Release:      20230713
 
 #   list of sources
 Source0:      https://github.com/tesseract-ocr/tesseract/archive/%{V_dist}.tar.gz
