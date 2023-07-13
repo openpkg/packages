@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.70.0
-%define       V_dist 1.70.0
+%define       V_opkg 1.71.0
+%define       V_dist 1.71.0
 
 #   package information
 Name:         rust
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT/Apache
 Version:      %{V_opkg}
-Release:      20230603
+Release:      20230713
 
 #   list of sources
 Source0:      https://static.rust-lang.org/dist/rust-%{V_dist}-x86_64-unknown-linux-gnu.tar.gz
@@ -80,6 +80,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
             --destdir=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/src
     mv  $RPM_BUILD_ROOT%{l_prefix}/share/man \
         $RPM_BUILD_ROOT%{l_prefix}/man
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
