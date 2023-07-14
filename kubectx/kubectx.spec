@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.9.4
-%define       V_dist  20221212
+%define       V_opkg  0.9.5
+%define       V_dist  20230715
 
 #   package information
 Name:         kubectx
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      Apache
 Version:      %{V_opkg}.%{V_dist}
-Release:      20221217
+Release:      20230715
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kubectx/kubectx-%{V_dist}.tar.xz
