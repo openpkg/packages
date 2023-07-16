@@ -28,7 +28,7 @@
 #   package information
 Name:         task
 Summary:      Task Runner
-URL:          https://taskfile.org/
+URL:          https://taskfile.dev/
 Vendor:       Andrey Nering
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT
 Version:      %{V_opkg}
-Release:      20230708
+Release:      20230716
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/task/task-%{V_dist}.tar.xz
