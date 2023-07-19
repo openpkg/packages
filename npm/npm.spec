@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_npm     9.8.0
+%define       V_npm     9.8.1
 %define       V_node20  20.4.0
 %define       V_node18  18.16.1
 %define       V_node16  16.20.1
@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20230708
+Release:      20230720
 
 #   list of sources
 Source0:      https://github.com/npm/cli/archive/v%{V_npm}.tar.gz
@@ -150,6 +150,9 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
     rm -f AUTHORS CHANGELOG.md CONTRIBUTING.md LICENSE README.md
     rm -f node_modules/columnify/node_modules/.bin/strip-ansi
     rm -f node_modules/request/node_modules/har-validator/node_modules/chalk/node_modules/.bin/strip-ansi
+    mkdir -p node_modules/@npmcli/config
+    cp -rp workspaces/config/* node_modules/@npmcli/config/
+    rm -rf workspaces/arborist/test
     cp -rp * \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/npm/
 
