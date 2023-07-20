@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_base        9.3
-%define       V_portable    p1
+%define       V_portable    p2
 %define       V_connect     100
 
 #   package information
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        SSH
 License:      BSD
 Version:      %{V_base}%{V_portable}
-Release:      20230320
+Release:      20230720
 
 #   package options
 %option       with_fsl          yes

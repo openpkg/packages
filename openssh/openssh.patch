@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2022-10-03 16:51:42.000000000 +0200
-+++ Makefile.in	2022-10-05 20:04:33.140752000 +0200
+--- Makefile.in.orig	2023-07-19 08:31:34.000000000 +0200
++++ Makefile.in	2023-07-20 16:54:30.371244000 +0200
 @@ -377,7 +377,7 @@
  	$(AUTORECONF)
  	-rm -rf autom4te.cache .depend.bak
@@ -11,8 +11,8 @@ Index: Makefile.in
  install-nosysconf: $(CONFIGFILES) $(MANPAGES) $(TARGETS) install-files
  
 Index: auth-pam.c
---- auth-pam.c.orig	2022-10-03 16:51:42.000000000 +0200
-+++ auth-pam.c	2022-10-05 20:04:33.141736000 +0200
+--- auth-pam.c.orig	2023-07-19 08:31:34.000000000 +0200
++++ auth-pam.c	2023-07-20 16:54:30.371827000 +0200
 @@ -69,7 +69,7 @@
  
  #if !defined(SSHD_PAM_SERVICE)
@@ -23,8 +23,8 @@ Index: auth-pam.c
  
  /* OpenGroup RFC86.0 and XSSO specify no "const" on arguments */
 Index: openbsd-compat/bsd-openpty.c
---- openbsd-compat/bsd-openpty.c.orig	2022-10-03 16:51:42.000000000 +0200
-+++ openbsd-compat/bsd-openpty.c	2022-10-05 20:04:33.146292000 +0200
+--- openbsd-compat/bsd-openpty.c.orig	2023-07-19 08:31:34.000000000 +0200
++++ openbsd-compat/bsd-openpty.c	2023-07-20 16:54:30.372152000 +0200
 @@ -72,7 +72,7 @@
  #define O_NOCTTY 0
  #endif
@@ -35,9 +35,9 @@ Index: openbsd-compat/bsd-openpty.c
  openpty_streams(int *amaster, int *aslave)
  {
 Index: session.c
---- session.c.orig	2022-10-03 16:51:42.000000000 +0200
-+++ session.c	2022-10-05 20:04:33.146698000 +0200
-@@ -110,6 +110,10 @@
+--- session.c.orig	2023-07-19 08:31:34.000000000 +0200
++++ session.c	2023-07-20 16:54:30.372818000 +0200
+@@ -109,6 +109,10 @@
  	  c[sizeof(INTERNAL_SFTP_NAME) - 1] == ' ' || \
  	  c[sizeof(INTERNAL_SFTP_NAME) - 1] == '\t'))
  
@@ -48,7 +48,7 @@ Index: session.c
  /* func */
  
  Session *session_new(void);
-@@ -660,6 +664,20 @@
+@@ -659,6 +663,20 @@
  	int ret;
  	const char *forced = NULL, *tty = NULL;
  	char session_type[1024];
@@ -69,7 +69,7 @@ Index: session.c
  
  	if (options.adm_forced_command) {
  		original_command = command;
-@@ -722,6 +740,8 @@
+@@ -721,6 +739,8 @@
  		ret = do_exec_no_pty(ssh, s, command);
  
  	original_command = NULL;
@@ -79,11 +79,11 @@ Index: session.c
  	/*
  	 * Clear loginmsg: it's the child's responsibility to display
 Index: version.h
---- version.h.orig	2022-10-03 16:51:42.000000000 +0200
-+++ version.h	2022-10-05 20:04:33.146389000 +0200
+--- version.h.orig	2023-07-20 16:54:30.373123000 +0200
++++ version.h	2023-07-20 16:54:44.905477000 +0200
 @@ -3,4 +3,4 @@
- #define SSH_VERSION	"OpenSSH_9.1"
+ #define SSH_VERSION	"OpenSSH_9.3"
  
- #define SSH_PORTABLE	"p1"
+ #define SSH_PORTABLE	"p2"
 -#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE
 +#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE " @l_openpkg_release@"
