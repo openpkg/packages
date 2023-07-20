@@ -150,10 +150,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
     rm -f AUTHORS CHANGELOG.md CONTRIBUTING.md LICENSE README.md
     rm -f node_modules/columnify/node_modules/.bin/strip-ansi
     rm -f node_modules/request/node_modules/har-validator/node_modules/chalk/node_modules/.bin/strip-ansi
-    mkdir -p node_modules/@npmcli/config
-    cp -rp workspaces/config/* node_modules/@npmcli/config/
-    cp -rp workspaces/lib* node_modules/
+    mkdir -p node_modules/@npmcli
+    cp -rp workspaces/config node_modules/@npmcli/
     rm -rf workspaces/arborist/test
+    cp -rp workspaces/arborist node_modules/@npmcli/
+    cp -rp workspaces/lib* node_modules/
     cp -rp * \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/npm/
 
