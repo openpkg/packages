@@ -152,6 +152,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
     rm -f node_modules/request/node_modules/har-validator/node_modules/chalk/node_modules/.bin/strip-ansi
     mkdir -p node_modules/@npmcli/config
     cp -rp workspaces/config/* node_modules/@npmcli/config/
+    cp -rp workspaces/lib* node_modules/
     rm -rf workspaces/arborist/test
     cp -rp * \
         $RPM_BUILD_ROOT%{l_prefix}/lib/node/pkg/npm/
