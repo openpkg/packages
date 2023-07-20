@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  12.8.4
-%define       V_dist  20201012
+%define       V_opkg  12.10.0
+%define       V_dist  20230720
 
 #   package information
 Name:         vegeta
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20201012
+Release:      20230720
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vegeta/vegeta-%{V_dist}.tar.xz
@@ -67,16 +67,18 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    rm -f src/github.com/tsenart/vegeta/attack_windows.go
-    rm -f src/github.com/tsenart/vegeta/report_windows.go
-    go build -v -o vegeta src/github.com/tsenart/vegeta/*.go
+    cd src/github.com/tsenart/vegeta
+    rm -f attack_windows.go
+    rm -f report_windows.go
+    go build -v -o vegeta *.go
 
 %install
     #   install program
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
-        vegeta $RPM_BUILD_ROOT%{l_prefix}/bin/
+        src/github.com/tsenart/vegeta/vegeta \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
