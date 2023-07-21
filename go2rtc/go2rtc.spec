@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_go2rtc_base  1.6.0
-%define       V_go2rtc_snap  20230713
+%define       V_go2rtc_base  1.6.2
+%define       V_go2rtc_snap  20230721
 
 #   package information
 Name:         go2rtc
@@ -36,12 +36,13 @@ Class:        EVAL
 Group:        Multimedia
 License:      MIT
 Version:      %{V_go2rtc_base}.%{V_go2rtc_snap}
-Release:      20230713
+Release:      20230721
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/go2rtc/go2rtc-%{V_go2rtc_snap}.tar.xz
 Source1:      go2rtc.yaml
 Source2:      rc.go2rtc
+Patch0:       go2rtc.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -65,6 +66,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, ffmpeg
 
 %prep
     %setup -q -n go2rtc
+    %patch -p0
 
 %build
     #   build program
