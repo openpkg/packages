@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  12.10.0
-%define       V_dist  20230720
+%define       V_opkg  12.11.0
+%define       V_dist  20230728
 
 #   package information
 Name:         vegeta
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20230720
+Release:      20230728
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vegeta/vegeta-%{V_dist}.tar.xz
