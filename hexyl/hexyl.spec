@@ -35,7 +35,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Terminal
 License:      MIT
-Version:      0.13.0
+Version:      %{V_opkg}
 Release:      20230728
 
 #   list of sources
