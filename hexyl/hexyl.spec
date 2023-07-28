@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.13.0
-%define       V_snap 20230617
+%define       V_opkg 0.13.1
+%define       V_snap 20230728
 
 #   package information
 Name:         hexyl
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      MIT
 Version:      0.13.0
-Release:      20230617
+Release:      20230728
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/hexyl/hexyl-%{V_snap}.tar.xz
