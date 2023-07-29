@@ -39,7 +39,7 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20230721
+Release:      20230729
 
 #   list of sources
 Source0:      https://github.com/npm/cli/archive/v%{V_npm}.tar.gz
@@ -61,7 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
     prog npm:npm = {
         version   = %{V_npm}
         url       = https://github.com/npm/cli/releases
-        regex     = /v(__VER__)
+        regex     = tree/v(\d+\.\d+\.\d+)[""]
     }
     prog npm:node20 = {
         version   = %{V_node20}
