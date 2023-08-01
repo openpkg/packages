@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg    1.1.1u
-%define       V_openssl 1.1.1u
+%define       V_opkg    1.1.1v
+%define       V_openssl 1.1.1v
 %define       V_zlib    1.2.13
 
 #   package information
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_opkg}
-Release:      20230531
+Release:      20230801
 
 #   package options
 %option       with_zlib     no
