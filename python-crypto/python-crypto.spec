@@ -30,7 +30,7 @@
 %define       V_pyasn1_modules   0.2.8
 %define       V_ndg_httpsclient  0.5.1
 %define       V_pynacl           1.5.0
-%define       V_libnacl          2.0.0
+%define       V_libnacl          2.1.0
 %define       V_service_identity 18.1.0
 %define       V_asn1crypto       1.5.1
 %define       V_certifi          2023.7.22
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20230805
+Release:      20230808
 
 #   package options
 %option       with_libnacl      no
