@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 7.0.12
-%define       V_dist 7.0.12
+%define       V_opkg 7.2.0
+%define       V_dist 7.2.0
 
 #   package information
 Name:         redis
@@ -43,7 +43,7 @@ Release:      20230825
 %option       with_tls      no
 
 #   list of sources
-Source0:      http://download.redis.io/releases/redis-%{V_dist}.tar.gz
+Source0:      https://github.com/redis/redis/archive/%{V_dist}.tar.gz
 Source1:      rc.redis
 Source2:      redis.conf
 Source3:      redis.master.conf
@@ -76,8 +76,8 @@ PreReq:       stunnel
 %track
     prog redis = {
         version   = %{V_dist}
-        url       = http://redis.io/download
-        regex     = redis-(\d+\.\d+\.\d+)\.tar\.gz
+        url       = https://github.com/redis/redis/releases
+        regex     = tree/(\d+\.\d+(\.\d+)?)
     }
 
 %prep

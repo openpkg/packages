@@ -1,7 +1,7 @@
 Index: deps/Makefile
---- deps/Makefile.orig	2022-04-29 15:55:13.948951000 +0200
-+++ deps/Makefile	2022-04-29 15:55:41.226160000 +0200
-@@ -71,7 +71,7 @@
+--- deps/Makefile.orig	2023-08-15 11:38:36.000000000 +0200
++++ deps/Makefile	2023-08-25 23:47:01.457508000 +0200
+@@ -79,7 +79,7 @@
  	LUA_CFLAGS= -D__C99FEATURES__=1
  endif
  
@@ -11,8 +11,8 @@ Index: deps/Makefile
  ifeq ($(LUA_DEBUG),yes)
  	LUA_CFLAGS+= -O0 -g -DLUA_USE_APICHECK
 Index: deps/linenoise/Makefile
---- deps/linenoise/Makefile.orig	2022-04-27 15:32:17.000000000 +0200
-+++ deps/linenoise/Makefile	2022-04-29 15:55:13.949142000 +0200
+--- deps/linenoise/Makefile.orig	2023-08-15 11:38:36.000000000 +0200
++++ deps/linenoise/Makefile	2023-08-25 23:47:01.457583000 +0200
 @@ -1,6 +1,6 @@
  STD=
 -WARN= -Wall
@@ -23,9 +23,9 @@ Index: deps/linenoise/Makefile
  R_CFLAGS= $(STD) $(WARN) $(OPT) $(DEBUG) $(CFLAGS)
  R_LDFLAGS= $(LDFLAGS)
 Index: src/Makefile
---- src/Makefile.orig	2022-04-27 15:32:17.000000000 +0200
-+++ src/Makefile	2022-04-29 15:55:13.949311000 +0200
-@@ -20,7 +20,7 @@
+--- src/Makefile.orig	2023-08-15 11:38:36.000000000 +0200
++++ src/Makefile	2023-08-25 23:47:22.696102000 +0200
+@@ -29,7 +29,7 @@
  NODEPS:=clean distclean
  
  # Default settings
@@ -34,18 +34,18 @@ Index: src/Makefile
  
  # Use -Wno-c11-extensions on clang, either where explicitly used or on
  # platforms we can assume it's being used.
-@@ -31,7 +31,7 @@
+@@ -40,7 +40,7 @@
    STD+=-Wno-c11-extensions
  endif
  endif
--WARN=-Wall -W -Wno-missing-field-initializers
-+WARN=-Wno-missing-field-initializers
+-WARN=-Wall -W -Wno-missing-field-initializers -Werror=deprecated-declarations -Wstrict-prototypes
++WARN=-Wno-missing-field-initializers -Werror=deprecated-declarations -Wstrict-prototypes
  OPT=$(OPTIMIZATION)
  
  # Detect if the compiler supports C11 _Atomic.
 Index: src/mkreleasehdr.sh
---- src/mkreleasehdr.sh.orig	2022-04-27 15:32:17.000000000 +0200
-+++ src/mkreleasehdr.sh	2022-04-29 15:55:13.949410000 +0200
+--- src/mkreleasehdr.sh.orig	2023-08-15 11:38:36.000000000 +0200
++++ src/mkreleasehdr.sh	2023-08-25 23:47:01.457798000 +0200
 @@ -1,6 +1,6 @@
  #!/bin/sh
  GIT_SHA1=`(git show-ref --head --hash=8 2> /dev/null || echo 00000000) | head -n1`
@@ -55,8 +55,8 @@ Index: src/mkreleasehdr.sh
  if [ -n "$SOURCE_DATE_EPOCH" ]; then
    BUILD_ID=$(date -u -d "@$SOURCE_DATE_EPOCH" +%s 2>/dev/null || date -u -r "$SOURCE_DATE_EPOCH" +%s 2>/dev/null || date -u +%s)
 Index: src/zmalloc.c
---- src/zmalloc.c.orig	2022-04-27 15:32:17.000000000 +0200
-+++ src/zmalloc.c	2022-04-29 15:55:13.949575000 +0200
+--- src/zmalloc.c.orig	2023-08-15 11:38:36.000000000 +0200
++++ src/zmalloc.c	2023-08-25 23:47:01.457920000 +0200
 @@ -34,6 +34,9 @@
  
  #include <stdio.h>
