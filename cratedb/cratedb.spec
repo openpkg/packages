@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      5.4.2
-Release:      20230825
+Release:      20230826
 
 #   list of sources
 Source0:      https://cdn.crate.io/downloads/releases/crate-%{version}.tar.gz
