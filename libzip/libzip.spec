@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      GPL
-Version:      1.10.0
-Release:      20230624
+Version:      1.10.1
+Release:      20230825
 
 #   list of sources
-Source0:      http://libzip.org/download/libzip-%{version}.tar.xz
+Source0:      https://libzip.org/download/libzip-%{version}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
