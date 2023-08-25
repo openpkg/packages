@@ -32,7 +32,7 @@ Class:        BASE
 Group:        ShellUtils
 License:      GPL
 Version:      643
-Release:      20230825
+Release:      20230826
 
 #   list of sources
 Source0:      http://www.greenwoodsoftware.com/less/less-%{version}-beta.tar.gz
