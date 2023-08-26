@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_nunjucks      1.4.1
+%define       V_nunjucks      1.4.2
 %define       V_nunjucks_snap 20230826
 
 #   package information
@@ -75,12 +75,16 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/nunjucks
+        $RPM_BUILD_ROOT%{l_prefix}/lib/nunjucks \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE nunjucks.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/nunjucks
     %{l_prefix}/bin/node-openpkg install \
         %{l_prefix}/lib/nunjucks/
+    %{l_shtool} install -c -m 644 \
+        node_modules/@rse/nunjucks-cli/nunjucks.1 \
+        $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
