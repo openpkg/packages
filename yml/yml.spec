@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XML
 License:      GPL
-Version:      2.7.4
-Release:      20230207
+Version:      2.7.6
+Release:      20230826
 
 #   list of sources
-Source0:      https://gitea.pep.foundation/fdik/yml2/archive/%{version}.tar.gz
+Source0:      https://gitea.pep.foundation/fdik/yml2/archive/v%{version}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
