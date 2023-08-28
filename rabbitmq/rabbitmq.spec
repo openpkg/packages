@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Networking
 License:      MPL
-Version:      3.8.3
-Release:      20200311
+Version:      3.12.4
+Release:      20230828
 
 #   list of sources
-Source0:      https://dl.bintray.com/rabbitmq/all/rabbitmq-server/%{version}/rabbitmq-server-generic-unix-%{version}.tar.xz
+Source0:      https://github.com/rabbitmq/rabbitmq-server/releases/download/v%{version}/rabbitmq-server-generic-unix-%{version}.tar.xz
 Source1:      rc.rabbitmq
 Source2:      rabbitmq-env.conf
 Source3:      rabbitmq.config
@@ -77,12 +77,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, erlang, x509
 
     #   configure paths
     %{l_shtool} subst \
-        -e 's;^\(CONFIG_FILE\)=.*;\1=%{l_prefix}/etc/rabbitmq/rabbitmq.config;g' \
-        -e 's;^\(CONF_ENV_FILE\)=.*;\1=%{l_prefix}/etc/rabbitmq/rabbitmq-env.conf;g' \
-        -e 's;^\(LOG_BASE\)=.*;\1=%{l_prefix}/var/rabbitmq/log;g' \
-        -e 's;^\(MNESIA_BASE\)=.*;\1=%{l_prefix}/var/rabbitmq/db;g' \
-        -e 's;^\(ENABLED_PLUGINS_FILE\)=.*;\1=%{l_prefix}/etc/rabbitmq/rabbitmq-enabled-plugins;g' \
-        -e 's;^\(ERL_DIR\)=.*;\1=%{l_prefix}/bin/;g' \
+        -e 's;\(CONF_ENV_FILE\)=.*;\1=%{l_prefix}/etc/rabbitmq/rabbitmq-env.conf;g' \
         sbin/rabbitmq-defaults
 
     #   install programs and manpages
@@ -101,7 +96,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, erlang, x509
         >$RPM_BUILD_ROOT%{l_prefix}/man/man5/rabbitmq-env.conf.5
 
     #   install program components
-    cp -r ebin sbin include plugins \
+    cp -r escript sbin plugins \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/rabbitmq/
 
     #   install run-command script
