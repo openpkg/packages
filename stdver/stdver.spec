@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_stdver      0.9.5
-%define       V_stdver_snap 20230828
+%define       V_stdver      0.9.7
+%define       V_stdver_snap 20230829
 
 #   package information
 Name:         stdver
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Development
 License:      MIT
 Version:      %{V_stdver}
-Release:      20230828
+Release:      20230829
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/stdver/stdver-%{V_stdver}-%{V_stdver_snap}.tar.gz
