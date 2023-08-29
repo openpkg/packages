@@ -24,18 +24,18 @@
 #   package information
 Name:         libexif
 Summary:      JPEG EXIF Format Management Library
-URL:          http://libexif.sourceforge.net/
+URL:          https://github.com/libexif/libexif
 Vendor:       Curtis Galloway, Lutz Müller
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      LGPL
-Version:      0.6.21
-Release:      20160327
+Version:      0.6.24
+Release:      20230829
 
 #   list of sources
-Source0:      http://download.sourceforge.net/libexif/libexif-%{version}.tar.bz2
+Source0:      https://github.com/libexif/libexif/releases/download/v%{version}/libexif-%{version}.tar.bz2
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -48,8 +48,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog libexif = {
         version   = %{version}
-        url       = https://sourceforge.net/projects/libexif/files/
-        regex     = libexif-(__VER__)\.tar\.bz2
+        url       = https://github.com/libexif/libexif/releases
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
@@ -68,7 +68,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/share/doc >/dev/null 2>&1 || true
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc >/dev/null 2>&1 || true
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
