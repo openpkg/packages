@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_opkg 0.6.22
+%define       V_dist 0_6_22
+
 #   package information
 Name:         exif
 Summary:      JPEG EXIF Format Management Utility
@@ -31,11 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.6.21
-Release:      20160327
+Version:      %{V_opkg}
+Release:      20230829
 
 #   list of sources
-Source0:      http://download.sourceforge.net/libexif/exif-%{version}.tar.bz2
+Source0:      https://github.com/libexif/exif/releases/download/exif-%{V_dist}-release/exif-%{V_opkg}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
@@ -49,9 +53,9 @@ PreReq:       libexif, popt, libiconv
 
 %track
     prog exif = {
-        version   = %{version}
-        url       = http://sourceforge.net/projects/libexif/files/
-        regex     = exif-(__VER__)\.tar\.bz2
+        version   = %{V_dist}
+        url       = https://github.com/libexif/exif/releases
+        regex     = tree/exif-(\d+[._]\d+[._]\d+)
     }
 
 %prep
