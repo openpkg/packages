@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      2.0.0
-Release:      20220525
+Release:      20230830
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/wget/wget2-%{version}.tar.gz
@@ -83,6 +83,7 @@ PreReq:       openssl, libidn2
         --with-ssl=openssl \
         --without-libpsl \
         --without-libidn \
+        --without-brotlidec \
         --with-libidn2 \
         --disable-shared \
         --disable-nls
@@ -94,6 +95,8 @@ PreReq:       openssl, libidn2
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/wget2_noinstall >/dev/null 2>&1 || true
     rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/charset.alias >/dev/null 2>&1 || true
+    ln  $RPM_BUILD_ROOT%{l_prefix}/bin/wget2 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin/wget
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
