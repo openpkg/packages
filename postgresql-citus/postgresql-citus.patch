@@ -1,15 +1,3 @@
-Index: src/backend/distributed/Makefile
---- src/backend/distributed/Makefile.orig	2021-03-03 15:26:26.000000000 +0100
-+++ src/backend/distributed/Makefile	2021-03-03 22:58:20.722159000 +0100
-@@ -34,7 +34,7 @@
- 	$(patsubst $(citus_abs_srcdir)/%.c,%.o,$(foreach dir,$(SUBDIRS), $(sort $(wildcard $(citus_abs_srcdir)/$(dir)/*.c))))
- 
- # be explicit about the default target
--all:
-+all: citus.so
- 
- NO_PGXS = 1
- 
 Index: src/backend/distributed/commands/multi_copy.c
 --- src/backend/distributed/commands/multi_copy.c.orig	2021-03-03 15:26:26.000000000 +0100
 +++ src/backend/distributed/commands/multi_copy.c	2021-03-03 23:11:03.102680000 +0100

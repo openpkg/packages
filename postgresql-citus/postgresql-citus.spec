@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      AGPL
-Version:      11.1.4
-Release:      20221116
+Version:      12.0.0
+Release:      20230830
 
 #   list of sources
 Source0:      https://github.com/citusdata/citus/archive/v%{version}.tar.gz
@@ -56,7 +56,7 @@ PreReq:       postgresql
     prog postgresql-citus = {
         version   = %{version}
         url       = https://github.com/citusdata/citus/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
