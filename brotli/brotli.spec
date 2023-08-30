@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compression
 License:      MIT
 Version:      %{V_base}.%{V_snap}
-Release:      20230618
+Release:      20230830
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/brotli/brotli-%{V_snap}.tar.xz
@@ -76,16 +76,23 @@ PreReq:       OpenPKG, openpkg >= 20160101
         CC="%{l_cc}" \
         CFLAGS="%{l_cflags -O}" \
         CPPFLAGS="%{l_cppflags}" \
-        LDFLAGS="%{l_ldflags}"
+        LDFLAGS="%{l_ldflags}" \
+        all lib
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
+        $RPM_BUILD_ROOT%{l_prefix}/lib \
+        $RPM_BUILD_ROOT%{l_prefix}/include/brotli \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -s -m 755 \
         bin/brotli $RPM_BUILD_ROOT%{l_prefix}/bin/
     %{l_shtool} install -c -m 644 \
         docs/brotli.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
+    %{l_shtool} install -c -m 644 \
+        libbrotli.a $RPM_BUILD_ROOT%{l_prefix}/lib/
+    %{l_shtool} install -c -m 644 \
+        c/include/brotli/*.h $RPM_BUILD_ROOT%{l_prefix}/include/brotli/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
