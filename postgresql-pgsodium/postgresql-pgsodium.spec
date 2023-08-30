@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      3.0.4
-Release:      20220826
+Version:      3.1.8
+Release:      20230830
 
 #   list of sources
 Source0:      https://github.com/michelp/pgsodium/archive/v%{version}.tar.gz
@@ -51,7 +51,7 @@ PreReq:       postgresql, libsodium
     prog postgresql-pgsodium = {
         version   = %{version}
         url       = https://github.com/michelp/pgsodium/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
