@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_dolt_base  1.13.4
-%define       V_dolt_snap  20230826
+%define       V_dolt_base  1.13.5
+%define       V_dolt_snap  20230831
 
 #   package information
 Name:         dolt
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_dolt_base}.%{V_dolt_snap}
-Release:      20230826
+Release:      20230831
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dolt/dolt-%{V_dolt_snap}.tar.xz
