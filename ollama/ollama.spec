@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_ollama_base}.%{V_ollama_snap}
-Release:      20230901
+Release:      20230902
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/ollama/ollama-%{V_ollama_snap}.tar.xz
@@ -59,7 +59,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog ollama = {
         version   = %{V_ollama_base}
         url       = https://github.com/jmorganca/ollama/releases
-        regex     = tree/(\d+\.\d+\.\d+)
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
