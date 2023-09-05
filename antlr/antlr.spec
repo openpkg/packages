@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_antlr          4.13.0
+%define       V_antlr          4.13.1
 %define       V_antlrworks     1.5
 
 #   package information
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        CompilerCompiler
 License:      GPL
 Version:      %{V_antlr}
-Release:      20230522
+Release:      20230905
 
 #   list of sources
 Source0:      http://www.antlr.org/download/antlr-%{V_antlr}-complete.jar
