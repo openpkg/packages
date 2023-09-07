@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_major  3.21
-%define       V_opkg   3.21.2
-%define       V_dist   3.21.2
+%define       V_major  3.27
+%define       V_opkg   3.27.4
+%define       V_dist   3.27.4
 
 #   package information
 Name:         cmake
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Building
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20210902
+Release:      20230907
 
 #   list of sources
 Source0:      https://cmake.org/files/v%{V_major}/cmake-%{V_dist}.tar.gz
@@ -70,8 +70,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog cmake = {
         version   = %{V_dist}
-        url       = https://cmake.org/download/
-        regex     = cmake-(\d+\.\d+(?:\.\d+))\.tar\.gz
+        url       = https://github.com/Kitware/CMake/releases/
+        regex     = tree/v(\d+\.\d+(?:\.\d+))
     }
 
 %prep
