@@ -22,13 +22,13 @@
 ##
 
 #   package information
-%define       V_sops_base  3.6.1
-%define       V_sops_snap  20201003
+%define       V_sops_base  3.8.0rc1
+%define       V_sops_snap  20230908
 
 #   package information
 Name:         sops
 Summary:      Secrets OPerationS (SOPS)
-URL:          https://github.com/mozilla/sops
+URL:          https://github.com/getsops/sops
 Vendor:       Mozilla
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_sops_base}.%{V_sops_snap}
-Release:      20201003
+Release:      20230908
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/sops/sops-%{V_sops_snap}.tar.xz
@@ -53,8 +53,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, gpg
 %track
     prog sops = {
         version   = %{V_sops_base}
-        url       = https://github.com/mozilla/sops/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        url       = https://github.com/getsops/sops/releases
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
@@ -63,8 +63,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, gpg
 %build
     #   build program
     (   export GOPATH=`pwd`
-        cd $GOPATH/src/go.mozilla.org/sops/v3/cmd/sops
-        go build -v -o sops *.go
+        cd $GOPATH/src/github.com/getsops/sops
+        go build -v -o sops ./cmd/sops/
     ) || exit $?
 
 %install
@@ -74,7 +74,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, gpg
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/go.mozilla.org/sops/v3/cmd/sops/sops \
+        src/github.com/getsops/sops/sops \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
