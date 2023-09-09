@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      BSD
-Version:      2.2.11
-Release:      20230825
+Version:      2.2.12
+Release:      20230910
 
 #   build options
 %option       with_pop       yes
