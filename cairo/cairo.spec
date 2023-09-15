@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Graphics
 License:      MIT-style
 Version:      1.16.0
-Release:      20211206
+Release:      20230915
 
 #   package options
 %option       with_pdf      yes
@@ -42,7 +42,7 @@ Release:      20211206
 %option       with_threads  no
 
 #   list of sources
-Source0:      http://cairographics.org/releases/cairo-%{version}.tar.xz
+Source0:      https://www.cairographics.org/releases/cairo-%{version}.tar.xz
 Patch0:       cairo.patch
 
 #   build information
@@ -78,7 +78,7 @@ PreReq:       zlib
 %track
     prog cairo = {
         version   = %{version}
-        url       = http://cairographics.org/releases/
+        url       = https://www.cairographics.org/releases/
         regex     = \bcairo-(\d+\.\d+\.\d+)\.tar\.xz
     }
 
