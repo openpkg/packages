@@ -40,7 +40,6 @@ Release:      20230915
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/ollama/ollama-%{V_ollama_snap}.tar.xz
-Patch0:       ollama.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go, git
@@ -64,7 +63,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n ollama
-    %patch -p0
 
 %build
     #   build program
