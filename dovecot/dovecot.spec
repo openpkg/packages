@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_major       2.3
-%define       V_minor       20
-%define       V_pigeonhole  0.5.20
+%define       V_minor       21
+%define       V_pigeonhole  0.5.21
 
 #   package information
 Name:         dovecot
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20221223
+Release:      20230915
 
 #   package options
 %option       with_fsl          yes
