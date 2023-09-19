@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        3.11
-%define       V_py3dns        3.2.1
+%define       V_py3dns        4.0.0
 %define       V_dnspython     1.16.0
 %define       V_twisted_major 22.8
 %define       V_twisted_minor 0
@@ -31,7 +31,7 @@
 %define       V_carrot        0.10.7
 %define       V_ghettoq       0.4.5
 %define       V_ipy           1.01
-%define       V_netaddr       0.8.0
+%define       V_netaddr       0.9.0
 %define       V_autobahn      23.6.2
 %define       V_ipaddress     1.0.23
 %define       V_idna          3.4
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20230623
+Release:      20230919
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/py3dns/py3dns-%{V_py3dns}.tar.gz
@@ -229,10 +229,8 @@ PreReq:       python-setup, python-util
 %install
     export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
     ( cd py3dns-%{V_py3dns}
-      %{l_prefix}/bin/python \
-          setup.py install \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m flit install --env
     ) || exit $?
     ( cd dnspython-%{V_dnspython}
       %{l_prefix}/bin/python \
