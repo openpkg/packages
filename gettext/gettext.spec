@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Charset
 License:      GPL
-Version:      0.22
-Release:      20230617
+Version:      0.22.1
+Release:      20230920
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/gettext/gettext-%{version}.tar.gz
@@ -114,7 +114,6 @@ PreReq:       libiconv
     %{l_make} %{l_mflags}
 
 %install
-
     #   install toolkit
     %{l_make} %{l_mflags} install \
         AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT" \
@@ -127,7 +126,6 @@ PreReq:       libiconv
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/lib/xemacs
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/libgettext*.la
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* 2>/dev/null || true
 
     #   determine installation files
