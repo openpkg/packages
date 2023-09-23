@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_ollama_base  0.0.21
+%define       V_ollama_base  0.1.0
 %define       V_ollama_snap  20230923
 
 #   package information
