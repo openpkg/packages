@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_ollama_base  0.0.19
-%define       V_ollama_snap  20230915
+%define       V_ollama_base  0.0.21
+%define       V_ollama_snap  20230923
 
 #   package information
 Name:         ollama
@@ -36,13 +36,13 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_ollama_base}.%{V_ollama_snap}
-Release:      20230915
+Release:      20230923
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/ollama/ollama-%{V_ollama_snap}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, go, git
+BuildPreReq:  OpenPKG, openpkg >= 20160101, go, git, cmake
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
@@ -69,8 +69,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
     (   export GOPATH=`pwd`
         export CGO_ENABLED=1
         cd $GOPATH/src/github.com/jmorganca/ollama
+        cp -p llm/llama.cpp/generate_linux.go llm/llama.cpp/generate_freebsd.go
         go generate ./...
-        go build -v .
+        go build -v -ldflags "-linkmode=external" .
     ) || exit $?
 
 %install
