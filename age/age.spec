@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_age_base  1.0.0
-%define       V_age_snap  20210911
+%define       V_age_base  1.1.1
+%define       V_age_snap  20230923
 
 #   package information
 Name:         age
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      %{V_age_base}.%{V_age_snap}
-Release:      20210911
+Release:      20230923
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/age/age-%{V_age_snap}.tar.xz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog age = {
         version   = %{V_age_base}
         url       = https://github.com/FiloSottile/age/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
