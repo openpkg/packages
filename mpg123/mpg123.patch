@@ -1,10 +1,10 @@
 Index: Makefile.in
---- Makefile.in.orig	2022-10-28 23:40:01.952913000 +0200
-+++ Makefile.in	2022-10-28 23:40:24.619396000 +0200
-@@ -2887,14 +2887,14 @@
+--- Makefile.in.orig	2023-09-24 20:29:42.232117000 +0200
++++ Makefile.in	2023-09-24 20:32:29.517836000 +0200
+@@ -3082,14 +3082,14 @@
  	src/libout123/libout123.la src/libsyn123/libsyn123.la \
- 	@PROG_LIBS@ $(am__append_104) $(am__append_106) \
- 	$(am__append_109)
+ 	@PROG_LIBS@ $(am__append_119) $(am__append_121) \
+ 	$(am__append_124)
 -src_mpg123_LDFLAGS = @EXEC_LT_LDFLAGS@
 +src_mpg123_LDFLAGS = @EXEC_LT_LDFLAGS@ -static
  src_out123_LDADD = \
