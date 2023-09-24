@@ -41,8 +41,8 @@ Patch0:       harfbuzz.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  freetype, glib, cairo
-PreReq:       freetype, glib, cairo
+BuildPreReq:  freetype, glib, cairo, gettext, libiconv
+PreReq:       freetype, glib, cairo, gettext, libiconv
 
 %description
     HarfBuzz is an OpenType text shaping engine.
