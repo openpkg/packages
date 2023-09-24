@@ -49,7 +49,7 @@
 %define       V_tree_bptree                1.08
 %define       V_array_window               1.02
 %define       V_array_each                 0.03
-%define       V_array_compare              2.12
+%define       V_array_compare              4.0.0
 %define       V_scalar_list_utils          1.41
 %define       V_list_moreutils             0.430
 %define       V_heap                       0.80
@@ -68,7 +68,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20201022
+Release:      20230924
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/ST/STBEY/Bit-Vector-%{V_bit_vector}.tar.gz
