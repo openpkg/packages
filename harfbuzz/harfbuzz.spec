@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Typesetting
 License:      MIT
 Version:      2.6.7
-Release:      20210902
+Release:      20230924
 
 #   list of sources
 Source0:      http://www.freedesktop.org/software/harfbuzz/release/harfbuzz-%{version}.tar.xz
@@ -65,6 +65,7 @@ PreReq:       freetype, glib, cairo
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
+    LIBS="-lintl -liconv" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-glib=yes \
