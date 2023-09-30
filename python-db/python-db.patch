@@ -1,6 +1,6 @@
-Index: psycopg2-2.8.6/setup.py
---- psycopg2-2.8.6/setup.py.orig	2016-07-07 04:16:24.000000000 +0200
-+++ psycopg2-2.8.6/setup.py	2016-07-07 14:57:37.881086261 +0200
+Index: psycopg2-2.9.8/setup.py
+--- psycopg2-2.9.8/setup.py.orig	2016-07-07 04:16:24.000000000 +0200
++++ psycopg2-2.9.8/setup.py	2016-07-07 14:57:37.881086261 +0200
 @@ -396,6 +396,9 @@
                      os.path.join(pg_config_helper.query("libdir"), "libpq.a"))
          else:
