@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      BSD
-Version:      1.3.1
-Release:      20200829
+Version:      1.3.2
+Release:      20231002
 
 #   list of sources
 Source0:      https://www.tarsnap.com/scrypt/scrypt-%{version}.tgz
