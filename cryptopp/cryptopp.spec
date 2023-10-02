@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base 8.8.0
-%define       V_dist 880
+%define       V_base 8.9.0
+%define       V_dist 890
 
 #   package information
 Name:         cryptopp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Boost License
 Version:      %{V_base}
-Release:      20230626
+Release:      20231002
 
 #   list of sources
 Source0:      https://www.cryptopp.com/cryptopp%{V_dist}.zip
