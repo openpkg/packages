@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_q_base  0.12.0
-%define       V_q_snap  20230909
+%define       V_q_base  0.13.5
+%define       V_q_snap  20231002
 
 #   package information
 Name:         q
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      GPL
 Version:      %{V_q_base}.%{V_q_snap}
-Release:      20230909
+Release:      20231002
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/q/q-%{V_q_snap}.tar.xz
