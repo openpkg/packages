@@ -32,7 +32,7 @@ Class:        CORE
 Group:        Compression
 License:      MIT
 Version:      1.3
-Release:      20230825
+Release:      20231008
 
 #   list of sources
 Source0:      http://www.zlib.net/zlib-%{version}.tar.gz

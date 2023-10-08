@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2017-01-03 09:28:44.231310000 +0100
-+++ Makefile.in	2017-01-03 09:29:10.255095000 +0100
-@@ -313,17 +313,6 @@
+--- Makefile.in.orig	2023-08-18 10:45:36.000000000 +0200
++++ Makefile.in	2023-10-08 19:53:31.866044000 +0200
+@@ -309,17 +309,6 @@
  	cp $(STATICLIB) $(DESTDIR)$(libdir)
  	chmod 644 $(DESTDIR)$(libdir)/$(STATICLIB)
  	-@($(RANLIB) $(DESTDIR)$(libdir)/libz.a || true) >/dev/null 2>&1
