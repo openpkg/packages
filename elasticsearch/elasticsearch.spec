@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg        7.17.13
-%define       V_dist        7.17.13
+%define       V_opkg        7.17.14
+%define       V_dist        7.17.14
 
 #   package information
 Name:         elasticsearch
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20230907
+Release:      20231011
 
 #   list of sources
 Source0:      https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-%{V_dist}-no-jdk-linux-x86_64.tar.gz
