@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        DNS
 License:      MIT
-Version:      1.20.0
-Release:      20231008
+Version:      1.20.1
+Release:      20231011
 
 #   list of sources
 Source0:      http://c-ares.haxx.se/download/c-ares-%{version}.tar.gz
