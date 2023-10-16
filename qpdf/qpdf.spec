@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Graphics
 License:      Apache
 Version:      11.6.3
-Release:      20231016
+Release:      20231017
 
 #   list of sources
 Source0:      https://github.com/qpdf/qpdf/releases/download/v%{version}/qpdf-%{version}.tar.gz
