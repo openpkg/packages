@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2023.09
-%define       V_dist  2023.09
+%define       V_opkg  2023.10
+%define       V_dist  2023.10
 
 #   package information
 Name:         nqp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20230922
+Release:      20231020
 
 #   package options
 %option       with_parrot  no
