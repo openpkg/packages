@@ -21,6 +21,10 @@
 ##  SUCH DAMAGE.
 ##
 
+#   package version
+%define       V_base 1.0.0
+%define       V_snap 20231022
+
 #   package information
 Name:         nghttp3
 Summary:      HTTP/3 & QUIC/QPACK C Library
@@ -31,12 +35,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MIT
-Version:      20210102
-Release:      20210102
+Version:      %{V_base}
+Release:      20231022
 
 #   list of sources
-Source0:      http://download.openpkg.org/components/versioned/nghttp3/nghttp3-%{version}.tar.xz
-Patch0:       nghttp3.patch
+Source0:      http://download.openpkg.org/components/versioned/nghttp3/nghttp3-%{V_snap}.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, cmake
@@ -50,14 +53,13 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog nghttp3 = {
-        version   = %{version}
-        url       = https://github.com/tatsuhiro-t/nghttp3/releases
+        version   = %{V_base}
+        url       = https://github.com/ngtcp2/nghttp3/releases
         regex     = nghttp3-(__VER__)\.tar\.xz
     }
 
 %prep
     %setup -q -n nghttp3
-    %patch -p0
 
 %build
     mkdir build
@@ -70,6 +72,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+        -DENABLE_SHARED_LIB=OFF \
         -DENABLE_LIB_ONLY=ON \
         ..
     %{l_make} %{l_mflags -O}
