@@ -25,7 +25,7 @@
 %define       V_sqlite   3.43.2
 %define       V_dist     3430200
 %define       V_year     2023
-%define       V_odbc     0.9999
+%define       V_odbc     0.99991
 %define       V_jdbc     20150419
 
 #   package information
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20231011
+Release:      20231023
 
 #   package options
 %option       with_debug           no
