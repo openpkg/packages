@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      GPL/MPL
 Version:      0
-Release:      20210522
+Release:      20231028
 
 #   list of sources
 Source0:      x509-ca.sh
