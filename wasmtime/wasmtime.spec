@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base  14.0.0
-%define       V_snap  20231023
+%define       V_base  14.0.3
+%define       V_snap  20231030
 
 #   package information
 Name:         wasmtime
@@ -36,14 +36,14 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_base}
-Release:      20231023
+Release:      20231030
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/wasmtime/wasmtime-%{V_snap}.tar.xz
 Patch0:       wasmtime.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, rust
+BuildPreReq:  OpenPKG, openpkg >= 20160101, rust, cmake, make
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
@@ -65,9 +65,21 @@ PreReq:       OpenPKG, openpkg >= 20160101
     HOME=`pwd`
     cargo fetch
     cargo build --release
-    cargo build --release --manifest-path crates/c-api/Cargo.toml
+    ( cd crates/c-api
+      cmake \
+          -Wno-dev \
+          -DCMAKE_BUILD_TYPE="Release" \
+          -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+          -DCMAKE_C_COMPILER="%{l_cc}" \
+          -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+          -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+          -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+          .
+      %{l_make} %{l_mflags}
+   ) || exit $?
 
 %install
+
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/include \
