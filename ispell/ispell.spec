@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_ispell     3.4.05
+%define       V_ispell     3.4.06
 %define       V_igerman98  20161207
 %define       V_hk_deutsch 20050408
 %define       V_words      20050408
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Writing
 License:      BSD
 Version:      %{V_ispell}
-Release:      20220311
+Release:      20231102
 
 #   list of sources
 Source0:      https://www.cs.hmc.edu/~geoff/tars/ispell-%{V_ispell}.tar.gz
