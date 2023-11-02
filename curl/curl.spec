@@ -35,23 +35,23 @@ Version:      8.4.0
 Release:      20231102
 
 #   package options
-%option       with_ssl       yes
-%option       with_zlib      yes
-%option       with_http2     yes
-%option       with_http3     yes
+%option       with_ssl        yes
+%option       with_zlib       yes
+%option       with_http2      yes
+%option       with_http3      yes
 %option       with_websockets yes
-%option       with_ssh       no
-%option       with_idn       no
-%option       with_ares      no
-%option       with_kerberos  no
-%option       with_ldap      no
-%option       with_rtmp      no
-%option       with_psl       no
+%option       with_ssh        no
+%option       with_idn        no
+%option       with_ares       no
+%option       with_kerberos   no
+%option       with_ldap       no
+%option       with_rtmp       no
+%option       with_psl        no
 
 #   package option dependencies
 %if "%{with_ldap}" == "yes" && "%{with_ssl}" == "no"
 %undefine     with_ssl
-%define       with_ssl       yes
+%define       with_ssl        yes
 %endif
 
 #   list of sources
