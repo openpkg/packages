@@ -32,12 +32,14 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      8.4.0
-Release:      20231011
+Release:      20231102
 
 #   package options
 %option       with_ssl       yes
 %option       with_zlib      yes
 %option       with_http2     yes
+%option       with_http3     yes
+%option       with_websockets yes
 %option       with_ssh       no
 %option       with_idn       no
 %option       with_ares      no
@@ -90,6 +92,10 @@ PreReq:       openldap, openssl
 %if "%{with_http2}" == "yes"
 BuildPreReq:  nghttp2
 PreReq:       nghttp2
+%endif
+%if "%{with_http3}" == "yes"
+BuildPreReq:  nghttp3
+PreReq:       nghttp3
 %endif
 %if "%{with_rtmp}" == "yes"
 BuildPreReq:  librtmp, pkgconfig
@@ -191,10 +197,20 @@ PreReq:       libpsl
 %else
         --without-nghttp2 \
 %endif
+%if "%{with_http3}" == "yes"
+        --with-nghttp3 \
+%else
+        --without-nghttp3 \
+%endif
 %if "%{with_rtmp}" == "yes"
         --with-librtmp \
 %else
         --without-librtmp \
+%endif
+%if "%{with_websockets}" == "yes"
+        --enable-websockets \
+%else
+        --disable-websockets \
 %endif
 %if "%{with_psl}" == "yes"
         --with-libpsl \
