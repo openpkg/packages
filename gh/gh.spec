@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.23.0
-%define       V_dist  20230208
+%define       V_opkg  2.38.0
+%define       V_dist  20231102
 
 #   package information
 Name:         gh
@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Development
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20230208
+Release:      20231102
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gh/gh-%{V_dist}.tar.xz
+Patch0:       gh.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go
@@ -64,6 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n gh
+    %patch -p0
 
 %build
     #   build program
