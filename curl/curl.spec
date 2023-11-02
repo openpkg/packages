@@ -40,6 +40,7 @@ Release:      20231102
 %option       with_http2      yes
 %option       with_http3      yes
 %option       with_websockets yes
+%option       with_brotli     no
 %option       with_ssh        no
 %option       with_idn        no
 %option       with_ares       no
@@ -68,6 +69,10 @@ PreReq:       openssl >= 0.9.7
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
 PreReq:       zlib
+%endif
+%if "%{with_brotli}" == "yes"
+BuildPreReq:  brotli
+PreReq:       brotli
 %endif
 %if "%{with_idn}" == "yes"
 BuildPreReq:  libidn2, pkgconfig
@@ -162,6 +167,11 @@ PreReq:       libpsl
         --with-zlib=%{l_prefix} \
 %else
         --without-zlib \
+%endif
+%if "%{with_brotli}" == "yes"
+        --with-brotli=%{l_prefix} \
+%else
+        --without-brotli \
 %endif
 %if "%{with_idn}" == "yes"
         --with-libidn2=%{l_prefix} \
