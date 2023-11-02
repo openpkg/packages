@@ -1,0 +1,16 @@
+Index: lang/cpp/src/Makefile.am
+--- lang/cpp/src/Makefile.am.orig	2023-02-01 17:50:48.000000000 +0100
++++ lang/cpp/src/Makefile.am	2023-11-02 09:27:23.853296000 +0100
+@@ -82,11 +82,7 @@
+ libgpgmepp_la_LDFLAGS = -no-undefined -version-info \
+     @LIBGPGMEPP_LT_CURRENT@:@LIBGPGMEPP_LT_REVISION@:@LIBGPGMEPP_LT_AGE@
+ 
+-if HAVE_MACOS_SYSTEM
+-libsuffix=.dylib
+-else
+-libsuffix=.so
+-endif
++libsuffix=.a
+ 
+ if HAVE_W32_SYSTEM
+ GpgmeppConfig.cmake: GpgmeppConfig-w32.cmake.in

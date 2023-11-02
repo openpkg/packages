@@ -32,10 +32,11 @@ Class:        PLUS
 Group:        Cryptography
 License:      GPL
 Version:      1.23.1
-Release:      20231027
+Release:      20231102
 
 #   list of sources
 Source0:      ftp://ftp.gnupg.org/gcrypt/gpgme/gpgme-%{version}.tar.bz2
+Patch0:       gpgme.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
@@ -59,6 +60,7 @@ PreReq:       gnupg, gpg-error, libassuan
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     %{l_shtool} subst \
