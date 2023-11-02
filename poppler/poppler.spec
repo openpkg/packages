@@ -51,8 +51,8 @@ PreReq:       cairo
 BuildPreReq:  cairo::with_svg = yes
 PreReq:       cairo::with_svg = yes
 %endif
-BuildPreReq:  zstd, zlib, png, jpeg, tiff, openjpeg, freetype, fontconfig, lcms, curl, glib, boost171
-PreReq:       zstd, zlib, png, jpeg, tiff, openjpeg, freetype, fontconfig, lcms, curl, glib, boost171
+BuildPreReq:  zstd, zlib, png, jpeg, tiff, openjpeg, freetype, fontconfig, lcms, curl, glib, boost
+PreReq:       zstd, zlib, png, jpeg, tiff, openjpeg, freetype, fontconfig, lcms, curl, glib, boost
 %if "%{with_crypto}" == "yes"
 BuildPreReq:  gpgme
 PreReq:       gpgme
@@ -83,12 +83,12 @@ PreReq:       gpgme
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DCMAKE_C_COMPILER="%{l_cc}" \
-        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags cairo boost171 .} -Wno-cast-function-type" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags cairo boost .} -Wno-cast-function-type" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
-        -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags boost171 cairo .} -Wno-cast-function-type" \
-        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags boost171 .}" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags boost cairo .} -Wno-cast-function-type" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags boost .}" \
         -DBUILD_SHARED_LIBS=off \
-        -DCAIRO_INCLUDE_DIRS="%{l_prefix}/include/cairo:%{l_prefix}/include/boost171:%{l_prefix}/include" \
+        -DCAIRO_INCLUDE_DIRS="%{l_prefix}/include/cairo:%{l_prefix}/include/boost:%{l_prefix}/include" \
         -DCAIRO_LIBRARIES="`pkg-config cairo --libs`" \
         -DCMAKE_CXX_STANDARD_LIBRARIES="-lzstd -lnghttp2 -lssl -lcrypto" \
         -DENABLE_BOOST=OFF \
