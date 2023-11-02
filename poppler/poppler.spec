@@ -31,18 +31,19 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
-Version:      23.05.0
-Release:      20230503
+Version:      23.11.0
+Release:      20231102
 
 #   package options
-%option       with_svg  no
+%option       with_svg    no
+%option       with_crypto no
 
 #   list of sources
 Source0:      http://poppler.freedesktop.org/poppler-%{version}.tar.xz
 Patch0:       poppler.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, cmake
 PreReq:       OpenPKG, openpkg >= 20160101, poppler-data
 BuildPreReq:  cairo
 PreReq:       cairo
@@ -50,8 +51,12 @@ PreReq:       cairo
 BuildPreReq:  cairo::with_svg = yes
 PreReq:       cairo::with_svg = yes
 %endif
-BuildPreReq:  zstd, zlib, png, jpeg, tiff, openjpeg, freetype, fontconfig, lcms, curl, glib
-PreReq:       zstd, zlib, png, jpeg, tiff, openjpeg, freetype, fontconfig, lcms, curl, glib
+BuildPreReq:  zstd, zlib, png, jpeg, tiff, openjpeg, freetype, fontconfig, lcms, curl, glib, boost171
+PreReq:       zstd, zlib, png, jpeg, tiff, openjpeg, freetype, fontconfig, lcms, curl, glib, boost171
+%if "%{with_crypto}" == "yes"
+BuildPreReq:  gpgme
+PreReq:       gpgme
+%endif
 
 %description
     Poppler is a fork of the PDF viewer XPDF code base, developed by
@@ -78,14 +83,24 @@ PreReq:       zstd, zlib, png, jpeg, tiff, openjpeg, freetype, fontconfig, lcms,
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DCMAKE_C_COMPILER="%{l_cc}" \
-        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags cairo .} -Wno-cast-function-type" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags cairo boost171 .} -Wno-cast-function-type" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
-        -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags cairo .} -Wno-cast-function-type" \
-        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags boost171 cairo .} -Wno-cast-function-type" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags boost171 .}" \
         -DBUILD_SHARED_LIBS=off \
-        -DCAIRO_INCLUDE_DIRS="%{l_prefix}/include/cairo:%{l_prefix}/include" \
+        -DCAIRO_INCLUDE_DIRS="%{l_prefix}/include/cairo:%{l_prefix}/include/boost171:%{l_prefix}/include" \
         -DCAIRO_LIBRARIES="`pkg-config cairo --libs`" \
         -DCMAKE_CXX_STANDARD_LIBRARIES="-lzstd -lnghttp2 -lssl -lcrypto" \
+        -DENABLE_BOOST=OFF \
+        -DENABLE_LCMS=OFF \
+        -DENABLE_NSS3=OFF \
+        -DENABLE_QT5=OFF \
+        -DENABLE_QT6=OFF \
+%if "%{with_crypto}" == "yes"
+        -DENABLE_GPGME=ON \
+%else
+        -DENABLE_GPGME=OFF \
+%endif
         ..
     %{l_make} %{l_mflags -O}
 
