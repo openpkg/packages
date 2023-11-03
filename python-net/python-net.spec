@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20230919
+Release:      20231103
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/py3dns/py3dns-%{V_py3dns}.tar.gz
@@ -87,8 +87,8 @@ Source21:     https://files.pythonhosted.org/packages/source/u/urllib3/urllib3-%
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
 PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
-BuildPreReq:  python-setup, python-util
-PreReq:       python-setup, python-util
+BuildPreReq:  python-setup, python-util, python-www
+PreReq:       python-setup, python-util, python-www
 
 %description
     This is a set of Python extension modules for networking.
