@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      1.6.4
-Release:      20231016
+Version:      1.6.5
+Release:      20231108
 
 #   list of sources
 Source0:      https://github.com/roundcube/roundcubemail/releases/download/%{version}/roundcubemail-%{version}.tar.gz
