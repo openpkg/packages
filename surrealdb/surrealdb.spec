@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.0.0b7
-%define       V_snap  20220917
+%define       V_opkg  1.0.0
+%define       V_snap  20231108
 
 #   package information
 Name:         surrealdb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Business Source License (BSL)
 Version:      %{V_opkg}.%{V_snap}
-Release:      20220917
+Release:      20231108
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/surrealdb/surrealdb-%{V_snap}.tar.xz
@@ -77,8 +77,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
     #   build program
     HOME=`pwd`
     cargo fetch -v
-    cp  .cargo/registry/src/github.com-1ecc6299db9ec823/rquickjs-sys-0.1.7/src/bindings/x86_64-unknown-linux-gnu.rs \
-        .cargo/registry/src/github.com-1ecc6299db9ec823/rquickjs-sys-0.1.7/src/bindings/x86_64-unknown-freebsd.rs
     export RUSTFLAGS="-lstdc++"
     cargo build --release
 
