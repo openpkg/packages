@@ -31,15 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MPL
-Version:      1.5.0
-Release:      20220616
+Version:      1.5.3
+Release:      20231111
 
 #   list of sources
 Source0:      https://github.com/Haivision/srt/archive/v%{version}.tar.gz
 Patch0:       srt.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, cmake, tcl
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, cmake
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl
 PreReq:       openssl
@@ -53,7 +53,7 @@ PreReq:       openssl
     prog srt = {
         version   = %{version}
         url       = https://github.com/Haivision/srt/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
@@ -61,13 +61,20 @@ PreReq:       openssl
     %patch -p0
 
 %build
-    tclsh configure \
-        --prefix=$RPM_BUILD_ROOT%{l_prefix} \
-        --disable-shared
-    %{l_make} %{l_mflags -O}
+    cmake \
+        -Wno-dev \
+        -DCMAKE_BUILD_TYPE="Release" \
+        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
+        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
+        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+        -DENABLE_SHARED=0 \
+        .
+    %{l_make} %{l_mflags}
 
 %install
-    %{l_make} %{l_mflags} install
+    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
