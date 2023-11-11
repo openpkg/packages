@@ -1,8 +1,8 @@
 Index: configure
---- configure.orig	2020-07-11 12:39:30.000000000 +0200
-+++ configure	2020-11-12 20:12:10.099594000 +0100
-@@ -6311,7 +6311,7 @@
- enabled libglslang        && require_cpp libglslang glslang/SPIRV/GlslangToSpv.h "glslang::TIntermediate*" -lglslang -lOSDependent -lHLSL -lOGLCompiler -lSPVRemapper -lSPIRV -lSPIRV-Tools-opt -lSPIRV-Tools -lpthread -lstdc++
+--- configure.orig	2023-11-11 01:25:17.000000000 +0100
++++ configure	2023-11-11 12:21:07.612737000 +0100
+@@ -6710,7 +6710,7 @@
+                             -lSPVRemapper -lSPIRV -lSPIRV-Tools-opt -lSPIRV-Tools -lpthread -lstdc++ -lm; }
  enabled libgme            && { check_pkg_config libgme libgme gme/gme.h gme_new_emu ||
                                 require libgme gme/gme.h gme_new_emu -lgme -lstdc++; }
 -enabled libgsm            && { for gsm_hdr in "gsm.h" "gsm/gsm.h"; do
@@ -10,16 +10,16 @@ Index: configure
                                     check_lib libgsm "${gsm_hdr}" gsm_create -lgsm && break;
                                 done || die "ERROR: libgsm not found"; }
  enabled libilbc           && require libilbc ilbc.h WebRtcIlbcfix_InitDecode -lilbc $pthreads_extralibs
-@@ -6367,7 +6367,7 @@
+@@ -6794,7 +6794,7 @@
  enabled libsnappy         && require libsnappy snappy-c.h snappy_compress -lsnappy -lstdc++
  enabled libsoxr           && require libsoxr soxr.h soxr_create -lsoxr
- enabled libssh            && require_pkg_config libssh libssh libssh/sftp.h sftp_init
+ enabled libssh            && require_pkg_config libssh "libssh >= 0.6.0" libssh/sftp.h sftp_init
 -enabled libspeex          && require_pkg_config libspeex speex speex/speex.h speex_decoder_init
 +enabled libspeex          && require_pkg_config libspeex speexdsp speex/speex.h speex_decoder_init
  enabled libsrt            && require_pkg_config libsrt "srt >= 1.3.0" srt/srt.h srt_socket
+ enabled libsvtav1         && require_pkg_config libsvtav1 "SvtAv1Enc >= 0.9.0" EbSvtAv1Enc.h svt_av1_enc_init_handle
  enabled libtensorflow     && require libtensorflow tensorflow/c/c_api.h TF_Version -ltensorflow
- enabled libtesseract      && require_pkg_config libtesseract tesseract tesseract/capi.h TessBaseAPICreate
-@@ -6385,20 +6385,20 @@
+@@ -6815,20 +6815,20 @@
  
  enabled libvpx            && {
      enabled libvpx_vp8_decoder && {
@@ -49,8 +49,8 @@ Index: configure
      if disabled_all libvpx_vp8_decoder libvpx_vp9_decoder libvpx_vp8_encoder libvpx_vp9_encoder; then
          die "libvpx enabled but no supported decoders found"
 Index: libavformat/tcp.c
---- libavformat/tcp.c.orig	2020-07-09 11:17:46.000000000 +0200
-+++ libavformat/tcp.c	2020-11-12 20:12:10.099738000 +0100
+--- libavformat/tcp.c.orig	2023-11-11 01:25:17.000000000 +0100
++++ libavformat/tcp.c	2023-11-11 12:19:16.081397000 +0100
 @@ -31,6 +31,7 @@
  #if HAVE_POLL_H
  #include <poll.h>
