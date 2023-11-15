@@ -25,7 +25,7 @@
 
 #   package version
 %define       V_cego     2.48.32
-%define       V_lfcbase  1.18.5
+%define       V_lfcbase  1.18.6
 %define       V_lfcxml   1.3.6
 %define       V_jdbc     1.10.3
 
