@@ -1,0 +1,18 @@
+Index: src/github.com/docker/compose/internal/locker/runtime_unix.go
+--- src/github.com/docker/compose/internal/locker/runtime_unix.go.orig	2023-11-17 23:56:25.000000000 +0100
++++ src/github.com/docker/compose/internal/locker/runtime_unix.go	2023-11-18 00:31:07.734523000 +0100
+@@ -1,4 +1,4 @@
+-//go:build linux
++// +build linux freebsd
+ 
+ /*
+    Copyright 2020 Docker Compose CLI authors
+Index: src/github.com/docker/compose/pkg/remote/cache_unix.go
+--- src/github.com/docker/compose/pkg/remote/cache_unix.go.orig	2023-11-17 23:56:25.000000000 +0100
++++ src/github.com/docker/compose/pkg/remote/cache_unix.go	2023-11-18 00:29:29.215413000 +0100
+@@ -1,4 +1,4 @@
+-//go:build linux
++// +build linux freebsd
+ 
+ /*
+    Copyright 2020 Docker Compose CLI authors
