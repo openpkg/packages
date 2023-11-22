@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2023.10
-%define       V_dist  2023.10
+%define       V_opkg  2023.11
+%define       V_dist  2023.11
 
 #   package information
 Name:         rakudo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20231020
+Release:      20231122
 
 #   list of sources
 Source0:      https://rakudo.org/dl/rakudo/rakudo-%{V_dist}.tar.gz
