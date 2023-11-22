@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_assemblyscript      0.27.20
+%define       V_assemblyscript      0.27.21
 %define       V_assemblyscript_snap 20231122
 
 #   package information
