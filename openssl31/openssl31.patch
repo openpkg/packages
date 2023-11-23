@@ -1,7 +1,7 @@
 Index: Configurations/unix-Makefile.tmpl
---- Configurations/unix-Makefile.tmpl.orig	2022-06-21 15:30:58.000000000 +0200
-+++ Configurations/unix-Makefile.tmpl	2022-06-24 22:40:39.507929000 +0200
-@@ -304,15 +304,15 @@
+--- Configurations/unix-Makefile.tmpl.orig	2023-11-23 14:20:19.000000000 +0100
++++ Configurations/unix-Makefile.tmpl	2023-11-23 23:36:10.916462000 +0100
+@@ -305,7 +305,7 @@
  # $(libdir) is chosen to be compatible with the GNU coding standards
  libdir={- file_name_is_absolute($libdir)
            ? $libdir : '$(INSTALLTOP)/$(LIBDIR)' -}
@@ -10,8 +10,9 @@ Index: Configurations/unix-Makefile.tmpl
  MODULESDIR=$(libdir)/ossl-modules
  
  # Convenience variable for those who want to set the rpath in shared
- # libraries and applications
- LIBRPATH=$(libdir)
+@@ -320,8 +320,8 @@
+ bindir={- file_name_is_absolute($bindir)
+           ? $bindir : '$(INSTALLTOP)/$(BINDIR)' -}
  
 -MANDIR=$(INSTALLTOP)/share/man
 -DOCDIR=$(INSTALLTOP)/share/doc/$(BASENAME)
@@ -20,16 +21,16 @@ Index: Configurations/unix-Makefile.tmpl
  HTMLDIR=$(DOCDIR)/html
  
  # MANSUFFIX is for the benefit of anyone who may want to have a suffix
-@@ -611,7 +611,7 @@
+@@ -632,7 +632,7 @@
  
- uninstall_sw: uninstall_runtime uninstall_modules uninstall_engines uninstall_dev
+ uninstall_sw: uninstall_runtime uninstall_modules uninstall_engines uninstall_dev ## Uninstall the software and libraries
  
--install_docs: install_man_docs install_html_docs
+-install_docs: install_man_docs install_html_docs ## Install manpages and HTML documentation
 +install_docs: install_man_docs
  
- uninstall_docs: uninstall_man_docs uninstall_html_docs
- 	$(RM) -r $(DESTDIR)$(DOCDIR)
-@@ -1399,7 +1399,7 @@
+ uninstall_docs: uninstall_man_docs uninstall_html_docs ## Uninstall manpages and HTML documentation
+ 	$(RM) -r "$(DESTDIR)$(DOCDIR)"
+@@ -1446,7 +1446,7 @@
  	        echo 'libdir=$(libdir)'; \
  	    fi; \
  	    echo 'includedir=$${prefix}/include'; \
