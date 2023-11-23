@@ -87,7 +87,7 @@ Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20231122
+Release:      20231123
 
 #   package options
 %option       with_widechar  no
