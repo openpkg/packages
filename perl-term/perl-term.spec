@@ -36,7 +36,7 @@
 %define       V_term_statusbar     1.18
 %define       V_term_prompt        1.04
 %define       V_term_readpassword  0.11
-%define       V_io_tty             1.13_01
+%define       V_io_tty             1.18
 %define       V_io_stty            0.03
 
 #   package information
@@ -50,7 +50,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20190106
+Release:      20231128
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/J/JS/JSTOWE/TermReadKey-%{V_term_readkey}.tar.gz
