@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      MIT
-Version:      14.0.2
-Release:      20231128
+Version:      14.0.3
+Release:      20231130
 
 #   list of sources
 Source0:      https://github.com/BurntSushi/ripgrep/archive/%{version}.tar.gz
