@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      Open Source
-Version:      3.11.0
-Release:      20221115
+Version:      3.12.0
+Release:      20231130
 
 #   list of sources
 Source0:      http://www.netlib.org/blas/blas-%{version}.tgz
