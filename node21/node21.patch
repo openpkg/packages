@@ -1,0 +1,459 @@
+Index: common.gypi
+--- common.gypi.orig	2023-03-15 17:16:59.000000000 +0100
++++ common.gypi	2023-03-20 22:59:11.272031000 +0100
+@@ -180,7 +180,7 @@
+             }],
+           ],
+         },
+-        'cflags': [ '-O3' ],
++        'cflags': [ '-O2' ],
+         'conditions': [
+           ['enable_lto=="true"', {
+             'cflags': ['<(lto)'],
+@@ -398,7 +398,7 @@
+         'ldflags': [ '-pthread' ],
+       }],
+       [ 'OS in "linux freebsd openbsd solaris android aix os400 cloudabi"', {
+-        'cflags': [ '-Wall', '-Wextra', '-Wno-unused-parameter', ],
++        'cflags': [ '-Wno-unused-parameter', ],
+         'cflags_cc': [ '-fno-rtti', '-fno-exceptions', '-std=gnu++17' ],
+         'defines': [ '__STDC_FORMAT_MACROS' ],
+         'ldflags': [ '-rdynamic' ],
+@@ -506,10 +506,7 @@
+             '-fno-strict-aliasing',
+           ],
+           'WARNING_CFLAGS': [
+-            '-Wall',
+-            '-Wendif-labels',
+-            '-W',
+-            '-Wno-unused-parameter',
++            '-Wno-unused-parameter'
+           ],
+         },
+         'target_conditions': [
+Index: deps/uv/common.gypi
+--- deps/uv/common.gypi.orig	2023-03-15 17:17:05.000000000 +0100
++++ deps/uv/common.gypi	2023-03-20 00:00:56.468750000 +0100
+@@ -46,7 +46,7 @@
+       'Release': {
+         'defines': [ 'NDEBUG' ],
+         'cflags': [
+-          '-O3',
++          '-O2',
+         ],
+         'msvs_settings': {
+           'VCCLCompilerTool': {
+Index: deps/uv/uv.gyp
+--- deps/uv/uv.gyp.orig	2023-03-15 17:17:05.000000000 +0100
++++ deps/uv/uv.gyp	2023-03-20 00:00:56.468855000 +0100
+@@ -180,7 +180,7 @@
+             'src/unix/udp.c',
+           ],
+           'link_settings': {
+-            'libraries': [ '-lm' ],
++            'libraries': [ '-lz', '-lm' ],
+             'conditions': [
+               ['OS=="solaris"', {
+                 'ldflags': [ '-pthreads' ],
+Index: deps/v8/src/base/numbers/bignum.cc
+--- deps/v8/src/base/numbers/bignum.cc.orig	2023-03-15 17:17:06.000000000 +0100
++++ deps/v8/src/base/numbers/bignum.cc	2023-03-20 00:00:56.468999000 +0100
+@@ -5,6 +5,7 @@
+ #include "src/base/numbers/bignum.h"
+ 
+ #include "src/base/strings.h"
++#include <stdarg.h>
+ 
+ namespace v8 {
+ namespace base {
+Index: deps/v8/src/base/platform/platform-freebsd.cc
+--- deps/v8/src/base/platform/platform-freebsd.cc.orig	2023-03-15 17:17:06.000000000 +0100
++++ deps/v8/src/base/platform/platform-freebsd.cc	2023-03-20 00:00:56.469080000 +0100
+@@ -28,6 +28,7 @@
+ #include <strings.h>    // index
+ 
+ #include <cmath>
++#include <cstdio>
+ 
+ #undef MAP_TYPE
+ 
+Index: deps/v8/src/base/strings.h
+--- deps/v8/src/base/strings.h.orig	2023-03-15 17:17:06.000000000 +0100
++++ deps/v8/src/base/strings.h	2023-03-20 00:00:56.469153000 +0100
+@@ -8,6 +8,7 @@
+ #include "src/base/base-export.h"
+ #include "src/base/macros.h"
+ #include "src/base/vector.h"
++#include <cstdarg>
+ 
+ namespace v8 {
+ namespace base {
+Index: deps/v8/src/wasm/wasm-result.cc
+--- deps/v8/src/wasm/wasm-result.cc.orig	2023-03-15 17:17:09.000000000 +0100
++++ deps/v8/src/wasm/wasm-result.cc	2023-03-20 00:00:56.469243000 +0100
+@@ -2,6 +2,8 @@
+ // Use of this source code is governed by a BSD-style license that can be
+ // found in the LICENSE file.
+ 
++#include <cstdarg>
++
+ #include "src/wasm/wasm-result.h"
+ 
+ #include "src/base/strings.h"
+Index: lib/dns.js
+--- lib/dns.js.orig	2023-03-15 17:17:12.000000000 +0100
++++ lib/dns.js	2023-03-20 00:00:56.469357000 +0100
+@@ -218,6 +218,10 @@
+   req.hostname = hostname;
+   req.oncomplete = all ? onlookupall : onlookup;
+ 
++  /*  FreeBSD getaddrinfo(3) knows AI_V4MAPPED, but dislikes it  */
++  if (process.platform === "freebsd")
++      hints &= ~(exports.V4MAPPED);
++
+   const err = cares.getaddrinfo(
+     req, toASCII(hostname), family, hints, verbatim,
+   );
+Index: lib/internal/modules/cjs/loader.js
+--- lib/internal/modules/cjs/loader.js.orig	2023-03-15 17:17:12.000000000 +0100
++++ lib/internal/modules/cjs/loader.js	2023-03-20 00:00:56.469561000 +0100
+@@ -1412,7 +1412,10 @@
+     path.resolve(process.execPath, '..') :
+     path.resolve(process.execPath, '..', '..');
+ 
+-  const paths = [path.resolve(prefixDir, 'lib', 'node')];
++  const paths = [
++      path.resolve(prefixDir, '..', 'lib', 'node', 'usr'),
++      path.resolve(prefixDir, '..', 'lib', 'node', 'pkg')
++  ];
+ 
+   if (homeDir) {
+     ArrayPrototypeUnshift(paths, path.resolve(homeDir, '.node_libraries'));
+Index: src/crypto/crypto_aes.cc
+--- src/crypto/crypto_aes.cc.orig	2023-03-15 17:17:13.000000000 +0100
++++ src/crypto/crypto_aes.cc	2023-03-20 00:00:56.469694000 +0100
+@@ -9,8 +9,8 @@
+ #include "threadpoolwork-inl.h"
+ #include "v8.h"
+ 
+-#include <openssl/bn.h>
+-#include <openssl/aes.h>
++#include "openssl/bn.h"
++#include "openssl/aes.h"
+ 
+ #include <vector>
+ 
+Index: src/crypto/crypto_bio.cc
+--- src/crypto/crypto_bio.cc.orig	2023-03-15 17:17:13.000000000 +0100
++++ src/crypto/crypto_bio.cc	2023-03-20 00:00:56.469786000 +0100
+@@ -24,7 +24,7 @@
+ #include "memory_tracker-inl.h"
+ #include "util-inl.h"
+ 
+-#include <openssl/bio.h>
++#include "openssl/bio.h"
+ 
+ #include <climits>
+ #include <cstring>
+Index: src/crypto/crypto_common.cc
+--- src/crypto/crypto_common.cc.orig	2023-03-15 17:17:13.000000000 +0100
++++ src/crypto/crypto_common.cc	2023-03-20 00:00:56.469994000 +0100
+@@ -9,14 +9,14 @@
+ #include "string_bytes.h"
+ #include "v8.h"
+ 
+-#include <openssl/ec.h>
+-#include <openssl/ecdh.h>
+-#include <openssl/evp.h>
+-#include <openssl/pem.h>
+-#include <openssl/x509v3.h>
+-#include <openssl/hmac.h>
+-#include <openssl/rand.h>
+-#include <openssl/pkcs12.h>
++#include "openssl/ec.h"
++#include "openssl/ecdh.h"
++#include "openssl/evp.h"
++#include "openssl/pem.h"
++#include "openssl/x509v3.h"
++#include "openssl/hmac.h"
++#include "openssl/rand.h"
++#include "openssl/pkcs12.h"
+ 
+ #include <string>
+ #include <unordered_map>
+Index: src/crypto/crypto_common.h
+--- src/crypto/crypto_common.h.orig	2023-03-15 17:17:13.000000000 +0100
++++ src/crypto/crypto_common.h	2023-03-20 00:00:56.470070000 +0100
+@@ -5,8 +5,8 @@
+ 
+ #include "node_crypto.h"
+ #include "v8.h"
+-#include <openssl/ssl.h>
+-#include <openssl/x509v3.h>
++#include "openssl/ssl.h"
++#include "openssl/x509v3.h"
+ 
+ #include <string>
+ 
+Index: src/crypto/crypto_context.cc
+--- src/crypto/crypto_context.cc.orig	2023-03-15 17:17:13.000000000 +0100
++++ src/crypto/crypto_context.cc	2023-03-20 00:00:56.470230000 +0100
+@@ -11,11 +11,11 @@
+ #include "util.h"
+ #include "v8.h"
+ 
+-#include <openssl/x509.h>
+-#include <openssl/pkcs12.h>
+-#include <openssl/rand.h>
++#include "openssl/x509.h"
++#include "openssl/pkcs12.h"
++#include "openssl/rand.h"
+ #ifndef OPENSSL_NO_ENGINE
+-#include <openssl/engine.h>
++#include "openssl/engine.h"
+ #endif  // !OPENSSL_NO_ENGINE
+ 
+ namespace node {
+Index: src/crypto/crypto_dsa.cc
+--- src/crypto/crypto_dsa.cc.orig	2023-03-15 17:17:13.000000000 +0100
++++ src/crypto/crypto_dsa.cc	2023-03-20 00:00:56.470303000 +0100
+@@ -7,8 +7,8 @@
+ #include "threadpoolwork-inl.h"
+ #include "v8.h"
+ 
+-#include <openssl/bn.h>
+-#include <openssl/dsa.h>
++#include "openssl/bn.h"
++#include "openssl/dsa.h"
+ 
+ #include <cstdio>
+ 
+Index: src/crypto/crypto_keys.h
+--- src/crypto/crypto_keys.h.orig	2023-03-15 17:17:13.000000000 +0100
++++ src/crypto/crypto_keys.h	2023-03-20 00:00:56.470402000 +0100
+@@ -11,7 +11,7 @@
+ #include "node_worker.h"
+ #include "v8.h"
+ 
+-#include <openssl/evp.h>
++#include "openssl/evp.h"
+ 
+ #include <memory>
+ #include <string>
+Index: src/crypto/crypto_rsa.cc
+--- src/crypto/crypto_rsa.cc.orig	2023-03-15 17:17:13.000000000 +0100
++++ src/crypto/crypto_rsa.cc	2023-03-20 00:00:56.470510000 +0100
+@@ -9,8 +9,8 @@
+ #include "threadpoolwork-inl.h"
+ #include "v8.h"
+ 
+-#include <openssl/bn.h>
+-#include <openssl/rsa.h>
++#include "openssl/bn.h"
++#include "openssl/rsa.h"
+ 
+ namespace node {
+ 
+Index: src/crypto/crypto_spkac.h
+--- src/crypto/crypto_spkac.h.orig	2023-03-15 17:17:13.000000000 +0100
++++ src/crypto/crypto_spkac.h	2023-03-20 00:00:56.470578000 +0100
+@@ -6,7 +6,7 @@
+ #include "env.h"
+ #include "v8.h"
+ 
+-#include <openssl/evp.h>
++#include "openssl/evp.h"
+ 
+ namespace node {
+ namespace crypto {
+Index: src/crypto/crypto_timing.cc
+--- src/crypto/crypto_timing.cc.orig	2023-03-15 17:17:13.000000000 +0100
++++ src/crypto/crypto_timing.cc	2023-03-20 00:00:56.470641000 +0100
+@@ -5,7 +5,7 @@
+ #include "v8.h"
+ #include "node.h"
+ 
+-#include <openssl/crypto.h>
++#include "openssl/crypto.h"
+ 
+ namespace node {
+ 
+Index: src/crypto/crypto_tls.h
+--- src/crypto/crypto_tls.h.orig	2023-03-15 17:17:13.000000000 +0100
++++ src/crypto/crypto_tls.h	2023-03-20 00:00:56.470729000 +0100
+@@ -31,7 +31,7 @@
+ #include "stream_wrap.h"
+ #include "v8.h"
+ 
+-#include <openssl/ssl.h>
++#include "openssl/ssl.h"
+ 
+ #include <string>
+ #include <vector>
+Index: src/crypto/crypto_util.h
+--- src/crypto/crypto_util.h.orig	2023-03-15 17:17:13.000000000 +0100
++++ src/crypto/crypto_util.h	2023-03-20 00:00:56.470859000 +0100
+@@ -12,21 +12,21 @@
+ #include "util.h"
+ #include "v8.h"
+ 
+-#include <openssl/dsa.h>
+-#include <openssl/ec.h>
+-#include <openssl/err.h>
+-#include <openssl/evp.h>
+-#include <openssl/hmac.h>
+-#include <openssl/kdf.h>
+-#include <openssl/rsa.h>
+-#include <openssl/ssl.h>
++#include "openssl/dsa.h"
++#include "openssl/ec.h"
++#include "openssl/err.h"
++#include "openssl/evp.h"
++#include "openssl/hmac.h"
++#include "openssl/kdf.h"
++#include "openssl/rsa.h"
++#include "openssl/ssl.h"
+ #ifndef OPENSSL_NO_ENGINE
+-#  include <openssl/engine.h>
++#  include "openssl/engine.h"
+ #endif  // !OPENSSL_NO_ENGINE
+ // The FIPS-related functions are only available
+ // when the OpenSSL itself was compiled with FIPS support.
+ #if defined(OPENSSL_FIPS) && OPENSSL_VERSION_MAJOR < 3
+-#  include <openssl/fips.h>
++#  include "openssl/fips.h"
+ #endif  // OPENSSL_FIPS
+ 
+ #include <algorithm>
+Index: src/inspector_socket_server.cc
+--- src/inspector_socket_server.cc.orig	2023-03-15 17:17:13.000000000 +0100
++++ src/inspector_socket_server.cc	2023-03-20 00:00:56.470967000 +0100
+@@ -20,7 +20,7 @@
+                             bool include_protocol);
+ namespace {
+ 
+-static const uint8_t PROTOCOL_JSON[] = {
++static uint8_t PROTOCOL_JSON[] = {
+   #include "v8_inspector_protocol_json.h"  // NOLINT(build/include_order)
+ };
+ 
+Index: src/node_constants.cc
+--- src/node_constants.cc.orig	2023-03-15 17:17:13.000000000 +0100
++++ src/node_constants.cc	2023-03-20 00:00:56.471114000 +0100
+@@ -36,10 +36,10 @@
+ 
+ 
+ #if HAVE_OPENSSL
+-#include <openssl/ec.h>
+-#include <openssl/ssl.h>
++#include "openssl/ec.h"
++#include "openssl/ssl.h"
+ #ifndef OPENSSL_NO_ENGINE
+-#include <openssl/engine.h>
++#include "openssl/engine.h"
+ #endif  // !OPENSSL_NO_ENGINE
+ #endif  // HAVE_OPENSSL
+ 
+Index: src/node_metadata.cc
+--- src/node_metadata.cc.orig	2023-03-15 17:17:13.000000000 +0100
++++ src/node_metadata.cc	2023-03-20 00:00:56.471191000 +0100
+@@ -15,9 +15,9 @@
+ #include "zlib.h"
+ 
+ #if HAVE_OPENSSL
+-#include <openssl/opensslv.h>
++#include "openssl/opensslv.h"
+ #if NODE_OPENSSL_HAS_QUIC
+-#include <openssl/quic.h>
++#include "openssl/quic.h"
+ #endif
+ #endif  // HAVE_OPENSSL
+ 
+Index: src/util.h
+--- src/util.h.orig	2023-03-15 17:17:13.000000000 +0100
++++ src/util.h	2023-03-20 00:00:56.471338000 +0100
+@@ -156,14 +156,23 @@
+     }                                                                         \
+   } while (0)
+ 
++#undef  CHECK_EQ
+ #define CHECK_EQ(a, b) CHECK((a) == (b))
++#undef  CHECK_GE
+ #define CHECK_GE(a, b) CHECK((a) >= (b))
++#undef  CHECK_GT
+ #define CHECK_GT(a, b) CHECK((a) > (b))
++#undef  CHECK_LE
+ #define CHECK_LE(a, b) CHECK((a) <= (b))
++#undef  CHECK_LT
+ #define CHECK_LT(a, b) CHECK((a) < (b))
++#undef  CHECK_NE
+ #define CHECK_NE(a, b) CHECK((a) != (b))
++#undef  CHECK_NULL
+ #define CHECK_NULL(val) CHECK((val) == nullptr)
++#undef  CHECK_NOT_NULL
+ #define CHECK_NOT_NULL(val) CHECK((val) != nullptr)
++#undef  CHECK_IMPLIES
+ #define CHECK_IMPLIES(a, b) CHECK(!(a) || (b))
+ 
+ #ifdef DEBUG
+@@ -191,6 +200,7 @@
+ #endif
+ 
+ 
++#undef  UNREACHABLE
+ #define UNREACHABLE(...)                                                      \
+   ERROR_AND_ABORT("Unreachable code reached" __VA_OPT__(": ") __VA_ARGS__)
+ 
+Index: tools/install.py
+--- tools/install.py.orig	2023-03-15 17:17:15.000000000 +0100
++++ tools/install.py	2023-03-20 00:00:56.471437000 +0100
+@@ -181,10 +181,7 @@
+   action(['deps/v8/tools/gdbinit'], 'share/doc/node/')
+   action(['deps/v8/tools/lldb_commands.py'], 'share/doc/node/')
+ 
+-  if 'freebsd' in sys.platform or 'openbsd' in sys.platform:
+-    action(['doc/node.1'], 'man/man1/')
+-  else:
+-    action(['doc/node.1'], 'share/man/man1/')
++  action(['doc/node.1'], 'man/man1/')
+ 
+   if 'true' == variables.get('node_install_npm'):
+     npm_files(action)
+Index: tools/v8_gypfiles/toolchain.gypi
+--- tools/v8_gypfiles/toolchain.gypi.orig	2023-03-15 17:17:15.000000000 +0100
++++ tools/v8_gypfiles/toolchain.gypi	2023-03-20 22:59:32.047670000 +0100
+@@ -661,12 +661,6 @@
+       ['OS=="solaris"', {
+         'defines': [ '__C99FEATURES__=1' ],  # isinf() etc.
+       }],
+-      ['OS=="freebsd" or OS=="openbsd"', {
+-        'cflags': [ '-I/usr/local/include' ],
+-      }],
+-      ['OS=="netbsd"', {
+-        'cflags': [ '-I/usr/pkg/include' ],
+-      }],
+       ['OS=="aix" or OS=="os400"', {
+         'defines': [
+           # Support for malloc(0)
+@@ -809,8 +803,8 @@
+                   # Don't use -O3 with sanitizers.
+                   ['asan==0 and msan==0 and lsan==0 \
+                 and tsan==0 and ubsan==0 and ubsan_vptr==0', {
+-                    'cflags': ['-O3'],
+-                    'cflags!': ['-O2'],
++                    'cflags': ['-O2'],
++                    'cflags!': ['-O3'],
+                   }, {
+                      'cflags': ['-O2'],
+                      'cflags!': ['-O3'],
+@@ -857,8 +851,8 @@
+               # Don't use -O3 with sanitizers.
+               ['asan==0 and msan==0 and lsan==0 \
+                 and tsan==0 and ubsan==0 and ubsan_vptr==0', {
+-                'cflags': ['-O3'],
+-                'cflags!': ['-O2'],
++                'cflags': ['-O2'],
++                'cflags!': ['-O3'],
+               }, {
+                 'cflags': ['-O2'],
+                 'cflags!': ['-O3'],
