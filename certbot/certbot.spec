@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg   2.6.0
-%define       V_dist   20230624
+%define       V_opkg   2.7.4
+%define       V_dist   20231203
 %define       V_python 3.11
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      Apache
 Version:      %{V_opkg}
-Release:      20230624
+Release:      20231203
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/certbot/certbot-%{V_dist}.tar.xz
@@ -66,7 +66,7 @@ PreReq:       python-setup, python-crypto
     prog certbot = {
         version   = %{V_dist}
         url       = https://github.com/certbot/certbot/releases
-        regex     = tree/v(\d+\.\d+\.\d+)
+        regex     = tree/v(2\.\d+\.\d+)
     }
 
 %prep
