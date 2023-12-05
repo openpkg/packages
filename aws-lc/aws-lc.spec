@@ -70,6 +70,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
         -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
+        -DBUILD_TESTING=OFF \
+        -DDISABLE_PERL=ON \
+        -DDISABLE_GO=ON \
         ..
     %{l_make} %{l_mflags -O}
 
