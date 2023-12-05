@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg  2.8.4
-%define       V_dist  2.8.4
-%define       V_major 2.8
+%define       V_opkg  2.9.0
+%define       V_dist  2.9.0
+%define       V_major 2.9
 
 #   package information
 Name:         haproxy
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Networking
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20231119
+Release:      20231205
 
 #   package options
 %option       with_fsl  yes
@@ -46,6 +46,7 @@ Release:      20231119
 %option       with_lua  yes
 %option       with_pcre yes
 %option       with_cli  yes
+%option       with_quic no
 
 #   list of sources
 Source0:      http://www.haproxy.org/download/%{V_major}/src/haproxy-%{V_dist}.tar.gz
@@ -115,6 +116,12 @@ PreReq:       socat
         ADDINC="%{l_cppflags}" \
         LDFLAGS="%{l_ldflags}" \
         ADDLIB="%{l_fsl_ldflags} %{l_fsl_libs}" \
+%if "%{with_quic}" == "yes"
+        USE_QUIC=1 \
+%if "%{with_ssl}" == "yes"
+        USE_QUIC_OPENSSL_COMPAT=1 \
+%endif
+%endif
 %if "%{with_ssl}" == "yes"
         USE_OPENSSL=1 \
         SSL_INC=%{l_prefix}/include \
@@ -134,7 +141,7 @@ PreReq:       socat
         USE_PCRE=1 \
         PCRE_INC=%{l_prefix}/include \
         PCRE_LIB=%{l_prefix}/lib \
-        USE_STATIC_PCRE=1
+        USE_STATIC_PCRE=1 \
 %endif
 
 %install
