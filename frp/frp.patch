@@ -1,16 +1,16 @@
 Index: src/github.com/fatedier/frp/Makefile
---- src/github.com/fatedier/frp/Makefile.orig	2021-01-17 19:42:48.279175000 +0100
-+++ src/github.com/fatedier/frp/Makefile	2021-01-17 19:43:05.275114000 +0100
-@@ -20,10 +20,10 @@
- 	go fmt ./...
+--- src/github.com/fatedier/frp/Makefile.orig	2023-12-15 23:06:33.818680000 +0100
++++ src/github.com/fatedier/frp/Makefile	2023-12-15 23:08:16.919217000 +0100
+@@ -26,10 +26,10 @@
+ 	go vet ./...
  
  frps:
--	env CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -o bin/frps ./cmd/frps
-+	env CGO_ENABLED=0 go build -v -trimpath -ldflags "$(LDFLAGS)" -o bin/frps ./cmd/frps
+-	env CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -tags frps -o bin/frps ./cmd/frps
++	env CGO_ENABLED=0 go build -v -trimpath -ldflags "$(LDFLAGS)" -tags frps -o bin/frps ./cmd/frps
  
  frpc:
--	env CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -o bin/frpc ./cmd/frpc
-+	env CGO_ENABLED=0 go build -v -trimpath -ldflags "$(LDFLAGS)" -o bin/frpc ./cmd/frpc
+-	env CGO_ENABLED=0 go build -trimpath -ldflags "$(LDFLAGS)" -tags frpc -o bin/frpc ./cmd/frpc
++	env CGO_ENABLED=0 go build -v -trimpath -ldflags "$(LDFLAGS)" -tags frpc -o bin/frpc ./cmd/frpc
  
  test: gotest
  
