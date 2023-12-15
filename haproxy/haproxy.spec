@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.9.0
-%define       V_dist  2.9.0
+%define       V_opkg  2.9.1
+%define       V_dist  2.9.1
 %define       V_major 2.9
 
 #   package information
@@ -37,16 +37,17 @@ Class:        BASE
 Group:        Networking
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20231205
+Release:      20231215
 
 #   package options
-%option       with_fsl  yes
-%option       with_ssl  yes
-%option       with_zlib yes
-%option       with_lua  yes
-%option       with_pcre yes
-%option       with_cli  yes
-%option       with_quic no
+%option       with_fsl   yes
+%option       with_ssl   yes
+%option       with_zlib  yes
+%option       with_lua   yes
+%option       with_pcre  yes
+%option       with_cli   yes
+%option       with_quic  no
+%option       with_awslc no
 
 #   list of sources
 Source0:      http://www.haproxy.org/download/%{V_major}/src/haproxy-%{V_dist}.tar.gz
@@ -66,6 +67,10 @@ PreReq:       fsl
 %if "%{with_ssl}" == "yes"
 BuildPreReq:  openssl
 PreReq:       openssl
+%endif
+%if "%{with_awslc}" == "yes"
+BuildPreReq:  aws-lc
+PreReq:       aws-lc
 %endif
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
@@ -118,14 +123,22 @@ PreReq:       socat
         ADDLIB="%{l_fsl_ldflags} %{l_fsl_libs}" \
 %if "%{with_quic}" == "yes"
         USE_QUIC=1 \
-%if "%{with_ssl}" == "yes"
+%if "%{with_ssl}" == "yes" && "%{with_awslc}" == "no"
         USE_QUIC_OPENSSL_COMPAT=1 \
 %endif
 %endif
 %if "%{with_ssl}" == "yes"
         USE_OPENSSL=1 \
+%if "%{with_awslc}" == "yes"
+        USE_OPENSSL_AWSLC=1 \
+        SSL_INC=%{l_prefix}/include/aws-lc \
+        SSL_LIB=%{l_prefix}/lib/aws-lc \
+        SSL_CFLAGS="%{l_cppflags aws-lc}" \
+        SSL_LDFLAGS="%{l_ldflags aws-lc}" \
+%else
         SSL_INC=%{l_prefix}/include \
         SSL_LIB=%{l_prefix}/lib \
+%endif
 %endif
 %if "%{with_zlib}" == "yes"
         USE_ZLIB=1 \
