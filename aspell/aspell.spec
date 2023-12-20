@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_aspell        0.60.8
+%define       V_aspell        0.60.8.1
 %define       V_aspell_en     2020.12.07-0
 %define       V_aspell_de_new 20030222-1
 %define       V_aspell_de_old 2.1-1
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Writing
 License:      GPL
 Version:      %{V_aspell}
-Release:      20201208
+Release:      20231220
 
 #   package options
 %option       with_perl  no
