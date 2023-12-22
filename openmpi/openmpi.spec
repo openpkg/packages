@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major 4.1
-%define       V_minor 2
+%define       V_major 5.0
+%define       V_minor 1
 
 #   package information
 Name:         openmpi
@@ -36,10 +36,7 @@ Class:        EVAL
 Group:        RPC
 License:      BSD-style
 Version:      %{V_major}.%{V_minor}
-Release:      20211125
-
-#   package options
-%option       with_cxx     yes
+Release:      20231222
 
 #   list of sources
 Source0:      http://www.open-mpi.org/software/ompi/v%{V_major}/downloads/openmpi-%{version}.tar.bz2
@@ -69,10 +66,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
-%if "%{with_cxx}" == "yes"
     CXX="%{l_cxx}" \
     CXXFLAGS="%{l_cxxflags -O}" \
-%endif
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
     GREP="grep" \
@@ -80,11 +75,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --sysconfdir=%{l_prefix}/etc/openmpi \
-%if "%{with_cxx}" == "yes"
-        --enable-mpi-cxx \
-%else
-        --disable-mpi-cxx \
-%endif
         --disable-shared
     %{l_make} %{l_mflags -O}
 
