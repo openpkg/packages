@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base  15.0.1
-%define       V_snap  20231203
+%define       V_base  16.0.0
+%define       V_snap  20231222
 
 #   package information
 Name:         wasmtime
@@ -36,11 +36,10 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_base}
-Release:      20231203
+Release:      20231222
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/wasmtime/wasmtime-%{V_snap}.tar.xz
-Patch0:       wasmtime.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, rust, cmake, make
@@ -59,7 +58,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n wasmtime
-    %patch -p0
 
 %build
     HOME=`pwd`
