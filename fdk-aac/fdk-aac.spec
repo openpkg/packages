@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Audio
 License:      Fraunhofer
-Version:      2.0.2
-Release:      20230624
+Version:      2.0.3
+Release:      20231222
 
 #   list of sources
 Source0:      https://github.com/mstorsjo/fdk-aac/archive/v%{version}.tar.gz
