@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_cdb       0.75
-%define       V_tinycdb   0.80
+%define       V_tinycdb   0.81
 %define       V_cdb_file  1.05
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      Public Domain
 Version:      %{V_cdb}
-Release:      20230918
+Release:      20231226
 
 #   package options
 %option       with_perl   no
