@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Mail
 License:      GPL
-Version:      3.0.9
-Release:      20221115
+Version:      3.1.6.20231229
+Release:      20231231
 
 #   list of sources
 Source0:      http://download.sourceforge.net/courier/maildrop-%{version}.tar.bz2
@@ -40,8 +40,8 @@ Source0:      http://download.sourceforge.net/courier/maildrop-%{version}.tar.bz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  pcre, db, libidn, libiconv, libunicode
-PreReq:       pcre, db, libidn, libiconv, libunicode
+BuildPreReq:  pcre, db, libidn2, libiconv, libunicode
+PreReq:       pcre, db, libidn2, libiconv, libunicode
 
 %description
     Maildrop is the mail filter/mail delivery agent that's used by the
@@ -66,7 +66,7 @@ PreReq:       pcre, db, libidn, libiconv, libunicode
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lidn -liconv" \
+    LIBS="-lidn2 -liconv" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
