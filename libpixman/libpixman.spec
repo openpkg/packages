@@ -31,15 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        XWindow
 License:      MIT-style
-Version:      0.42.2
-Release:      20221104
+Version:      0.43.0
+Release:      20240105
 
 #   list of sources
 Source0:      http://cairographics.org/releases/pixman-%{version}.tar.gz
-Patch0:       libpixman.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, meson, ninja
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
@@ -55,19 +54,19 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n pixman-%{version}
-    %patch -p0
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --disable-gtk \
-        --disable-shared
-    %{l_make} %{l_mflags -O}
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O}"
+    meson build \
+        --prefix %{l_prefix} \
+        --buildtype release \
+        --default-library static \
+        --backend ninja
+    ninja -C build
 
 %install
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    DESTDIR=$RPM_BUILD_ROOT ninja -C build install
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
