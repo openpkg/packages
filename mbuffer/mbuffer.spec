@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      20240107
-Release:      20240109
+Release:      20240110
 
 #   list of sources
 Source0:      http://www.maier-komor.de/software/mbuffer/mbuffer-%{version}.tgz
