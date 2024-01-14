@@ -24,8 +24,8 @@
 #   package version
 %define       V_base_real 5.2
 %define       V_base_comp 52
-%define       V_plvl_raw  21
-%define       V_plvl_pad  021
+%define       V_plvl_raw  26
+%define       V_plvl_pad  026
 
 #   package information
 Name:         bash
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        Shell
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20231110
+Release:      20240114
 
 #   package options
 %option       with_multibyte yes
@@ -68,6 +68,11 @@ Patch18:      https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_b
 Patch19:      https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-019
 Patch20:      https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-020
 Patch21:      https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-021
+Patch22:      https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-022
+Patch23:      https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-023
+Patch24:      https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-024
+Patch25:      https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-025
+Patch26:      https://ftp.gnu.org/gnu/bash/bash-%{V_base_real}-patches/bash%{V_base_comp}-026
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -124,6 +129,11 @@ PreReq:       libiconv, readline::with_multibyte = yes
     %patch -p0 -P 19
     %patch -p0 -P 20
     %patch -p0 -P 21
+    %patch -p0 -P 22
+    %patch -p0 -P 23
+    %patch -p0 -P 24
+    %patch -p0 -P 25
+    %patch -p0 -P 26
 
     #   ensure generated data is not re-generated on-the-fly
     sleep 1
