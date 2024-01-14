@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Video
 License:      BSD
 Version:      0.7.1
-Release:      20240113
+Release:      20240114
 
 #   list of sources
 Source0:      https://github.com/xiph/rav1e/archive/refs/tags/v%{version}.tar.gz
