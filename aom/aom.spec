@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.8.0
-%define       V_snap 20231203
+%define       V_opkg 3.8.1
+%define       V_snap 20240122
 
 #   package information
 Name:         aom
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      MIT
 Version:      %{V_opkg}.%{V_snap}
-Release:      20231203
+Release:      20240122
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/aom/aom-%{V_snap}.tar.xz
