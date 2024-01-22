@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         14
 %define       V_comp         14
-%define       V_snap         20240107
+%define       V_snap         20240121
 
 #   package information
 Name:         gcc14
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20240108
+Release:      20240122
 
 #   package options
 %option       with_binutils  yes
