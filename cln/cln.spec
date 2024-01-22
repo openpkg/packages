@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      1.3.6
-Release:      20191206
+Version:      1.3.7
+Release:      20240122
 
 #   list of sources
 Source0:      http://www.ginac.de/CLN/cln-%{version}.tar.bz2
