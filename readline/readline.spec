@@ -24,8 +24,8 @@
 #   package version
 %define       V_base_real 8.2
 %define       V_base_comp 82
-%define       V_plvl_raw  7
-%define       V_plvl_pad  007
+%define       V_plvl_raw  10
+%define       V_plvl_pad  010
 
 #   package information
 Name:         readline
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Terminal
 License:      GPL
 Version:      %{V_base_real}.%{V_plvl_raw}
-Release:      20231117
+Release:      20240122
 
 #   package options
 %option       with_ncurses   yes
@@ -55,6 +55,9 @@ Patch4:       https://ftp.gnu.org/gnu/readline/readline-%{V_base_real}-patches/r
 Patch5:       https://ftp.gnu.org/gnu/readline/readline-%{V_base_real}-patches/readline%{V_base_comp}-005
 Patch6:       https://ftp.gnu.org/gnu/readline/readline-%{V_base_real}-patches/readline%{V_base_comp}-006
 Patch7:       https://ftp.gnu.org/gnu/readline/readline-%{V_base_real}-patches/readline%{V_base_comp}-007
+Patch8:       https://ftp.gnu.org/gnu/readline/readline-%{V_base_real}-patches/readline%{V_base_comp}-008
+Patch9:       https://ftp.gnu.org/gnu/readline/readline-%{V_base_real}-patches/readline%{V_base_comp}-009
+Patch10:      https://ftp.gnu.org/gnu/readline/readline-%{V_base_real}-patches/readline%{V_base_comp}-010
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -93,6 +96,9 @@ PreReq:       libiconv
     %patch -p0 -P 5
     %patch -p0 -P 6
     %patch -p0 -P 7
+    %patch -p0 -P 8
+    %patch -p0 -P 9
+    %patch -p0 -P 10
 
 %build
     #   configure package
