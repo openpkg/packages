@@ -24,7 +24,7 @@
 #   package version
 %define       V_opkg    3.0.12
 %define       V_openssl 3.0.12
-%define       V_zlib    1.3
+%define       V_zlib    1.3.1
 
 #   package information
 Name:         openssl30
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_opkg}
-Release:      20231027
+Release:      20240125
 
 #   package options
 %option       with_zlib     no
