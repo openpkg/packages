@@ -22,13 +22,13 @@
 ##
 
 #   package version
-%define       V_opkg 5.4.5
-%define       V_dist 5.4.5
+%define       V_opkg 5.4.6
+%define       V_dist 5.4.6
 
 #   package information
 Name:         xz
 Summary:      Lempel-Ziv-Markov Algorithm (LZMA) Compression
-URL:          http://tukaani.org/xz/
+URL:          http://xz.tukaani.org/xz-utils/
 Vendor:       Igor Pavlov, Lasse Collin
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -36,10 +36,10 @@ Class:        PLUS
 Group:        Compression
 License:      PD/GPL
 Version:      %{V_opkg}
-Release:      20231102
+Release:      20240126
 
 #   list of sources
-Source0:      http://tukaani.org/xz/xz-%{V_dist}.tar.gz
+Source0:      https://github.com/tukaani-project/xz/releases/download/v%{V_dist}/xz-%{V_dist}.tar.gz
 Patch0:       xz.patch
 
 #   build information
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog xz = {
         version   = %{V_dist}
-        url       = http://tukaani.org/xz/
+        url       = https://xz.tukaani.org/xz-utils/
         regex     = xz-(\d+\.\d+\.\d+)\.tar\.gz
     }
 
