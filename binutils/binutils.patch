@@ -1,7 +1,7 @@
 Index: bfd/elf-eh-frame.c
---- bfd/elf-eh-frame.c.orig	2021-07-19 08:53:29.308454000 +0200
-+++ bfd/elf-eh-frame.c	2021-07-19 08:54:28.577900000 +0200
-@@ -1044,10 +1044,12 @@
+--- bfd/elf-eh-frame.c.orig	2024-01-29 01:00:00.000000000 +0100
++++ bfd/elf-eh-frame.c	2024-02-04 11:32:00.878669000 +0100
+@@ -1045,10 +1045,12 @@
    goto success;
  
   free_no_table:
@@ -15,9 +15,9 @@ Index: bfd/elf-eh-frame.c
    free (sec_info);
   success:
 Index: bfd/elf.c
---- bfd/elf.c.orig	2021-07-08 13:37:19.000000000 +0200
-+++ bfd/elf.c	2021-07-19 08:53:29.309668000 +0200
-@@ -2515,6 +2515,11 @@
+--- bfd/elf.c.orig	2024-01-29 01:00:00.000000000 +0100
++++ bfd/elf.c	2024-02-04 11:32:00.879757000 +0100
+@@ -3033,6 +3033,11 @@
        ret = _bfd_elf_make_section_from_shdr (abfd, hdr, name, shindex);
        goto success;
  
@@ -29,7 +29,7 @@ Index: bfd/elf.c
      case SHT_SHLIB:
        goto success;
  
-@@ -6456,6 +6461,12 @@
+@@ -7112,6 +7117,12 @@
    else
      i_ehdrp->e_type = ET_REL;
  
@@ -43,8 +43,8 @@ Index: bfd/elf.c
      {
      case bfd_arch_unknown:
 Index: bfd/elfxx-sparc.c
---- bfd/elfxx-sparc.c.orig	2021-07-08 13:37:19.000000000 +0200
-+++ bfd/elfxx-sparc.c	2021-07-19 08:55:10.198585000 +0200
+--- bfd/elfxx-sparc.c.orig	2024-01-29 01:00:00.000000000 +0100
++++ bfd/elfxx-sparc.c	2024-02-04 11:32:00.880174000 +0100
 @@ -2784,12 +2784,14 @@
    Elf_Internal_Rela *relend;
    int num_relocs;
@@ -70,9 +70,9 @@ Index: bfd/elfxx-sparc.c
  
  		      outrel.r_info = SPARC_ELF_R_INFO (htab, rel, indx,
 Index: include/elf/common.h
---- include/elf/common.h.orig	2021-07-08 13:37:20.000000000 +0200
-+++ include/elf/common.h	2021-07-19 08:53:29.310790000 +0200
-@@ -538,6 +538,9 @@
+--- include/elf/common.h.orig	2024-01-29 01:00:00.000000000 +0100
++++ include/elf/common.h	2024-02-04 11:32:00.880366000 +0100
+@@ -548,6 +548,9 @@
  #define SHT_SUNW_verdef	0x6ffffffd	/* Versions defined by file */
  #define SHT_SUNW_verneed 0x6ffffffe	/* Versions needed by file */
  #define SHT_SUNW_versym	0x6fffffff	/* Symbol versions */
@@ -83,9 +83,9 @@ Index: include/elf/common.h
  #define SHT_GNU_verdef	SHT_SUNW_verdef
  #define SHT_GNU_verneed	SHT_SUNW_verneed
 Index: ld/Makefile.in
---- ld/Makefile.in.orig	2021-07-18 18:38:34.000000000 +0200
-+++ ld/Makefile.in	2021-07-19 08:53:29.311100000 +0200
-@@ -562,7 +562,7 @@
+--- ld/Makefile.in.orig	2024-01-29 01:00:00.000000000 +0100
++++ ld/Makefile.in	2024-02-04 11:32:00.880623000 +0100
+@@ -583,7 +583,7 @@
  # We put the scripts in the directory $(scriptdir)/ldscripts.
  # We can't put the scripts in $(datadir) because the SEARCH_DIR
  # directives need to be different for native and cross linkers.
@@ -95,33 +95,33 @@ Index: ld/Makefile.in
  BFDDIR = $(BASEDIR)/bfd
  INCDIR = $(BASEDIR)/include
 Index: ld/scripttempl/elf.sc
---- ld/scripttempl/elf.sc.orig	2021-07-08 13:37:20.000000000 +0200
-+++ ld/scripttempl/elf.sc	2021-07-19 08:57:54.857567000 +0200
-@@ -670,10 +670,10 @@
-   ${SDATA_GOT+${OTHER_GOT_SECTIONS}}
+--- ld/scripttempl/elf.sc.orig	2024-02-04 11:32:00.880806000 +0100
++++ ld/scripttempl/elf.sc	2024-02-04 11:38:59.001587000 +0100
+@@ -687,10 +687,10 @@
    ${DATA_SDATA-${SDATA}}
    ${DATA_SDATA-${OTHER_SDATA_SECTIONS}}
--  ${RELOCATING+${DATA_END_SYMBOLS-${CREATE_SHLIB+PROVIDE (}${USER_LABEL_PREFIX}_edata = .${CREATE_SHLIB+)}; PROVIDE (${USER_LABEL_PREFIX}edata = .);}}
-+  ${RELOCATING+${DATA_END_SYMBOLS-${USER_LABEL_PREFIX}_edata = .; PROVIDE (${USER_LABEL_PREFIX}edata = .);}}
+   ${RELOCATING+${SYMBOL_ABI_ALIGNMENT+. = ALIGN(${SYMBOL_ABI_ALIGNMENT});}}
+-  ${RELOCATING+${DATA_END_SYMBOLS-${CREATE_SHLIB+PROVIDE (}$(def_symbol "_edata")${CREATE_SHLIB+)}; PROVIDE ($(def_symbol "edata"));}}
++  ${RELOCATING+${DATA_END_SYMBOLS-$(def_symbol "_edata"); PROVIDE ($(def_symbol "edata"));}}
    ${PERSISTENT}
-   ${RELOCATING+. = .;}
--  ${RELOCATING+${CREATE_SHLIB+PROVIDE (}${USER_LABEL_PREFIX}__bss_start = .${CREATE_SHLIB+)};}
-+  ${RELOCATING+${USER_LABEL_PREFIX}__bss_start = .;}
+   ${RELOCATING+. = ALIGN(ALIGNOF(NEXT_SECTION));}
+-  ${RELOCATING+${CREATE_SHLIB+PROVIDE (}$(def_symbol "__bss_start")${CREATE_SHLIB+)};}
++  ${RELOCATING+$(def_symbol "__bss_start");}
    ${RELOCATING+${OTHER_BSS_SYMBOLS}}
    ${DATA_SDATA-${SBSS}}
    ${BSS_PLT+${PLT}}
-@@ -707,7 +707,7 @@
+@@ -724,7 +724,7 @@
    ${LARGE_BSS_AFTER_BSS-${LARGE_BSS}}
    ${RELOCATING+. = ALIGN(${ALIGNMENT});}
    ${RELOCATING+${OTHER_END_SYMBOLS}}
--  ${RELOCATING+${END_SYMBOLS-${CREATE_SHLIB+PROVIDE (}${USER_LABEL_PREFIX}_end = .${CREATE_SHLIB+)}; PROVIDE (${USER_LABEL_PREFIX}end = .);}}
-+  ${RELOCATING+${END_SYMBOLS-${USER_LABEL_PREFIX}_end = .; PROVIDE (${USER_LABEL_PREFIX}end = .);}}
+-  ${RELOCATING+${END_SYMBOLS-${CREATE_SHLIB+PROVIDE (}$(def_symbol "_end")${CREATE_SHLIB+)}; PROVIDE ($(def_symbol "end"));}}
++  ${RELOCATING+${END_SYMBOLS-$(def_symbol "_end"); PROVIDE ($(def_symbol "end"));}}
    ${RELOCATING+${DATA_SEGMENT_END}}
    ${TINY_DATA_SECTION}
    ${TINY_BSS_SECTION}
 Index: libiberty/fibheap.c
---- libiberty/fibheap.c.orig	2021-07-08 13:37:21.000000000 +0200
-+++ libiberty/fibheap.c	2021-07-19 08:53:29.311688000 +0200
+--- libiberty/fibheap.c.orig	2024-01-29 01:00:00.000000000 +0100
++++ libiberty/fibheap.c	2024-02-04 11:32:00.880958000 +0100
 @@ -34,8 +34,11 @@
  #include "libiberty.h"
  #include "fibheap.h"
