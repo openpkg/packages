@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
-Version:      24.01.0
-Release:      20240103
+Version:      24.02.0
+Release:      20240204
 
 #   package options
 %option       with_svg    no
@@ -90,7 +90,7 @@ PreReq:       gpgme
         -DBUILD_SHARED_LIBS=off \
         -DCAIRO_INCLUDE_DIRS="%{l_prefix}/include/cairo:%{l_prefix}/include/boost:%{l_prefix}/include" \
         -DCAIRO_LIBRARIES="`pkg-config cairo --libs`" \
-        -DCMAKE_CXX_STANDARD_LIBRARIES="-lzstd -lnghttp2 -lssl -lcrypto" \
+        -DCMAKE_CXX_STANDARD_LIBRARIES="-lpixman-1 -lzstd -lnghttp2 -lssl -lcrypto" \
         -DENABLE_BOOST=OFF \
         -DENABLE_LCMS=OFF \
         -DENABLE_NSS3=OFF \
