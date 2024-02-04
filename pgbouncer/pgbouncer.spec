@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MIT
-Version:      1.21.0
-Release:      20231016
+Version:      1.22.0
+Release:      20240204
 
 #   list of sources
 Source0:      https://pgbouncer.github.io/downloads/files/%{version}/pgbouncer-%{version}.tar.gz
@@ -63,9 +63,9 @@ PreReq:       openssl, ares
 %build
     #   configure program
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} -pthread" \
     CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    LDFLAGS="%{l_ldflags} -pthread" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-cares=%{l_prefix} \
