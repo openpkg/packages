@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      Apache
-Version:      0.63.2
-Release:      20220904
+Version:      1.3.1
+Release:      20240207
 
 #   list of sources
 Source0:      https://github.com/mesonbuild/meson/archive/%{version}.tar.gz
@@ -62,7 +62,7 @@ PreReq:       python, python::with_lzma = yes, python-setup, ninja
     prog meson = {
         version   = %{version}
         url       = https://github.com/mesonbuild/meson/releases
-        regex     = (__VER__)\.tar\.gz
+        regex     = tree/(__VER__)
     }
 
 %prep
