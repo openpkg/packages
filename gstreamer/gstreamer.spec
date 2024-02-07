@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Multimedia
 License:      LGPL
-Version:      1.22.9
-Release:      20240125
+Version:      1.23.1
+Release:      20240207
 
 #   list of sources
 Source0:      https://gstreamer.freedesktop.org/src/gstreamer/gstreamer-%{version}.tar.xz
@@ -97,8 +97,6 @@ PreReq:       glib
 
     #   strip down installation
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gdb
-    mv  $RPM_BUILD_ROOT%{l_prefix}/share/man \
-        $RPM_BUILD_ROOT%{l_prefix}/man
     rmdir $RPM_BUILD_ROOT%{l_prefix}/share >/dev/null 2>&1 || true
 
     #   determine installation files
