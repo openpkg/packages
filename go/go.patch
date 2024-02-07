@@ -1,7 +1,7 @@
 Index: src/cmd/go/internal/modfetch/fetch.go
---- src/cmd/go/internal/modfetch/fetch.go.orig	2022-03-15 15:08:16.000000000 +0100
-+++ src/cmd/go/internal/modfetch/fetch.go	2022-03-16 23:30:40.602631000 +0100
-@@ -149,9 +149,6 @@
+--- src/cmd/go/internal/modfetch/fetch.go.orig	2024-02-02 19:09:55.000000000 +0100
++++ src/cmd/go/internal/modfetch/fetch.go	2024-02-07 22:50:45.247487000 +0100
+@@ -162,9 +162,6 @@
  		return "", err
  	}
  
@@ -12,8 +12,8 @@ Index: src/cmd/go/internal/modfetch/fetch.go
  }
  
 Index: src/crypto/x509/root_bsd.go
---- src/crypto/x509/root_bsd.go.orig	2022-03-16 23:30:40.602964000 +0100
-+++ src/crypto/x509/root_bsd.go	2022-03-17 00:25:55.517138000 +0100
+--- src/crypto/x509/root_bsd.go.orig	2024-02-02 19:09:55.000000000 +0100
++++ src/crypto/x509/root_bsd.go	2024-02-07 22:50:45.247572000 +0100
 @@ -8,15 +8,10 @@
  
  // Possible certificate files; stop after finding one.
@@ -33,9 +33,9 @@ Index: src/crypto/x509/root_bsd.go
 +    "@l_prefix@/etc/x509",
  }
 Index: src/crypto/x509/root_linux.go
---- src/crypto/x509/root_linux.go.orig	2022-03-16 23:30:40.603348000 +0100
-+++ src/crypto/x509/root_linux.go	2022-03-17 00:26:16.246265000 +0100
-@@ -6,17 +6,10 @@
+--- src/crypto/x509/root_linux.go.orig	2024-02-07 22:50:45.247653000 +0100
++++ src/crypto/x509/root_linux.go	2024-02-07 22:54:05.211555000 +0100
+@@ -8,25 +8,13 @@
  
  // Possible certificate files; stop after finding one.
  var certFiles = []string{
@@ -50,8 +50,16 @@ Index: src/crypto/x509/root_linux.go
  
  // Possible directories with certificate files; all will be read.
  var certDirectories = []string{
--	"/etc/ssl/certs",               // SLES10/SLES11, https://golang.org/issue/12139
--	"/etc/pki/tls/certs",           // Fedora/RHEL
--	"/system/etc/security/cacerts", // Android
+-	"/etc/ssl/certs",     // SLES10/SLES11, https://golang.org/issue/12139
+-	"/etc/pki/tls/certs", // Fedora/RHEL
 +    "@l_prefix@/etc/x509",
+ }
+ 
+ func init() {
+-	if goos.IsAndroid == 1 {
+-		certDirectories = append(certDirectories,
+-			"/system/etc/security/cacerts",    // Android system roots
+-			"/data/misc/keychain/certs-added", // User trusted CA folder
+-		)
+-	}
  }
