@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg  0.0.12
-%define       V_snap  20240125
-%define       V_pgsql 16.1
+%define       V_opkg  0.1.1
+%define       V_snap  20240209
+%define       V_pgsql 16.2
 
 #   package information
 Name:         postgresql-lantern
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}
-Release:      20240125
+Release:      20240209
 
 #   list of sources
 Source0:      https://ftp.postgresql.org/pub/source/v%{V_pgsql}/postgresql-%{V_pgsql}.tar.bz2
