@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_base       4.01.01
+%define       V_base       4.05
 %define       V_patchlevel 0
 
 #   package information
@@ -36,10 +36,10 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      %{V_base}pl%{V_patchlevel}
-Release:      20190315
+Release:      20240211
 
 #   list of sources
-Source0:      https://xpdfreader-dl.s3.amazonaws.com/xpdf-%{V_base}.tar.gz
+Source0:      https://dl.xpdfreader.com/xpdf-%{V_base}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
