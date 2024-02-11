@@ -99,7 +99,7 @@ Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20240211
+Release:      20240212
 
 #   package options
 %option       with_widechar  no
