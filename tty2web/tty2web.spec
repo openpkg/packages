@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_tty2web_base 3.0.3
-%define       V_tty2web_snap 20231108
+%define       V_tty2web_snap 20240211
 
 #   package information
 Name:         tty2web
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_tty2web_base}.%{V_tty2web_snap}
-Release:      20231109
+Release:      20240211
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tty2web/tty2web-%{V_tty2web_snap}.tar.xz
