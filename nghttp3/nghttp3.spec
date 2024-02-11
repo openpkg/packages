@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base 1.0.0
-%define       V_snap 20231022
+%define       V_base 1.1.0
+%define       V_snap 20240211
 
 #   package information
 Name:         nghttp3
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_base}
-Release:      20231022
+Release:      20240211
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nghttp3/nghttp3-%{V_snap}.tar.xz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog nghttp3 = {
         version   = %{V_base}
         url       = https://github.com/ngtcp2/nghttp3/releases
-        regex     = nghttp3-(__VER__)\.tar\.xz
+        regex     = tree/v(__VER__)
     }
 
 %prep
