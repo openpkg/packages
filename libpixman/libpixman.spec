@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        XWindow
 License:      MIT-style
 Version:      0.43.2
-Release:      20240128
+Release:      20240213
 
 #   list of sources
 Source0:      http://cairographics.org/releases/pixman-%{version}.tar.gz
@@ -67,6 +67,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %install
     DESTDIR=$RPM_BUILD_ROOT ninja -C build install
+    mv  $RPM_BUILD_ROOT%{l_prefix}/libdata/pkgconfig \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
