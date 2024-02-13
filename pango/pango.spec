@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_glib_major   2.52
-%define       V_pango_major  1.49
-%define       V_pango_minor  4
+%define       V_pango_major  1.51
+%define       V_pango_minor  2
 
 #   package information
 Name:         pango
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        XWindow
 License:      GPL
 Version:      %{V_pango_major}.%{V_pango_minor}
-Release:      20211128
+Release:      20240213
 
 #   list of sources
 Source0:      http://ftp.gnome.org/pub/GNOME/sources/pango/%{V_pango_major}/pango-%{version}.tar.xz
