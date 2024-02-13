@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Graphics
 License:      MIT-style
-Version:      1.16.0
-Release:      20230915
+Version:      1.18.0
+Release:      20240213
 
 #   package options
 %option       with_pdf      yes
@@ -43,10 +43,9 @@ Release:      20230915
 
 #   list of sources
 Source0:      https://www.cairographics.org/releases/cairo-%{version}.tar.xz
-Patch0:       cairo.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig, meson, ninja
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libpixman >= 0.12, fontconfig, freetype
 PreReq:       libpixman >= 0.12, fontconfig, freetype
@@ -84,7 +83,6 @@ PreReq:       zlib
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     %{l_shtool} subst \
@@ -102,50 +100,21 @@ PreReq:       zlib
     CPPFLAGS="$CPPFLAGS -DCAIRO_NO_MUTEX=1"
 %endif
     export PKG_CONFIG="%{l_prefix}/bin/pkg-config"
-    ./configure \
-        --cache-file=./config.cache \
-        --prefix=%{l_prefix} \
-%if "%{with_svg}" == "yes"
-        --enable-svg \
-        --enable-png \
-%else
-        --disable-svg \
-%endif
-%if "%{with_png}" == "yes"
-        --enable-png \
-%else
-        --disable-png \
-%endif
-%if "%{with_pdf}" == "yes"
-        --enable-pdf \
-%else
-        --disable-pdf \
-%endif
-%if "%{with_ps}" == "yes"
-        --enable-ps \
-%else
-        --disable-ps \
-%endif
-        --disable-xlib \
-%if "%{with_threads}" == "yes"
-        --enable-pthread \
-%else
-        --disable-pthread \
-%endif
-        --enable-ft \
-        --enable-fc \
-        --disable-test-surfaces \
-        --disable-full-testing \
-        --disable-xcb \
-        --disable-gl \
-        --disable-shared
-    %{l_make} %{l_mflags -O}
+    meson build \
+        --prefix %{l_prefix} \
+        --buildtype release \
+        --default-library static \
+        --backend ninja \
+        -D tests=disabled
+    ninja -C build
 
 %install
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
+    DESTDIR=$RPM_BUILD_ROOT ninja -C build install
+    mv  $RPM_BUILD_ROOT%{l_prefix}/libdata/pkgconfig \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
+    rm -rf $RPM_BUILD_ROOT%{l_prefix}/libdata
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        %{l_files_std}
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
