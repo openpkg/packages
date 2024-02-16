@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_ollama_base  0.1.17
-%define       V_ollama_snap  20231219
+%define       V_ollama_base  0.1.25
+%define       V_ollama_snap  20240216
 
 #   package information
 Name:         ollama
@@ -36,10 +36,11 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_ollama_base}.%{V_ollama_snap}
-Release:      20231219
+Release:      20240216
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/ollama/ollama-%{V_ollama_snap}.tar.xz
+Patch0:       ollama.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, go, git, cmake
@@ -57,19 +58,20 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog ollama = {
         version   = %{V_ollama_base}
-        url       = https://github.com/jmorganca/ollama/releases
+        url       = https://github.com/ollama/ollama/releases
         regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
     %setup -q -n ollama
+    %patch -p0
 
 %build
     #   build program
     (   export GOPATH=`pwd`
         export CGO_ENABLED=1
-        cd $GOPATH/src/github.com/jmorganca/ollama
-        cp -p llm/llama.cpp/generate_linux.go llm/llama.cpp/generate_freebsd.go
+        cd $GOPATH/src/github.com/ollama/ollama
+        cp -p llm/payload_linux.go llm/payload_freebsd.go
         go generate ./...
         go build -v -ldflags "-linkmode=external" .
     ) || exit $?
@@ -81,7 +83,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/jmorganca/ollama/ollama \
+        src/github.com/ollama/ollama/ollama \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
