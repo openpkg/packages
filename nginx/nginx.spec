@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20240215
+Release:      20240216
 
 #   package options
 %option       with_ajp        no
