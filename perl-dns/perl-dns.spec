@@ -23,7 +23,7 @@
 
 #   versions of individual parts
 %define       V_perl                  5.22
-%define       V_net_dns               1.43_01
+%define       V_net_dns               1.44
 %define       V_net_dns_async         1.07
 
 #   package information
