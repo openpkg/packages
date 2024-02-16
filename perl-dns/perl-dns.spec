@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20240215
+Release:      20240216
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/N/NL/NLNETLABS/Net-DNS-%{V_net_dns}.tar.gz
