@@ -1,20 +1,20 @@
 Index: Makefile.in
---- Makefile.in.orig	2023-09-24 20:29:42.232117000 +0200
-+++ Makefile.in	2023-09-24 20:32:29.517836000 +0200
-@@ -3082,14 +3082,14 @@
- 	src/libout123/libout123.la src/libsyn123/libsyn123.la \
- 	@PROG_LIBS@ $(am__append_119) $(am__append_121) \
- 	$(am__append_124)
+--- Makefile.in.orig	2024-02-17 20:08:43.226280000 +0100
++++ Makefile.in	2024-02-17 20:09:35.855050000 +0100
+@@ -3078,14 +3078,14 @@
+ src_mpg123_LDADD = src/compat/libcompat.la $(LIBMPG123) $(LIBOUT123) \
+ 	$(LIBSYN123) @PROG_LIBS@ $(am__append_118) $(am__append_120) \
+ 	$(am__append_123)
 -src_mpg123_LDFLAGS = @EXEC_LT_LDFLAGS@
 +src_mpg123_LDFLAGS = @EXEC_LT_LDFLAGS@ -static
  src_out123_LDADD = \
    src/compat/libcompat.la \
-   src/libsyn123/libsyn123.la \
-   src/libout123/libout123.la \
+   $(LIBSYN123) \
+   $(LIBOUT123) \
    @PROG_LIBS@
  
 -src_out123_LDFLAGS = @EXEC_LT_LDFLAGS@
 +src_out123_LDFLAGS = @EXEC_LT_LDFLAGS@ -static
  src_mpg123_id3dump_LDADD = \
    src/compat/libcompat.la \
-   src/libmpg123/libmpg123.la \
+   $(LIBMPG123) \
