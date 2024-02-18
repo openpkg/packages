@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.16.0
-%define       V_snap  20231203
+%define       V_opkg  1.16.1
+%define       V_snap  20240218
 
 #   package information
 Name:         gping
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      MIT
 Version:      %{V_opkg}.%{V_snap}
-Release:      20231203
+Release:      20240218
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gping/gping-%{V_snap}.tar.xz
