@@ -1,19 +1,19 @@
 Index: bin/Makefile.in
---- bin/Makefile.in.orig	2022-05-09 18:09:44.087973780 +0200
-+++ bin/Makefile.in	2022-05-27 01:11:45.157955000 +0200
+--- bin/Makefile.in.orig	2024-02-11 11:43:50.994077517 +0100
++++ bin/Makefile.in	2024-02-18 10:51:14.424578000 +0100
 @@ -396,7 +396,7 @@
  top_build_prefix = @top_build_prefix@
  top_builddir = @top_builddir@
  top_srcdir = @top_srcdir@
 -SUBDIRS = named rndc dig delv dnssec tools nsupdate check confgen tests plugins
-+SUBDIRS = named rndc dig delv dnssec tools nsupdate check confgen plugins
++SUBDIRS = named rndc dig delv dnssec tools nsupdate check confgen
  all: all-recursive
  
  .SUFFIXES:
 Index: bin/named/main.c
---- bin/named/main.c.orig	2022-05-09 11:32:19.889599151 +0200
-+++ bin/named/main.c	2022-05-27 01:11:45.158149000 +0200
-@@ -1107,24 +1107,6 @@
+--- bin/named/main.c.orig	2024-02-11 11:42:55.292980683 +0100
++++ bin/named/main.c	2024-02-18 10:49:25.544749000 +0100
+@@ -1230,24 +1230,6 @@
  		      NAMED_LOGMODULE_MAIN, ISC_LOG_NOTICE,
  		      "linked to zlib version: %s", zlibVersion());
  #endif /* if defined(HAVE_ZLIB) && defined(ZLIB_VERSION) */
@@ -39,9 +39,9 @@ Index: bin/named/main.c
  	/*
  	 * Get the initial resource limits.
 Index: bin/rndc/rndc.c
---- bin/rndc/rndc.c.orig	2022-05-09 11:32:19.889599151 +0200
-+++ bin/rndc/rndc.c	2022-05-27 01:11:45.158295000 +0200
-@@ -649,10 +649,12 @@
+--- bin/rndc/rndc.c.orig	2024-02-11 11:42:55.296980787 +0100
++++ bin/rndc/rndc.c	2024-02-18 10:49:25.544893000 +0100
+@@ -652,10 +652,12 @@
  		}
  		key_only = true;
  	} else if (!c_flag && isc_file_exists(admin_keyfile)) {
@@ -55,13 +55,14 @@ Index: bin/rndc/rndc.c
  
  	DO("create parser", cfg_parser_create(mctx, log, pctxp));
 Index: configure
---- configure.orig	2022-05-09 18:09:42.707971628 +0200
-+++ configure	2022-05-27 01:11:45.160988000 +0200
-@@ -14788,10 +14788,6 @@
+--- configure.orig	2024-02-11 11:43:50.142061498 +0100
++++ configure	2024-02-18 10:49:25.546911000 +0100
+@@ -16667,11 +16667,6 @@
  
  
  
--if test "$enable_static" != "no" && test "$enable_developer" != "yes"; then :
+-if test "$enable_static" != "no" && test "$enable_developer" != "yes"
+-then :
 -  as_fn_error $? "Static linking is not supported as it disables dlopen() and certain security features (e.g. RELRO, ASLR)" "$LINENO" 5
 -fi
 -
