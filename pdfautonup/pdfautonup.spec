@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        3.11
-%define       V_pdfautonup    1.8.1
+%define       V_pdfautonup    1.9.0
 
 #   package information
 Name:         pdfautonup
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      GPL
 Version:      %{V_pdfautonup}
-Release:      20231112
+Release:      20240222
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pdfautonup/pdfautonup-%{V_pdfautonup}.tar.gz
