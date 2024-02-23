@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_ollama_base  0.1.26
-%define       V_ollama_snap  20240222
+%define       V_ollama_base  0.1.27
+%define       V_ollama_snap  20240223
 
 #   package information
 Name:         ollama
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MIT
 Version:      %{V_ollama_base}.%{V_ollama_snap}
-Release:      20240222
+Release:      20240223
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/ollama/ollama-%{V_ollama_snap}.tar.xz
