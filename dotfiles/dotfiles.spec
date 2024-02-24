@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Shell
 License:      MIT
 Version:      1.6.6
-Release:      20230624
+Release:      20240224
 
 #   list of sources
 Source0:      https://github.com/rse/dotfiles/archive/%{version}.tar.gz
@@ -55,7 +55,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, bash, tmux, vim, vifm, less, git
     prog dotfiles = {
         version   = %{version}
         url       = https://github.com/rse/dotfiles/tags
-        regex     = tag/(__VER__)
+        regex     = tag/(\d+\.\d+\.\d+)
     }
 
 %prep
