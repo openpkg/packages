@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2023-03-18 17:08:48.000000000 +0100
-+++ Makefile.in	2023-03-19 23:10:11.515939000 +0100
-@@ -427,8 +427,8 @@
+--- Makefile.in.orig	2024-02-24 09:28:04.000000000 +0100
++++ Makefile.in	2024-02-24 23:12:43.459459000 +0100
+@@ -425,8 +425,8 @@
  
  # Use -n to prevent gzip from adding a timestamp to the .gz headers.
  GZIP_ENV = -9n
@@ -13,16 +13,15 @@ Index: Makefile.in
  @COND_DOC_TRUE@	AUTHORS \
  @COND_DOC_TRUE@	COPYING \
 Index: configure
---- configure.orig	2023-03-19 23:10:11.518442000 +0100
-+++ configure	2023-03-20 23:00:18.591058000 +0100
-@@ -21832,50 +21832,7 @@
+--- configure.orig	2024-02-24 23:12:43.462065000 +0100
++++ configure	2024-02-24 23:13:08.005404000 +0100
+@@ -22649,49 +22649,7 @@
  	# are supported by Clang too. The flags after the empty line are
  	# for Clang.
  	for NEW_FLAG in \
 -			-Wall \
 -			-Wextra \
 -			-Wvla \
--			-Wc99-c11-compat \
 -			-Wformat=2 \
 -			-Winit-self \
 -			-Wmissing-include-dirs \
@@ -68,9 +67,9 @@ Index: configure
  		{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking if $CC accepts $NEW_FLAG" >&5
  printf %s "checking if $CC accepts $NEW_FLAG... " >&6; }
 Index: src/common/tuklib_cpucores.c
---- src/common/tuklib_cpucores.c.orig	2023-03-18 17:08:22.000000000 +0100
-+++ src/common/tuklib_cpucores.c	2023-03-19 23:10:11.518911000 +0100
-@@ -23,7 +23,7 @@
+--- src/common/tuklib_cpucores.c.orig	2024-02-23 19:36:31.000000000 +0100
++++ src/common/tuklib_cpucores.c	2024-02-24 23:12:43.462519000 +0100
+@@ -22,7 +22,7 @@
  #	include <sched.h>
  
  // FreeBSD
@@ -79,7 +78,7 @@ Index: src/common/tuklib_cpucores.c
  #	include <sys/param.h>
  #	include <sys/cpuset.h>
  
-@@ -58,7 +58,7 @@
+@@ -57,7 +57,7 @@
  	if (sched_getaffinity(0, sizeof(cpu_mask), &cpu_mask) == 0)
  		ret = (uint32_t)CPU_COUNT(&cpu_mask);
  

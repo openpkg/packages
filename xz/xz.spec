@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 5.4.6
-%define       V_dist 5.4.6
+%define       V_opkg 5.6.0
+%define       V_dist 5.6.0
 
 #   package information
 Name:         xz
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Compression
 License:      PD/GPL
 Version:      %{V_opkg}
-Release:      20240126
+Release:      20240224
 
 #   list of sources
 Source0:      https://github.com/tukaani-project/xz/releases/download/v%{V_dist}/xz-%{V_dist}.tar.gz
