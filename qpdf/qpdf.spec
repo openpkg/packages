@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      Apache
-Version:      11.8.0
-Release:      20240110
+Version:      11.9.0
+Release:      20240225
 
 #   list of sources
 Source0:      https://github.com/qpdf/qpdf/releases/download/v%{version}/qpdf-%{version}.tar.gz
@@ -100,7 +100,7 @@ PreReq:       jpeg, zlib, openssl
         -DDEFAULT_CRYPTO="openssl" \
         -DINSTALL_EXAMPLES=OFF \
         ..
-    %{l_make} %{l_mflags}
+    %{l_make} %{l_mflags -O}
 
 %install
     (   cd build
