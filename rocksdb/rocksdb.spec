@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache/GPL
-Version:      8.10.2
-Release:      20240222
+Version:      8.11.3
+Release:      20240228
 
 #   package options
 %option       with_java  no
