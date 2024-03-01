@@ -24,7 +24,7 @@
 #   package version
 %define       V_major  8
 %define       V_minor  6
-%define       V_level  13
+%define       V_level  14
 
 #   package information
 Name:         tcl
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20240110
+Release:      20240301
 
 #   list of sources
 Source0:      http://download.sourceforge.net/tcl/tcl%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
