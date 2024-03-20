@@ -107,7 +107,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20240319
+Release:      20240320
 
 #   package options
 %option       with_curl  no
