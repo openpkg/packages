@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_k9s_base  0.32.3
-%define       V_k9s_snap  20240308
+%define       V_k9s_base  0.32.4
+%define       V_k9s_snap  20240322
 
 #   package information
 Name:         k9s
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_k9s_base}.%{V_k9s_snap}
-Release:      20240308
+Release:      20240322
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/k9s/k9s-%{V_k9s_snap}.tar.xz
