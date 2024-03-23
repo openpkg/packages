@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_base 0.1.3
-%define       V_snap 20230624
+%define       V_snap 20240324
 
 #   package information
 Name:         mosquitto-auth-ldap
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_base}.%{V_snap}
-Release:      20230624
+Release:      20240324
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mosquitto-auth-plug/mosquitto-auth-plug-%{V_snap}.tar.xz
