@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_mp4ff_base  0.29.0
-%define       V_mp4ff_snap  20220910
+%define       V_mp4ff_snap  20240324
 
 #   package information
 Name:         mp4ff
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_mp4ff_base}.%{V_mp4ff_snap}
-Release:      20220910
+Release:      20240324
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mp4ff/mp4ff-%{V_mp4ff_snap}.tar.xz
