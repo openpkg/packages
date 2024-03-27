@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        PDF
 License:      GPL
-Version:      2.1.2
-Release:      20220325
+Version:      2.2.0
+Release:      20240327
 
 #   list of sources
 Source0:      https://pdfgrep.org/download/pdfgrep-%{version}.tar.gz
@@ -63,7 +63,7 @@ PreReq:       gcrypt, poppler
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="`pkg-config --libs poppler` -llcms2 -lpng -lz -liconv -lfontconfig -lfreetype -lopenjp2 -ljpeg -ltiff -lexpat" \
+    LIBS="`pkg-config --libs poppler` -llcms2 -lpng -lz -liconv -lfontconfig -lfreetype -lopenjp2 -ljpeg -ltiff -lexpat -lbz2" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man
