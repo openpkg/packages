@@ -1,20 +1,20 @@
 Index: Modules/Compiler/GNU.cmake
---- Modules/Compiler/GNU.cmake.orig	2017-04-10 17:23:06.000000000 +0200
-+++ Modules/Compiler/GNU.cmake	2017-04-11 07:44:51.480972000 +0200
-@@ -37,8 +37,8 @@
+--- Modules/Compiler/GNU.cmake.orig	2024-04-05 00:05:10.462868000 +0200
++++ Modules/Compiler/GNU.cmake	2024-04-05 00:08:00.615047000 +0200
+@@ -109,8 +109,8 @@
    # Initial configuration flags.
    string(APPEND CMAKE_${lang}_FLAGS_INIT " ")
    string(APPEND CMAKE_${lang}_FLAGS_DEBUG_INIT " -g")
--  string(APPEND CMAKE_${lang}_FLAGS_MINSIZEREL_INIT " -Os -DNDEBUG")
--  string(APPEND CMAKE_${lang}_FLAGS_RELEASE_INIT " -O3 -DNDEBUG")
-+  string(APPEND CMAKE_${lang}_FLAGS_MINSIZEREL_INIT " -O2 -DNDEBUG")
-+  string(APPEND CMAKE_${lang}_FLAGS_RELEASE_INIT " -O2 -DNDEBUG")
-   string(APPEND CMAKE_${lang}_FLAGS_RELWITHDEBINFO_INIT " -O2 -g -DNDEBUG")
-   set(CMAKE_${lang}_CREATE_PREPROCESSED_SOURCE "<CMAKE_${lang}_COMPILER> <DEFINES> <INCLUDES> <FLAGS> -E <SOURCE> > <PREPROCESSED_SOURCE>")
-   set(CMAKE_${lang}_CREATE_ASSEMBLY_SOURCE "<CMAKE_${lang}_COMPILER> <DEFINES> <INCLUDES> <FLAGS> -S <SOURCE> -o <ASSEMBLY_SOURCE>")
+-  string(APPEND CMAKE_${lang}_FLAGS_MINSIZEREL_INIT " -Os")
+-  string(APPEND CMAKE_${lang}_FLAGS_RELEASE_INIT " -O3")
++  string(APPEND CMAKE_${lang}_FLAGS_MINSIZEREL_INIT " -O2")
++  string(APPEND CMAKE_${lang}_FLAGS_RELEASE_INIT " -O2")
+   string(APPEND CMAKE_${lang}_FLAGS_RELWITHDEBINFO_INIT " -O2 -g")
+   if(NOT "x${lang}" STREQUAL "xFortran")
+     string(APPEND CMAKE_${lang}_FLAGS_MINSIZEREL_INIT " -DNDEBUG")
 Index: Source/cmGlobalNinjaGenerator.cxx
---- Source/cmGlobalNinjaGenerator.cxx.orig	2017-04-10 17:23:07.000000000 +0200
-+++ Source/cmGlobalNinjaGenerator.cxx	2017-04-11 07:44:51.481317000 +0200
+--- Source/cmGlobalNinjaGenerator.cxx.orig	2024-04-03 17:45:14.000000000 +0200
++++ Source/cmGlobalNinjaGenerator.cxx	2024-04-05 00:05:10.463429000 +0200
 @@ -1,5 +1,11 @@
  /* Distributed under the OSI-approved BSD 3-Clause License.  See accompanying
     file Copyright.txt or https://cmake.org/licensing for details.  */
@@ -28,8 +28,8 @@ Index: Source/cmGlobalNinjaGenerator.cxx
  
  #include <algorithm>
 Index: Source/kwsys/Encoding.h.in
---- Source/kwsys/Encoding.h.in.orig	2017-04-11 07:44:51.481489000 +0200
-+++ Source/kwsys/Encoding.h.in	2017-04-11 07:48:03.820448000 +0200
+--- Source/kwsys/Encoding.h.in.orig	2024-04-03 17:45:14.000000000 +0200
++++ Source/kwsys/Encoding.h.in	2024-04-05 00:05:10.463566000 +0200
 @@ -5,6 +5,7 @@
  
  #include <@KWSYS_NAMESPACE@/Configure.h>
