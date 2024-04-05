@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       20.12.0
-%define       V_dist       20.12.0
+%define       V_opkg       20.12.1
+%define       V_dist       20.12.1
 
 #   package information
 Name:         node
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20240329
+Release:      20240405
 
 #   package options
 %option       with_icu   yes
@@ -49,8 +49,8 @@ Patch0:       node.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, python, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl30, libexecinfo, zlib, libuv, nghttp2
-PreReq:       openssl30, libexecinfo, zlib, libuv, nghttp2
+BuildPreReq:  openssl3, libexecinfo, zlib, libuv, nghttp2
+PreReq:       openssl3, libexecinfo, zlib, libuv, nghttp2
 %if "%{with_icu}" == "yes"
 BuildPreReq:  icu
 PreReq:       icu
@@ -86,8 +86,8 @@ PreReq:       icu
     cflags="$cflags -I`pwd`/deps/cares"
     cflags="$cflags -I`pwd`/deps/cares/include"
     cflags="$cflags -I`pwd`/deps/cares/src/lib"
-    cflags="$cflags %{l_cppflags openssl30 .}"
-    ldflags="%{l_ldflags openssl30 .}"
+    cflags="$cflags %{l_cppflags openssl3 .}"
+    ldflags="%{l_ldflags openssl3 .}"
     mkdir tool
     for tool in gcc g++ c%{l_nil}c c++; do
         ( echo "#!/bin/sh"
@@ -112,8 +112,8 @@ PreReq:       icu
     %{l_prefix}/bin/python ./configure \
         --prefix=%{l_prefix} \
         --shared-openssl \
-        --shared-openssl-includes=%{l_prefix}/include/openssl30 \
-        --shared-openssl-libpath=%{l_prefix}/lib/openssl30 \
+        --shared-openssl-includes=%{l_prefix}/include/openssl3 \
+        --shared-openssl-libpath=%{l_prefix}/lib/openssl3 \
         --shared-openssl-libname="ssl,crypto" \
         --shared-zlib \
         --shared-zlib-includes=%{l_prefix}/include \
