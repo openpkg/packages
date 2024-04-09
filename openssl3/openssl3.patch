@@ -1,7 +1,7 @@
 Index: Configurations/unix-Makefile.tmpl
---- Configurations/unix-Makefile.tmpl.orig	2023-11-23 14:20:19.000000000 +0100
-+++ Configurations/unix-Makefile.tmpl	2023-11-23 23:36:10.916462000 +0100
-@@ -305,7 +305,7 @@
+--- Configurations/unix-Makefile.tmpl.orig	2024-04-09 14:12:22.000000000 +0200
++++ Configurations/unix-Makefile.tmpl	2024-04-09 22:57:25.645252000 +0200
+@@ -322,7 +322,7 @@
  # $(libdir) is chosen to be compatible with the GNU coding standards
  libdir={- file_name_is_absolute($libdir)
            ? $libdir : '$(INSTALLTOP)/$(LIBDIR)' -}
@@ -10,9 +10,9 @@ Index: Configurations/unix-Makefile.tmpl
  MODULESDIR=$(libdir)/ossl-modules
  
  # Convenience variable for those who want to set the rpath in shared
-@@ -320,8 +320,8 @@
- bindir={- file_name_is_absolute($bindir)
-           ? $bindir : '$(INSTALLTOP)/$(BINDIR)' -}
+@@ -340,8 +340,8 @@
+ PKGCONFIGDIR=$(libdir)/pkgconfig
+ CMAKECONFIGDIR=$(libdir)/cmake/OpenSSL
  
 -MANDIR=$(INSTALLTOP)/share/man
 -DOCDIR=$(INSTALLTOP)/share/doc/$(BASENAME)
@@ -21,7 +21,7 @@ Index: Configurations/unix-Makefile.tmpl
  HTMLDIR=$(DOCDIR)/html
  
  # MANSUFFIX is for the benefit of anyone who may want to have a suffix
-@@ -632,7 +632,7 @@
+@@ -652,7 +652,7 @@
  
  uninstall_sw: uninstall_runtime uninstall_modules uninstall_engines uninstall_dev ## Uninstall the software and libraries
  
@@ -30,12 +30,3 @@ Index: Configurations/unix-Makefile.tmpl
  
  uninstall_docs: uninstall_man_docs uninstall_html_docs ## Uninstall manpages and HTML documentation
  	$(RM) -r "$(DESTDIR)$(DOCDIR)"
-@@ -1446,7 +1446,7 @@
- 	        echo 'libdir=$(libdir)'; \
- 	    fi; \
- 	    echo 'includedir=$${prefix}/include'; \
--	    echo 'enginesdir=$${libdir}/engines-{- $sover_dirname -}'; \
-+	    echo 'enginesdir=$${libdir}/openssl/engines'; \
- 	    echo 'modulesdir=$${libdir}/ossl-modules'; \
- 	    echo ''; \
- 	    echo 'Name: OpenSSL-libcrypto'; \
