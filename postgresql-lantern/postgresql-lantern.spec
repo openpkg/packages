@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.2.2
-%define       V_snap  20240327
+%define       V_opkg  0.2.4
+%define       V_snap  20240412
 %define       V_pgsql 16.2
 
 #   package information
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}
-Release:      20240327
+Release:      20240412
 
 #   list of sources
 Source0:      https://ftp.postgresql.org/pub/source/v%{V_pgsql}/postgresql-%{V_pgsql}.tar.bz2
