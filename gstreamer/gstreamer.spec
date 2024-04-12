@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Multimedia
 License:      LGPL
-Version:      1.24.1
-Release:      20240322
+Version:      1.24.2
+Release:      20240412
 
 #   list of sources
 Source0:      https://gstreamer.freedesktop.org/src/gstreamer/gstreamer-%{version}.tar.xz
