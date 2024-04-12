@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_mediamtx_base  1.5.1
-%define       V_mediamtx_snap  20240206
+%define       V_mediamtx_base  1.6.0
+%define       V_mediamtx_snap  20240412
 
 #   package information
 Name:         mediamtx
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Multimedia
 License:      MIT
 Version:      %{V_mediamtx_base}.%{V_mediamtx_snap}
-Release:      20240206
+Release:      20240412
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mediamtx/mediamtx-%{V_mediamtx_snap}.tar.xz
@@ -70,6 +70,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
+    cd $GOPATH/src/github.com/bluenviron/mediamtx/internal/servers/hls
+    go run hlsjsdownloader/main.go
     cd $GOPATH/src/github.com/bluenviron/mediamtx
     go build -v -o mediamtx .
 
