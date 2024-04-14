@@ -74,8 +74,8 @@ PreReq:       glib
 %install
     DESTDIR=$RPM_BUILD_ROOT ninja -C build install
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    mv  $RPM_BUILD_ROOT%{l_prefix}/libdata \
-        $RPM_BUILD_ROOT%{l_prefix}/lib
+    mv  $RPM_BUILD_ROOT%{l_prefix}/libdata/pkgconfig \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
