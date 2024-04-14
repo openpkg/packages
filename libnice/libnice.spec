@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MPL/LGPL
-Version:      0.1.17
-Release:      20200620
+Version:      0.1.22
+Release:      20240414
 
 #   list of sources
 Source0:      https://libnice.freedesktop.org/releases/libnice-%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101
+BuildPreReq:  OpenPKG, openpkg >= 20160101, meson, ninja
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  glib
 PreReq:       glib
@@ -53,28 +53,29 @@ PreReq:       glib
     prog libnice = {
         version   = %{version}
         url       = https://libnice.freedesktop.org/
-        regex     = template-(__VER__)\.tar\.gz
+        regex     = libnice-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q
 
 %build
-    CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
-    ./configure \
-        --prefix=%{l_prefix} \
-        --with-crypto-library=openssl \
-        --with-openssl=%{l_prefix} \
-        --disable-shared
-    %{l_make} %{l_mflags -O}
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O}"
+    export CPPFLAGS="%{l_cppflags}"
+    export LDFLAGS="%{l_ldflags}"
+    meson build \
+        --prefix %{l_prefix} \
+        --buildtype release \
+        --default-library static \
+        --backend ninja
+    ninja -C build
 
 %install
-    %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/gtk-doc
+    DESTDIR=$RPM_BUILD_ROOT ninja -C build install
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
+    mv  $RPM_BUILD_ROOT%{l_prefix}/libdata \
+        $RPM_BUILD_ROOT%{l_prefix}/lib
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
