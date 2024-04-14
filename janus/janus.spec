@@ -56,7 +56,7 @@ PreReq:       opus, vorbis-libs, curl, paho, usrsctp, sofia-sip, lua, duktape
     prog janus = {
         version   = %{version}
         url       = https://github.com/meetecho/janus-gateway/tags
-        regex     = tags/v(__VER__)
+        regex     = tags/v(\d+\.\d+\.\d+)
     }
 
 %prep
