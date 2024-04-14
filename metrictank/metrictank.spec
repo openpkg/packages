@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_opkg  1.1
-%define       V_dist  20230624
+%define       V_dist  20240414
 
 #   package information
 Name:         metrictank
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}.%{V_dist}
-Release:      20230624
+Release:      20240414
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/metrictank/metrictank-%{V_dist}.tar.xz
