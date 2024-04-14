@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Web
 License:      MIT-style
 Version:      8.7.1
-Release:      20240327
+Release:      20240414
 
 #   package options
 %option       with_ssl        yes
@@ -150,6 +150,9 @@ PreReq:       libpsl
 %if "%{with_psl}" == "yes"
     CFLAGS="$CFLAGS `pkg-config --cflags libpsl`"
     LIBS="$LIBS `pkg-config --libs libpsl`"
+%endif
+%if "%{with_brotli}" == "yes"
+    LIBS="$LIBS -lbrotlicommon"
 %endif
     export GREP="grep"
     ./configure \
