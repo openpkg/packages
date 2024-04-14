@@ -36,6 +36,7 @@ Release:      20240414
 
 #   list of sources
 Source0:      https://libnice.freedesktop.org/releases/libnice-%{version}.tar.gz
+Patch0:       libnice.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, meson, ninja
@@ -58,6 +59,7 @@ PreReq:       glib
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     export CC="%{l_cc}"
