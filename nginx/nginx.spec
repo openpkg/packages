@@ -35,7 +35,7 @@
 %define       V_nginx_fancyindex   0.5.2
 %define       V_nginx_geoip2       3.4
 %define       V_nginx_njs          239f3511397b
-%define       V_nginx_brotli       20190810
+%define       V_nginx_brotli       20240414
 %define       V_nginx_rtmp         1.2.2
 %define       V_nginx_ts           0.1.1
 %define       V_nginx_ldap         20190810
@@ -51,7 +51,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT-style
 Version:      %{V_nginx}
-Release:      20240216
+Release:      20240414
 
 #   package options
 %option       with_ajp        no
