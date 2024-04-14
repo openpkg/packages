@@ -1,7 +1,7 @@
 Index: configure.ac
---- configure.ac.orig	2022-03-03 11:44:38.000000000 +0100
-+++ configure.ac	2022-03-31 09:24:54.989302000 +0200
-@@ -20,35 +20,9 @@
+--- configure.ac.orig	2024-04-02 12:41:29.000000000 +0200
++++ configure.ac	2024-04-14 18:09:21.307783000 +0200
+@@ -19,35 +19,9 @@
  # Common CFLAGS
  CFLAGS="$CFLAGS \
  	-fPIC \
@@ -38,7 +38,7 @@ Index: configure.ac
  
  case "$CC" in
  *clang*)
-@@ -65,10 +39,8 @@
+@@ -64,10 +38,8 @@
  *)
  	# Specific gcc flags
  	CFLAGS="$CFLAGS \
@@ -49,11 +49,11 @@ Index: configure.ac
 +		"
  esac
  
- JANUS_VERSION=1000
+ JANUS_VERSION=1202
 Index: src/janus.c
---- src/janus.c.orig	2022-03-03 11:44:38.000000000 +0100
-+++ src/janus.c	2022-03-31 09:24:23.863666000 +0200
-@@ -398,7 +398,7 @@
+--- src/janus.c.orig	2024-04-02 12:41:29.000000000 +0200
++++ src/janus.c	2024-04-14 18:09:21.308345000 +0200
+@@ -405,7 +405,7 @@
  		g_snprintf(glib2_version, sizeof(glib2_version), "%d.%d.%d", glib_major_version, glib_minor_version, glib_micro_version);
  		json_object_set_new(deps, "glib2", json_string(glib2_version));
  		json_object_set_new(deps, "jansson", json_string(JANSSON_VERSION));
@@ -62,15 +62,15 @@ Index: src/janus.c
  		json_object_set_new(deps, "libsrtp", json_string(srtp_get_version_string()));
  	#ifdef HAVE_TURNRESTAPI
  		curl_version_info_data *curl_version = curl_version_info(CURLVERSION_NOW);
-@@ -5582,6 +5582,7 @@
- 			if (exit_on_dl_error)
+@@ -5835,6 +5835,7 @@
  				exit(1);
+ 			}
  		} else {
 +            (void)dlerror();
  			create_t *create = (create_t*) dlsym(transport, "create");
  			const char *dlsym_error = dlerror();
- 			if (dlsym_error) {
-@@ -5653,15 +5654,6 @@
+ 			if(dlsym_error) {
+@@ -5910,15 +5911,6 @@
  		exit(1);	/* FIXME Should we really give up? */
  	}
  
@@ -87,10 +87,10 @@ Index: src/janus.c
  	if(daemonize) {
  		int code = 0;
 Index: src/plugins/janus_audiobridge.c
---- src/plugins/janus_audiobridge.c.orig	2022-03-03 11:44:38.000000000 +0100
-+++ src/plugins/janus_audiobridge.c	2022-03-31 09:24:23.864631000 +0200
-@@ -1003,8 +1003,10 @@
- #endif
+--- src/plugins/janus_audiobridge.c.orig	2024-04-02 12:41:29.000000000 +0200
++++ src/plugins/janus_audiobridge.c	2024-04-14 18:09:21.309071000 +0200
+@@ -1135,8 +1135,10 @@
+ 
  #include <arpa/inet.h>
  #include <net/if.h>
 +#include <sys/types.h>
@@ -100,38 +100,17 @@ Index: src/plugins/janus_audiobridge.c
  #include <sys/time.h>
  #include <poll.h>
  
-Index: src/transports/janus_websockets.c
---- src/transports/janus_websockets.c.orig	2022-03-03 11:44:38.000000000 +0100
-+++ src/transports/janus_websockets.c	2022-03-31 09:24:23.864864000 +0200
-@@ -384,6 +384,9 @@
- {
- 	janus_config_item *item;
- 	char item_name[255];
-+#ifdef __FreeBSD__
-+	int ipv4_only = 0;
-+#endif
+Index: src/rtpfwd.h
+--- src/rtpfwd.h.orig	2024-04-02 12:41:29.000000000 +0200
++++ src/rtpfwd.h	2024-04-14 18:11:05.311147000 +0200
+@@ -18,7 +18,9 @@
  
- 	item = janus_config_get(config, config_container, janus_config_type_item, prefix);
- 	if(!item || !item->value || !janus_is_true(item->value)) {
-@@ -487,10 +490,8 @@
- 	}
+ #include "rtp.h"
+ #include "rtpsrtp.h"
+-
++#include <sys/types.h>
++#include <sys/socket.h>
++#include <netinet/in.h>
  
- #ifdef __FreeBSD__
--	if (ipv4_only) {
-+	if (ipv4_only)
- 		info.options |= LWS_SERVER_OPTION_DISABLE_IPV6;
--		ipv4_only = 0;
--	}
- #endif
- #if defined(LWS_USE_UNIX_SOCK) || defined(LWS_WITH_UNIX_SOCK)
- 	if (unixpath)
-@@ -530,9 +531,6 @@
- 	JANUS_LOG(LOG_WARN, "libwebsockets has been built without IPv6 support, will bind to IPv4 only\n");
- #endif
- 
--#ifdef __FreeBSD__
--	int ipv4_only = 0;
--#endif
- 	/* This is the callback we'll need to invoke to contact the Janus core */
- 	gateway = callback;
- 
+ /* \brief RTP forwarders code initialization
+  * @returns 0 in case of success, a negative integer on errors */

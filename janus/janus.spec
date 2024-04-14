@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      1.0.0
-Release:      20220331
+Version:      1.2.2
+Release:      20240414
 
 #   list of sources
 Source0:      https://github.com/meetecho/janus-gateway/archive/v%{version}.tar.gz
@@ -55,8 +55,8 @@ PreReq:       opus, vorbis-libs, curl, paho, usrsctp, sofia-sip, lua, duktape
 %track
     prog janus = {
         version   = %{version}
-        url       = https://github.com/meetecho/janus-gateway/releases
-        regex     = v(__VER__)\.tar\.gz
+        url       = https://github.com/meetecho/janus-gateway/tags
+        regex     = tags/v(__VER__)
     }
 
 %prep
@@ -74,7 +74,7 @@ PreReq:       opus, vorbis-libs, curl, paho, usrsctp, sofia-sip, lua, duktape
     CXXFLAGS="%{l_cxxflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lnice -lcurl -lssl -lcrypto" \
+    LIBS="-lnice -lgnutls -lcurl -lssl -lcrypto -liconv" \
     %{l_bash} ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
