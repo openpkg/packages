@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg   2.8.9.1
-%define       V_dist   2.8.9rel.1
-%define       V_subdir 2.8.9rel.1
+%define       V_opkg   2.9.1
+%define       V_dist   2.9.1
+%define       V_subdir 2.9.1
 
 #   package information
 Name:         lynx
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Web
 License:      GPL
 Version:      %{V_opkg}
-Release:      20180710
+Release:      20240418
 
 #   package options
 %option       with_ssl  yes
