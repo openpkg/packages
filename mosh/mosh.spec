@@ -24,21 +24,21 @@
 #   package information
 Name:         mosh
 Summary:      Mobile Secure Shell
-URL:          http://mosh.mit.edu/
+URL:          http://mosh.org/
 Vendor:       K. Winstein, A. Kaseorg, Q. Smith, R. Tibbetts, K. McAllister
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      1.2.6
-Release:      20160812
+Version:      1.3.2
+Release:      20240421
 
 #   package options
 %option       with_utempter  yes
 
 #   list of sources
-Source0:      http://mosh.mit.edu/mosh-%{version}.tar.gz
+Source0:      http://mosh.org/mosh-%{version}.tar.gz
 Patch0:       mosh.patch
 
 #   build information
@@ -61,7 +61,7 @@ PreReq:       libutempter
 %track
     prog mosh = {
         version   = %{version}
-        url       = http://mosh.mit.edu/
+        url       = http://mosh.org/
         regex     = mosh-(__VER__)\.tar\.gz
     }
 
