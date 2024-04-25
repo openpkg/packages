@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      Commercial
-Version:      1.12.8
-Release:      20240327
+Version:      1.12.9
+Release:      20240425
 
 #   list of sources
 Source0:      https://cache.agilebits.com/dist/1P/op/pkg/v%{version}/op_freebsd_amd64_v%{version}.zip
