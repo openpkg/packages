@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_dolt_base  1.35.12
-%define       V_dolt_snap  20240503
+%define       V_dolt_base  1.35.13
+%define       V_dolt_snap  20240504
 
 #   package information
 Name:         dolt
