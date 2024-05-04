@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.2.6
-%define       V_snap  20240503
+%define       V_opkg  0.2.7
+%define       V_snap  20240504
 %define       V_pgsql 16.2
 
 #   package information
