@@ -1,7 +1,7 @@
 Index: Makefile
---- Makefile.orig	2018-10-04 11:19:28.000000000 +0200
-+++ Makefile	2018-11-18 10:01:58.062999000 +0100
-@@ -326,8 +326,8 @@
+--- Makefile.orig	2024-05-05 08:19:41.139275000 +0200
++++ Makefile	2024-05-05 08:20:10.330480000 +0200
+@@ -453,8 +453,8 @@
  bindir ?= $(prefix)/bin
  libdir ?= $(prefix)/lib
  incdir ?= $(prefix)/include
@@ -9,6 +9,6 @@ Index: Makefile
 -docdir ?= $(prefix)/share/doc/mupdf
 +mandir ?= $(prefix)/man
 +docdir ?= $(prefix)/share/mupdf
+ pydir ?= $(shell python3 -c "import sysconfig; print(sysconfig.get_path('platlib'))")
+ SO_INSTALL_MODE ?= 644
  
- third: $(THIRD_LIB)
- extra-libs: $(CURL_LIB) $(GLUT_LIB)

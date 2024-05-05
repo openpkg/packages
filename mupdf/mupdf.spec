@@ -31,11 +31,11 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      AGPL
-Version:      1.19.0
-Release:      20211006
+Version:      1.24.1
+Release:      20240505
 
 #   list of sources
-Source0:      http://mupdf.com/downloads/archive/mupdf-%{version}-source.tar.gz
+Source0:      https://mupdf.com/downloads/archive/mupdf-%{version}-source.tar.gz
 Patch0:       mupdf.patch
 
 #   build information
@@ -57,7 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %track
     prog mupdf = {
         version   = %{version}
-        url       = http://mupdf.com/downloads/
+        url       = https://mupdf.com/releases/index.html
         regex     = mupdf-(\d+\.\d+\.\d+)-source\.tar\.gz
     }
 
