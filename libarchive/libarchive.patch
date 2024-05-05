@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2023-07-30 11:27:28.041824000 +0200
-+++ Makefile.in	2023-07-30 11:28:43.489481000 +0200
-@@ -2689,7 +2689,7 @@
+--- Makefile.in.orig	2024-04-26 11:23:18.000000000 +0200
++++ Makefile.in	2024-05-05 08:24:46.612362000 +0200
+@@ -2714,7 +2714,7 @@
  lib_LTLIBRARIES = libarchive.la
  noinst_LTLIBRARIES = libarchive_fe.la
  man_MANS = $(libarchive_man_MANS) $(bsdtar_man_MANS) $(bsdcpio_man_MANS) $(bsdcat_man_MANS) $(bsdunzip_man_MANS)
@@ -11,9 +11,9 @@ Index: Makefile.in
  # Always build and test both bsdtar and bsdcpio as part of 'distcheck'
  DISTCHECK_CONFIGURE_FLAGS = --enable-bsdtar --enable-bsdcpio
 Index: cpio/cmdline.c
---- cpio/cmdline.c.orig	2023-07-29 19:27:43.000000000 +0200
-+++ cpio/cmdline.c	2023-07-30 11:27:28.042834000 +0200
-@@ -56,7 +56,7 @@
+--- cpio/cmdline.c.orig	2024-04-26 11:22:58.000000000 +0200
++++ cpio/cmdline.c	2024-05-05 08:28:47.669181000 +0200
+@@ -55,7 +55,7 @@
  /*
   * Long options for cpio.  Please keep this sorted.
   */
@@ -22,12 +22,12 @@ Index: cpio/cmdline.c
  	const char *name;
  	int required;	/* 1 if this option requires an argument */
  	int equivalent;	/* Equivalent short option. */
-@@ -115,7 +115,7 @@
+@@ -114,7 +114,7 @@
  	static int state = state_start;
  	static char *opt_word;
  
--	const struct option *popt, *match = NULL, *match2 = NULL;
-+	const struct libarchive_option *popt, *match = NULL, *match2 = NULL;
- 	const char *p, *long_prefix = "--";
+-	const struct option *popt, *match, *match2;
++	const struct libarchive_option *popt, *match, *match2;
+ 	const char *p, *long_prefix;
  	size_t optlength;
- 	int opt = '?';
+ 	int opt;
