@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        DNS
 License:      GPL
-Version:      1.6.0
-Release:      20200613
+Version:      1.6.1
+Release:      20240506
 
 #   list of sources
 Source0:      http://www.chiark.greenend.org.uk/~ian/adns/ftp/adns-%{version}.tar.gz
