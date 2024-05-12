@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      1.8.25
-Release:      20231030
+Version:      1.8.26
+Release:      20240512
 
 #   list of sources
 Source0:      https://marlam.de/msmtp/releases/msmtp-%{version}.tar.xz
@@ -40,8 +40,8 @@ Source0:      https://marlam.de/msmtp/releases/msmtp-%{version}.tar.xz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  openssl, libiconv, libidn, libgsasl, gcrypt
-PreReq:       openssl, libiconv, libidn, libgsasl, gcrypt
+BuildPreReq:  openssl, libiconv, libidn, gcrypt
+PreReq:       openssl, libiconv, libidn, gcrypt
 
 %description
     msmtp(1) is a command-line mail client to an SMTP server. Its
@@ -74,11 +74,9 @@ PreReq:       openssl, libiconv, libidn, libgsasl, gcrypt
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --infodir=%{l_prefix}/info \
-        --with-ssl=openssl \
-        --with-libiconv-prefix=%{l_prefix} \
-        --with-libidn-prefix=%{l_prefix} \
-        --with-libgsasl-prefix=%{l_prefix} \
-        --without-libintl-prefix \
+        --with-tls=openssl \
+        --with-libidn \
+        --without-libgsasl \
         --disable-nls
     %{l_make} %{l_mflags -O}
 
