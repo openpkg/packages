@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      1.7.17
-Release:      20231226
+Version:      1.7.18
+Release:      20240513
 
 #   list of sources
 Source0:      https://github.com/DaveGamble/cJSON/archive/v%{version}.tar.gz
