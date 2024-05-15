@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg    2.13.0
-%define       V_dist    2.13.0
+%define       V_opkg    2.14.0
+%define       V_dist    2.14.0
 
 #   package information
 Name:         opensearch
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      Apache
 Version:      %{V_opkg}
-Release:      20240403
+Release:      20240516
 
 #   list of sources
 Source0:      https://artifacts.opensearch.org/releases/bundle/opensearch/%{version}/opensearch-%{version}-linux-x64.tar.gz
