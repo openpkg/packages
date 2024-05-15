@@ -24,10 +24,10 @@
 #   FIXME: rse: seems to have problems during building if old version is still installed
 
 #   package version
-%define       V_cego     2.48.48
+%define       V_cego     2.49.0
 %define       V_lfcbase  1.18.6
 %define       V_lfcxml   1.3.6
-%define       V_jdbc     1.10.6
+%define       V_jdbc     1.11.0
 
 #   package information
 Name:         cego
@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_cego}
-Release:      20240401
+Release:      20240516
 
 #   package options
 %option       with_jdbc   no
