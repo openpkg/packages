@@ -22,11 +22,11 @@
 ##
 
 #   package version
-%define       V_npm     10.7.0
+%define       V_npm     10.8.0
+%define       V_node22  22.2.0
 %define       V_node20  20.13.1
 %define       V_node18  18.20.2
 %define       V_node16  16.20.2
-%define       V_node14  14.21.3
 
 #   package information
 Name:         npm
@@ -39,14 +39,14 @@ Class:        PLUS
 Group:        Archiver
 License:      MIT
 Version:      %{V_npm}
-Release:      20240509
+Release:      20240517
 
 #   list of sources
 Source0:      https://github.com/npm/cli/archive/v%{V_npm}.tar.gz
-Source1:      http://nodejs.org/download/release/v%{V_node20}/node-v%{V_node20}-headers.tar.gz
-Source2:      http://nodejs.org/download/release/v%{V_node18}/node-v%{V_node18}-headers.tar.gz
-Source3:      http://nodejs.org/download/release/v%{V_node16}/node-v%{V_node16}-headers.tar.gz
-Source4:      http://nodejs.org/download/release/v%{V_node14}/node-v%{V_node14}-headers.tar.gz
+Source1:      http://nodejs.org/download/release/v%{V_node22}/node-v%{V_node22}-headers.tar.gz
+Source2:      http://nodejs.org/download/release/v%{V_node20}/node-v%{V_node20}-headers.tar.gz
+Source3:      http://nodejs.org/download/release/v%{V_node18}/node-v%{V_node18}-headers.tar.gz
+Source4:      http://nodejs.org/download/release/v%{V_node16}/node-v%{V_node16}-headers.tar.gz
 Patch0:       npm.patch
 
 #   build information
@@ -63,6 +63,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         url       = https://github.com/npm/cli/releases
         regex     = tree/v(\d+\.\d+\.\d+)[""]
     }
+    prog npm:node22 = {
+        version   = %{V_node22}
+        url       = https://nodejs.org/download/release/
+        regex     = v(22\.\d+\.\d+)
+    }
     prog npm:node20 = {
         version   = %{V_node20}
         url       = https://nodejs.org/download/release/
@@ -77,11 +82,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         version   = %{V_node16}
         url       = https://nodejs.org/download/release/
         regex     = v(16.\d+\.\d+)
-    }
-    prog npm:node14 = {
-        version   = %{V_node14}
-        url       = https://nodejs.org/download/release/
-        regex     = v(14\.\d+\.\d+)
     }
 
 %prep
@@ -161,13 +161,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
     #   provide an unpacked verson of the Node sources
     (   cd $RPM_BUILD_ROOT%{l_prefix}/share/npm/node-gyp
         %{l_gzip} -d -c %{SOURCE1} | %{l_tar} xf -
-        mv node-v%{V_node20} %{V_node20}
+        mv node-v%{V_node22} %{V_node22}
         %{l_gzip} -d -c %{SOURCE2} | %{l_tar} xf -
-        mv node-v%{V_node18} %{V_node18}
+        mv node-v%{V_node20} %{V_node20}
         %{l_gzip} -d -c %{SOURCE3} | %{l_tar} xf -
-        mv node-v%{V_node16} %{V_node16}
+        mv node-v%{V_node18} %{V_node18}
         %{l_gzip} -d -c %{SOURCE4} | %{l_tar} xf -
-        mv node-v%{V_node14} %{V_node14}
+        mv node-v%{V_node16} %{V_node16}
     ) || exit $?
 
     #   determine installation files
