@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_go2rtc_base  1.9.1
-%define       V_go2rtc_snap  20240508
+%define       V_go2rtc_base  1.9.2
+%define       V_go2rtc_snap  20240517
 
 #   package information
 Name:         go2rtc
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Multimedia
 License:      MIT
 Version:      %{V_go2rtc_base}.%{V_go2rtc_snap}
-Release:      20240508
+Release:      20240518
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/go2rtc/go2rtc-%{V_go2rtc_snap}.tar.xz
@@ -70,9 +70,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, ffmpeg
     #   build program
     export GOPATH=`pwd`
     cd $GOPATH/src/github.com/AlexxIT/go2rtc
-    cp -p internal/ffmpeg/hardware/hardware_linux.go internal/ffmpeg/hardware/hardware_freebsd.go
-    cp -p internal/ffmpeg/device/device_linux.go internal/ffmpeg/device/device_freebsd.go
-    cp -p pkg/mdns/syscall_linux.go pkg/mdns/syscall_freebsd.go
     go build -v -o go2rtc .
 
 %install
