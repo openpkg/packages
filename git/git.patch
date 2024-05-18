@@ -1,7 +1,7 @@
 Index: Documentation/Makefile
---- Documentation/Makefile.orig	2022-10-03 01:02:46.000000000 +0200
-+++ Documentation/Makefile	2022-10-05 00:05:46.248714000 +0200
-@@ -165,12 +165,12 @@
+--- Documentation/Makefile.orig	2024-04-30 17:08:30.000000000 +0200
++++ Documentation/Makefile	2024-05-18 11:21:59.492139000 +0200
+@@ -168,12 +168,12 @@
  
  MAKEINFO = makeinfo
  INSTALL_INFO = install-info
@@ -17,9 +17,9 @@ Index: Documentation/Makefile
  
  -include ../config.mak.autogen
 Index: Makefile
---- Makefile.orig	2022-10-03 01:02:46.000000000 +0200
-+++ Makefile	2022-10-05 20:00:57.816779000 +0200
-@@ -542,16 +542,16 @@
+--- Makefile.orig	2024-04-30 17:08:30.000000000 +0200
++++ Makefile	2024-05-18 11:21:59.492521000 +0200
+@@ -605,16 +605,16 @@
  
  prefix = $(HOME)
  bindir = $(prefix)/bin
@@ -39,7 +39,7 @@ Index: Makefile
  htmldir = $(prefix)/share/doc/git-doc
  ETC_GITCONFIG = $(sysconfdir)/gitconfig
  ETC_GITATTRIBUTES = $(sysconfdir)/gitattributes
-@@ -3239,6 +3239,11 @@
+@@ -3474,6 +3474,11 @@
  	$(INSTALL) -m 644 $(SCRIPT_LIB) '$(DESTDIR_SQ)$(gitexec_instdir_SQ)'
  	$(INSTALL) $(INSTALL_STRIP) $(install_bindir_xprograms) '$(DESTDIR_SQ)$(bindir_SQ)'
  	$(INSTALL) $(BINDIR_PROGRAMS_NO_X) '$(DESTDIR_SQ)$(bindir_SQ)'
@@ -51,9 +51,33 @@ Index: Makefile
  
  ifdef MSVC
  	# We DO NOT install the individual foo.o.pdb files because they
+Index: builtin/archive.c
+--- builtin/archive.c.orig	2024-05-18 11:22:00.688065000 +0200
++++ builtin/archive.c	2024-05-18 11:24:42.026845000 +0200
+@@ -3,7 +3,7 @@
+  * Copyright (c) 2006 Rene Scharfe
+  */
+ #include "builtin.h"
+-#include "archive.h"
++#include "../archive.h"
+ #include "gettext.h"
+ #include "transport.h"
+ #include "parse-options.h"
+Index: builtin/upload-archive.c
+--- builtin/upload-archive.c.orig	2024-05-18 11:22:00.644102000 +0200
++++ builtin/upload-archive.c	2024-05-18 11:25:47.553900000 +0200
+@@ -2,7 +2,7 @@
+  * Copyright (c) 2006 Franck Bui-Huu
+  */
+ #include "builtin.h"
+-#include "archive.h"
++#include "../archive.h"
+ #include "path.h"
+ #include "pkt-line.h"
+ #include "sideband.h"
 Index: config.mak.in
---- config.mak.in.orig	2022-10-03 01:02:46.000000000 +0200
-+++ config.mak.in	2022-10-05 00:05:46.249328000 +0200
+--- config.mak.in.orig	2024-04-30 17:08:30.000000000 +0200
++++ config.mak.in	2024-05-18 11:21:59.492588000 +0200
 @@ -14,9 +14,9 @@
  prefix = @prefix@
  exec_prefix = @exec_prefix@
@@ -67,8 +91,8 @@ Index: config.mak.in
  docdir = @docdir@
  
 Index: templates/Makefile
---- templates/Makefile.orig	2022-10-03 01:02:46.000000000 +0200
-+++ templates/Makefile	2022-10-05 00:05:46.249399000 +0200
+--- templates/Makefile.orig	2024-04-30 17:08:30.000000000 +0200
++++ templates/Makefile	2024-05-18 11:21:59.492659000 +0200
 @@ -6,7 +6,7 @@
  TAR ?= tar
  RM ?= rm -f
