@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      OpenSSL/Apache
-Version:      1.26.0
-Release:      20240504
+Version:      1.27.0
+Release:      20240520
 
 #   list of sources
 Source0:      https://github.com/aws/aws-lc/archive/refs/tags/v%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, cmake, make
+BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc13, gcc13::with_cxx = yes, cmake, make
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
@@ -66,10 +66,11 @@ PreReq:       OpenPKG, openpkg >= 20160101
         -Wno-dev \
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
-        -DCMAKE_C_COMPILER="%{l_cc}" \
+        -DCMAKE_C_COMPILER="gcc13" \
         -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
+        -DCMAKE_CXX_COMPILER="g++13" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags}" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
-        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
         -DBUILD_TESTING=OFF \
         -DDISABLE_PERL=ON \
         -DDISABLE_GO=ON \
