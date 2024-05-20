@@ -34,7 +34,7 @@ Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
-License:      Apache
+License:      MIT
 Version:      %{V_opkg}
 Release:      20240520
 
