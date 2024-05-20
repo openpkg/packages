@@ -25,8 +25,10 @@
 %define       V_base    6.5
 %define       V_patch0  20240504
 %define       V_patch1  20240511
-%define       V_patchL  %{V_patch1}
-%define       V_patches 1
+%define       V_patch2  20240518
+%define       V_patch3  20240519
+%define       V_patchL  %{V_patch3}
+%define       V_patches 3
 
 #   package information
 Name:         ncurses
@@ -39,7 +41,7 @@ Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20240512
+Release:      20240520
 
 #   package options
 %option       with_widechar  no
@@ -48,6 +50,8 @@ Release:      20240512
 Source0:      https://invisible-mirror.net/archives/ncurses/ncurses-%{V_base}.tar.gz
 Patch0:       https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch0}.patch.gz
 Patch1:       https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch1}.patch.gz
+Patch2:       https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch2}.patch.gz
+Patch3:       https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch3}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
@@ -128,6 +132,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         --without-cxx-binding \
         --without-cxx \
         --without-gpm \
+        --without-trace \
         --enable-termcap \
         --disable-overwrite
     %{l_make} %{l_mflags}
