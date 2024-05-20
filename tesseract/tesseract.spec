@@ -40,7 +40,6 @@ Release:      20240520
 
 #   list of sources
 Source0:      https://github.com/tesseract-ocr/tesseract/archive/%{V_dist}.tar.gz
-Patch0:       tesseract.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes
@@ -61,7 +60,6 @@ PreReq:       leptonica, glib, freetype, pango, icu
 
 %prep
     %setup -q -n tesseract-%{V_dist}
-    %patch -p0
 
 %build
     sh autogen.sh
