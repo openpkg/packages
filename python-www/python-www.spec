@@ -26,7 +26,7 @@
 %define       V_cheetah3      3.1.0
 %define       V_genshi        0.7.7
 %define       V_html5lib      1.1
-%define       V_django        5.0.6
+%define       V_django        5.1a1
 %define       V_meld3         0.6.5
 %define       V_requests      2.32.2
 %define       V_werkzeug      2.2.3
