@@ -40,18 +40,6 @@ Index: configure
        ;;
    esac
    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $want_thres" >&5
-Index: curl-config.in
---- curl-config.in.orig	2021-08-23 00:23:06.000000000 +0200
-+++ curl-config.in	2021-09-22 20:04:36.091973000 +0200
-@@ -150,7 +150,7 @@
-         if test "X@includedir@" = "X/usr/include"; then
-           echo "$CPPFLAG_CURL_STATICLIB"
-         else
--          echo "${CPPFLAG_CURL_STATICLIB}-I@includedir@"
-+          echo "${CPPFLAG_CURL_STATICLIB} -I@includedir@"
-         fi
-         ;;
- 
 Index: lib/vtls/openssl.c
 --- lib/vtls/openssl.c.orig	2021-09-11 23:46:15.000000000 +0200
 +++ lib/vtls/openssl.c	2021-09-22 20:04:36.092462000 +0200
