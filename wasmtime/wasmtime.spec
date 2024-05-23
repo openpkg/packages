@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base  20.0.2
-%define       V_snap  20240508
+%define       V_base  21.0.1
+%define       V_snap  20240523
 
 #   package information
 Name:         wasmtime
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_base}
-Release:      20240508
+Release:      20240523
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/wasmtime/wasmtime-%{V_snap}.tar.xz
@@ -77,7 +77,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
    ) || exit $?
 
 %install
-
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
         $RPM_BUILD_ROOT%{l_prefix}/include/wasmtime \
@@ -92,7 +91,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         crates/c-api/include/wasmtime/*.h \
         $RPM_BUILD_ROOT%{l_prefix}/include/wasmtime/
     %{l_shtool} install -c -m 644 \
-        target/release/libwasmtime.a \
+        target/*-*/release/libwasmtime.a \
         $RPM_BUILD_ROOT%{l_prefix}/lib/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
