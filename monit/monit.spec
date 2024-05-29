@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Monitoring
 License:      GPL
-Version:      5.32.0
-Release:      20220324
+Version:      5.34.0
+Release:      20240529
 
 #   package options
 %option       with_fsl   yes
