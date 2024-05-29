@@ -1,19 +1,22 @@
 Index: Makefile
---- Makefile.orig	2022-06-01 00:08:57.665766000 +0200
-+++ Makefile	2022-06-01 00:09:13.664515000 +0200
-@@ -219,7 +219,7 @@
- # to be sure we get the intended behavior.
- WARN_CFLAGS := -Wtype-limits -Wshift-negative-value -Wshift-overflow=2 \
-                -Wduplicated-cond -Wnull-dereference
--SPEC_CFLAGS := -Wall -Wextra -Wundef -Wdeclaration-after-statement -Wfatal-errors
-+SPEC_CFLAGS :=
- SPEC_CFLAGS += $(call cc-all-fast,$(WARN_CFLAGS))
+--- Makefile.orig	2024-05-29 19:11:47.361733000 +0200
++++ Makefile	2024-05-29 19:12:50.281280000 +0200
+@@ -214,10 +214,7 @@
  
- SPEC_CFLAGS += $(call cc-opt-alt,-fwrapv,-fno-strict-overflow)
+ #### Compiler-specific flags to enable certain classes of warnings.
+ # Some are hard-coded, others are enabled only if supported.
+-WARN_CFLAGS := -Wall -Wextra -Wundef -Wdeclaration-after-statement            \
+-               $(call cc-all-fast,                                            \
+-                 -Wtype-limits -Wshift-negative-value -Wshift-overflow=2      \
+-                 -Wduplicated-cond -Wnull-dereference)
++WARN_CFLAGS :=
+ 
+ #### Compiler-specific flags to enable certain classes of warnings.
+ NOWARN_CFLAGS := $(cc-wnouwo)
 Index: src/hlua_fcn.c
---- src/hlua_fcn.c.orig	2022-05-31 16:58:21.000000000 +0200
-+++ src/hlua_fcn.c	2022-06-01 00:08:57.666019000 +0200
-@@ -1542,7 +1542,8 @@
+--- src/hlua_fcn.c.orig	2024-05-29 14:43:38.000000000 +0200
++++ src/hlua_fcn.c	2024-05-29 19:11:47.362068000 +0200
+@@ -2479,7 +2479,8 @@
  			lua_pushboolean(L, 1);
  			return 1;
  		}
@@ -23,7 +26,7 @@ Index: src/hlua_fcn.c
  		int i;
  
  		for (i = 0; i < 16; i += 4) {
-@@ -1556,6 +1557,7 @@
+@@ -2493,6 +2494,7 @@
  			lua_pushboolean(L, 1);
  			return 1;
  		}
