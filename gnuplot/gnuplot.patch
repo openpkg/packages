@@ -1,9 +1,8 @@
 Index: demo/html/linkedaxes.1.js
-Index: demo/html/linkedaxes.html
 Index: src/color.c
---- src/color.c.orig	2020-05-28 00:31:37.000000000 +0200
-+++ src/color.c	2020-07-18 20:09:39.186898000 +0200
-@@ -56,7 +56,7 @@
+--- src/color.c.orig	2023-12-19 22:21:14.000000000 +0100
++++ src/color.c	2024-01-01 13:09:20.844198000 +0100
+@@ -94,7 +94,7 @@
  
  
  void
@@ -12,10 +11,19 @@ Index: src/color.c
  {
    /* initialize global palette */
    sm_palette.colorFormulae = 37;  /* const */
+@@ -1691,7 +1691,7 @@
+     free_at(sm_palette.Afunc.at);
+     free_at(sm_palette.Bfunc.at);
+     free_at(sm_palette.Cfunc.at);
+-    init_color();
++    gnuplot_init_color();
+     pm3d_last_set_palette_mode = SMPAL_COLOR_MODE_NONE;
+ }
+ 
 Index: src/color.h
---- src/color.h.orig	2020-07-18 20:09:39.187084000 +0200
-+++ src/color.h	2020-07-18 20:11:41.949026000 +0200
-@@ -201,7 +201,7 @@
+--- src/color.h.orig	2023-12-18 20:04:32.000000000 +0100
++++ src/color.h	2024-01-01 13:07:04.600469000 +0100
+@@ -227,7 +227,7 @@
  /* ROUTINES */
  
  
@@ -25,26 +33,14 @@ Index: src/color.h
  
  /*
 Index: src/command.c
---- src/command.c.orig	2020-06-10 23:33:34.000000000 +0200
-+++ src/command.c	2020-07-18 20:09:39.187580000 +0200
-@@ -143,6 +143,8 @@
- int vms_ktid;			/* key table id, for translating keystrokes */
- #endif /* VMS */
+--- src/command.c.orig	2023-12-21 00:46:06.000000000 +0100
++++ src/command.c	2024-01-01 13:07:04.600923000 +0100
+@@ -156,6 +156,8 @@
+ struct lexical_unit *token;
+ int token_table_size;
  
 +#include <sys/types.h>
 +#include <sys/wait.h>
  
- /* static prototypes */
- static void command(void);
-Index: src/set.c
---- src/set.c.orig	2020-05-13 21:24:43.000000000 +0200
-+++ src/set.c	2020-07-18 20:09:39.188178000 +0200
-@@ -3335,7 +3335,7 @@
-     free_at(sm_palette.Afunc.at);
-     free_at(sm_palette.Bfunc.at);
-     free_at(sm_palette.Cfunc.at);
--    init_color();
-+    gnuplot_init_color();
-     pm3d_last_set_palette_mode = SMPAL_COLOR_MODE_NONE;
- }
- 
+ char *gp_input_line;
+ size_t gp_input_line_len;

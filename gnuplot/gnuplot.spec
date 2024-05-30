@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Diagram
 License:      GPL
-Version:      5.4.8
-Release:      20230611
+Version:      6.0.1
+Release:      20240530
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/gnuplot/gnuplot-%{version}.tar.gz
@@ -74,6 +74,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, png, zlib, readline, ncurses
         --with-png=%{l_prefix} \
         --with-gd=%{l_prefix} \
         --without-pdf \
+        --without-qt \
         --without-x
     %{l_make} %{l_mflags -O}
 
