@@ -1,7 +1,19 @@
+Index: keyhtab.c
+--- keyhtab.c.orig	2024-05-27 19:20:04.000000000 +0200
++++ keyhtab.c	2024-06-02 11:43:07.602805000 +0200
+@@ -10,7 +10,7 @@
+ 
+ #ifdef READLINE_SUPPORT
+ #include "tilde.h"
+-#include <readline/readline.h>
++#include "readline/readline.h"
+ #endif
+ 
+ 
 Index: main.c
---- main.c.orig	2016-09-04 19:18:17.000000000 +0200
-+++ main.c	2017-11-08 18:01:48.078470000 +0100
-@@ -9,6 +9,10 @@
+--- main.c.orig	2024-05-27 19:20:04.000000000 +0200
++++ main.c	2024-06-02 11:41:51.471079000 +0200
+@@ -7,6 +7,10 @@
  
  #include "ytree.h"
  
@@ -13,9 +25,9 @@ Index: main.c
  
  static char buffer[PATH_LENGTH+1];
 Index: ytree.h
---- ytree.h.orig	2016-09-04 19:18:17.000000000 +0200
-+++ ytree.h	2017-11-08 18:02:27.194778000 +0100
-@@ -34,11 +34,11 @@
+--- ytree.h.orig	2024-05-27 19:20:04.000000000 +0200
++++ ytree.h	2024-06-02 11:42:33.224832000 +0200
+@@ -32,11 +32,11 @@
  #else
  #ifdef __FreeBSD__
  #ifndef HAVE_CURSES
@@ -29,3 +41,12 @@ Index: ytree.h
  #endif
  #endif /* __FreeBSD__ */
  #endif /* ultrix */
+@@ -45,7 +45,7 @@
+ #include <sys/types.h>
+ #include <sys/stat.h>
+ #include <time.h>
+-#if defined(linux) || defined(__GNU__)
++#if defined(linux) || defined(__GNU__) || defined(__FreeBSD__)
+ #include <locale.h>
+ #include <sys/wait.h>
+ #include <sys/time.h>	/* needed vor RedHed5 (thanks to Robert Spier) */
