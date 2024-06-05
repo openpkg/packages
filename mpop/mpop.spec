@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Mail
 License:      GPL
-Version:      1.4.18
-Release:      20230131
+Version:      1.4.19
+Release:      20240605
 
 #   list of sources
 Source0:      https://marlam.de/mpop/releases/mpop-%{version}.tar.xz
