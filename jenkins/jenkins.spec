@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT
 Version:      2.461
-Release:      20240604
+Release:      20240605
 
 #   list of sources
 Source0:      http://repo.jenkins-ci.org/public/org/jenkins-ci/main/jenkins-war/%{version}/jenkins-war-%{version}.war
