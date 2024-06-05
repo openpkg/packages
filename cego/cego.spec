@@ -40,7 +40,7 @@ Class:        PLUS
 Group:        Database
 License:      GPL
 Version:      %{V_cego}
-Release:      20240604
+Release:      20240605
 
 #   package options
 %option       with_jdbc   no
