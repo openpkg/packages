@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
 License:      Apache
-Version:      8.13.4
-Release:      20240509
+Version:      8.14.0
+Release:      20240605
 
 #   list of sources
 Source0:      https://artifacts.elastic.co/downloads/kibana/kibana-%{version}-linux-x86_64.tar.gz
