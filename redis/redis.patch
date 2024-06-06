@@ -1,6 +1,6 @@
 Index: deps/Makefile
---- deps/Makefile.orig	2023-08-15 11:38:36.000000000 +0200
-+++ deps/Makefile	2023-08-25 23:47:01.457508000 +0200
+--- deps/Makefile.orig	2024-06-06 13:03:20.000000000 +0200
++++ deps/Makefile	2024-06-07 00:12:50.898811000 +0200
 @@ -79,7 +79,7 @@
  	LUA_CFLAGS= -D__C99FEATURES__=1
  endif
@@ -11,8 +11,8 @@ Index: deps/Makefile
  ifeq ($(LUA_DEBUG),yes)
  	LUA_CFLAGS+= -O0 -g -DLUA_USE_APICHECK
 Index: deps/linenoise/Makefile
---- deps/linenoise/Makefile.orig	2023-08-15 11:38:36.000000000 +0200
-+++ deps/linenoise/Makefile	2023-08-25 23:47:01.457583000 +0200
+--- deps/linenoise/Makefile.orig	2024-06-06 13:03:20.000000000 +0200
++++ deps/linenoise/Makefile	2024-06-07 00:12:50.898883000 +0200
 @@ -1,6 +1,6 @@
  STD=
 -WARN= -Wall
@@ -23,9 +23,9 @@ Index: deps/linenoise/Makefile
  R_CFLAGS= $(STD) $(WARN) $(OPT) $(DEBUG) $(CFLAGS)
  R_LDFLAGS= $(LDFLAGS)
 Index: src/Makefile
---- src/Makefile.orig	2023-08-15 11:38:36.000000000 +0200
-+++ src/Makefile	2023-08-25 23:47:22.696102000 +0200
-@@ -29,7 +29,7 @@
+--- src/Makefile.orig	2024-06-06 13:03:20.000000000 +0200
++++ src/Makefile	2024-06-07 00:12:50.898989000 +0200
+@@ -38,7 +38,7 @@
  NODEPS:=clean distclean
  
  # Default settings
@@ -34,7 +34,7 @@ Index: src/Makefile
  
  # Use -Wno-c11-extensions on clang, either where explicitly used or on
  # platforms we can assume it's being used.
-@@ -40,7 +40,7 @@
+@@ -49,7 +49,7 @@
    STD+=-Wno-c11-extensions
  endif
  endif
@@ -44,20 +44,20 @@ Index: src/Makefile
  
  # Detect if the compiler supports C11 _Atomic.
 Index: src/mkreleasehdr.sh
---- src/mkreleasehdr.sh.orig	2023-08-15 11:38:36.000000000 +0200
-+++ src/mkreleasehdr.sh	2023-08-25 23:47:01.457798000 +0200
+--- src/mkreleasehdr.sh.orig	2024-06-07 00:12:50.899063000 +0200
++++ src/mkreleasehdr.sh	2024-06-07 00:15:07.285967000 +0200
 @@ -1,6 +1,6 @@
  #!/bin/sh
  GIT_SHA1=`(git show-ref --head --hash=8 2> /dev/null || echo 00000000) | head -n1`
--GIT_DIRTY=`git diff --no-ext-diff 2> /dev/null | wc -l`
+-GIT_DIRTY=`git diff --no-ext-diff -- ../src ../deps 2> /dev/null | wc -l`
 +GIT_DIRTY=`(git diff --no-ext-diff) 2>/dev/null | wc -l`
  BUILD_ID=`uname -n`"-"`date +%s`
  if [ -n "$SOURCE_DATE_EPOCH" ]; then
    BUILD_ID=$(date -u -d "@$SOURCE_DATE_EPOCH" +%s 2>/dev/null || date -u -r "$SOURCE_DATE_EPOCH" +%s 2>/dev/null || date -u +%s)
 Index: src/zmalloc.c
---- src/zmalloc.c.orig	2023-08-15 11:38:36.000000000 +0200
-+++ src/zmalloc.c	2023-08-25 23:47:01.457920000 +0200
-@@ -34,6 +34,9 @@
+--- src/zmalloc.c.orig	2024-06-06 13:03:20.000000000 +0200
++++ src/zmalloc.c	2024-06-07 00:12:50.899255000 +0200
+@@ -13,6 +13,9 @@
  
  #include <stdio.h>
  #include <stdlib.h>
@@ -66,4 +66,4 @@ Index: src/zmalloc.c
 +#include <sys/types.h>
  #include <stdint.h>
  #include <unistd.h>
- #include <assert.h>
+ 
