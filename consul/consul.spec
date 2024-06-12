@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_consul_opkg 1.18.2
-%define       V_consul_base 1.18.2
-%define       V_consul_snap 20240517
+%define       V_consul_opkg 1.19.0
+%define       V_consul_base 1.19.0
+%define       V_consul_snap 20240612
 
 #   package information
 Name:         consul
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Networking
 License:      MPL
 Version:      %{V_consul_opkg}.%{V_consul_snap}
-Release:      20240518
+Release:      20240612
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/consul/consul-%{V_consul_snap}.tar.xz
