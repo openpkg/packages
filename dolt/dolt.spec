@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_dolt_base  1.40.1
+%define       V_dolt_base  1.40.2
 %define       V_dolt_snap  20240615
 
 #   package information
