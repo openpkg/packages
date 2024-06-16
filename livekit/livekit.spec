@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_livekit_base  1.6.1
-%define       V_livekit_snap  20240505
+%define       V_livekit_base  1.6.2
+%define       V_livekit_snap  20240616
 
 #   package information
 Name:         livekit
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Multimedia
 License:      Apache
 Version:      %{V_livekit_base}.%{V_livekit_snap}
-Release:      20240505
+Release:      20240616
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/livekit/livekit-%{V_livekit_snap}.tar.xz
