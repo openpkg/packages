@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      LGPL
-Version:      4.3.2
-Release:      20230415
+Version:      4.3.3
+Release:      20240617
 
 #   list of sources
 Source0:      https://github.com/warmcat/libwebsockets/archive/v%{version}.tar.gz
@@ -51,8 +51,8 @@ PreReq:       openssl, zlib
 %track
     prog libwebsockets = {
         version   = %{version}
-        url       = https://github.com/warmcat/libwebsockets/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        url       = https://github.com/warmcat/libwebsockets/tags
+        regex     = tag/v(\d+\.\d+\.\d+)
     }
 
 %prep
