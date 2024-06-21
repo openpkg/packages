@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      MIT
-Version:      0.18.18
-Release:      20240615
+Version:      0.18.19
+Release:      20240621
 
 #   list of sources
 Source0:      https://github.com/eza-community/eza/archive/refs/tags/v%{version}.tar.gz
@@ -48,7 +48,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     metadata. It knows about symlinks and extended attributes.
 
 %track
-    prog exa = {
+    prog eza = {
         version   = %{version}
         url       = https://github.com/eza-community/eza/releases
         regex     = tree/v(__VER__)
