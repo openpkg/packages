@@ -33,6 +33,7 @@
 %define       V_incremental      21.3.0
 %define       V_packaging        24.1
 %define       V_flit             3.9.0
+%define       V_versioneer       0.29
 
 #   package information
 Name:         python-setup
@@ -59,6 +60,7 @@ Source7:      https://files.pythonhosted.org/packages/source/p/packaging/packagi
 Source8:      https://files.pythonhosted.org/packages/source/s/semantic_version/semantic_version-%{V_semantic_version}.tar.gz
 Source9:      https://files.pythonhosted.org/packages/source/f/flit/flit-%{V_flit}.tar.gz
 Source10:     https://files.pythonhosted.org/packages/source/f/flit_core/flit_core-%{V_flit}.tar.gz
+Source11:     https://files.pythonhosted.org/packages/source/v/versioneer/versioneer-%{V_versioneer}.tar.gz
 Patch0:       python-setup.patch
 
 #   build information
@@ -119,6 +121,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         url       = http://pypi.python.org/pypi/flit/
         regex     = flit-(__VER__)\.tar\.gz
     }
+    prog python-setup:versioneer = {
+        version   = %{V_versioneer}
+        url       = http://pypi.python.org/pypi/versioneer/
+        regex     = versioneer-(__VER__)\.tar\.gz
+    }
 
 %prep
     %setup -q -c
@@ -132,6 +139,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
+    %setup -q -T -D -a 11
     %patch -p0
 
 %build
@@ -202,6 +210,15 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
             .
     ) || exit $?
     (   cd flit-%{V_flit}
+        HOME=`pwd` %{l_prefix}/bin/python \
+            -m pip install \
+            --root=$RPM_BUILD_ROOT \
+            --prefix=%{l_prefix} \
+            --ignore-installed \
+            --no-deps \
+            .
+    ) || exit $?
+    (   cd versioneer-%{V_versioneer}
         HOME=`pwd` %{l_prefix}/bin/python \
             -m pip install \
             --root=$RPM_BUILD_ROOT \

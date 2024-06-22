@@ -10,14 +10,3 @@ Index: setuptools-70.1.0/setup.py
  )
  
  force_windows_specific_files = (
-Index: dev-0.4.0/dev/__init__.py
---- dev-0.4.0/dev/__init__.py.orig	2012-08-21 07:33:32.000000000 +0200
-+++ dev-0.4.0/dev/__init__.py	2017-06-10 16:38:15.612178000 +0200
-@@ -1,6 +1,6 @@
- """
- 
--🚧 About
-+About
- --------
- 
- dev is a collection of Python developer tools presented as a
