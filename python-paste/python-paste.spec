@@ -22,10 +22,10 @@
 ##
 
 #   package versions
-%define       V_python        3.11
-%define       V_paste_core    3.9.0
-%define       V_paste_script  3.5.1
-%define       V_paste_deploy  2.1.1
+%define       V_python        3.12
+%define       V_paste_core    3.10.1
+%define       V_paste_script  3.6.0
+%define       V_paste_deploy  3.1.0
 
 #   package information
 Name:         python-paste
@@ -38,12 +38,11 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240407
+Release:      20240623
 
 #   list of sources
-Source0:      https://files.pythonhosted.org/packages/source/P/Paste/Paste-%{V_paste_core}.tar.gz
-Source1:      https://files.pythonhosted.org/packages/source/P/PasteDeploy/PasteDeploy-%{V_paste_deploy}.tar.gz
-Source2:      https://files.pythonhosted.org/packages/source/P/PasteScript/PasteScript-%{V_paste_script}.tar.gz
+Source0:      https://github.com/pasteorg/paste/releases/download/%{V_paste_core}/paste-%{V_paste_core}.tar.gz
+Source1:      https://github.com/pasteorg/pastescript/releases/download/%{V_paste_script}/PasteScript-%{V_paste_script}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -55,46 +54,40 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 %track
     prog python-paste:paste-core = {
         version   = %{V_paste_core}
-        url       = http://pypi.python.org/pypi/Paste
-        regex     = Paste-(__VER__)\.tar\.gz
-    }
-    prog python-paste:paste-deploy = {
-        version   = %{V_paste_deploy}
-        url       = http://pypi.python.org/pypi/PasteDeploy
-        regex     = PasteDeploy-(__VER__)\.tar\.gz
+        url       = https://github.com/pasteorg/paste/releases
+        regex     = tree/paste-(__VER__)\.tar\.gz
     }
     prog python-paste:paste-script = {
         version   = %{V_paste_script}
-        url       = http://pypi.python.org/pypi/PasteScript
+        url       = https://github.com/pasteorg/pastescript/releases
         regex     = PasteScript-(__VER__)\.tar\.gz
     }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
-    %setup -q -T -D -a 2
 
 %build
 
 %install
     export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
-    ( cd Paste-%{V_paste_core}
-      %{l_prefix}/bin/python \
-          setup.py install \
+    ( cd paste-%{V_paste_core}
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
-    ) || exit $?
-    ( cd PasteDeploy-%{V_paste_deploy}
-      %{l_prefix}/bin/python \
-          setup.py install \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd PasteScript-%{V_paste_script}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
