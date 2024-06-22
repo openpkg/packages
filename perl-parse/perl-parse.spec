@@ -46,7 +46,7 @@
 %define       V_text_csv_pp               1.06
 %define       V_text_csv_xs               1.54
 %define       V_text_csv_simple           1.00
-%define       V_getopt_long               2.57
+%define       V_getopt_long               2.58
 %define       V_getopt_long_descriptive   0.114
 %define       V_getopt_attribute          2.101700
 %define       V_getopt_argvfile           1.11
@@ -65,7 +65,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20240418
+Release:      20240622
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SH/SHLOMIF/Config-IniFiles-%{V_config_inifiles}.tar.gz
@@ -98,6 +98,7 @@ Source26:     http://www.cpan.org/authors/id/I/IO/IOANNIS/Parse-Flex-%{V_parse_f
 Source27:     http://www.cpan.org/authors/id/C/CA/CASIANO/Parse-Eyapp-%{V_parse_eyapp}.tar.gz
 Source28:     http://www.cpan.org/authors/id/R/RP/RPKELLY/Getopt-Flex-%{V_getopt_flex}.tar.gz
 Source29:     http://www.cpan.org/authors/id/R/RJ/RJBS/Getopt-Long-Descriptive-%{V_getopt_long_descriptive}.tar.gz
+Patch0:       perl-parse.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl >= %{V_perl}, perl-openpkg >= %{V_perl}-20051031
@@ -321,6 +322,7 @@ PreReq:       perl-util, perl-module, flex
     %setup -q -T -D -a 27
     %setup -q -T -D -a 28
     %setup -q -T -D -a 29
+    %patch -p0
 
 %build
 
