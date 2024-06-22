@@ -22,30 +22,30 @@
 ##
 
 #   package versions
-%define       V_python        3.11
-%define       V_py3dns        4.0.0
-%define       V_dnspython     1.16.0
+%define       V_python        3.12
+%define       V_py3dns        4.0.2
+%define       V_dnspython     2.6.1
 %define       V_twisted_major 22.8
 %define       V_twisted_minor 0
-%define       V_celery        5.2.7
+%define       V_celery        5.4.0
 %define       V_carrot        0.10.7
 %define       V_ghettoq       0.4.5
 %define       V_ipy           1.01
-%define       V_netaddr       0.9.0
+%define       V_netaddr       1.3.0
 %define       V_autobahn      23.6.2
 %define       V_ipaddress     1.0.23
-%define       V_idna          3.4
-%define       V_wsaccel       0.6.4
-%define       V_treq          22.2.0
+%define       V_idna          3.7
+%define       V_wsaccel       0.6.6
+%define       V_treq          23.11.0
 %define       V_txaio         23.1.1
-%define       V_txtorcon      23.0.0
-%define       V_paramiko      3.2.0
+%define       V_txtorcon      23.11.0
+%define       V_paramiko      3.4.0
 %define       V_priority      1.3.0
 %define       V_hpack         4.0.0
 %define       V_hyperframe    6.0.1
 %define       V_h2            4.1.0
 %define       V_hyperlink     21.0.0
-%define       V_urllib3       1.26.15
+%define       V_urllib3       2.2.2
 
 #   package information
 Name:         python-net
@@ -58,11 +58,11 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20231103
+Release:      20240623
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/py3dns/py3dns-%{V_py3dns}.tar.gz
-Source1:      http://www.dnspython.org/kits/%{V_dnspython}/dnspython-%{V_dnspython}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/d/dnspython/dnspython-%{V_dnspython}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/T/Twisted/Twisted-%{V_twisted_major}.%{V_twisted_minor}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/c/celery/celery-%{V_celery}.tar.gz
 Source4:      https://files.pythonhosted.org/packages/source/c/carrot/carrot-%{V_carrot}.tar.gz
@@ -101,8 +101,8 @@ PreReq:       python-setup, python-util, python-www
     }
     prog python-net:dnspython = {
         version   = %{V_dnspython}
-        url       = http://www.dnspython.org/kits/
-        regex     = "(__VER__)"
+        url       = https://pypi.python.org/pypi/dnspython/
+        regex     = dnspython-(__VER__)\.tar\.gz
     }
     prog python-net:twisted = {
         version   = %{V_twisted_major}.%{V_twisted_minor}
@@ -228,15 +228,41 @@ PreReq:       python-setup, python-util, python-www
 
 %install
     export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
+    ( cd urllib3-%{V_urllib3}
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
+    ) || exit $?
+    ( cd idna-%{V_idna}
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
+    ) || exit $?
     ( cd py3dns-%{V_py3dns}
       HOME=`pwd` %{l_prefix}/bin/python \
-          -m flit install --env
+          -m pip install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd dnspython-%{V_dnspython}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd Twisted-%{V_twisted_major}.%{V_twisted_minor}
       %{l_prefix}/bin/python \
@@ -263,22 +289,31 @@ PreReq:       python-setup, python-util, python-www
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd IPy-%{V_ipy}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd netaddr-%{V_netaddr}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd autobahn-%{V_autobahn}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd ipaddress-%{V_ipaddress}
       %{l_prefix}/bin/python \
@@ -286,18 +321,14 @@ PreReq:       python-setup, python-util, python-www
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
-    ( cd idna-%{V_idna}
-      %{l_prefix}/bin/python \
-          setup.py install \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
-      chmod a+r $RPM_BUILD_ROOT%{l_prefix}/lib/python*/site-packages/idna*/*
-    ) || exit $?
     ( cd wsaccel-%{V_wsaccel}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd treq-%{V_treq}
       %{l_prefix}/bin/python \
@@ -348,12 +379,6 @@ PreReq:       python-setup, python-util, python-www
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd hyperlink-%{V_hyperlink}
-      %{l_prefix}/bin/python \
-          setup.py install \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
-    ) || exit $?
-    ( cd urllib3-%{V_urllib3}
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
