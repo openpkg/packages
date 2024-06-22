@@ -22,13 +22,13 @@
 ##
 
 #   package versions
-%define       V_python        3.11
-%define       V_reportlab     4.0.6
+%define       V_python        3.12
+%define       V_reportlab     4.2.0
 %define       V_pypdf         1.13
-%define       V_pypdf2        2.11.1
-%define       V_papersize     1.4.0
+%define       V_pypdf2        3.0.1
+%define       V_papersize     1.5.0
 %define       V_pdfrw         0.4
-%define       V_pymupdf       1.22.5
+%define       V_pymupdf       1.24.5
 
 #   package information
 Name:         python-pdf
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20231011
+Release:      20240623
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/r/reportlab/reportlab-%{V_reportlab}.tar.gz
@@ -114,22 +114,31 @@ PreReq:       mupdf, freetype
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd pyPdf-%{V_pypdf}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd PyPDF2-%{V_pypdf2}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd papersize-%{V_papersize}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd pdfrw-%{V_pdfrw}
       %{l_prefix}/bin/python \
@@ -137,12 +146,26 @@ PreReq:       mupdf, freetype
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
-    #   (   cd PyMuPDF-%{V_pymupdf}
-    #       %{l_prefix}/bin/python \
-    #           setup.py install \
-    #           --root=$RPM_BUILD_ROOT \
-    #           --prefix=%{l_prefix}
-    #   ) || exit $?
+    (   cd PyMuPDF-%{V_pymupdf}
+        CFLAGS="%{l_cflags -O} %{l_cppflags freetype .}" \
+        CXXFLAGS="%{l_cxxflags -O} %{l_cppflags freetype .}" \
+        LDFLAGS="%{l_ldflags} -lmupdf -lopenjp2" \
+        PYMUPDF_INCLUDES="%{l_prefix}/include" \
+        PYMUPDF_MUPDF_LIB="%{l_prefix}/lib" \
+        PYMUPDF_SETUP_MUPDF_CLEAN=0 \
+        PYMUPDF_SETUP_MUPDF_THIRD=0 \
+        PYMUPDF_SETUP_MUPDF_BUILD="" \
+        PYMUPDF_SETUP_MUPDF_TGZ="" \
+        PYMUPDF_SETUP_MUPDF_REBUILD=0 \
+        PYMUPDF_SETUP_IMPLEMENTATIONS=a \
+        HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
+          --root=$RPM_BUILD_ROOT \
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
+    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
