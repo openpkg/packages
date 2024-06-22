@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_python           3.11
-%define       V_pyzmq            25.1.1
+%define       V_python           3.12
+%define       V_pyzmq            26.0.3
 
 #   package information
 Name:         python-zmq
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20230810
+Release:      20240623
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pyzmq/pyzmq-%{V_pyzmq}.tar.gz
@@ -64,16 +64,13 @@ PreReq:       zmq
 
 %install
     ( cd pyzmq-%{V_pyzmq}
-      export CC=g++
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
-      %{l_prefix}/bin/python setup.py build_ext \
-          --zmq=%{l_prefix} \
-          %{l_cppflags} %{l_ldflags}
-      PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python/site-packages \
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
