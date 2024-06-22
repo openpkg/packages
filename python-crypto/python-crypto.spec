@@ -22,18 +22,18 @@
 ##
 
 #   package versions
-%define       V_python           3.11
+%define       V_python           3.12
 %define       V_pycrypto         2.6.1
-%define       V_pyopenssl        23.3.0
-%define       V_cryptography     41.0.7
-%define       V_pyasn1           0.5.1
+%define       V_pyopenssl        24.1.0
+%define       V_cryptography     42.0.8
+%define       V_pyasn1           0.6.0
 %define       V_pyasn1_modules   0.2.8
 %define       V_ndg_httpsclient  0.5.1
 %define       V_pynacl           1.5.0
 %define       V_libnacl          2.1.0
-%define       V_service_identity 18.1.0
+%define       V_service_identity 24.1.0
 %define       V_asn1crypto       1.5.1
-%define       V_certifi          2023.11.17
+%define       V_certifi          2024.6.2
 %define       V_passlib          1.7.4
 
 #   package information
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20231128
+Release:      20240623
 
 #   package options
 %option       with_libnacl      no
@@ -65,6 +65,7 @@ Source8:      https://files.pythonhosted.org/packages/source/s/service_identity/
 Source9:      https://files.pythonhosted.org/packages/source/a/asn1crypto/asn1crypto-%{V_asn1crypto}.tar.gz
 Source10:     https://files.pythonhosted.org/packages/source/c/certifi/certifi-%{V_certifi}.tar.gz
 Source11:     https://files.pythonhosted.org/packages/source/p/passlib/passlib-%{V_passlib}.tar.gz
+Patch0:       python-crypto.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}, rust
@@ -154,18 +155,23 @@ PreReq:       python::with_ctypes = yes
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
     %setup -q -T -D -a 11
+    %patch -p0
 
 %build
 
 %install
     export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
     #   (   cd pycrypto-%{V_pycrypto}
-    #       %{l_prefix}/bin/python setup.py build_ext \
-    #           %{l_cppflags openssl .} %{l_ldflags}
-    #       %{l_prefix}/bin/python \
-    #           setup.py install \
+    #       CFLAGS="%{l_cflags -O} %{l_cppflags}" \
+    #       CXXFLAGS="%{l_cxxflags -O} %{l_cppflags}" \
+    #       LDFLAGS="%{l_ldflags}" \
+    #       HOME=`pwd` %{l_prefix}/bin/python \
+    #           -m pip install \
     #           --root=$RPM_BUILD_ROOT \
-    #           --prefix=%{l_prefix}
+    #           --prefix=%{l_prefix} \
+    #           --ignore-installed \
+    #           --no-deps \
+    #           .
     #   ) || exit $?
     ( cd pyOpenSSL-%{V_pyopenssl}
       %{l_prefix}/bin/python setup.py build_ext \
@@ -175,12 +181,13 @@ PreReq:       python::with_ctypes = yes
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd cryptography-%{V_cryptography}
-      export HOME=`pwd`
-      %{l_prefix}/bin/python setup.py build_ext \
-          %{l_cppflags openssl .} %{l_ldflags}
-      %{l_prefix}/bin/python setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd pyasn1-%{V_pyasn1}
       %{l_prefix}/bin/python setup.py install \
@@ -218,9 +225,13 @@ PreReq:       python::with_ctypes = yes
     ) || exit $?
 %endif
     ( cd service_identity-%{V_service_identity}
-      %{l_prefix}/bin/python setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd asn1crypto-%{V_asn1crypto}
       %{l_prefix}/bin/python setup.py install \
