@@ -22,14 +22,14 @@
 ##
 
 #   package versions
-%define       V_python         3.11
+%define       V_python         3.12
 %define       V_utils          1.0.2
 %define       V_zope_component 6.0
-%define       V_zope_interface 6.3
+%define       V_zope_interface 6.4.post1
 %define       V_zope_event     5.0
 %define       V_zope_hookable  6.0
-%define       V_attrs          22.2.0
-%define       V_constantly     15.1.0
+%define       V_attrs          23.2.0
+%define       V_constantly     23.10.4
 %define       V_automat        22.10.0
 %define       V_monk           0.13.2
 %define       V_pluginbase     1.0.1
@@ -45,7 +45,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240412
+Release:      20240622
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/u/utils/utils-%{V_utils}.tar.gz
@@ -166,10 +166,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd attrs-%{V_attrs}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd constantly-%{V_constantly}
       %{l_prefix}/bin/python \
