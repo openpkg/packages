@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        3.11
+%define       V_python        3.12
 %define       V_cheetah3      3.1.0
 %define       V_genshi        0.7.7
 %define       V_html5lib      1.1
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240529
+Release:      20240623
 
 #   list of sources
 Source0:      https://pypi.python.org/packages/source/C/Cheetah3/Cheetah3-%{V_cheetah3}.tar.gz
