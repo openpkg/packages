@@ -22,13 +22,13 @@
 ##
 
 #   package versions
-%define       V_python         3.11
-%define       V_pycparser      2.21
-%define       V_configargparse 1.5.3
-%define       V_click          8.1.3
-%define       V_argh           0.27.2
-%define       V_confu          1.8.0
-%define       V_parse          1.19.0
+%define       V_python         3.12
+%define       V_pycparser      2.22
+%define       V_configargparse 1.7
+%define       V_click          8.1.7
+%define       V_argh           0.31.2
+%define       V_confu          1.9.0
+%define       V_parse          1.20.2
 %define       V_ply            3.11
 
 #   package information
@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20230211
+Release:      20240622
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pycparser/pycparser-%{V_pycparser}.tar.gz
@@ -129,22 +129,31 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}, python-setup
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd argh-%{V_argh}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd confu-%{V_confu}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd parse-%{V_parse}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd ply-%{V_ply}
       %{l_prefix}/bin/python \
