@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        3.11
+%define       V_python        3.12
 %define       V_pyyaml        5.3.1
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20221030
+Release:      20240622
 
 #   list of sources
 Source0:      http://pyyaml.org/download/pyyaml/PyYAML-%{V_pyyaml}.tar.gz
@@ -63,10 +63,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 %install
     export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
     ( cd PyYAML-%{V_pyyaml}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
