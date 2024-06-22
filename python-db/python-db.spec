@@ -24,12 +24,11 @@
 #   FIXME: rse: Oracle module was blindly packaged
 
 #   package version
-%define       V_python         3.11
+%define       V_python         3.12
 %define       V_lmdb           1.2.1
-%define       V_psycopg2       2.9.8
+%define       V_psycopg2       2.9.9
 %define       V_mysql_python   1.2.5
 %define       V_cx_oracle      5.1.2
-%define       V_sqlobject      3.6.0
 
 #   package information
 Name:         python-db
@@ -42,7 +41,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20230930
+Release:      20240622
 
 #   package options
 %option       with_lmdb       yes
@@ -55,7 +54,6 @@ Source0:      https://files.pythonhosted.org/packages/source/l/lmdb/lmdb-%{V_lmd
 Source1:      https://files.pythonhosted.org/packages/source/p/psycopg2/psycopg2-%{V_psycopg2}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/M/MySQL-python/MySQL-python-%{V_mysql_python}.zip
 Source3:      http://download.sourceforge.net/cx-oracle/cx_Oracle-%{V_cx_oracle}.tar.gz
-Source4:      https://files.pythonhosted.org/packages/source/S/SQLObject/SQLObject-%{V_sqlobject}.tar.gz
 Patch0:       python-db.patch
 
 #   build information
@@ -105,18 +103,12 @@ PreReq:       oracle
         url       = http://sourceforge.net/projects/cx-oracle/files/
         regex     = cx_Oracle-(__VER__)\.tar\.gz
     }
-    prog python-db:sqlobject = {
-        version   = %{V_sqlobject}
-        url       = http://pypi.python.org/pypi/SQLObject
-        regex     = pypi/SQLObject/(__VER__)
-    }
 
 %prep
     %setup -q -c
     %setup -q -T -D -a 1
     %setup -q -T -D -a 2
     %setup -q -T -D -a 3
-    %setup -q -T -D -a 4
     %patch -p0
 
 %build
@@ -148,9 +140,6 @@ PreReq:       oracle
       %{l_prefix}/bin/python setup.py build
     ) || exit $?
 %endif
-    ( cd SQLObject-%{V_sqlobject}
-      %{l_prefix}/bin/python setup.py build
-    ) || exit $?
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
@@ -192,12 +181,6 @@ PreReq:       oracle
           --prefix=%{l_prefix}
     ) || exit $?
 %endif
-    ( cd SQLObject-%{V_sqlobject}
-      %{l_prefix}/bin/python setup.py install \
-          --skip-build \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
-    ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
