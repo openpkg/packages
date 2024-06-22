@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python        3.12
-%define       V_pillow        10.1.0
+%define       V_pillow        10.3.0
 %define       V_pyqrcode      1.2.1
 
 #   package information
@@ -40,7 +40,7 @@ Version:      %{V_python}
 Release:      20240622
 
 #   list of sources
-Source0:      https://files.pythonhosted.org/packages/source/P/Pillow/Pillow-%{V_pillow}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/p/pillow/pillow-%{V_pillow}.tar.gz
 Source1:      https://files.pythonhosted.org/packages/source/P/PyQRCode/PyQRCode-%{V_pyqrcode}.tar.gz
 
 #   build information
@@ -55,8 +55,8 @@ PreReq:       zlib, jpeg, tiff, png
 %track
     prog python-gfx:pillow = {
         version   = %{V_pillow}
-        url       = https://pypi.python.org/pypi/Pillow
-        regex     = Pillow-(__VER__)\.tar\.gz
+        url       = https://pypi.python.org/pypi/pillow
+        regex     = pillow-(__VER__)\.tar\.gz
     }
     prog python-gfx:pyqrcode = {
         version   = %{V_pyqrcode}
@@ -72,7 +72,7 @@ PreReq:       zlib, jpeg, tiff, png
 
 %install
     export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
-    ( cd Pillow-%{V_pillow}
+    ( cd pillow-%{V_pillow}
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
