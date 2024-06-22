@@ -22,13 +22,13 @@
 ##
 
 #   package versions
-%define       V_python        3.11
-%define       V_pygments      2.13.0
+%define       V_python        3.12
+%define       V_pygments      2.18.0
 %define       V_configobj     5.0.8
-%define       V_python_gflags 2.0
-%define       V_jinja2        3.1.2
-%define       V_mistune       3.0.0
-%define       V_chardet       5.0.0
+%define       V_python_gflags 3.1.2
+%define       V_jinja2        3.1.4
+%define       V_mistune       3.0.2
+%define       V_chardet       5.2.0
 
 #   package information
 Name:         python-text
@@ -41,13 +41,13 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20230609
+Release:      20240623
 
 #   list of sources
-Source0:      https://files.pythonhosted.org/packages/source/P/Pygments/Pygments-%{V_pygments}.tar.gz
+Source0:      https://files.pythonhosted.org/packages/source/p/pygments/pygments-%{V_pygments}.tar.gz
 Source1:      https://files.pythonhosted.org/packages/source/c/configobj/configobj-%{V_configobj}.tar.gz
-Source2:      http://python-gflags.googlecode.com/files/python-gflags-%{V_python_gflags}.tar.gz
-Source3:      https://files.pythonhosted.org/packages/source/J/Jinja2/Jinja2-%{V_jinja2}.tar.gz
+Source2:      https://files.pythonhosted.org/packages/source/p/python-gflags/python-gflags-%{V_python_gflags}.tar.gz
+Source3:      https://files.pythonhosted.org/packages/source/j/jinja2/jinja2-%{V_jinja2}.tar.gz
 Source4:      https://files.pythonhosted.org/packages/source/m/mistune/mistune-%{V_mistune}.tar.gz
 Source5:      https://files.pythonhosted.org/packages/source/c/chardet/chardet-%{V_chardet}.tar.gz
 
@@ -71,7 +71,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     }
     prog python-text:python-gflags = {
         version   = %{V_python_gflags}
-        url       = http://code.google.com/p/python-gflags/downloads/list
+        url       = http://pypi.python.org/pypi/python-gflags
         regex     = python-gflags-(__VER__)\.tar\.gz
     }
     prog python-text:jinja2 = {
@@ -102,41 +102,59 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 
 %install
     export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
-    ( cd Pygments-%{V_pygments}
-      %{l_prefix}/bin/python \
-          setup.py install \
+    ( cd pygments-%{V_pygments}
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd configobj-%{V_configobj}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd python-gflags-%{V_python_gflags}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
-    ( cd Jinja2-%{V_jinja2}
-      %{l_prefix}/bin/python \
-          setup.py install \
+    ( cd jinja2-%{V_jinja2}
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd mistune-%{V_mistune}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd chardet-%{V_chardet}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
