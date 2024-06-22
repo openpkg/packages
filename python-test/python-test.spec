@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        3.11
+%define       V_python        3.12
 %define       V_mock          5.1.0
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20230713
+Release:      20240623
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/m/mock/mock-%{V_mock}.tar.gz
