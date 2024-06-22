@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        3.11
+%define       V_python        3.12
 %define       V_pytz          2024.1
 %define       V_pyRFC3339     1.1
 %define       V_parsedatetime 2.6
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240204
+Release:      20240623
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pytz/pytz-%{V_pytz}.tar.gz
