@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_python           3.11
+%define       V_python           3.12
 %define       V_semantic_version 2.10.0
 %define       V_setuptools       70.1.0
 %define       V_setuptools_git   1.2
@@ -31,9 +31,7 @@
 %define       V_pbr              6.0.0
 %define       V_cython           3.0.10
 %define       V_incremental      21.3.0
-%define       V_dev              0.4.0
-%define       V_wheel            0.42.0
-%define       V_packaging        21.3
+%define       V_packaging        24.1
 %define       V_flit             3.9.0
 
 #   package information
@@ -47,7 +45,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20240619
+Release:      20240622
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
@@ -57,12 +55,10 @@ Source3:      https://files.pythonhosted.org/packages/source/C/Cython/Cython-%{V
 Source4:      https://files.pythonhosted.org/packages/source/s/setuptools-git/setuptools-git-%{V_setuptools_git}.tar.gz
 Source5:      https://files.pythonhosted.org/packages/source/s/setuptools-rust/setuptools-rust-%{V_setuptools_rust}.tar.gz
 Source6:      https://files.pythonhosted.org/packages/source/i/incremental/incremental-%{V_incremental}.tar.gz
-Source7:      https://files.pythonhosted.org/packages/source/d/dev/dev-%{V_dev}.tar.gz
-Source8:      https://files.pythonhosted.org/packages/source/w/wheel/wheel-%{V_wheel}.tar.gz
-Source9:      https://files.pythonhosted.org/packages/source/p/packaging/packaging-%{V_packaging}.tar.gz
-Source10:     https://files.pythonhosted.org/packages/source/s/semantic_version/semantic_version-%{V_semantic_version}.tar.gz
-Source11:     https://files.pythonhosted.org/packages/source/f/flit/flit-%{V_flit}.tar.gz
-Source12:     https://files.pythonhosted.org/packages/source/f/flit_core/flit_core-%{V_flit}.tar.gz
+Source7:      https://files.pythonhosted.org/packages/source/p/packaging/packaging-%{V_packaging}.tar.gz
+Source8:      https://files.pythonhosted.org/packages/source/s/semantic_version/semantic_version-%{V_semantic_version}.tar.gz
+Source9:      https://files.pythonhosted.org/packages/source/f/flit/flit-%{V_flit}.tar.gz
+Source10:     https://files.pythonhosted.org/packages/source/f/flit_core/flit_core-%{V_flit}.tar.gz
 Patch0:       python-setup.patch
 
 #   build information
@@ -108,16 +104,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         url       = http://pypi.python.org/pypi/incremental/
         regex     = incremental-(__VER__)\.tar\.gz
     }
-    prog python-setup:dev = {
-        version   = %{V_dev}
-        url       = http://pypi.python.org/pypi/dev/
-        regex     = dev-(__VER__)\.tar\.gz
-    }
-    prog python-setup:wheel = {
-        version   = %{V_wheel}
-        url       = http://pypi.python.org/pypi/wheel/
-        regex     = wheel-(__VER__)\.tar\.gz
-    }
     prog python-setup:packaging = {
         version   = %{V_packaging}
         url       = http://pypi.python.org/pypi/packaging/
@@ -146,8 +132,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %setup -q -T -D -a 8
     %setup -q -T -D -a 9
     %setup -q -T -D -a 10
-    %setup -q -T -D -a 11
-    %setup -q -T -D -a 12
     %patch -p0
 
 %build
@@ -199,20 +183,14 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
-    (   cd dev-%{V_dev}
-        %{l_prefix}/bin/python setup.py install \
-            --root=$RPM_BUILD_ROOT \
-            --prefix=%{l_prefix}
-    ) || exit $?
-    (   cd wheel-%{V_wheel}
-        %{l_prefix}/bin/python setup.py install \
-            --root=$RPM_BUILD_ROOT \
-            --prefix=%{l_prefix}
-    ) || exit $?
     (   cd packaging-%{V_packaging}
-        %{l_prefix}/bin/python setup.py install \
+        HOME=`pwd` %{l_prefix}/bin/python \
+            -m pip install \
             --root=$RPM_BUILD_ROOT \
-            --prefix=%{l_prefix}
+            --prefix=%{l_prefix} \
+            --ignore-installed \
+            --no-deps \
+            .
     ) || exit $?
     (   cd flit_core-%{V_flit}
         HOME=`pwd` %{l_prefix}/bin/python \
