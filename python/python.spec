@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Language
 License:      GPL
-Version:      3.11.5
-Release:      20230825
+Version:      3.12.4
+Release:      20240622
 
 #   package options
 %option       with_readline      no
@@ -44,7 +44,6 @@ Release:      20230825
 %option       with_lzma          no
 %option       with_xml           no
 %option       with_locale        yes
-%option       with_ssl           yes
 %option       with_ctypes        yes
 
 #   list of sources
@@ -54,6 +53,8 @@ Patch0:       python.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc
 PreReq:       OpenPKG, openpkg >= 20160101, gcc
+BuildPreReq:  openssl-threads
+PreReq:       openssl-threads
 BuildPreReq:  zlib
 PreReq:       zlib
 %if "%{with_readline}" == "yes"
@@ -91,10 +92,6 @@ PreReq:       expat
 %if "%{with_locale}" == "yes"
 BuildPreReq:  gettext, libiconv
 PreReq:       gettext, libiconv
-%endif
-%if "%{with_ssl}" == "yes"
-BuildPreReq:  openssl-threads
-PreReq:       openssl-threads
 %endif
 %if "%{with_ctypes}" == "yes"
 BuildPreReq:  libffi
@@ -165,17 +162,16 @@ PreReq:       libffi
     ( echo "_locale _localemodule.c %{l_cppflags} %{l_ldflags} -lintl -liconv"
     ) >>Modules/Setup.local
 %endif
-%if "%{with_ssl}" == "yes"
     ( echo "_socket socketmodule.c"
       echo "SSL=%{l_prefix}"
-      echo "_ssl _ssl.c -DUSE_SSL %{l_cppflags openssl-threads .} %{l_ldflags openssl-threads .} -lssl -lcrypto"
+      echo "_ssl _ssl.c -DUSE_SSL -lssl -lcrypto"
     ) >>Modules/Setup.local
-%endif
     CC="%{l_cc}" \
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
+    CPPFLAGS="%{l_cppflags openssl-threads .} -DOPENSSL_THREADS" \
     CXXFLAGS="%{l_cxxflags -O}" \
-    LDFLAGS="%{l_ldflags}" \
+    LDFLAGS="%{l_ldflags openssl-threads .}" \
     ./configure \
         --cache-file=./config.cache \
         --prefix=%{l_prefix} \

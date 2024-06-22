@@ -1,9 +1,19 @@
-[34m++ modifications as known to underlying OSSP svs VCS[0m
-[34m$ svs diff[0m
+Index: Modules/_uuidmodule.c
+--- Modules/_uuidmodule.c.orig	2024-06-06 20:26:44.000000000 +0200
++++ Modules/_uuidmodule.c	2024-06-22 13:14:49.718760000 +0200
+@@ -8,7 +8,7 @@
+ #include "Python.h"
+ #if defined(HAVE_UUID_H)
+   // AIX, FreeBSD, libuuid with pkgconf
+-  #include <uuid.h>
++  #include "/usr/include/uuid.h"
+ #elif defined(HAVE_UUID_UUID_H)
+   // libuuid without pkgconf
+   #include <uuid/uuid.h>
 Index: configure
---- configure.orig	2023-06-07 00:00:27.000000000 +0200
-+++ configure	2023-06-07 20:15:13.098954000 +0200
-@@ -5336,9 +5336,9 @@
+--- configure.orig	2024-06-06 20:26:44.000000000 +0200
++++ configure	2024-06-22 13:03:47.835852000 +0200
+@@ -5459,9 +5459,9 @@
    CFLAGS=$ac_save_CFLAGS
  elif test $ac_cv_prog_cc_g = yes; then
    if test "$GCC" = yes; then
@@ -15,16 +25,16 @@ Index: configure
    fi
  else
    if test "$GCC" = yes; then
-@@ -8854,7 +8854,7 @@
+@@ -9329,7 +9329,7 @@
  	    if test "$Py_DEBUG" = 'true' ; then
  		OPT="-g $PYDEBUG_CFLAGS -Wall"
  	    else
--		OPT="-g $WRAP -O3 -Wall"
-+		OPT="$WRAP -O3 -Wall"
+-		OPT="-g -O3 -Wall"
++		OPT="-O2"
  	    fi
  	    ;;
  	*)
-@@ -12336,7 +12336,7 @@
+@@ -12950,7 +12950,7 @@
  		then
  			LINKFORSHARED="-Wl,--export-dynamic"
  		fi;;
@@ -33,19 +43,3 @@ Index: configure
  		  *gcc*)
  		    if $CC -Xlinker --help 2>&1 | grep export-dynamic >/dev/null
  		    then
-Index: setup.py
---- setup.py.orig	2023-06-07 00:00:27.000000000 +0200
-+++ setup.py	2023-06-07 20:15:13.099145000 +0200
-@@ -843,12 +843,6 @@
-                         add_dir_to_list(dir_list, directory)
- 
-     def configure_compiler(self):
--        # Ensure that /usr/local is always used, but the local build
--        # directories (i.e. '.' and 'Include') must be first.  See issue
--        # 10520.
--        if not CROSS_COMPILING:
--            add_dir_to_list(self.compiler.library_dirs, '/usr/local/lib')
--            add_dir_to_list(self.compiler.include_dirs, '/usr/local/include')
-         # only change this for cross builds for 3.3, issues on Mageia
-         if CROSS_COMPILING:
-             self.add_cross_compiling_paths()
