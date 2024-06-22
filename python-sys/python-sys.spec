@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python            3.11
+%define       V_python            3.12
 %define       V_psutil            6.0.0
 %define       V_setproctitle      1.3.3
 %define       V_cffi              1.16.0
@@ -30,7 +30,6 @@
 %define       V_six               1.16.0
 %define       V_shutilwhich       1.1.0
 %define       V_watchdog          4.0.1
-%define       V_pathtools         0.1.2
 %define       V_pybind11          2.12.0
 %define       V_typing_extensions 4.4.0
 
@@ -45,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240619
+Release:      20240622
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/psutil/psutil-%{V_psutil}.tar.gz
@@ -55,9 +54,8 @@ Source3:      https://files.pythonhosted.org/packages/source/f/funcsigs/funcsigs
 Source4:      https://files.pythonhosted.org/packages/source/s/six/six-%{V_six}.tar.gz
 Source5:      https://files.pythonhosted.org/packages/source/s/shutilwhich/shutilwhich-%{V_shutilwhich}.tar.gz
 Source6:      https://files.pythonhosted.org/packages/source/w/watchdog/watchdog-%{V_watchdog}.tar.gz
-Source7:      https://files.pythonhosted.org/packages/source/p/pathtools/pathtools-%{V_pathtools}.tar.gz
-Source8:      https://files.pythonhosted.org/packages/source/p/pybind11/pybind11-%{V_pybind11}.tar.gz
-Source9:      https://files.pythonhosted.org/packages/source/t/typing-extensions/typing_extensions-%{V_typing_extensions}.tar.gz
+Source7:      https://files.pythonhosted.org/packages/source/p/pybind11/pybind11-%{V_pybind11}.tar.gz
+Source8:      https://files.pythonhosted.org/packages/source/t/typing-extensions/typing_extensions-%{V_typing_extensions}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -107,11 +105,6 @@ PreReq:       libffi
         url       = https://pypi.python.org/pypi/watchdog
         regex     = watchdog-(__VER__)\.tar\.gz
     }
-    prog python-sys:pathtools = {
-        version   = %{V_pathtools}
-        url       = https://pypi.python.org/pypi/pathtools
-        regex     = pathtools-(__VER__)\.tar\.gz
-    }
     prog python-sys:pybind11 = {
         version   = %{V_pybind11}
         url       = https://pypi.python.org/pypi/pybind11
@@ -133,7 +126,6 @@ PreReq:       libffi
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
     %setup -q -T -D -a 8
-    %setup -q -T -D -a 9
     chmod -R a+rx shutilwhich-%{V_shutilwhich}
 
 %build
@@ -177,12 +169,6 @@ PreReq:       libffi
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd watchdog-%{V_watchdog}
-      %{l_prefix}/bin/python \
-          setup.py install \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
-    ) || exit $?
-    ( cd pathtools-%{V_pathtools}
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
