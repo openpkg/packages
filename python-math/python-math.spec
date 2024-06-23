@@ -22,15 +22,15 @@
 ##
 
 #   package versions
-%define       V_python        3.11
-%define       V_pythran       0.12.0
-%define       V_gast          0.5.3
+%define       V_python        3.12
+%define       V_pythran       0.16.1
+%define       V_gast          0.5.4
 %define       V_beniget       0.4.1
-%define       V_numpy         1.23.4
-%define       V_scipy         1.9.3
-%define       V_scikit        1.2.0
+%define       V_numpy         2.0.0
+%define       V_scipy         1.13.1
+%define       V_scikit        1.5.0
 %define       V_theano        1.0.5
-%define       V_pandas        1.5.2
+%define       V_pandas        2.2.2
 
 #   package information
 Name:         python-math
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20221210
+Release:      20240623
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/n/numpy/numpy-%{V_numpy}.tar.gz
@@ -51,10 +51,9 @@ Source1:      https://files.pythonhosted.org/packages/source/p/pythran/pythran-%
 Source2:      https://files.pythonhosted.org/packages/source/g/gast/gast-%{V_gast}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/b/beniget/beniget-%{V_beniget}.tar.gz
 Source4:      https://files.pythonhosted.org/packages/source/s/scipy/scipy-%{V_scipy}.tar.gz
-Source5:      https://files.pythonhosted.org/packages/source/s/scikit-learn/scikit-learn-%{V_scikit}.tar.gz
+Source5:      https://files.pythonhosted.org/packages/source/s/scikit_learn/scikit_learn-%{V_scikit}.tar.gz
 Source6:      https://files.pythonhosted.org/packages/source/T/Theano/Theano-%{V_theano}.tar.gz
 Source7:      https://files.pythonhosted.org/packages/source/p/pandas/pandas-%{V_pandas}.tar.gz
-Patch0:       python-math.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -88,7 +87,7 @@ PreReq:       openblas
     prog python-math:numpy = {
         version   = %{V_numpy}
         url       = https://pypi.python.org/pypi/numpy
-        regex     = numpy-(__VER__)\.zip
+        regex     = numpy-(__VER__)\.tar\.gz
     }
     prog python-math:scipy = {
         version   = %{V_scipy}
@@ -120,7 +119,6 @@ PreReq:       openblas
     %setup -q -T -D -a 5
     %setup -q -T -D -a 6
     %setup -q -T -D -a 7
-    %patch -p0
 
 %build
 
@@ -151,44 +149,53 @@ PreReq:       openblas
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd numpy-%{V_numpy}
-      ( echo "[openblas]"
-        echo "library_dirs = %{l_prefix}/lib"
-        echo "include_dirs = %{l_prefix}/include"
-        echo "runtime_library_dirs = %{l_prefix}/lib"
-        echo "extra_link_args = -lgfortran -lquadmath -lm"
-        echo "search_static_first = true"
-      ) >site.cfg
-      %{l_prefix}/bin/python \
-          setup.py install \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+        ( echo "[openblas]"
+          echo "library_dirs = %{l_prefix}/lib"
+          echo "include_dirs = %{l_prefix}/include"
+          echo "runtime_library_dirs = %{l_prefix}/lib"
+          echo "extra_link_args = -lgfortran -lquadmath -lm"
+          echo "search_static_first = true"
+        ) >site.cfg
+        HOME=`pwd` %{l_prefix}/bin/python \
+            -m pip install \
+            --root=$RPM_BUILD_ROOT \
+            --prefix=%{l_prefix} \
+            --ignore-installed \
+            --no-deps \
+            .
     ) || exit $?
-    ( cd scipy-%{V_scipy}
-      rm -f "scipy/io/tests/data/Transparent Busy.ani"
-      %{l_prefix}/bin/python \
-          setup.py install \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
-    ) || exit $?
-    ( cd scikit-learn-%{V_scikit}
-      %{l_prefix}/bin/python \
-          setup.py install \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
-    ) || exit $?
-    ( cd Theano-%{V_theano}
-      %{l_prefix}/bin/python \
-          setup.py install \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
-      chmod 644 $RPM_BUILD_ROOT%{l_prefix}/lib/python*/site-packages/Theano-*.egg-info/PKG-INFO
-    ) || exit $?
-    ( cd pandas-%{V_pandas}
-      %{l_prefix}/bin/python \
-          setup.py install \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
-    ) || exit $?
+    #   (   cd scipy-%{V_scipy}
+    #       rm -f "scipy/io/tests/data/Transparent Busy.ani"
+    #       HOME=`pwd` %{l_prefix}/bin/python \
+    #           -m pip install \
+    #           --root=$RPM_BUILD_ROOT \
+    #           --prefix=%{l_prefix} \
+    #           --ignore-installed \
+    #           --no-deps \
+    #           .
+    #   ) || exit $?
+    #   (   cd scikit-learn-%{V_scikit}
+    #       %{l_prefix}/bin/python \
+    #           setup.py install \
+    #           --root=$RPM_BUILD_ROOT \
+    #           --prefix=%{l_prefix}
+    #   ) || exit $?
+    #   (   cd Theano-%{V_theano}
+    #       %{l_prefix}/bin/python \
+    #           setup.py install \
+    #           --root=$RPM_BUILD_ROOT \
+    #           --prefix=%{l_prefix}
+    #       chmod 644 $RPM_BUILD_ROOT%{l_prefix}/lib/python*/site-packages/Theano-*.egg-info/PKG-INFO
+    #   ) || exit $?
+    #   (   cd pandas-%{V_pandas}
+    #       HOME=`pwd` %{l_prefix}/bin/python \
+    #           -m pip install \
+    #           --root=$RPM_BUILD_ROOT \
+    #           --prefix=%{l_prefix} \
+    #           --ignore-installed \
+    #           --no-deps \
+    #           .
+    #   ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
