@@ -23,12 +23,12 @@
 
 #   package versions
 %define       V_python        3.12
-%define       V_reportlab     4.2.0
+%define       V_reportlab     4.2.2
 %define       V_pypdf         1.13
 %define       V_pypdf2        3.0.1
 %define       V_papersize     1.5.0
 %define       V_pdfrw         0.4
-%define       V_pymupdf       1.24.5
+%define       V_pymupdf       1.24.6
 
 #   package information
 Name:         python-pdf
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240623
+Release:      20240626
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/r/reportlab/reportlab-%{V_reportlab}.tar.gz
@@ -159,12 +159,12 @@ PreReq:       mupdf, freetype
         PYMUPDF_SETUP_MUPDF_REBUILD=0 \
         PYMUPDF_SETUP_IMPLEMENTATIONS=a \
         HOME=`pwd` %{l_prefix}/bin/python \
-          -m pip install \
-          --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix} \
-          --ignore-installed \
-          --no-deps \
-          .
+            -m pip install \
+            --root=$RPM_BUILD_ROOT \
+            --prefix=%{l_prefix} \
+            --ignore-installed \
+            --no-deps \
+            .
     ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
