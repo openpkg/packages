@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        3.12
 %define       V_pythran       0.16.1
-%define       V_gast          0.5.4
+%define       V_gast          0.5.5
 %define       V_beniget       0.4.1
 %define       V_numpy         2.0.0
 %define       V_scipy         1.13.1
@@ -43,7 +43,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240623
+Release:      20240626
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/n/numpy/numpy-%{V_numpy}.tar.gz
