@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Typesetting
 License:      PD with exceptions
-Version:      0.20.1
-Release:      20230518
+Version:      0.21.2
+Release:      20240626
 
 #   list of sources
 Source0:      http://download.sourceforge.net/docutils/docutils-%{version}.tar.gz
@@ -62,11 +62,13 @@ PreReq:       python-setup
 %build
 
 %install
-    %{l_prefix}/bin/python setup.py install \
-        --root=$RPM_BUILD_ROOT
-    for py in $RPM_BUILD_ROOT%{l_prefix}/bin/*.py; do
-        mv $py `echo $py | sed -e 's;\.py$;;'`
-    done
+    HOME=`pwd` %{l_prefix}/bin/python \
+        -m pip install \
+        --root=$RPM_BUILD_ROOT \
+        --prefix=%{l_prefix} \
+        --ignore-installed \
+        --no-deps \
+        .
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
