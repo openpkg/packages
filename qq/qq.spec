@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      %{V_qq_base}.%{V_qq_snap}
-Release:      20240628
+Release:      20240629
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/qq/qq-%{V_qq_snap}.tar.xz
