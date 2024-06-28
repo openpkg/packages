@@ -30,7 +30,7 @@
 %define       V_six               1.16.0
 %define       V_shutilwhich       1.1.0
 %define       V_watchdog          4.0.1
-%define       V_pybind11          2.13.0
+%define       V_pybind11          2.13.1
 %define       V_typing_extensions 4.4.0
 
 #   package information
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240626
+Release:      20240628
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/psutil/psutil-%{V_psutil}.tar.gz
