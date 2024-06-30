@@ -25,14 +25,14 @@
 Name:         eza
 Summary:      Extended Directory Lister
 URL:          https://github.com/eza-community/eza
-Vendor:       ?
+Vendor:       Benjamin Sago
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      MIT
-Version:      0.18.19
-Release:      20240621
+Version:      0.18.20
+Release:      20240630
 
 #   list of sources
 Source0:      https://github.com/eza-community/eza/archive/refs/tags/v%{version}.tar.gz
