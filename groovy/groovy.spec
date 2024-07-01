@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Language
 License:      BSD-style
-Version:      4.0.21
-Release:      20240409
+Version:      4.0.22
+Release:      20240701
 
 #   list of sources
 Source0:      https://groovy.jfrog.io/artifactory/dist-release-local/groovy-zips/apache-groovy-binary-%{version}.zip
