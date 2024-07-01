@@ -1,9 +1,9 @@
 Index: configure.ac
---- configure.ac.orig	2023-02-27 00:27:54.000000000 +0100
-+++ configure.ac	2023-02-28 20:41:53.362398000 +0100
-@@ -63,10 +63,10 @@
- 
- if test $curses_broken = 0; then
+--- configure.ac.orig	2024-06-29 19:16:10.000000000 +0200
++++ configure.ac	2024-07-01 22:38:40.263471000 +0200
+@@ -75,10 +75,10 @@
+   fi
+ fi
  
 -# -- Try tinfo.
 +# -- Try termcap.
@@ -111,11 +111,11 @@ Index: configure.ac
    AC_MSG_RESULT(Cannot find terminal libraries - configure failed)
    exit 1
 Index: configure
---- configure.orig	2023-02-27 00:27:55.000000000 +0100
-+++ configure	2023-02-28 20:41:53.362962000 +0100
-@@ -4339,10 +4339,10 @@
- 
- if test $curses_broken = 0; then
+--- configure.orig	2024-06-29 19:16:20.000000000 +0200
++++ configure	2024-07-01 22:38:40.264273000 +0200
+@@ -4642,10 +4642,10 @@
+   fi
+ fi
  
 -# -- Try tinfo.
 +# -- Try termcap.
@@ -127,7 +127,7 @@ Index: configure
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
      cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-@@ -4397,10 +4397,10 @@
+@@ -4673,10 +4673,10 @@
    fi
  fi
  
@@ -141,7 +141,7 @@ Index: configure
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
      cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-@@ -4426,10 +4426,10 @@
+@@ -4704,10 +4704,10 @@
    fi
  fi
  
@@ -155,7 +155,7 @@ Index: configure
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
      cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-@@ -4455,10 +4455,10 @@
+@@ -4735,10 +4735,10 @@
    fi
  fi
  
@@ -169,7 +169,7 @@ Index: configure
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
      cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-@@ -4484,10 +4484,10 @@
+@@ -4766,10 +4766,10 @@
    fi
  fi
  
@@ -183,7 +183,7 @@ Index: configure
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
      cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-@@ -4543,12 +4543,11 @@
+@@ -4829,12 +4829,11 @@
    fi
    fi
  fi
@@ -199,7 +199,7 @@ Index: configure
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
      cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-@@ -4574,10 +4573,10 @@
+@@ -4862,10 +4861,10 @@
    fi
  fi
  
@@ -213,23 +213,23 @@ Index: configure
      SAVE_LIBS=$LIBS
      LIBS="$LIBS $TERMLIBS"
      cat confdefs.h - <<_ACEOF >conftest.$ac_ext
-@@ -4603,6 +4602,8 @@
+@@ -4893,6 +4892,8 @@
    fi
  fi
  
 +fi
 +
  if test "x$TERMLIBS" = x; then
-   { $as_echo "$as_me:${as_lineno-$LINENO}: result: Cannot find terminal libraries - configure failed" >&5
- $as_echo "Cannot find terminal libraries - configure failed" >&6; }
+   { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: Cannot find terminal libraries - configure failed" >&5
+ printf "%s\n" "Cannot find terminal libraries - configure failed" >&6; }
 Index: edit.c
---- edit.c.orig	2023-02-27 00:27:54.000000000 +0100
-+++ edit.c	2023-02-28 20:42:56.749961000 +0100
+--- edit.c.orig	2024-07-01 22:38:40.264460000 +0200
++++ edit.c	2024-07-01 22:41:22.531995000 +0200
 @@ -16,9 +16,7 @@
  #if HAVE_SYS_WAIT_H
  #include <sys/wait.h>
  #endif
--#if OS2
+-#if OS2 || __MVS__ || (defined WIFSIGNALED && defined WTERMSIG)
  #include <signal.h>
 -#endif
  
