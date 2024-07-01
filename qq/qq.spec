@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_qq_base  0.1.5
-%define       V_qq_snap  20240628
+%define       V_qq_base  0.1.6
+%define       V_qq_snap  20240701
 
 #   package information
 Name:         qq
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      %{V_qq_base}.%{V_qq_snap}
-Release:      20240629
+Release:      20240701
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/qq/qq-%{V_qq_snap}.tar.xz
