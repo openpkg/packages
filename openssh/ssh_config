@@ -12,7 +12,6 @@ Host localhost
 Host *
     BatchMode                          no
     CheckHostIP                        yes
-    HostKeyAlgorithms                  +ssh-dss
     PreferredAuthentications           hostbased,publickey,keyboard-interactive,password
     Compression                        yes
     ConnectionAttempts                 2

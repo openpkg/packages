@@ -16,9 +16,6 @@ PidFile                         @l_prefix@/var/openssh/run/openssh.pid
 SyslogFacility                  AUTH
 LogLevel                        INFO
 
-HostKeyAlgorithms               +ssh-dss
-PubkeyAcceptedKeyTypes          +ssh-dss
-
 PubkeyAuthentication            yes
 PasswordAuthentication          yes
 HostbasedAuthentication         no
