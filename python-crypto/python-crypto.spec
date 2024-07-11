@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240704
+Release:      20240711
 
 #   package options
 %option       with_libnacl      no
