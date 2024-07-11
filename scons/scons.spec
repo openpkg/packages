@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 4.6.0
-%define       V_dist 4.6.0
+%define       V_opkg 4.8.0
+%define       V_dist 4.8.0
 
 #   package information
 Name:         scons
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20231120
+Release:      20240711
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/scons/SCons-%{V_dist}.tar.gz
@@ -58,7 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python
     }
 
 %prep
-    %setup -q -n SCons-%{V_dist}
+    %setup -q
 
 %build
 
