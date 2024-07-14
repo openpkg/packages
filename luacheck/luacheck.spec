@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      1.0.0
-Release:      20220826
+Version:      1.2.0
+Release:      20240714
 
 #   list of sources
 Source0:      https://github.com/lunarmodules/luacheck/archive/refs/tags/v%{version}.tar.gz
