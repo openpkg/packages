@@ -24,10 +24,10 @@
 #   package version
 %define       V_python           3.12
 %define       V_semantic_version 2.10.0
-%define       V_setuptools       70.1.0
+%define       V_setuptools       71.0.3
 %define       V_setuptools_git   1.2
 %define       V_setuptools_rust  1.6.0
-%define       V_pip              24.0
+%define       V_pip              24.1.1
 %define       V_pbr              6.0.0
 %define       V_cython           3.0.10
 %define       V_incremental      21.3.0
@@ -46,7 +46,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20240622
+Release:      20240720
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
@@ -143,6 +143,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %patch -p0
 
 %build
+    find . -name "* *" -print | xargs rm -f
     (   cd setuptools-%{V_setuptools}
         mv "setuptools/script (dev).tmpl" "setuptools/script-dev.tmpl"
         rm -f "build/lib/setuptools/command/launcher manifest.xml"
@@ -162,9 +163,10 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd pip-%{V_pip}
-        %{l_prefix}/bin/python setup.py install \
+        HOME=`pwd` %{l_prefix}/bin/python \
+            -m ensurepip \
             --root=$RPM_BUILD_ROOT \
-            --prefix=%{l_prefix}
+            --upgrade
     ) || exit $?
     (   cd pbr-%{V_pbr}
         %{l_prefix}/bin/python setup.py install \
@@ -227,6 +229,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
             --no-deps \
             .
     ) || exit $?
+    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/python*/site-packages/setuptools/_vendor/jaraco/text/Lorem\ ipsum.txt
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
