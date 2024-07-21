@@ -143,7 +143,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     %patch -p0
 
 %build
-    find . -name "* *" -print | xargs rm -f
     (   cd setuptools-%{V_setuptools}
         mv "setuptools/script (dev).tmpl" "setuptools/script-dev.tmpl"
         rm -f "build/lib/setuptools/command/launcher manifest.xml"
