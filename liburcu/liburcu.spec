@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      LGPL
-Version:      0.8.8
-Release:      20150917
+Version:      0.14.0
+Release:      20240724
 
 #   list of sources
 Source0:      http://lttng.org/files/urcu/userspace-rcu-%{version}.tar.bz2

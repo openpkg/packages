@@ -1,12 +1,12 @@
 Index: Makefile.in
---- Makefile.in.orig	2015-09-09 20:05:29.000000000 +0200
-+++ Makefile.in	2015-09-16 23:59:03.276078282 +0200
-@@ -476,7 +476,7 @@
- # library that use the version-info
- AM_LDFLAGS = -lpthread -version-info $(URCU_LIBRARY_VERSION)
- AM_CFLAGS = -Wall
--SUBDIRS = . doc tests
-+SUBDIRS = . doc
- include_HEADERS = urcu.h urcu-bp.h urcu-call-rcu.h urcu-defer.h \
- 		urcu-pointer.h urcu-qsbr.h urcu-flavor.h
+--- Makefile.in.orig	2024-07-24 23:49:17.029505000 +0200
++++ Makefile.in	2024-07-24 23:49:39.931865000 +0200
+@@ -394,7 +394,7 @@
+ top_builddir = @top_builddir@
+ top_srcdir = @top_srcdir@
+ ACLOCAL_AMFLAGS = -I m4
+-SUBDIRS = include src doc tests extras
++SUBDIRS = include src doc
+ dist_doc_DATA = LICENSE \
+ 		README.md
  
