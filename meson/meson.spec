@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      Apache
-Version:      1.4.1
-Release:      20240531
+Version:      1.5.1
+Release:      20240728
 
 #   list of sources
 Source0:      https://github.com/mesonbuild/meson/archive/%{version}.tar.gz
@@ -71,9 +71,13 @@ PreReq:       python, python::with_lzma = yes, python-setup, ninja
 %build
 
 %install
-    %{l_prefix}/bin/python setup.py install \
+    HOME=`pwd` %{l_prefix}/bin/python \
+        -m pip install \
         --root=$RPM_BUILD_ROOT \
-        --prefix=%{l_prefix}
+        --prefix=%{l_prefix} \
+        --ignore-installed \
+        --no-deps \
+        .
     mv  $RPM_BUILD_ROOT%{l_prefix}/share/man \
         $RPM_BUILD_ROOT%{l_prefix}/man
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share
