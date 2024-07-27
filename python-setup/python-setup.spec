@@ -30,7 +30,7 @@
 %define       V_pip              24.1.2
 %define       V_pbr              6.0.0
 %define       V_cython           3.0.10
-%define       V_incremental      21.3.0
+%define       V_incremental      24.7.0
 %define       V_packaging        24.1
 %define       V_flit             3.9.0
 %define       V_versioneer       0.29
@@ -46,7 +46,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20240721
+Release:      20240727
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
@@ -188,9 +188,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd incremental-%{V_incremental}
-        %{l_prefix}/bin/python setup.py install \
+        HOME=`pwd` %{l_prefix}/bin/python \
+            -m pip install \
             --root=$RPM_BUILD_ROOT \
-            --prefix=%{l_prefix}
+            --prefix=%{l_prefix} \
+            --ignore-installed \
+            --no-deps \
+            .
     ) || exit $?
     (   cd packaging-%{V_packaging}
         HOME=`pwd` %{l_prefix}/bin/python \
