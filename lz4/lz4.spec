@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Compression
 License:      BSD
-Version:      1.9.4
-Release:      20220827
+Version:      1.10.0
+Release:      20240728
 
 #   list of sources
 Source0:      https://github.com/lz4/lz4/archive/v%{version}.tar.gz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog lz4 = {
         version   = %{version}
         url       = https://github.com/lz4/lz4/releases
-        regex     = v(\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
 
 %prep
