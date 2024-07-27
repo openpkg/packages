@@ -54,11 +54,11 @@
 %define       V_plugin_twitterbox          2.2
 %define       V_plugin_twittertools        3.2.1
 %define       V_plugin_twittermentions     1.5.6
-%define       V_plugin_posttypesorder      2.2.3
+%define       V_plugin_posttypesorder      2.2.4
 %define       V_plugin_wordpressimporter   0.8.2
 %define       V_plugin_metaslider          3.90.1
 %define       V_plugin_wpseo               23.1
-%define       V_plugin_wpsso               17.20.0
+%define       V_plugin_wpsso               17.20.1
 %define       V_plugin_contactform7        5.9.8
 %define       V_plugin_yarpp               5.30.10
 %define       V_plugin_gdpr_core           2.1.1
