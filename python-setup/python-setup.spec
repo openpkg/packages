@@ -46,7 +46,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20240727
+Release:      20240728
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
@@ -145,8 +145,9 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
 %build
     (   cd setuptools-%{V_setuptools}
         mv "setuptools/script (dev).tmpl" "setuptools/script-dev.tmpl"
-        rm -f "build/lib/setuptools/command/launcher manifest.xml"
+        mv "setuptools/_vendor/jaraco/text/Lorem ipsum.txt" "setuptools/_vendor/jaraco/text/Lorem-ipsum.txt"
         rm -f "setuptools/command/launcher manifest.xml"
+        rm -f "build/lib/setuptools/command/launcher manifest.xml"
     ) || exit $?
 
 %install
@@ -232,7 +233,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
             --no-deps \
             .
     ) || exit $?
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/lib/python*/site-packages/setuptools/_vendor/jaraco/text/Lorem\ ipsum.txt
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files

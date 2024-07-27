@@ -1,12 +1,24 @@
 Index: setuptools-71.1.0/setup.py
---- setuptools-71.1.0/setup.py.orig	2016-07-25 20:18:02.942942000 +0200
-+++ setuptools-71.1.0/setup.py	2016-07-25 20:21:11.382150187 +0200
-@@ -51,7 +51,7 @@
-     long_description = readme_file.read()
+--- setuptools-71.1.0/setup.py.orig	2024-07-21 18:20:32.000000000 +0200
++++ setuptools-71.1.0/setup.py	2024-07-28 00:10:24.455565000 +0200
+@@ -11,7 +11,7 @@
+ 
  
  package_data = dict(
 -    setuptools=['script (dev).tmpl', 'script.tmpl', 'site-patch.py'],
 +    setuptools=['script-dev.tmpl', 'script.tmpl', 'site-patch.py'],
  )
  
- force_windows_specific_files = (
+ force_windows_specific_files = os.environ.get(
+Index: setuptools-71.1.0/setuptools/_vendor/jaraco/text/__init__.py
+--- setuptools-71.1.0/setuptools/_vendor/jaraco/text/__init__.py.orig	2024-07-21 18:20:32.000000000 +0200
++++ setuptools-71.1.0/setuptools/_vendor/jaraco/text/__init__.py	2024-07-28 00:11:13.272397000 +0200
+@@ -228,7 +228,7 @@
+ 
+ 
+ lorem_ipsum: str = (
+-    files(__name__).joinpath('Lorem ipsum.txt').read_text(encoding='utf-8')
++    files(__name__).joinpath('Lorem-ipsum.txt').read_text(encoding='utf-8')
+ )
+ 
+ 
