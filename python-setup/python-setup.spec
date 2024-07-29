@@ -24,10 +24,10 @@
 #   package version
 %define       V_python           3.12
 %define       V_semantic_version 2.10.0
-%define       V_setuptools       71.1.0
+%define       V_setuptools       72.0.0
 %define       V_setuptools_git   1.2
 %define       V_setuptools_rust  1.6.0
-%define       V_pip              24.1.2
+%define       V_pip              24.2
 %define       V_pbr              6.0.0
 %define       V_cython           3.0.10
 %define       V_incremental      24.7.0
@@ -46,7 +46,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20240728
+Release:      20240729
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
@@ -184,9 +184,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
             --prefix=%{l_prefix}
     ) || exit $?
     (   cd setuptools-rust-%{V_setuptools_rust}
-        %{l_prefix}/bin/python setup.py install \
+        HOME=`pwd` %{l_prefix}/bin/python \
+            -m pip install \
             --root=$RPM_BUILD_ROOT \
-            --prefix=%{l_prefix}
+            --prefix=%{l_prefix} \
+            --ignore-installed \
+            --no-deps \
+            .
     ) || exit $?
     (   cd incremental-%{V_incremental}
         HOME=`pwd` %{l_prefix}/bin/python \
