@@ -30,7 +30,7 @@
 %define       V_pip              24.2
 %define       V_pbr              6.0.0
 %define       V_cython           3.0.10
-%define       V_incremental      24.7.0
+%define       V_incremental      24.7.2
 %define       V_packaging        24.1
 %define       V_flit             3.9.0
 %define       V_versioneer       0.29
