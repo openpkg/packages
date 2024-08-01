@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_conan_base  2.5.0
-%define       V_conan_snap  20240704
+%define       V_conan_base  2.6.0
+%define       V_conan_snap  20240801
 
 #   package information
 Name:         conan
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Building
 License:      MIT
 Version:      %{V_conan_base}.%{V_conan_snap}
-Release:      20240704
+Release:      20240802
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/conan/conan-%{V_conan_snap}.tar.xz
@@ -70,9 +70,7 @@ PreReq:       python, python-setup
 
 %install
     #   install package
-    export HOME=`pwd`
-    %{l_prefix}/bin/python -m pip \
-        install \
+    HOME=`pwd` %{l_prefix}/bin/python -m pip install \
         --root=$RPM_BUILD_ROOT \
         --prefix=%{l_prefix} \
         --isolated \
