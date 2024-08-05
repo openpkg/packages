@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.42
-%define       V_base  2.42
+%define       V_opkg  2.43
+%define       V_base  2.43
 
 #   package information
 Name:         binutils
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_opkg}
-Release:      20240204
+Release:      20240805
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/binutils/binutils-%{V_base}.tar.bz2

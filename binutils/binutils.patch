@@ -1,6 +1,6 @@
 Index: bfd/elf-eh-frame.c
---- bfd/elf-eh-frame.c.orig	2024-01-29 01:00:00.000000000 +0100
-+++ bfd/elf-eh-frame.c	2024-02-04 11:32:00.878669000 +0100
+--- bfd/elf-eh-frame.c.orig	2024-08-04 01:00:00.000000000 +0200
++++ bfd/elf-eh-frame.c	2024-08-05 20:47:09.740282000 +0200
 @@ -1045,10 +1045,12 @@
    goto success;
  
@@ -15,9 +15,9 @@ Index: bfd/elf-eh-frame.c
    free (sec_info);
   success:
 Index: bfd/elf.c
---- bfd/elf.c.orig	2024-01-29 01:00:00.000000000 +0100
-+++ bfd/elf.c	2024-02-04 11:32:00.879757000 +0100
-@@ -3033,6 +3033,11 @@
+--- bfd/elf.c.orig	2024-08-04 01:00:00.000000000 +0200
++++ bfd/elf.c	2024-08-05 20:47:09.741591000 +0200
+@@ -2843,6 +2843,11 @@
        ret = _bfd_elf_make_section_from_shdr (abfd, hdr, name, shindex);
        goto success;
  
@@ -29,7 +29,7 @@ Index: bfd/elf.c
      case SHT_SHLIB:
        goto success;
  
-@@ -7112,6 +7117,12 @@
+@@ -6919,6 +6924,12 @@
    else
      i_ehdrp->e_type = ET_REL;
  
@@ -43,9 +43,9 @@ Index: bfd/elf.c
      {
      case bfd_arch_unknown:
 Index: bfd/elfxx-sparc.c
---- bfd/elfxx-sparc.c.orig	2024-01-29 01:00:00.000000000 +0100
-+++ bfd/elfxx-sparc.c	2024-02-04 11:32:00.880174000 +0100
-@@ -2784,12 +2784,14 @@
+--- bfd/elfxx-sparc.c.orig	2024-08-04 01:00:00.000000000 +0200
++++ bfd/elfxx-sparc.c	2024-08-05 20:47:09.742025000 +0200
+@@ -2785,12 +2785,14 @@
    Elf_Internal_Rela *relend;
    int num_relocs;
    bool is_vxworks_tls;
@@ -60,7 +60,7 @@ Index: bfd/elfxx-sparc.c
  
    if (elf_hash_table (info)->hgot == NULL)
      got_base = 0;
-@@ -3448,6 +3450,8 @@
+@@ -3449,6 +3451,8 @@
  			      bfd_set_error (bfd_error_bad_value);
  			      return false;
  			    }
@@ -70,21 +70,21 @@ Index: bfd/elfxx-sparc.c
  
  		      outrel.r_info = SPARC_ELF_R_INFO (htab, rel, indx,
 Index: include/elf/common.h
---- include/elf/common.h.orig	2024-01-29 01:00:00.000000000 +0100
-+++ include/elf/common.h	2024-02-04 11:32:00.880366000 +0100
-@@ -548,6 +548,9 @@
- #define SHT_SUNW_verdef	0x6ffffffd	/* Versions defined by file */
- #define SHT_SUNW_verneed 0x6ffffffe	/* Versions needed by file */
- #define SHT_SUNW_versym	0x6fffffff	/* Symbol versions */
-+#define SHT_SUNW_syminfo 0x6ffffffc	/* Symbol information */
-+#define SHT_SUNW_signature 0x6ffffff6	/* Solaris Cryptographic Framework: Digital Signature */
-+#define SHT_SUNW_dof 0x6ffffff4	/* Solaris DTrace Object Format */
+--- include/elf/common.h.orig	2024-08-05 20:47:09.742278000 +0200
++++ include/elf/common.h	2024-08-05 22:32:19.977514000 +0200
+@@ -582,6 +582,9 @@
+ #define SHT_SUNW_verdef	             0x6ffffffd	/* Versions defined by file */
+ #define SHT_SUNW_verneed             0x6ffffffe	/* Versions needed by file */
+ #define SHT_SUNW_versym	             0x6fffffff	/* Symbol versions */
++#define SHT_SUNW_syminfo             0x6ffffffc	/* Symbol information */
++#define SHT_SUNW_signature           0x6ffffff6	/* Solaris Cryptographic Framework: Digital Signature */
++#define SHT_SUNW_dof                 0x6ffffff4	/* Solaris DTrace Object Format */
  
  #define SHT_GNU_verdef	SHT_SUNW_verdef
  #define SHT_GNU_verneed	SHT_SUNW_verneed
 Index: ld/Makefile.in
---- ld/Makefile.in.orig	2024-01-29 01:00:00.000000000 +0100
-+++ ld/Makefile.in	2024-02-04 11:32:00.880623000 +0100
+--- ld/Makefile.in.orig	2024-08-04 01:00:00.000000000 +0200
++++ ld/Makefile.in	2024-08-05 20:47:09.742618000 +0200
 @@ -583,7 +583,7 @@
  # We put the scripts in the directory $(scriptdir)/ldscripts.
  # We can't put the scripts in $(datadir) because the SEARCH_DIR
@@ -95,9 +95,9 @@ Index: ld/Makefile.in
  BFDDIR = $(BASEDIR)/bfd
  INCDIR = $(BASEDIR)/include
 Index: ld/scripttempl/elf.sc
---- ld/scripttempl/elf.sc.orig	2024-02-04 11:32:00.880806000 +0100
-+++ ld/scripttempl/elf.sc	2024-02-04 11:38:59.001587000 +0100
-@@ -687,10 +687,10 @@
+--- ld/scripttempl/elf.sc.orig	2024-08-04 01:00:00.000000000 +0200
++++ ld/scripttempl/elf.sc	2024-08-05 20:47:09.742747000 +0200
+@@ -724,10 +724,10 @@
    ${DATA_SDATA-${SDATA}}
    ${DATA_SDATA-${OTHER_SDATA_SECTIONS}}
    ${RELOCATING+${SYMBOL_ABI_ALIGNMENT+. = ALIGN(${SYMBOL_ABI_ALIGNMENT});}}
@@ -110,7 +110,7 @@ Index: ld/scripttempl/elf.sc
    ${RELOCATING+${OTHER_BSS_SYMBOLS}}
    ${DATA_SDATA-${SBSS}}
    ${BSS_PLT+${PLT}}
-@@ -724,7 +724,7 @@
+@@ -764,7 +764,7 @@
    ${LARGE_BSS_AFTER_BSS-${LARGE_BSS}}
    ${RELOCATING+. = ALIGN(${ALIGNMENT});}
    ${RELOCATING+${OTHER_END_SYMBOLS}}
@@ -120,8 +120,8 @@ Index: ld/scripttempl/elf.sc
    ${TINY_DATA_SECTION}
    ${TINY_BSS_SECTION}
 Index: libiberty/fibheap.c
---- libiberty/fibheap.c.orig	2024-01-29 01:00:00.000000000 +0100
-+++ libiberty/fibheap.c	2024-02-04 11:32:00.880958000 +0100
+--- libiberty/fibheap.c.orig	2024-08-04 01:00:00.000000000 +0200
++++ libiberty/fibheap.c	2024-08-05 20:47:09.742839000 +0200
 @@ -34,8 +34,11 @@
  #include "libiberty.h"
  #include "fibheap.h"
