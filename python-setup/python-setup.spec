@@ -29,7 +29,7 @@
 %define       V_setuptools_rust  1.6.0
 %define       V_pip              24.2
 %define       V_pbr              6.0.0
-%define       V_cython           3.0.10
+%define       V_cython           3.0.11
 %define       V_incremental      24.7.2
 %define       V_packaging        24.1
 %define       V_flit             3.9.0
@@ -46,13 +46,13 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20240730
+Release:      20240805
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
 Source1:      https://files.pythonhosted.org/packages/source/p/pip/pip-%{V_pip}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/p/pbr/pbr-%{V_pbr}.tar.gz
-Source3:      https://files.pythonhosted.org/packages/source/C/Cython/Cython-%{V_cython}.tar.gz
+Source3:      https://files.pythonhosted.org/packages/source/c/cython/cython-%{V_cython}.tar.gz
 Source4:      https://files.pythonhosted.org/packages/source/s/setuptools-git/setuptools-git-%{V_setuptools_git}.tar.gz
 Source5:      https://files.pythonhosted.org/packages/source/s/setuptools-rust/setuptools-rust-%{V_setuptools_rust}.tar.gz
 Source6:      https://files.pythonhosted.org/packages/source/i/incremental/incremental-%{V_incremental}.tar.gz
@@ -88,8 +88,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     }
     prog python-setup:cython = {
         version   = %{V_cython}
-        url       = http://pypi.python.org/pypi/Cython/
-        regex     = Cython-(__VER__)\.tar\.gz
+        url       = http://pypi.python.org/pypi/cython/
+        regex     = cython-(__VER__)\.tar\.gz
     }
     prog python-setup:setuptools-git = {
         version   = %{V_setuptools_git}
@@ -173,7 +173,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
-    (   cd Cython-%{V_cython}
+    (   cd cython-%{V_cython}
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
