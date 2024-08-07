@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.6.1
-%define       V_dist  20200809
+%define       V_opkg  0.8.0
+%define       V_dist  20240807
 
 #   package information
 Name:         dockerize
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20200809
+Release:      20240807
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dockerize/dockerize-%{V_dist}.tar.xz
@@ -71,7 +71,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 %build
     #   build program
     export GOPATH=`pwd`
-    go build -v -o dockerize src/github.com/jwilder/dockerize/*.go
+    cd src/github.com/jwilder/dockerize
+    go build -v -o dockerize
 
 %install
     #   create installation hierarchy
@@ -80,7 +81,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        dockerize $RPM_BUILD_ROOT%{l_prefix}/sbin/
+        src/github.com/jwilder/dockerize/dockerize \
+        $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
     #   determine installation files
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
