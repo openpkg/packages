@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      GPL
-Version:      2.3
-Release:      20220721
+Version:      2.4
+Release:      20240809
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/rush/rush-%{version}.tar.gz
