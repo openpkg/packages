@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      Apache
-Version:      3.0.2
-Release:      20240316
+Version:      3.0.3
+Release:      20240809
 
 #   list of sources
 Source0:      https://dlcdn.apache.org/pdfbox/%{version}/pdfbox-app-%{version}.jar
