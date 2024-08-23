@@ -23,7 +23,7 @@
 
 #   package versions
 %define       V_python           3.12
-%define       V_pyzmq            26.0.3
+%define       V_pyzmq            26.2.0
 
 #   package information
 Name:         python-zmq
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240623
+Release:      20240823
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pyzmq/pyzmq-%{V_pyzmq}.tar.gz
