@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_openpkg    1.85.0
-%define       V_dist       1_85_0
+%define       V_openpkg    1.86.0
+%define       V_dist       1_86_0
 
 #   package information
 Name:         boost
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20240418
+Release:      20240824
 
 #   package options
 %option       with_threads   yes
