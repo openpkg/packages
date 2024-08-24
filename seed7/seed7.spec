@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 05.20240630
-%define       V_dist 05_20240630
+%define       V_opkg 05.20240812
+%define       V_dist 05_20240812
 
 #   package information
 Name:         seed7
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      LGPL
 Version:      %{V_opkg}
-Release:      20240701
+Release:      20240824
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/seed7/seed7_%{V_dist}.tgz
