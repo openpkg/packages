@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  5.2.0
-%define       V_dist  20240823
+%define       V_opkg  5.3.0
+%define       V_dist  20240825
 
 #   package information
 Name:         webdav
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20240824
+Release:      20240825
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/webdav/webdav-%{V_dist}.tar.xz
