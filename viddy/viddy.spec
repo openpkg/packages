@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_viddy_base  0.4.0
-%define       V_viddy_snap  20231016
+%define       V_viddy_base  1.0.1
+%define       V_viddy_snap  20240825
 
 #   package information
 Name:         viddy
@@ -36,13 +36,13 @@ Class:        EVAL
 Group:        Terminal
 License:      MIT
 Version:      %{V_viddy_base}.%{V_viddy_snap}
-Release:      20231016
+Release:      20240825
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/viddy/viddy-%{V_viddy_snap}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, go
+BuildPreReq:  OpenPKG, openpkg >= 20160101, rust
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
@@ -61,10 +61,9 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %build
     #   build program
-    (   export GOPATH=`pwd`
-        cd $GOPATH/src/github.com/sachaos/viddy
-        go build -v -o viddy
-    ) || exit $?
+    cd src/github.com/sachaos/viddy
+    HOME=`pwd`
+    cargo build --release
 
 %install
     #   create directory hierarchy
@@ -73,7 +72,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/sachaos/viddy/viddy \
+        src/github.com/sachaos/viddy/target/release/viddy \
         $RPM_BUILD_ROOT%{l_prefix}/bin/
 
     #   determine installation files
