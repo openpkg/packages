@@ -74,7 +74,7 @@ PreReq:       openssl
 
 %prep
     %setup -q -n socat-%{V_major}.%{V_minor}
-    %patch --p0
+    %patch -p0
 
 %build
     CC="%{l_cc} %{l_cflags -O} %{l_cppflags}" \
