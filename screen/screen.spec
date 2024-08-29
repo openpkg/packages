@@ -31,14 +31,13 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Terminal
 License:      GPL
-Version:      4.6.2
-Release:      20171023
+Version:      5.0.0
+Release:      20240829
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/screen/screen-%{version}.tar.gz
 Source1:      screen-multiuser.sh
 Source2:      screen-multiuser.1
-Patch0:       screen.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, texinfo
@@ -65,7 +64,6 @@ PreReq:       ncurses
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     #   configure package
