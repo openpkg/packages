@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL/LGPL
-Version:      0.4.2
-Release:      20160702
+Version:      0.4.3
+Release:      20240831
 
 #   list of sources
 Source0:      http://liblqr.wikidot.com/local--files/en:download-page/liblqr-1-%{version}.tar.bz2
