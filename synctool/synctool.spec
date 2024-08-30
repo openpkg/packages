@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        System
 License:      GPL
-Version:      6.3
-Release:      20190811
+Version:      7.0
+Release:      20240831
 
 #   list of sources
 Source0:      https://github.com/walterdejong/synctool/archive/v%{version}.tar.gz
