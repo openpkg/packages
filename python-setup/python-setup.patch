@@ -1,18 +1,18 @@
-Index: setuptools-72.1.0/setup.py
---- setuptools-72.1.0/setup.py.orig	2024-07-21 18:20:32.000000000 +0200
-+++ setuptools-72.1.0/setup.py	2024-07-28 00:10:24.455565000 +0200
-@@ -11,7 +11,7 @@
+Index: setuptools-74.0.0/setup.py
+--- setuptools-74.0.0/setup.py.orig	2024-08-29 23:45:41.134491000 +0200
++++ setuptools-74.0.0/setup.py	2024-08-29 23:46:22.485854000 +0200
+@@ -12,7 +12,7 @@
  
- 
- package_data = dict(
--    setuptools=['script (dev).tmpl', 'script.tmpl', 'site-patch.py'],
-+    setuptools=['script-dev.tmpl', 'script.tmpl', 'site-patch.py'],
- )
+ package_data = {
+     "": ["LICEN[CS]E*", "COPYING*", "NOTICE*", "AUTHORS*"],
+-    "setuptools": ['script (dev).tmpl', 'script.tmpl', 'site-patch.py'],
++    "setuptools": ['script-dev.tmpl', 'script.tmpl', 'site-patch.py'],
+ }
  
  force_windows_specific_files = os.environ.get(
-Index: setuptools-72.1.0/setuptools/_vendor/jaraco/text/__init__.py
---- setuptools-72.1.0/setuptools/_vendor/jaraco/text/__init__.py.orig	2024-07-21 18:20:32.000000000 +0200
-+++ setuptools-72.1.0/setuptools/_vendor/jaraco/text/__init__.py	2024-07-28 00:11:13.272397000 +0200
+Index: setuptools-74.0.0/setuptools/_vendor/jaraco/text/__init__.py
+--- setuptools-74.0.0/setuptools/_vendor/jaraco/text/__init__.py.orig	2024-08-27 21:17:23.000000000 +0200
++++ setuptools-74.0.0/setuptools/_vendor/jaraco/text/__init__.py	2024-08-29 23:45:41.134667000 +0200
 @@ -228,7 +228,7 @@
  
  
