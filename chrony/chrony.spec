@@ -24,18 +24,18 @@
 #   package information
 Name:         chrony
 Summary:      Network Time Protocol (NTP) Server
-URL:          https://chrony.tuxfamily.org/
+URL:          https://chrony-project.org/
 Vendor:       Richard P. Curnow, Miroslav Lichva
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      4.5
-Release:      20231206
+Version:      4.6
+Release:      20240904
 
 #   list of sources
-Source0:      https://download.tuxfamily.org/chrony/chrony-%{version}.tar.gz
+Source0:      https://chrony-project.org/releases/chrony-%{version}.tar.gz
 Source1:      rc.chrony
 Source2:      chrony.conf
 
@@ -56,7 +56,7 @@ PreReq:       ncurses, readline
 %track
     prog chrony = {
         version   = %{version}
-        url       = https://chrony.tuxfamily.org/download.html
+        url       = https://chrony-project.org/download.html
         regex     = chrony-(\d+\.\d+(?:\.\d+)?)\.tar\.gz
     }
 
