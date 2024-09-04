@@ -23,14 +23,14 @@
 
 #   package version
 %define       V_short   3
-%define       V_opkg    3.3.1
-%define       V_openssl 3.3.1
+%define       V_opkg    3.3.2
+%define       V_openssl 3.3.2
 %define       V_zlib    1.3.1
 
 #   package information
 Name:         openssl3
 Summary:      Cryptography and SSL/TLS Toolkit (V3.0)
-URL:          http://www.openssl.org/
+URL:          http://openssl-library.org/
 Vendor:       The OpenSSL Project
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_opkg}
-Release:      20240605
+Release:      20240904
 
 #   package options
 %option       with_zlib     no
@@ -47,7 +47,7 @@ Release:      20240605
 %option       with_ssl3     no
 
 #   list of sources
-Source0:      https://www.openssl.org/source/openssl-%{V_openssl}.tar.gz
+Source0:      https://github.com/openssl/openssl/releases/download/openssl-%{V_openssl}/openssl-%{V_openssl}.tar.gz
 Source1:      http://www.zlib.net/zlib-%{V_zlib}.tar.gz
 Patch0:       openssl3.patch
 
@@ -71,7 +71,7 @@ PreReq:       zlib
 %track
     prog openssl3:openssl = {
         version   = %{V_openssl}
-        url       = https://www.openssl.org/source/
+        url       = https://openssl-library.org/source/
         regex     = openssl-(3\.\d+\.\d+[a-z]?)\.tar\.gz
     }
     prog openssl3:zlib = {
