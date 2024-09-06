@@ -1,6 +1,6 @@
-Index: setuptools-74.0.0/setup.py
---- setuptools-74.0.0/setup.py.orig	2024-08-29 23:45:41.134491000 +0200
-+++ setuptools-74.0.0/setup.py	2024-08-29 23:46:22.485854000 +0200
+Index: setuptools-74.1.2/setup.py
+--- setuptools-74.1.2/setup.py.orig	2024-08-29 23:45:41.134491000 +0200
++++ setuptools-74.1.2/setup.py	2024-08-29 23:46:22.485854000 +0200
 @@ -12,7 +12,7 @@
  
  package_data = {
@@ -10,9 +10,9 @@ Index: setuptools-74.0.0/setup.py
  }
  
  force_windows_specific_files = os.environ.get(
-Index: setuptools-74.0.0/setuptools/_vendor/jaraco/text/__init__.py
---- setuptools-74.0.0/setuptools/_vendor/jaraco/text/__init__.py.orig	2024-08-27 21:17:23.000000000 +0200
-+++ setuptools-74.0.0/setuptools/_vendor/jaraco/text/__init__.py	2024-08-29 23:45:41.134667000 +0200
+Index: setuptools-74.1.2/setuptools/_vendor/jaraco/text/__init__.py
+--- setuptools-74.1.2/setuptools/_vendor/jaraco/text/__init__.py.orig	2024-08-27 21:17:23.000000000 +0200
++++ setuptools-74.1.2/setuptools/_vendor/jaraco/text/__init__.py	2024-08-29 23:45:41.134667000 +0200
 @@ -228,7 +228,7 @@
  
  
