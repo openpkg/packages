@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base  16.0.0
-%define       V_snap  20240831
+%define       V_base  16.1.0
+%define       V_snap  20240909
 
 #   package information
 Name:         git-town
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      MIT
 Version:      %{V_base}.%{V_snap}
-Release:      20240831
+Release:      20240909
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/git-town/git-town-%{V_snap}.tar.xz
@@ -52,7 +52,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, git
 %track
     prog git-town:base = {
         version   = %{V_base}
-        url       = https://github.com/Originate/git-town/releases
+        url       = https://github.com/git-town/git-town/releases
         regex     = tree/v(\d+\.\d+\.\d+)
     }
     prog git-town:snap = {
@@ -67,7 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, git
 %build
     #   build program
     export GOPATH=`pwd`
-    cd $GOPATH/src/github.com/Originate/git-town
+    cd $GOPATH/src/github.com/git-town/git-town
     go build -v .
 
 %install
@@ -77,7 +77,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, git
 
     #   install program
     %{l_shtool} install -c -s -m 755 \
-        src/github.com/Originate/git-town/git-town \
+        src/github.com/git-town/git-town/git-town \
         $RPM_BUILD_ROOT%{l_prefix}/libexec/git/git-town
 
     #   determine installation files
