@@ -31,7 +31,7 @@
 %define       V_requests      2.32.3
 %define       V_werkzeug      2.2.3
 %define       V_tornado       4.5.1
-%define       V_bottle        0.13.0
+%define       V_bottle        0.13.1
 
 #   package information
 Name:         python-www
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240906
+Release:      20240909
 
 #   list of sources
 Source0:      https://pypi.python.org/packages/source/C/Cheetah3/Cheetah3-%{V_cheetah3}.tar.gz
