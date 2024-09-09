@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_base  16.1.0
+%define       V_base  16.1.1
 %define       V_snap  20240909
 
 #   package information
