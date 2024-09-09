@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      MIT
-Version:      14.1.0
-Release:      20240107
+Version:      14.1.1
+Release:      20240909
 
 #   list of sources
 Source0:      https://github.com/BurntSushi/ripgrep/archive/%{version}.tar.gz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, rust, asciidoc
+BuildPreReq:  OpenPKG, openpkg >= 20160101, rust
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  pcre2
 PreReq:       pcre2
@@ -63,16 +63,12 @@ PreReq:       pcre2
 %build
     HOME=`pwd`
     cargo build --release --features 'pcre2'
-    a2x --no-xmllint --doctype manpage --format manpage doc/rg.1.txt.tpl
 
 %install
     %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
+        $RPM_BUILD_ROOT%{l_prefix}/bin
     %{l_shtool} install -c -s -m 755 \
         target/release/rg $RPM_BUILD_ROOT%{l_prefix}/bin/
-    %{l_shtool} install -c -m 644 \
-        doc/rg.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
