@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 0.7.0
-%define       V_snap 20220925
+%define       V_opkg 0.11.0
+%define       V_snap 20240913
 
 #   package information
 Name:         libjxl
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Graphics
 License:      MIT
 Version:      %{V_opkg}
-Release:      20220926
+Release:      20240913
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/libjxl/libjxl-%{V_snap}.tar.xz
