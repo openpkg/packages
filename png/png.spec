@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Graphics
 License:      BSD
-Version:      1.6.43
-Release:      20240223
+Version:      1.6.44
+Release:      20240913
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.xz
@@ -74,6 +74,7 @@ PreReq:       zlib
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --with-binconfigs \
+        --disable-tests \
         --disable-shared
     %{l_make} %{l_mflags}
 
