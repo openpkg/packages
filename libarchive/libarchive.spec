@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Archiver
 License:      MIT-style
-Version:      3.7.4
-Release:      20240505
+Version:      3.7.5
+Release:      20240914
 
 #   package options
 %option       with_xz   yes
