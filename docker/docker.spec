@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 27.2.1
-%define       V_snap 20240909
+%define       V_opkg 27.3.0
+%define       V_snap 20240920
 
 #   package information
 Name:         docker
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20240909
+Release:      20240920
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/docker/docker-%{V_snap}.tar.xz
