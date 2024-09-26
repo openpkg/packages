@@ -32,7 +32,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      2.46.2
-Release:      20240924
+Release:      20240926
 
 #   package options
 %option       with_doc     no
