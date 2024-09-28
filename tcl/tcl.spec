@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_major  8
-%define       V_minor  6
-%define       V_level  15
+%define       V_major  9
+%define       V_minor  0
+%define       V_level  0
 
 #   package information
 Name:         tcl
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_major}.%{V_minor}.%{V_level}
-Release:      20240916
+Release:      20240928
 
 #   list of sources
 Source0:      http://download.sourceforge.net/tcl/tcl%{V_major}.%{V_minor}.%{V_level}-src.tar.gz
