@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_postgresql      16.4
-%define       V_postgresql_dist 16.4
-%define       V_postgresql_dir  16.4
+%define       V_postgresql      17.0
+%define       V_postgresql_dist 17.0
+%define       V_postgresql_dir  17.0
 
 #   package information
 Name:         postgresql
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_postgresql}
-Release:      20240809
+Release:      20240928
 
 #   package options
 %option       with_server       yes
@@ -189,6 +189,11 @@ PreReq:       python
 
     #   build package
     %{l_make} %{l_mflags}
+
+    #   build manual pages
+    (   cd doc/src/sgml
+        %{l_make} %{l_mflags} man
+    ) || exit $?
 
     #   rebuild pg_config with hard-coded path to avoid that it provides
     #   dynamically resolved paths which circumvent symlinks, etc.
