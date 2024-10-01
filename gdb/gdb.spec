@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_tarball 15.1
-%define       V_subdir  15.1
+%define       V_tarball 15.2
+%define       V_subdir  15.2
 
 #   package information
 Name:         gdb
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Debugging
 License:      GPL
 Version:      %{V_tarball}
-Release:      20240707
+Release:      20241001
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/gdb/gdb-%{V_tarball}.tar.gz
