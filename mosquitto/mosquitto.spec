@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      EPL
-Version:      2.0.18
-Release:      20230927
+Version:      2.0.19
+Release:      20241003
 
 #   list of sources
 Source0:      http://mosquitto.org/files/source/mosquitto-%{version}.tar.gz
@@ -76,12 +76,13 @@ PreReq:       openssl, libwebsockets, ares, uthash, cjson
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DCMAKE_C_COMPILER="%{l_cc}" \
-        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags} -Wno-deprecated-declarations" \
+        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags} -Wno-deprecated-declarations -pthread" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
         -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags} -Wno-deprecated-declarations" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DBUILD_SHARED_LIBS=OFF \
         -DWITH_STATIC_LIBRARIES=ON \
+        -DSTATIC_WEBSOCKETS=ON \
         -DWITH_ADNS=ON \
         -DWITH_PIC=ON \
         -DWITH_WEBSOCKETS=ON \
