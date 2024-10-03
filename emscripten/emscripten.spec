@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      3.1.68
-Release:      20241002
+Release:      20241003
 
 #   list of sources
 Source0:      https://github.com/kripken/emscripten/archive/%{version}.tar.gz
