@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_sops_base  3.9.0
-%define       V_sops_snap  20240628
+%define       V_sops_base  3.9.1
+%define       V_sops_snap  20241004
 
 #   package information
 Name:         sops
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_sops_base}.%{V_sops_snap}
-Release:      20240629
+Release:      20241004
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/sops/sops-%{V_sops_snap}.tar.xz
