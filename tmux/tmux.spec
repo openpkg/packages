@@ -57,7 +57,7 @@ PreReq:       libevent, ncurses
     prog tmux = {
         version   = %{version}
         url       = https://github.com/tmux/tmux/releases
-        regex     = tmux-(\d+(?:\.\d+)+)\.tar\.gz
+        regex     = tree/(\d+(?:\.\d+)+[a-z]?)
     }
 
 %prep
