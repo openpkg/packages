@@ -35,9 +35,9 @@
 %define       V_plugin_peterantispam       3.2.2
 %define       V_plugin_cumulus             1.23
 %define       V_plugin_optimize            3.6.0
-%define       V_plugin_dlmanager           3.2.99
+%define       V_plugin_dlmanager           3.3.00
 %define       V_plugin_duplicatepost       4.5
-%define       V_plugin_tablepress          2.4.2
+%define       V_plugin_tablepress          2.4.3
 %define       V_plugin_breadcrumbnavxt     7.3.1
 %define       V_plugin_externallinks       6.8.1
 %define       V_plugin_youtube             14.2.1.2
@@ -54,11 +54,11 @@
 %define       V_plugin_twitterbox          2.2
 %define       V_plugin_twittertools        3.2.1
 %define       V_plugin_twittermentions     1.5.6
-%define       V_plugin_posttypesorder      2.3
+%define       V_plugin_posttypesorder      2.3.2
 %define       V_plugin_wordpressimporter   0.8.2
-%define       V_plugin_metaslider          3.91.0
-%define       V_plugin_wpseo               23.5
-%define       V_plugin_wpsso               18.12.0
+%define       V_plugin_metaslider          3.92.0
+%define       V_plugin_wpseo               23.6
+%define       V_plugin_wpsso               18.12.1
 %define       V_plugin_contactform7        5.9.8
 %define       V_plugin_yarpp               5.30.10
 %define       V_plugin_gdpr_core           2.1.1
@@ -74,7 +74,7 @@ Class:        PLUS
 Group:        CMS
 License:      GPL
 Version:      %{V_wordpress}
-Release:      20241008
+Release:      20241011
 
 #   list of sources
 Source1:      http://downloads.wordpress.org/plugin/wp-dbmanager.%{V_plugin_dbmanager}.zip
