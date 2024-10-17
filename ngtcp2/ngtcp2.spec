@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base 1.8.0
-%define       V_snap 20241008
+%define       V_base 1.8.1
+%define       V_snap 20241017
 
 #   package information
 Name:         ngtcp2
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_base}
-Release:      20241008
+Release:      20241017
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/ngtcp2/ngtcp2-%{V_snap}.tar.xz
