@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Libraries
 License:      MPL
 Version:      4.36
-Release:      20241023
+Release:      20241024
 
 #   list of sources
 Source0:      https://archive.mozilla.org/pub/nspr/releases/v%{version}/src/nspr-%{version}.tar.gz
