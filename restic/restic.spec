@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.17.1
-%define       V_dist  20240906
+%define       V_opkg  0.17.2
+%define       V_dist  20241028
 
 #   package information
 Name:         restic
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20240906
+Release:      20241028
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/restic/restic-%{V_dist}.tar.xz
