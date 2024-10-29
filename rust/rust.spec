@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.79.0
-%define       V_dist 1.79.0
+%define       V_opkg 1.82.0
+%define       V_dist 1.82.0
 
 #   package information
 Name:         rust
@@ -36,11 +36,11 @@ Class:        EVAL
 Group:        Language
 License:      MIT/Apache
 Version:      %{V_opkg}
-Release:      20240918
+Release:      20241029
 
 #   list of sources
-Source0:      https://static.rust-lang.org/dist/rust-%{V_dist}-x86_64-unknown-linux-gnu.tar.gz
-Source1:      https://static.rust-lang.org/dist/rust-%{V_dist}-x86_64-unknown-freebsd.tar.gz
+Source0:      https://static.rust-lang.org/dist/rust-%{V_dist}-x86_64-unknown-linux-gnu.tar.xz
+Source1:      https://static.rust-lang.org/dist/rust-%{V_dist}-x86_64-unknown-freebsd.tar.xz
 Source2:      https://static.rust-lang.org/dist/rust-std-%{V_dist}-wasm32-wasi.tar.xz
 
 #   build information
@@ -54,8 +54,8 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
 %track
     prog rust = {
         version   = %{version}
-        url       = https://www.rust-lang.org/en-US/other-installers.html
-        regex     = rust-(\d+\.\d+\.\d+)-x86_64-unknown-freebsd\.tar\.gz
+        url       = https://forge.rust-lang.org/infra/other-installation-methods.html
+        regex     = rust-(\d+\.\d+\.\d+)-x86_64-unknown-freebsd\.tar\.xz
     }
 
 %prep
@@ -65,7 +65,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
         amd64-freebsd* ) tarball="%{SOURCE1}" ;;
         * ) echo "platform \"%{l_platform -t}\" not supported"; exit 1 ;;
     esac
-    %{l_gzip} -d -c $tarball | %{l_tar} xf -
+    %{l_xz} -d -c $tarball | %{l_tar} xf -
     mv rust-*/* .
     %{l_xz} -d -c %{SOURCE2} | %{l_tar} xf -
 
