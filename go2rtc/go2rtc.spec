@@ -22,7 +22,7 @@
 ##
 
 #   package information
-%define       V_go2rtc_base  1.9.5
+%define       V_go2rtc_base  1.9.6
 %define       V_go2rtc_snap  20241029
 
 #   package information
