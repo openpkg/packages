@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_expat      2.6.3
-%define       V_expat_tag  2_6_3
+%define       V_expat      2.6.4
+%define       V_expat_tag  2_6_4
 
 #   package information
 Name:         expat
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        XML
 License:      MIT/X11-style
 Version:      %{V_expat}
-Release:      20240904
+Release:      20241109
 
 #   list of sources
 Source0:      https://github.com/libexpat/libexpat/releases/download/R_%{V_expat_tag}/expat-%{V_expat}.tar.xz
