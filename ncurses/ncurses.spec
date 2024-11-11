@@ -48,8 +48,9 @@
 %define       V_patch22 20241019
 %define       V_patch23 20241026
 %define       V_patch24 20241102
-%define       V_patchL  %{V_patch24}
-%define       V_patches 24
+%define       V_patch25 20241109
+%define       V_patchL  %{V_patch25}
+%define       V_patches 25
 
 #   package information
 Name:         ncurses
@@ -62,7 +63,7 @@ Class:        CORE
 Group:        Terminal
 License:      MIT-style
 Version:      %{V_base}.%{V_patchL}
-Release:      20241103
+Release:      20241112
 
 #   package options
 %option       with_widechar  no
@@ -94,6 +95,7 @@ Patch21:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{
 Patch22:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch22}.patch.gz
 Patch23:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch23}.patch.gz
 Patch24:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch24}.patch.gz
+Patch25:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch25}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
