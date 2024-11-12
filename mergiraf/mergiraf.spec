@@ -47,10 +47,10 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
     Mergiraf can solve a wide range of Git merge conflicts. That's
-because it's aware of the trees in your files! Thanks to its
-understanding of your language, it can often reconcile the needs of both
-sides. You can teach Mergiraf a new language in a completely declarative
-way.
+    because it's aware of the trees in your files! Thanks to its
+    understanding of your language, it can often reconcile the needs of
+    both sides. You can teach Mergiraf a new language in a completely
+    declarative way.
 
 %track
     prog mergiraf = {
