@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  9.1
 %define       V_vs  91
-%define       V_pl  0849
+%define       V_pl  0857
 
 #   package information
 Name:         vim
