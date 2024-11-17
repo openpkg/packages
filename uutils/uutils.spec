@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      MIT
-Version:      0.0.27
-Release:      20240624
+Version:      0.0.28
+Release:      20241117
 
 #   list of sources
 Source0:      https://github.com/uutils/coreutils/archive/refs/tags/%{version}.tar.gz
