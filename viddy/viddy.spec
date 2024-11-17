@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_viddy_base  1.0.1
-%define       V_viddy_snap  20240825
+%define       V_viddy_base  1.2.1
+%define       V_viddy_snap  20241117
 
 #   package information
 Name:         viddy
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      MIT
 Version:      %{V_viddy_base}.%{V_viddy_snap}
-Release:      20240825
+Release:      20241117
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/viddy/viddy-%{V_viddy_snap}.tar.xz
