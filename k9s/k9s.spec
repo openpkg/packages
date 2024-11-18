@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      Apache
 Version:      %{V_k9s_base}.%{V_k9s_snap}
-Release:      20241117
+Release:      20241118
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/k9s/k9s-%{V_k9s_snap}.tar.xz
