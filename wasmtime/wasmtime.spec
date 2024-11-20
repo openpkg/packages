@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base  25.0.3
-%define       V_snap  20241109
+%define       V_base  27.0.0
+%define       V_snap  20241120
 
 #   package information
 Name:         wasmtime
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_base}
-Release:      20241109
+Release:      20241121
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/wasmtime/wasmtime-%{V_snap}.tar.xz
