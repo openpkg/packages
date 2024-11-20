@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      AGPL
-Version:      1.24.10
-Release:      20241003
+Version:      1.24.11
+Release:      20241121
 
 #   list of sources
 Source0:      https://mupdf.com/downloads/archive/mupdf-%{version}-source.tar.gz
