@@ -22,9 +22,9 @@
 ##
 
 #   package versions
-%define       V_postgresql      17.1
-%define       V_postgresql_dist 17.1
-%define       V_postgresql_dir  17.1
+%define       V_postgresql      17.2
+%define       V_postgresql_dist 17.2
+%define       V_postgresql_dir  17.2
 
 #   package information
 Name:         postgresql
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Database
 License:      BSD
 Version:      %{V_postgresql}
-Release:      20241115
+Release:      20241124
 
 #   package options
 %option       with_server       yes
