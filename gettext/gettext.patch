@@ -1,10 +1,10 @@
 Index: gettext-tools/gnulib-lib/execute.c
---- gettext-tools/gnulib-lib/execute.c.orig	2019-01-06 13:17:03.000000000 +0100
-+++ gettext-tools/gnulib-lib/execute.c	2019-12-27 12:27:20.746022000 +0100
-@@ -196,6 +196,9 @@
-      subprocess to exit with return code 127.  It is implementation
-      dependent which error is reported which way.  We treat both cases as
+--- gettext-tools/gnulib-lib/execute.c.orig	2024-12-06 18:02:22.496907000 +0100
++++ gettext-tools/gnulib-lib/execute.c	2024-12-06 22:42:36.466320000 +0100
+@@ -260,6 +260,9 @@
       equivalent.  */
+   char **child_environ;
+   char **malloced_environ;
 +#ifndef HAVE_ENVIRON_DECL
 +  extern char **environ;
 +#endif
