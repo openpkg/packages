@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Postscript
 License:      AGPL
 Version:      1.25.1
-Release:      20241206
+Release:      20241207
 
 #   list of sources
 Source0:      https://mupdf.com/downloads/archive/mupdf-%{version}-source.tar.gz
