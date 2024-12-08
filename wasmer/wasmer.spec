@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  5.0.2
-%define       V_dist  5.0.2
+%define       V_opkg  5.0.3
+%define       V_dist  5.0.3
 
 #   package information
 Name:         wasmer
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      MIT
 Version:      %{V_opkg}
-Release:      20241124
+Release:      20241208
 
 #   list of sources
 Source0:      https://github.com/wasmerio/wasmer/archive/refs/tags/v%{V_dist}.tar.gz
