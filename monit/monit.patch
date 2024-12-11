@@ -1,17 +1,22 @@
 Index: configure
---- configure.orig	2020-10-24 20:27:04.000000000 +0200
-+++ configure	2020-10-27 19:28:16.991195000 +0100
-@@ -13376,6 +13376,7 @@
+--- configure.orig	2024-12-11 18:32:32.242947000 +0100
++++ configure	2024-12-11 18:37:19.408127000 +0100
+@@ -13930,6 +13930,12 @@
+ fi
  
  
- for ac_header in  \
-+	sys/types.h \
-         alloca.h \
- 	arpa/inet.h \
- 	asm/page.h \
++ac_fn_c_check_header_compile "$LINENO" "sys/types.h" "ac_cv_header_sys_types_h" "$ac_includes_default"
++if test "x$ac_cv_header_sys_types_h" = xyes
++then :
++  printf "%s\n" "#define HAVE_SYS_TYPES 1" >>confdefs.h
++
++fi
+ ac_fn_c_check_header_compile "$LINENO" "alloca.h" "ac_cv_header_alloca_h" "$ac_includes_default"
+ if test "x$ac_cv_header_alloca_h" = xyes
+ then :
 Index: src/file.c
---- src/file.c.orig	2020-10-24 20:26:57.000000000 +0200
-+++ src/file.c	2020-10-27 19:32:30.067795000 +0100
+--- src/file.c.orig	2024-12-10 15:29:56.000000000 +0100
++++ src/file.c	2024-12-11 18:32:32.243919000 +0100
 @@ -101,6 +101,9 @@
          Util_monitId(Run.files.id);
          /* Set the location of monit's state file */
@@ -24,7 +29,7 @@ Index: src/file.c
          }
 @@ -115,27 +118,11 @@
  
- char *file_findControlFile() {
+ char *file_findControlFile(void) {
          char *rcfile = CALLOC(sizeof(char), STRLEN + 1);
 -        snprintf(rcfile, STRLEN, "%s/.%s", Run.Env.home, MONITRC);
 +        snprintf(rcfile, STRLEN, "@l_prefix@/etc/monit/%s", MONITRC);
@@ -53,8 +58,8 @@ Index: src/file.c
  }
  
 Index: src/monit.h
---- src/monit.h.orig	2020-10-24 20:26:57.000000000 +0200
-+++ src/monit.h	2020-10-27 19:28:16.992154000 +0100
+--- src/monit.h.orig	2024-12-10 15:29:56.000000000 +0100
++++ src/monit.h	2024-12-11 18:32:32.244200000 +0100
 @@ -124,6 +124,7 @@
  
  #define ARGMAX             64
