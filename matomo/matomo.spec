@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Web
 License:      GPL
-Version:      5.1.2
-Release:      20240926
+Version:      5.2.0
+Release:      20241214
 
 #   list of sources
 Source0:      http://builds.matomo.org/piwik-%{version}.zip
@@ -84,7 +84,7 @@ PreReq:       mysql
     #   rename problematic files
     cd piwik
     mv  "plugins/Morpheus/icons/dist/brand/China Mobile.png" \
-        "plugins/Morpheus/icons/dist/brand/China_Mobile.png"
+        "plugins/Morpheus/icons/dist/brand/China-Mobile.png"
     mv  "misc/How to install Matomo.html" \
         "misc/How-to-install-Matomo.html"
 
