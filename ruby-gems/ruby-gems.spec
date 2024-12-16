@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      GPL
-Version:      3.5.23
-Release:      20241109
+Version:      3.6.0
+Release:      20241216
 
 #   list of sources
 Source0:      https://rubygems.org/rubygems/rubygems-%{version}.tgz
