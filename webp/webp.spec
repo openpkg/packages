@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.4.0
-%define       V_dist  1.4.0
+%define       V_opkg  1.5.0
+%define       V_dist  1.5.0
 
 #   package information
 Name:         webp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Video
 License:      BSD
 Version:      %{V_opkg}
-Release:      20240413
+Release:      20241220
 
 #   list of sources
 Source0:      http://downloads.webmproject.org/releases/webp/libwebp-%{V_dist}.tar.gz
