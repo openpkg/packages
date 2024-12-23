@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Logfile
 License:      GPL
-Version:      2.99.4.7
-Release:      20220529
+Version:      2.99.4.8
+Release:      20241223
 
 #   list of sources
 Source0:      http://cord.de/files/calamaris/calamaris-%{version}.tar.gz
