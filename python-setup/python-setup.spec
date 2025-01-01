@@ -27,12 +27,12 @@
 %define       V_setuptools       74.1.2
 %define       V_setuptools_git   1.2
 %define       V_setuptools_rust  1.6.0
-%define       V_pip              24.2
+%define       V_pip              24.3.1
 %define       V_pbr              6.1.0
 %define       V_cython           3.0.11
 %define       V_incremental      24.7.2
-%define       V_packaging        24.1
-%define       V_flit             3.9.0
+%define       V_packaging        24.2
+%define       V_flit             3.10.1
 %define       V_versioneer       0.29
 
 #   package information
@@ -46,7 +46,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20240906
+Release:      20250101
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
@@ -166,9 +166,9 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
         HOME=`pwd` %{l_prefix}/bin/python \
             -m ensurepip \
             --root=$RPM_BUILD_ROOT \
-            --user \
             --upgrade
     ) || exit $?
+    PATH=$PATH:`pwd`/pip-%{V_pip}/.local/bin
     (   cd pbr-%{V_pbr}
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
