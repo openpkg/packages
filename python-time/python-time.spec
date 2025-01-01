@@ -23,8 +23,8 @@
 
 #   package versions
 %define       V_python        3.12
-%define       V_pytz          2024.1
-%define       V_pyRFC3339     1.1
+%define       V_pytz          2024.2
+%define       V_pyRFC3339     2.0.1
 %define       V_parsedatetime 2.6
 %define       V_dateutil      2.8.2
 
@@ -39,11 +39,11 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240623
+Release:      20250101
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pytz/pytz-%{V_pytz}.tar.gz
-Source1:      https://files.pythonhosted.org/packages/source/p/pyRFC3339/pyRFC3339-%{V_pyRFC3339}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/p/pyRFC3339/pyrfc3339-%{V_pyRFC3339}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/p/parsedatetime/parsedatetime-%{V_parsedatetime}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/p/python-dateutil/python-dateutil-%{V_dateutil}.tar.gz
 
@@ -63,7 +63,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     prog python-time:pyRFC3339 = {
         version   = %{V_pyRFC3339}
         url       = https://pypi.python.org/pypi/pyRFC3339
-        regex     = pyRFC3339-(__VER__)\.tar\.gz
+        regex     = pyrfc3339-(__VER__)\.tar\.gz
     }
     prog python-time:parsedatetime = {
         version   = %{V_parsedatetime}
@@ -92,7 +92,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
-    ( cd pyRFC3339-%{V_pyRFC3339}
+    ( cd pyrfc3339-%{V_pyRFC3339}
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
