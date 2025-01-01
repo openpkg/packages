@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       22.1.0
-%define       V_dist       22.1.0
+%define       V_opkg       22.12.0
+%define       V_dist       22.12.0
 
 #   package information
 Name:         node22
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20240512
+Release:      20250101
 
 #   package options
 %option       with_icu   yes
@@ -48,7 +48,7 @@ Source1:      node.c
 Patch0:       node22.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, python, pkgconfig
+BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc13, gcc13::with_cxx = yes, python, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  openssl3, libexecinfo, zlib, libuv, nghttp2
 PreReq:       openssl3, libexecinfo, zlib, libuv, nghttp2
@@ -95,7 +95,12 @@ Provides:     node = %{version}
     mkdir tool
     for tool in gcc g++ c%{l_nil}c c++; do
         ( echo "#!/bin/sh"
-          echo "exec %{l_prefix}/bin/$tool $cflags $ldflags \${1+\"\$@\"}"
+          if [[ $tool == "gcc" || $tool == "c%{l_nil}c" ]]; then
+              tool="gcc"
+          elif [[ $tool == "g++" || $tool == "c++" ]]; then
+              tool="g++"
+          fi
+          echo "exec %{l_prefix}/bin/$tool -O0 -mrdrnd -mrdseed $cflags $ldflags \${1+\"\$@\"}"
         ) >tool/$tool
         chmod a+x tool/$tool
     done
