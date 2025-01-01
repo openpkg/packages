@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        3.12
 %define       V_py3dns        4.0.2
-%define       V_dnspython     2.6.1
+%define       V_dnspython     2.7.0
 %define       V_twisted_major 22.8
 %define       V_twisted_minor 0
 %define       V_celery        5.4.0
@@ -34,18 +34,18 @@
 %define       V_netaddr       1.3.0
 %define       V_autobahn      24.4.2
 %define       V_ipaddress     1.0.23
-%define       V_idna          3.8
+%define       V_idna          3.10
 %define       V_wsaccel       0.6.6
 %define       V_treq          23.11.0
 %define       V_txaio         23.1.1
 %define       V_txtorcon      23.11.0
-%define       V_paramiko      3.4.1
+%define       V_paramiko      3.5.0
 %define       V_priority      1.3.0
 %define       V_hpack         4.0.0
 %define       V_hyperframe    6.0.1
 %define       V_h2            4.1.0
 %define       V_hyperlink     21.0.0
-%define       V_urllib3       2.2.2
+%define       V_urllib3       2.3.0
 
 #   package information
 Name:         python-net
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240824
+Release:      20250101
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/py3dns/py3dns-%{V_py3dns}.tar.gz
