@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mail
 License:      GPL
-Version:      6.4.38
-Release:      20240204
+Version:      6.5.2
+Release:      20250101
 
 #   package options
 %option       with_conf  no
 
 #   list of sources
-Source0:      http://sourceforge.net/projects/fetchmail/files/branch_6.4/fetchmail-%{version}.tar.xz
+Source0:      http://sourceforge.net/projects/fetchmail/files/branch_6.5/fetchmail-%{version}.tar.xz
 Source1:      rc.fetchmail
 Source2:      fetchmail.master
 Source3:      fetchmail.users
@@ -75,9 +75,9 @@ PreReq:       python
 %build
     #   configure program
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags openssl3 .}" \
+    CPPFLAGS="%{l_cppflags openssl3 .}" \
+    LDFLAGS="%{l_ldflags openssl3 .}" \
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
