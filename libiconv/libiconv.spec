@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        Charset
 License:      LGPL
-Version:      1.17
-Release:      20220515
+Version:      1.18
+Release:      20250101
 
 #   list of sources
 Source0:      ftp://ftp.gnu.org/pub/gnu/libiconv/libiconv-%{version}.tar.gz
