@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Web
 License:      MIT-style
-Version:      8.8.0
-Release:      20240522
+Version:      8.11.1
+Release:      20250101
 
 #   package options
 %option       with_ssl        yes
@@ -99,8 +99,8 @@ BuildPreReq:  nghttp2
 PreReq:       nghttp2
 %endif
 %if "%{with_http3}" == "yes"
-BuildPreReq:  nghttp3
-PreReq:       nghttp3
+BuildPreReq:  nghttp3, ngtcp2
+PreReq:       nghttp3, ngtcp2
 %endif
 %if "%{with_rtmp}" == "yes"
 BuildPreReq:  librtmp, pkgconfig
@@ -137,8 +137,8 @@ PreReq:       libpsl
     export CC="%{l_cc}"
     export CXX="%{l_cxx}"
     export CFLAGS="%{l_cflags -O}"
-    export CPPFLAGS="%{l_cppflags}"
-    export LDFLAGS="%{l_ldflags}"
+    export CPPFLAGS="%{l_cppflags openssl3 .}"
+    export LDFLAGS="%{l_ldflags openssl3 .}"
     export LIBS=""
 %if "%{with_idn}" == "yes"
     CFLAGS="$CFLAGS `pkg-config --cflags libidn2`"
@@ -212,8 +212,10 @@ PreReq:       libpsl
 %endif
 %if "%{with_http3}" == "yes"
         --with-nghttp3 \
+        --with-ngtcp2 \
 %else
         --without-nghttp3 \
+        --without-ngtcp2 \
 %endif
 %if "%{with_rtmp}" == "yes"
         --with-librtmp \
