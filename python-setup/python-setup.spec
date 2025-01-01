@@ -165,8 +165,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     (   cd pip-%{V_pip}
         HOME=`pwd` %{l_prefix}/bin/python \
             -m ensurepip \
-            --root=$RPM_BUILD_ROOT \
-            --upgrade
+            --root=$RPM_BUILD_ROOT
     ) || exit $?
     PATH=$PATH:`pwd`/pip-%{V_pip}/.local/bin
     (   cd pbr-%{V_pbr}
