@@ -63,8 +63,8 @@ Patch0:       curl.patch
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
 PreReq:       OpenPKG, openpkg >= 20160101, x509
 %if "%{with_ssl}" == "yes"
-BuildPreReq:  openssl >= 0.9.7
-PreReq:       openssl >= 0.9.7
+BuildPreReq:  openssl3 >= 3
+PreReq:       openssl3 >= 3
 %endif
 %if "%{with_zlib}" == "yes"
 BuildPreReq:  zlib
@@ -91,16 +91,16 @@ BuildPreReq:  libssh2
 PreReq:       libssh2
 %endif
 %if "%{with_ldap}" == "yes"
-BuildPreReq:  openldap, openssl
-PreReq:       openldap, openssl
+BuildPreReq:  openldap, openssl3
+PreReq:       openldap, openssl3
 %endif
 %if "%{with_http2}" == "yes"
 BuildPreReq:  nghttp2
 PreReq:       nghttp2
 %endif
 %if "%{with_http3}" == "yes"
-BuildPreReq:  nghttp3, ngtcp2
-PreReq:       nghttp3, ngtcp2
+BuildPreReq:  nghttp3
+PreReq:       nghttp3
 %endif
 %if "%{with_rtmp}" == "yes"
 BuildPreReq:  librtmp, pkgconfig
@@ -161,7 +161,9 @@ PreReq:       libpsl
         --datarootdir=%{l_prefix} \
         --datadir=%{l_prefix}/share \
 %if "%{with_ssl}" == "yes"
-        --with-ssl=%{l_prefix} \
+        --with-openssl=%{l_prefix} \
+        --with-openssl-quic \
+        --with-default-ssl-backend=openssl \
         --with-ca-bundle=%{l_prefix}/etc/x509/public-ca.crt.pem \
 %else
         --without-ssl \
@@ -212,10 +214,8 @@ PreReq:       libpsl
 %endif
 %if "%{with_http3}" == "yes"
         --with-nghttp3 \
-        --with-ngtcp2 \
 %else
         --without-nghttp3 \
-        --without-ngtcp2 \
 %endif
 %if "%{with_rtmp}" == "yes"
         --with-librtmp \
