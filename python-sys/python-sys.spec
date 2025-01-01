@@ -23,14 +23,14 @@
 
 #   package versions
 %define       V_python            3.12
-%define       V_psutil            6.0.0
+%define       V_psutil            6.1.1
 %define       V_setproctitle      1.3.3
 %define       V_cffi              1.17.1
 %define       V_funcsigs          1.0.2
-%define       V_six               1.16.0
+%define       V_six               1.17.0
 %define       V_shutilwhich       1.1.0
-%define       V_watchdog          5.0.2
-%define       V_pybind11          2.13.5
+%define       V_watchdog          6.0.0
+%define       V_pybind11          2.13.6
 %define       V_typing_extensions 4.4.0
 
 #   package information
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240906
+Release:      20250101
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/psutil/psutil-%{V_psutil}.tar.gz
