@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        3.12
 %define       V_lxml          5.3.0
-%define       V_markupsafe    2.1.5
+%define       V_markupsafe    3.0.2
 
 #   package information
 Name:         python-xml
@@ -37,11 +37,11 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240824
+Release:      20250101
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/l/lxml/lxml-%{V_lxml}.tar.gz
-Source1:      https://files.pythonhosted.org/packages/source/M/MarkupSafe/MarkupSafe-%{V_markupsafe}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/M/MarkupSafe/markupsafe-%{V_markupsafe}.tar.gz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, python >= %{V_python}
@@ -61,7 +61,7 @@ PreReq:       libxml, libxslt
     prog python-xml:markupsafe = {
         version   = %{V_markupsafe}
         url       = https://pypi.python.org/pypi/MarkupSafe
-        regex     = MarkupSafe-(__VER__)\.tar\.gz
+        regex     = markupsafe-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -78,7 +78,7 @@ PreReq:       libxml, libxslt
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
-    ( cd MarkupSafe-%{V_markupsafe}
+    ( cd markupsafe-%{V_markupsafe}
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
