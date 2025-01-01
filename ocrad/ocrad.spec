@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Graphics
 License:      GPL
-Version:      0.27
-Release:      20190111
+Version:      0.29
+Release:      20250101
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/ocrad/ocrad-%{version}.tar.lz
@@ -40,6 +40,8 @@ Source0:      http://ftp.gnu.org/gnu/ocrad/ocrad-%{version}.tar.lz
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, lzip
 PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  png
+PreReq:       png
 
 %description
     GNU Ocrad is an OCR (Optical Character Recognition) program based on
@@ -64,11 +66,20 @@ PreReq:       OpenPKG, openpkg >= 20160101
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
+    CPPFLAGS="%{l_cppflags}" \
+    LDFLAGS="%{l_ldflags}" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --infodir=%{l_prefix}/info
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags -O} \
+        CC="%{l_cc}" \
+        CXX="%{l_cxx}" \
+        CFLAGS="%{l_cflags -O}" \
+        CXXFLAGS="%{l_cxxflags -O}" \
+        CPPFLAGS="%{l_cppflags}" \
+        LDFLAGS="%{l_ldflags}" \
+        LIBS="-lpng -lz"
 
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
