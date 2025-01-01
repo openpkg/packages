@@ -24,16 +24,16 @@
 #   package versions
 %define       V_python           3.12
 %define       V_pycrypto         2.6.1
-%define       V_pyopenssl        24.1.0
-%define       V_cryptography     42.0.8
-%define       V_pyasn1           0.6.0
+%define       V_pyopenssl        24.3.0
+%define       V_cryptography     44.0.0
+%define       V_pyasn1           0.6.1
 %define       V_pyasn1_modules   0.2.8
 %define       V_ndg_httpsclient  0.5.1
 %define       V_pynacl           1.5.0
 %define       V_libnacl          2.1.0
-%define       V_service_identity 24.1.0
+%define       V_service_identity 24.2.0
 %define       V_asn1crypto       1.5.1
-%define       V_certifi          2024.7.4
+%define       V_certifi          2024.12.14
 %define       V_passlib          1.7.4
 
 #   package information
@@ -47,14 +47,14 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240711
+Release:      20250101
 
 #   package options
 %option       with_libnacl      no
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pycrypto/pycrypto-%{V_pycrypto}.tar.gz
-Source1:      https://files.pythonhosted.org/packages/source/p/pyOpenSSL/pyOpenSSL-%{V_pyopenssl}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/p/pyOpenSSL/pyopenssl-%{V_pyopenssl}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/c/cryptography/cryptography-%{V_cryptography}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/p/pyasn1/pyasn1-%{V_pyasn1}.tar.gz
 Source4:      https://files.pythonhosted.org/packages/source/p/pyasn1-modules/pyasn1-modules-%{V_pyasn1_modules}.tar.gz
@@ -89,7 +89,7 @@ PreReq:       python::with_ctypes = yes
     prog python-crypto:pyopenssl = {
         version   = %{V_pyopenssl}
         url       = https://pypi.python.org/pypi/pyOpenSSL/
-        regex     = pyOpenSSL-(__VER__)\.tar\.gz
+        regex     = pyopenssl-(__VER__)\.tar\.gz
     }
     prog python-crypto:cryptography = {
         version   = %{V_cryptography}
@@ -173,7 +173,7 @@ PreReq:       python::with_ctypes = yes
     #           --no-deps \
     #           .
     #   ) || exit $?
-    ( cd pyOpenSSL-%{V_pyopenssl}
+    ( cd pyopenssl-%{V_pyopenssl}
       %{l_prefix}/bin/python setup.py build_ext \
           %{l_cppflags openssl .} %{l_ldflags}
       %{l_prefix}/bin/python setup.py install \
