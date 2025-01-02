@@ -38,10 +38,11 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20250101
+Release:      20250102
 
 #   list of sources
 Source0:      https://cache.ruby-lang.org/pub/ruby/%{V_major}/ruby-%{V_dist}.tar.gz
+Patch0:       ruby.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
@@ -64,6 +65,7 @@ PreReq:       ncurses, openssl, readline, zlib
 
 %prep
     %setup -q -n ruby-%{V_subdir}
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
