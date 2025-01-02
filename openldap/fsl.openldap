@@ -8,7 +8,7 @@ ident (slap.*)/.+ q{
     )
     -> {
         debug: file(
-            path="@l_prefix@/var/openldap/openldap.log",
+            path="@l_prefix@/var/openldap/log/openldap.log",
             perm=0644
         )
     }

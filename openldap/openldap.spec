@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        LDAP
 License:      BSD-style
-Version:      2.4.58
-Release:      20210317
+Version:      2.6.8
+Release:      20250102
 
 #   package options
 %option       with_server   yes
@@ -103,7 +103,7 @@ PreReq:       ODBC
 
 %build
     #   configuration: standard build flags
-    export CC="%{l_cc}"
+    export CC="%{l_cc} -pthread"
     export CFLAGS="%{l_cflags -O}"
     export CPPFLAGS="%{l_cppflags}"
     export LDFLAGS="%{l_ldflags}"
@@ -118,7 +118,8 @@ PreReq:       ODBC
     ARGS="$ARGS --with-tls"
     ARGS="$ARGS --without-fetch"
     ARGS="$ARGS --disable-dynamic"
-    ARGS="$ARGS --disable-shared"
+    ARGS="$ARGS --enable-static"
+    ARGS="$ARGS --enable-shared"
 %if "%{with_server}" == "yes"
     ARGS="$ARGS --enable-slapd"
     ARGS="$ARGS --disable-modules"
@@ -133,7 +134,7 @@ PreReq:       ODBC
     ARGS="$ARGS --enable-null"
     ARGS="$ARGS --enable-shell"
     ARGS="$ARGS --enable-proxycache"
-    ARGS="$ARGS --disable-mdb"
+    ARGS="$ARGS --enable-mdb"
 %else
     ARGS="$ARGS --disable-slapd"
     ARGS="$ARGS --disable-modules"
@@ -220,16 +221,15 @@ PreReq:       ODBC
     #   install toolkit
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
 
+    #   create runtime directories
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/var/openldap/data \
+        $RPM_BUILD_ROOT%{l_prefix}/var/openldap/log \
+        $RPM_BUILD_ROOT%{l_prefix}/var/openldap/run
+
     #   post adjustment: remove extra files
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/*.default
     rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/*/*.default
-
-    #   post adjustment: move files
-    rm -f $RPM_BUILD_ROOT%{l_prefix}/etc/openldap/DB_CONFIG.example
-%if "%{with_server}" == "yes"
-    mv  $RPM_BUILD_ROOT%{l_prefix}/var/openldap/openldap-data/DB_CONFIG.example \
-        $RPM_BUILD_ROOT%{l_prefix}/var/openldap/openldap-data/DB_CONFIG
-%endif
 
     #   post adjustment: enable and correct slapd.pid
 %if "%{with_server}" == "yes"
@@ -324,7 +324,7 @@ PreReq:       ODBC
 %if "%{with_server}" == "yes"
     [ $1 -eq 0 ] || exit 0
     %{l_rc} openldap stop 2>/dev/null
-    rm -f $RPM_INSTALL_PREFIX/var/openldap/openldap.log* >/dev/null 2>&1 || true
+    rm -f $RPM_INSTALL_PREFIX/var/openldap/log/openldap.log* >/dev/null 2>&1 || true
     exit 0
 %endif
 
