@@ -25,10 +25,10 @@
 %define       V_python         3.12
 %define       V_utils          1.0.2
 %define       V_zope_component 6.0
-%define       V_zope_interface 7.0.3
+%define       V_zope_interface 7.2
 %define       V_zope_event     5.0
-%define       V_zope_hookable  6.0
-%define       V_attrs          24.2.0
+%define       V_zope_hookable  7.0
+%define       V_attrs          24.3.0
 %define       V_constantly     23.10.4
 %define       V_automat        22.10.0
 %define       V_monk           0.13.2
@@ -45,14 +45,14 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240829
+Release:      20250102
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/u/utils/utils-%{V_utils}.tar.gz
 Source1:      https://files.pythonhosted.org/packages/source/z/zope.component/zope.component-%{V_zope_component}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/z/zope.interface/zope.interface-%{V_zope_interface}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/z/zope.event/zope.event-%{V_zope_event}.tar.gz
-Source4:      https://files.pythonhosted.org/packages/source/z/zope.hookable/zope.hookable-%{V_zope_hookable}.tar.gz
+Source4:      https://files.pythonhosted.org/packages/source/z/zope.hookable/zope_hookable-%{V_zope_hookable}.tar.gz
 Source5:      https://files.pythonhosted.org/packages/source/a/attrs/attrs-%{V_attrs}.tar.gz
 Source6:      https://files.pythonhosted.org/packages/source/c/constantly/constantly-%{V_constantly}.tar.gz
 Source7:      https://files.pythonhosted.org/packages/source/A/Automat/Automat-%{V_automat}.tar.gz
@@ -91,7 +91,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     prog python-util:zope_hookable = {
         version   = %{V_zope_hookable}
         url       = https://pypi.python.org/pypi/zope.hookable
-        regex     = zope.hookable-(__VER__)\.tar\.gz
+        regex     = zope_hookable-(__VER__)\.tar\.gz
     }
     prog python-util:attrs = {
         version   = %{V_attrs}
@@ -159,7 +159,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
-    ( cd zope.hookable-%{V_zope_hookable}
+    ( cd zope_hookable-%{V_zope_hookable}
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
