@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      MIT
-Version:      0.20.14
-Release:      20241226
+Version:      0.20.15
+Release:      20250102
 
 #   list of sources
 Source0:      https://github.com/eza-community/eza/archive/refs/tags/v%{version}.tar.gz
