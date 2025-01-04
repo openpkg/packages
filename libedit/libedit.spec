@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_main   3.1
-%define       V_snap   20240808
-%define       V_subdir 20240808
+%define       V_snap   20250104
+%define       V_subdir 20250104
 
 #   package information
 Name:         libedit
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Terminal
 License:      BSD
 Version:      %{V_main}.%{V_snap}
-Release:      20240809
+Release:      20250104
 
 #   list of sources
 Source0:      http://www.thrysoee.dk/editline/libedit-%{V_snap}-%{V_main}.tar.gz
