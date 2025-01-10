@@ -22,10 +22,10 @@ Index: C-Scan-0.74/Makefile.PL
      'PREREQ_PM' => {'Data::Flow' => 0.05},
  );
 +
-Index: Config-General-2.65/Makefile.PL
---- Config-General-2.65/Makefile.PL.orig	2024-06-22 12:03:49.984618000 +0200
-+++ Config-General-2.65/Makefile.PL	2024-06-22 12:03:49.985802000 +0200
-@@ -28,3 +28,4 @@
+Index: Config-General-2.67/Makefile.PL
+--- Config-General-2.67/Makefile.PL.orig	2024-06-22 12:03:49.984618000 +0200
++++ Config-General-2.67/Makefile.PL	2024-06-22 12:03:49.985802000 +0200
+@@ -28,3 +28,4 @7
                ($ExtUtils::MakeMaker::VERSION ge '6.31'?
                 ('LICENSE' => 'artistic_2', ) : ()),
               );
