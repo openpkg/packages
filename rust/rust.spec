@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 1.83.0
-%define       V_dist 1.83.0
+%define       V_opkg 1.84.0
+%define       V_dist 1.84.0
 
 #   package information
 Name:         rust
@@ -36,12 +36,13 @@ Class:        EVAL
 Group:        Language
 License:      MIT/Apache
 Version:      %{V_opkg}
-Release:      20241206
+Release:      20250112
 
 #   list of sources
 Source0:      https://static.rust-lang.org/dist/rust-%{V_dist}-x86_64-unknown-linux-gnu.tar.xz
 Source1:      https://static.rust-lang.org/dist/rust-%{V_dist}-x86_64-unknown-freebsd.tar.xz
-Source2:      https://static.rust-lang.org/dist/rust-std-%{V_dist}-wasm32-wasi.tar.xz
+Source2:      https://static.rust-lang.org/dist/rust-std-%{V_dist}-wasm32-wasip1.tar.xz
+Source3:      https://static.rust-lang.org/dist/rust-std-%{V_dist}-wasm32-wasip2.tar.xz
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -68,6 +69,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
     %{l_xz} -d -c $tarball | %{l_tar} xf -
     mv rust-*/* .
     %{l_xz} -d -c %{SOURCE2} | %{l_tar} xf -
+    %{l_xz} -d -c %{SOURCE3} | %{l_tar} xf -
 
 %build
 
@@ -75,7 +77,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
     %{l_bash} ./install.sh \
         --destdir=$RPM_BUILD_ROOT \
         --prefix=%{l_prefix}
-    (   cd rust-std-%{V_dist}-wasm32-wasi
+    (   cd rust-std-%{V_dist}-wasm32-wasip1
+        %{l_bash} ./install.sh \
+            --destdir=$RPM_BUILD_ROOT \
+            --prefix=%{l_prefix}
+    ) || exit $?
+    (   cd rust-std-%{V_dist}-wasm32-wasip2
         %{l_bash} ./install.sh \
             --destdir=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
