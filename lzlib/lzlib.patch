@@ -1,10 +1,10 @@
 Index: Makefile.in
---- Makefile.in.orig	2014-10-08 23:16:31.026800000 +0200
-+++ Makefile.in	2014-10-09 08:36:25.390242258 +0200
-@@ -87,7 +87,7 @@
+--- Makefile.in.orig	2025-01-14 23:33:36.700991000 +0100
++++ Makefile.in	2025-01-14 23:33:53.113385000 +0100
+@@ -115,7 +115,7 @@
+ 	  $(INSTALL_DATA) ./lib$(libname).a "$(DESTDIR)$(libdir)/lib$(libname).a" ; \
  	fi
- 	if [ -n "$(progname_shared)" ] ; then \
- 	  $(INSTALL_PROGRAM) ./lib$(libname).so.$(pkgversion) "$(DESTDIR)$(libdir)/lib$(libname).so.$(pkgversion)" ; \
+ 	if [ -n "$(libname_shared)" ] ; then \
 -	  if [ -e "$(DESTDIR)$(libdir)/lib$(libname).so.$(soversion)" ] ; then \
 +	  if [ -f "$(DESTDIR)$(libdir)/lib$(libname).so.$(soversion)" ] ; then \
  	    run_ldconfig=no ; \
