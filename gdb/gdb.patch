@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2018-01-31 04:00:45.000000000 +0100
-+++ Makefile.in	2018-01-31 08:32:21.573999000 +0100
-@@ -718,10 +718,6 @@
+--- Makefile.in.orig	2025-01-18 10:45:28.000000000 +0100
++++ Makefile.in	2025-01-19 16:02:27.938486000 +0100
+@@ -853,10 +853,6 @@
  	"CXX_FOR_BUILD=$(CXX_FOR_BUILD)" \
  	"EXPECT=$(EXPECT)" \
  	"FLEX=$(FLEX)" \
@@ -13,14 +13,20 @@ Index: Makefile.in
  	"LEX=$(LEX)" \
  	"M4=$(M4)" \
 Index: gdb/configure
---- gdb/configure.orig	2018-01-31 08:32:21.576965000 +0100
-+++ gdb/configure	2018-01-31 08:36:23.701664000 +0100
-@@ -12076,7 +12076,7 @@
- done
+--- gdb/configure.orig	2025-01-19 16:02:27.945115000 +0100
++++ gdb/configure	2025-01-19 16:05:47.030973000 +0100
+@@ -29241,12 +29241,12 @@
  
  
--for ac_header in curses.h cursesX.h ncurses.h ncursesw/ncurses.h ncurses/ncurses.h ncurses/term.h
-+for ac_header in ncurses.h ncursesw/ncurses.h ncurses/ncurses.h ncurses/term.h curses.h cursesX.h
+ for ac_header in  \
+-  curses.h \
+-  cursesX.h \
+   ncurses.h \
+   ncurses/ncurses.h \
+   ncurses/term.h \
+   ncursesw/ncurses.h \
++  curses.h \
++  cursesX.h \
+ 
  do :
    as_ac_Header=`$as_echo "ac_cv_header_$ac_header" | $as_tr_sh`
- ac_fn_c_check_header_mongrel "$LINENO" "$ac_header" "$as_ac_Header" "$ac_includes_default"
