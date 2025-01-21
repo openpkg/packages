@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       20.18.1
-%define       V_dist       20.18.1
+%define       V_opkg       20.18.2
+%define       V_dist       20.18.2
 
 #   package information
 Name:         node
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20241121
+Release:      20250121
 
 #   package options
 %option       with_icu   yes
