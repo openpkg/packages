@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_major  3.31
-%define       V_opkg   3.31.4
-%define       V_dist   3.31.4
+%define       V_opkg   3.31.5
+%define       V_dist   3.31.5
 
 #   package information
 Name:         cmake
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Building
 License:      MIT-style
 Version:      %{V_opkg}
-Release:      20250111
+Release:      20250123
 
 #   list of sources
 Source0:      https://cmake.org/files/v%{V_major}/cmake-%{V_dist}.tar.gz
