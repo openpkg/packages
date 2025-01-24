@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_major       2.3
-%define       V_minor       21
-%define       V_pigeonhole  0.5.21
+%define       V_major       2.4
+%define       V_minor       0
+%define       V_pigeonhole  0.5.21.1
 
 #   package information
 Name:         dovecot
@@ -37,7 +37,7 @@ Class:        PLUS
 Group:        Mail
 License:      MIT+LGPL
 Version:      %{V_major}.%{V_minor}
-Release:      20230915
+Release:      20250124
 
 #   package options
 %option       with_fsl          yes
@@ -51,7 +51,7 @@ Release:      20230915
 
 #   list of sources
 Source0:      https://dovecot.org/releases/%{V_major}/dovecot-%{V_major}.%{V_minor}.tar.gz
-Source1:      https://pigeonhole.dovecot.org/releases/%{V_major}/dovecot-%{V_major}-pigeonhole-%{V_pigeonhole}.tar.gz
+Source1:      https://pigeonhole.dovecot.org/releases/%{V_major}/dovecot-pigeonhole-%{V_major}.%{V_minor}.tar.gz
 Source2:      fsl.dovecot
 Source3:      rc.dovecot
 Source4:      dovecot.conf
@@ -183,6 +183,7 @@ PreReq:       libsodium
 %endif
 %else
         --without-sql \
+        --without-lua \
         --without-mysql \
         --without-pgsql \
         --without-sqlite \
