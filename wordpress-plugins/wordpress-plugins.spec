@@ -35,7 +35,7 @@
 %define       V_plugin_peterantispam       3.2.2
 %define       V_plugin_cumulus             1.23
 %define       V_plugin_optimize            3.8.0
-%define       V_plugin_dlmanager           3.3.06
+%define       V_plugin_dlmanager           3.3.07
 %define       V_plugin_duplicatepost       4.5
 %define       V_plugin_tablepress          3.0.2
 %define       V_plugin_breadcrumbnavxt     7.4.1
@@ -58,7 +58,7 @@
 %define       V_plugin_wordpressimporter   0.8.3
 %define       V_plugin_metaslider          3.94.0
 %define       V_plugin_wpseo               24.3
-%define       V_plugin_wpsso               18.19.0
+%define       V_plugin_wpsso               18.19.1
 %define       V_plugin_contactform7        6.0.3
 %define       V_plugin_yarpp               5.30.11
 %define       V_plugin_gdpr_core           2.1.1
