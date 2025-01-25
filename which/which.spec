@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        ShellUtils
 License:      GPL
-Version:      2.21
-Release:      20150326
+Version:      2.22
+Release:      20250125
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/which/which-%{version}.tar.gz
