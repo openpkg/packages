@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base 4.55.7
-%define       V_snap 20250130
+%define       V_base 4.55.8
+%define       V_snap 20250131
 
 #   package information
 Name:         fonttools
