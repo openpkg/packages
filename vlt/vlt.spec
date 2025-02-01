@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_vlt      0.0.0
-%define       V_vlt_date 20250113
-%define       V_vlt_dist 0.0.0-0.1733957343934-20250113
+%define       V_vlt_date 20250201
+%define       V_vlt_dist 0.0.0-0.1738343208096-20250201
 
 #   package information
 Name:         vlt
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Development
 License:      MIT
 Version:      %{V_vlt}.%{V_vlt_date}
-Release:      20250113
+Release:      20250201
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vlt/vlt-%{V_vlt_dist}.tar.gz
