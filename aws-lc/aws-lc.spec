@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      OpenSSL/Apache
-Version:      1.43.0
-Release:      20250123
+Version:      1.44.0
+Release:      20250201
 
 #   list of sources
 Source0:      https://github.com/aws/aws-lc/archive/refs/tags/v%{version}.tar.gz
