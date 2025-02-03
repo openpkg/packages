@@ -1,6 +1,6 @@
 Index: lib/c-stack.c
---- lib/c-stack.c.orig	2021-08-02 08:00:29.542721000 +0200
-+++ lib/c-stack.c	2021-08-02 08:00:53.428943000 +0200
+--- lib/c-stack.c.orig	2025-01-02 03:33:12.000000000 +0100
++++ lib/c-stack.c	2025-02-03 23:28:26.865087000 +0100
 @@ -35,6 +35,10 @@
  
  #include <config.h>
@@ -13,9 +13,9 @@ Index: lib/c-stack.c
  
  #include <errno.h>
 Index: man/Makefile.in
---- man/Makefile.in.orig	2021-08-02 03:20:12.000000000 +0200
-+++ man/Makefile.in	2021-08-02 08:01:12.715884000 +0200
-@@ -1779,21 +1779,6 @@
+--- man/Makefile.in.orig	2025-02-03 03:15:12.000000000 +0100
++++ man/Makefile.in	2025-02-03 23:32:45.140511000 +0100
+@@ -2506,22 +2506,6 @@
  
  .PRECIOUS: Makefile
  
@@ -29,17 +29,18 @@ Index: man/Makefile.in
 -	$(AM_V_GEN)base=`expr $@ : '\(.*\).1'`				\
 -	  && test -x $(bin_dir)/$$base					\
 -	  && (echo '[NAME]'						\
--              && sed 's@/\* *@@; s/-/\\-/;s/^GNU //; q' $S/$$base.c)	\
+-	      && sed 's@/\* *@@; s/-/\\-/;s/^GNU //; q' $S/$$base.c)	\
 -	     | PATH="$(bin_dir)$(PATH_SEPARATOR)$$PATH"			\
 -	       $(srcdir)/help2man -i - -i $(srcdir)/$$base.x		\
--		 -S '$(PACKAGE) $(VERSION)' $$base > $@-t && mv $@-t $@
+-		 -S '$(PACKAGE) $(VERSION)' $$base > $$base.1-t		\
+-	  && mv $$base.1-t $(srcdir)/$$base.1
 -
  # Tell versions [3.59,3.63) of GNU make to not export all variables.
  # Otherwise a system limit (for SysV at least) may be exceeded.
  .NOEXPORT:
 Index: man/diff3.1
---- man/diff3.1.orig	2021-08-02 03:56:25.000000000 +0200
-+++ man/diff3.1	2021-08-02 08:00:30.253323000 +0200
+--- man/diff3.1.orig	2025-02-03 05:49:54.000000000 +0100
++++ man/diff3.1	2025-02-03 23:32:14.095503000 +0100
 @@ -39,6 +39,9 @@
  \fB\-a\fR, \fB\-\-text\fR
  treat all files as text
@@ -51,9 +52,9 @@ Index: man/diff3.1
  strip trailing carriage return on input
  .TP
 Index: src/diff3.c
---- src/diff3.c.orig	2021-08-01 19:34:52.000000000 +0200
-+++ src/diff3.c	2021-08-02 08:02:58.687218000 +0200
-@@ -163,6 +163,9 @@
+--- src/diff3.c.orig	2025-01-12 19:27:47.000000000 +0100
++++ src/diff3.c	2025-02-03 23:33:37.996423000 +0100
+@@ -170,6 +170,9 @@
  /* If nonzero, show information for DIFF_2ND diffs.  */
  static bool show_2nd;
  
@@ -63,27 +64,27 @@ Index: src/diff3.c
  /* If nonzero, include ':wq' at the end of the script
     to write out the file being edited.   */
  static bool finalwrite;
-@@ -276,7 +279,7 @@
-   c_stack_action (0);
-   xstdopen ();
+@@ -206,7 +209,7 @@
+   STRIP_TRAILING_CR_OPTION
+ };
  
--  while ((c = getopt_long (argc, argv, "aeimvx3AEL:TX", longopts, 0)) != -1)
-+  while ((c = getopt_long (argc, argv, "aeimvx3AEL:TXO", longopts, 0)) != -1)
-     {
-       switch (c)
-         {
-@@ -313,6 +316,9 @@
-         case 'e':
-           incompat |= 1 << OPTION_e;
-           break;
-+        case 'O':
-+          show_2nd_on_overlap = true;
-+          break;
-         case 'T':
-           initial_tab = true;
-           break;
-@@ -1579,7 +1585,7 @@
-           leading_dot = false;
+-static char const shortopts[] = "aeimvx3AEL:TX";
++static char const shortopts[] = "aeimvx3AEL:TXO";
+ static struct option const longopts[] =
+ {
+   {"diff-program", 1, 0, DIFF_PROGRAM_OPTION},
+@@ -284,6 +287,9 @@
+       case 'T':
+ 	initial_tab = true;
+ 	break;
++	  case 'O':
++	show_2nd_on_overlap = true;
++	break;
+       case STRIP_TRAILING_CR_OPTION:
+ 	strip_trailing_cr = true;
+ 	break;
+@@ -1453,7 +1459,7 @@
+           bool leading_dot = false;
            if (type == DIFF_ALL)
              {
 -              if (show_2nd)
@@ -91,7 +92,7 @@ Index: src/diff3.c
                  {
                    /* Append lines from FILE1.  */
                    fprintf (outputfile, "||||||| %s\n", file1);
-@@ -1718,7 +1724,7 @@
+@@ -1590,7 +1596,7 @@
                          D_RELLEN (b, mapping[FILE0], i), outputfile);
              }
  
