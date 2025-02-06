@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2021-09-13 16:46:32.000000000 +0200
-+++ configure	2021-09-22 20:06:32.477430000 +0200
-@@ -5568,10 +5568,7 @@
+--- configure.orig	2025-02-05 09:05:05.000000000 +0100
++++ configure	2025-02-06 23:03:21.679976000 +0100
+@@ -5660,10 +5660,7 @@
  then :
  
  else $as_nop
@@ -13,7 +13,7 @@ Index: configure
  fi
  
  ac_ext=c
-@@ -23911,7 +23908,7 @@
+@@ -24442,7 +24439,7 @@
    printf %s "(cached) " >&6
  else $as_nop
    ac_check_lib_save_LIBS=$LIBS
@@ -22,7 +22,7 @@ Index: configure
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -23946,7 +23943,7 @@
+@@ -24477,7 +24474,7 @@
  #define `printf "%s\n" "HAVE_LIB"$LDAPLIBNAME"" | $as_tr_cpp` 1
  _ACEOF
  
@@ -31,20 +31,11 @@ Index: configure
  
  else $as_nop
  
-@@ -45099,7 +45096,7 @@
-             want_thres="no"
-       ;;
-     *)
--            want_thres="yes"
-+            want_thres="$OPT_THRES"
-       ;;
-   esac
-   { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $want_thres" >&5
 Index: lib/vtls/openssl.c
---- lib/vtls/openssl.c.orig	2021-09-11 23:46:15.000000000 +0200
-+++ lib/vtls/openssl.c	2021-09-22 20:04:36.092462000 +0200
-@@ -111,6 +111,9 @@
- #ifdef USE_OPENSSL_ENGINE
+--- lib/vtls/openssl.c.orig	2025-02-05 09:05:05.000000000 +0100
++++ lib/vtls/openssl.c	2025-02-06 23:03:21.681019000 +0100
+@@ -134,6 +134,9 @@
+ #if defined(USE_OPENSSL_ENGINE) || defined(OPENSSL_HAS_PROVIDERS)
  #include <openssl/ui.h>
  #endif
 +#if defined(HAVE_ENGINE_LOAD_BUILTIN_ENGINES)
