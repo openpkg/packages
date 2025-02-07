@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      ISC
-Version:      5.6
-Release:      20240704
+Version:      5.7
+Release:      20250207
 
 #   list of sources
 Source0:      http://eradman.com/entrproject/code/entr-%{version}.tar.gz
