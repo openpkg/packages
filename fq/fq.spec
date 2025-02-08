@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_fq_base  0.13.0
-%define       V_fq_snap  20240922
+%define       V_fq_base  0.14.0
+%define       V_fq_snap  20250209
 
 #   package information
 Name:         fq
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      %{V_fq_base}.%{V_fq_snap}
-Release:      20240922
+Release:      20250209
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/fq/fq-%{V_fq_snap}.tar.xz
