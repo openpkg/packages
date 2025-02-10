@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      GPL
-Version:      1.5.0
-Release:      20250127
+Version:      1.5.1
+Release:      20250210
 
 #   list of sources
 Source0:      https://rsnapshot.org/downloads/rsnapshot-%{version}.tar.gz
@@ -58,7 +58,7 @@ PreReq:       perl, rsync
     }
 
 %prep
-    %setup -q -n dist/rsnapshot-%{version}
+    %setup -q
 
 %build
     ./configure \
