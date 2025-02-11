@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_npm     11.1.0
-%define       V_node22  22.13.1
+%define       V_node22  22.14.0
 %define       V_node20  20.18.3
 %define       V_node18  18.20.6
 %define       V_node16  16.20.2
