@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      LGPL
-Version:      26.1.1
-Release:      20250206
+Version:      26.1.2
+Release:      20250211
 
 #   list of sources
 Source0:      https://github.com/keycloak/keycloak/releases/download/%{version}/keycloak-%{version}.tar.gz
