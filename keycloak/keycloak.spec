@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Database
 License:      LGPL
 Version:      26.1.2
-Release:      20250211
+Release:      20250212
 
 #   list of sources
 Source0:      https://github.com/keycloak/keycloak/releases/download/%{version}/keycloak-%{version}.tar.gz
