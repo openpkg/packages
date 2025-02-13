@@ -1,12 +1,11 @@
 Index: Makefile.in
---- Makefile.in.orig	2022-09-09 19:55:25.202562000 +0200
-+++ Makefile.in	2022-09-09 19:58:28.798055000 +0200
-@@ -407,8 +407,7 @@
+--- Makefile.in.orig	2025-02-13 10:58:12.572704000 +0100
++++ Makefile.in	2025-02-13 11:54:45.396183000 +0100
+@@ -402,7 +402,7 @@
  top_builddir = @top_builddir@
  top_srcdir = @top_srcdir@
  ACLOCAL_AMFLAGS = -I m4
--SUBDIRS = doc include m4 man src test microbench oss-fuzz \
--	$(am__append_1)
+-SUBDIRS = doc include m4 man src test oss-fuzz $(am__append_1)
 +SUBDIRS = doc include m4 man src
  EXTRA_DIST = \
  	CMakeLists.txt \
