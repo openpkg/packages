@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_skopeo_base 1.17.0
-%define       V_skopeo_snap 20241115
+%define       V_skopeo_base 1.18.0
+%define       V_skopeo_snap 20250213
 
 #   package information
 Name:         skopeo
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Web
 License:      Apache
 Version:      %{V_skopeo_base}.%{V_skopeo_snap}
-Release:      20241115
+Release:      20250213
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/skopeo/skopeo-%{V_skopeo_snap}.tar.xz
