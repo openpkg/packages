@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.12.3
-%define       V_dist  20220403
+%define       V_opkg  0.12.4
+%define       V_dist  20250216
 
 #   package information
 Name:         remco
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20220403
+Release:      20250216
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/remco/remco-%{V_dist}.tar.xz
@@ -56,7 +56,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog remco:release = {
         version   = %{V_opkg}
         url       = https://github.com/HeavyHorst/remco/releases
-        regex     = v(__VER__)\.tar\.gz
+        regex     = tree/v(__VER__)
     }
     prog remco:snapshot = {
         version   = %{V_dist}
