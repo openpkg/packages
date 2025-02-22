@@ -22,9 +22,10 @@
 ##
 
 #   package version
-%define       V_opkg   27.0
-%define       V_real   27.0
-%define       V_subdir 27.0
+%define       V_opkg       27.2
+%define       V_real_src   27.2
+%define       V_real_man   27.0
+%define       V_subdir     27.2
 
 #   package information
 Name:         erlang
@@ -37,14 +38,14 @@ Class:        PLUS
 Group:        Language
 License:      Erlang Public License
 Version:      %{V_opkg}
-Release:      20240520
+Release:      20250223
 
 #   package options
 %option       with_jit no
 
 #   list of sources
-Source0:      http://www.erlang.org/download/otp_src_%{V_real}.tar.gz
-Source1:      http://www.erlang.org/download/otp_doc_man_%{V_real}.tar.gz
+Source0:      http://www.erlang.org/download/otp_src_%{V_real_src}.tar.gz
+Source1:      http://www.erlang.org/download/otp_doc_man_%{V_real_man}.tar.gz
 Patch0:       erlang.patch
 
 #   build information
@@ -61,7 +62,7 @@ PreReq:       openssl
 
 %track
     prog erlang = {
-        version   = %{V_real}
+        version   = %{V_real_src}
         url       = http://www.erlang.org/download/
         regex     = otp_src_(\d+\.\d+)\.tar\.gz
     }
