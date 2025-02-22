@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Networking
 License:      GPL
-Version:      2.5
-Release:      20231230
+Version:      2.6
+Release:      20250222
 
 #   package options
 %option       with_legacy  no
