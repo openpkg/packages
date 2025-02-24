@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Multimedia
 License:      LGPL
 Version:      1.25.90
-Release:      20250224
+Release:      20250225
 
 #   list of sources
 Source0:      https://gstreamer.freedesktop.org/src/gstreamer/gstreamer-%{version}.tar.xz
