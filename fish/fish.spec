@@ -31,14 +31,14 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      GPL
-Version:      3.1.2
-Release:      20220528
+Version:      4.0.0
+Release:      20250301
 
 #   list of sources
-Source0:      https://github.com/fish-shell/fish-shell/releases/download/%{version}/fish-%{version}.tar.gz
+Source0:      https://github.com/fish-shell/fish-shell/releases/download/%{version}/fish-%{version}.tar.xz
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, cmake, make
+BuildPreReq:  OpenPKG, openpkg >= 20160101, rust
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  libexecinfo, ncurses, readline
 PreReq:       libexecinfo, ncurses, readline
@@ -52,35 +52,22 @@ PreReq:       libexecinfo, ncurses, readline
     prog fish = {
         version   = %{version}
         url       = http://fishshell.com/
-        regex     = fish-(__VER__)\.tar\.gz
+        regex     = fish-(__VER__)\.tar\.xz
     }
 
 %prep
     %setup -q
 
 %build
-    cmake \
-        -Wno-dev \
-        -DCMAKE_BUILD_TYPE="Release" \
-        -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
-        -DCMAKE_C_COMPILER="%{l_cc}" \
-        -DCMAKE_CXX_COMPILER="%{l_cxx}" \
-        -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags}" \
-        -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags}" \
-        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
-        .
-    %{l_make} %{l_mflags -O}
+    HOME=`pwd`
+    cargo build --release
 
 %install
-    %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/locale
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/pkgconfig
-    rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/fish/man
-    strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT \
-        '%config %{l_prefix}/etc/fish/*' \
-        %{l_files_std}
+    %{l_shtool} mkdir -f -p -m 755 \
+        $RPM_BUILD_ROOT%{l_prefix}/bin
+    %{l_shtool} install -c -s -m 755 \
+        target/release/fish $RPM_BUILD_ROOT%{l_prefix}/bin/
+    %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
 
