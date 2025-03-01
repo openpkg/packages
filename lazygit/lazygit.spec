@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_lazygit_base  0.47.2
-%define       V_lazygit_snap  20250227
+%define       V_lazygit_base  0.48.0
+%define       V_lazygit_snap  20250301
 
 #   package information
 Name:         lazygit
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      MIT
 Version:      %{V_lazygit_base}.%{V_lazygit_snap}
-Release:      20250227
+Release:      20250301
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/lazygit/lazygit-%{V_lazygit_snap}.tar.xz
