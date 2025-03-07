@@ -32,7 +32,7 @@ Class:        BASE
 Group:        SCM
 License:      GPL
 Version:      2.48.1
-Release:      20250117
+Release:      20250307
 
 #   package options
 %option       with_doc     no
@@ -51,8 +51,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  gcc, make, perl-openpkg
 BuildPreReq:  bash, perl, diffutils
 PreReq:       bash, perl, diffutils
-BuildPreReq:  zlib, openssl, curl, expat, libiconv, pcre2
-PreReq:       zlib, openssl, curl, expat, libiconv, pcre2
+BuildPreReq:  zlib, openssl3, curl, expat, libiconv, pcre2
+PreReq:       zlib, openssl3, curl, expat, libiconv, pcre2
 BuildPreReq:  python
 PreReq:       python
 %if "%{with_doc}" == "yes"
@@ -98,10 +98,10 @@ PreReq:       subversion-perl, perl-sys
     ) >config.mak
     ( echo "ac_cv_header_libintl_h=no"
     ) >config.cache
-    CC="%{l_cc}" \
+    CC="%{l_cc} %{l_cppflags openssl3 .} %{l_ldflags openssl3 .}" \
     CFLAGS="%{l_cflags -O} `curl-config --cflags`" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    CPPFLAGS="%{l_cppflags openssl3 .}" \
+    LDFLAGS="%{l_ldflags openssl3 .}" \
     LIBS="`curl-config --libs` -lssl -lcrypto -lz" \
     ./configure \
         --cache-file=./config.cache \
