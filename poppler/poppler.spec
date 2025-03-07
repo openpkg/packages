@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Postscript
 License:      GPL
-Version:      25.02.0
-Release:      20250204
+Version:      25.03.0
+Release:      20250307
 
 #   package options
 %option       with_svg    no
@@ -86,11 +86,11 @@ PreReq:       gpgme
         -DCMAKE_C_FLAGS="%{l_cflags} %{l_cppflags cairo boost .} -Wno-cast-function-type" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
         -DCMAKE_CXX_FLAGS="%{l_cxxflags} %{l_cppflags boost cairo .} -Wno-cast-function-type" \
-        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags boost .}" \
+        -DCMAKE_CXX_STANDARD_LIBRARIES="-lpixman-1 -lzstd -lnghttp2 -lnghttp3 -lssl -lcrypto" \
+        -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags openssl3 boost .}" \
         -DBUILD_SHARED_LIBS=off \
         -DCAIRO_INCLUDE_DIRS="%{l_prefix}/include/cairo:%{l_prefix}/include/boost:%{l_prefix}/include" \
         -DCAIRO_LIBRARIES="`pkg-config cairo --libs`" \
-        -DCMAKE_CXX_STANDARD_LIBRARIES="-lpixman-1 -lzstd -lnghttp2 -lssl -lcrypto" \
         -DENABLE_BOOST=OFF \
         -DENABLE_LCMS=OFF \
         -DENABLE_NSS3=OFF \
