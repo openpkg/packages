@@ -1,6 +1,6 @@
 Index: client/client_shared.h
---- client/client_shared.h.orig	2024-10-16 21:25:30.000000000 +0200
-+++ client/client_shared.h	2024-10-17 20:15:21.218583000 +0200
+--- client/client_shared.h.orig	2025-03-06 17:25:31.000000000 +0100
++++ client/client_shared.h	2025-03-07 22:34:05.121283000 +0100
 @@ -20,6 +20,7 @@
  #define CLIENT_CONFIG_H
  
@@ -10,9 +10,9 @@ Index: client/client_shared.h
  #ifdef WIN32
  #  include <winsock2.h>
 Index: config.mk
---- config.mk.orig	2024-10-16 21:25:30.000000000 +0200
-+++ config.mk	2024-10-17 20:15:21.218762000 +0200
-@@ -339,15 +339,15 @@
+--- config.mk.orig	2025-03-06 17:25:31.000000000 +0100
++++ config.mk	2025-03-07 22:34:05.121496000 +0100
+@@ -343,15 +343,15 @@
  
  ifeq ($(WITH_WEBSOCKETS),yes)
  	BROKER_CPPFLAGS:=$(BROKER_CPPFLAGS) -DWITH_WEBSOCKETS
@@ -34,8 +34,8 @@ Index: config.mk
  
  ifeq ($(WITH_STRIP),yes)
 Index: lib/CMakeLists.txt
---- lib/CMakeLists.txt.orig	2024-10-16 21:25:30.000000000 +0200
-+++ lib/CMakeLists.txt	2024-10-17 20:17:32.145228000 +0200
+--- lib/CMakeLists.txt.orig	2025-03-06 17:25:31.000000000 +0100
++++ lib/CMakeLists.txt	2025-03-07 22:37:11.878777000 +0100
 @@ -84,42 +84,6 @@
  	endif (ARES_HEADER)
  endif (WITH_SRV)
@@ -45,18 +45,18 @@ Index: lib/CMakeLists.txt
 -	POSITION_INDEPENDENT_CODE 1
 -)
 -
--target_link_libraries(libmosquitto PRIVATE ${LIBRARIES})
--
 -if (WITH_THREADING)
 -	if(WIN32)
--		 target_link_libraries(libmosquitto PRIVATE PThreads4W::PThreads4W)
+-		set (LIBRARIES ${LIBRARIES} PThreads4W::PThreads4W)
 -	else()
 -		set(THREADS_PREFER_PTHREAD_FLAG ON)
 -		find_package(Threads REQUIRED)
 -
--		target_link_libraries(libmosquitto PRIVATE Threads::Threads)
+-		set (LIBRARIES ${LIBRARIES} Threads::Threads)
 -	endif()
 -endif()
+-
+-target_link_libraries(libmosquitto PRIVATE ${LIBRARIES})
 -
 -set_target_properties(libmosquitto PROPERTIES
 -	OUTPUT_NAME mosquitto
@@ -80,8 +80,8 @@ Index: lib/CMakeLists.txt
  	add_library(libmosquitto_static STATIC ${C_SRC})
  	if (WITH_PIC)
 Index: lib/cpp/CMakeLists.txt
---- lib/cpp/CMakeLists.txt.orig	2024-10-16 21:25:30.000000000 +0200
-+++ lib/cpp/CMakeLists.txt	2024-10-17 20:16:44.925211000 +0200
+--- lib/cpp/CMakeLists.txt.orig	2025-03-06 17:25:31.000000000 +0100
++++ lib/cpp/CMakeLists.txt	2025-03-07 22:36:07.807446000 +0100
 @@ -5,20 +5,6 @@
  
  set(CPP_SRC mosquittopp.cpp mosquittopp.h)
@@ -104,8 +104,8 @@ Index: lib/cpp/CMakeLists.txt
  	add_library(mosquittopp_static STATIC
  		${C_SRC}
 Index: lib/mosquitto.c
---- lib/mosquitto.c.orig	2024-10-16 21:25:30.000000000 +0200
-+++ lib/mosquitto.c	2024-10-17 20:16:44.925347000 +0200
+--- lib/mosquitto.c.orig	2025-03-06 17:25:31.000000000 +0100
++++ lib/mosquitto.c	2025-03-07 22:36:07.807648000 +0100
 @@ -18,6 +18,10 @@
  
  #include "config.h"
@@ -118,8 +118,8 @@ Index: lib/mosquitto.c
  #include <signal.h>
  #include <string.h>
 Index: lib/tls_mosq.c
---- lib/tls_mosq.c.orig	2024-10-16 21:25:30.000000000 +0200
-+++ lib/tls_mosq.c	2024-10-17 20:16:44.925458000 +0200
+--- lib/tls_mosq.c.orig	2025-03-06 17:25:31.000000000 +0100
++++ lib/tls_mosq.c	2025-03-07 22:36:07.807832000 +0100
 @@ -26,6 +26,7 @@
  #else
  #  include <arpa/inet.h>
@@ -129,8 +129,8 @@ Index: lib/tls_mosq.c
  #endif
  
 Index: lib/tls_mosq.h
---- lib/tls_mosq.h.orig	2024-10-16 21:25:30.000000000 +0200
-+++ lib/tls_mosq.h	2024-10-17 20:16:44.925538000 +0200
+--- lib/tls_mosq.h.orig	2025-03-06 17:25:31.000000000 +0100
++++ lib/tls_mosq.h	2025-03-07 22:36:07.807969000 +0100
 @@ -29,6 +29,7 @@
  
  #include <openssl/ssl.h>
@@ -140,8 +140,8 @@ Index: lib/tls_mosq.h
  int mosquitto__server_certificate_verify(int preverify_ok, X509_STORE_CTX *ctx);
  int mosquitto__verify_certificate_hostname(X509 *cert, const char *hostname);
 Index: src/CMakeLists.txt
---- src/CMakeLists.txt.orig	2024-10-16 21:25:30.000000000 +0200
-+++ src/CMakeLists.txt	2024-10-17 20:16:44.925668000 +0200
+--- src/CMakeLists.txt.orig	2025-03-06 17:25:31.000000000 +0100
++++ src/CMakeLists.txt	2025-03-07 22:36:07.810949000 +0100
 @@ -180,7 +180,11 @@
      elseif(QNX)
          set(MOSQ_LIBS ${MOSQ_LIBS} m socket)
@@ -172,9 +172,9 @@ Index: src/CMakeLists.txt
  endif (WITH_WEBSOCKETS)
  
 Index: src/conf.c
---- src/conf.c.orig	2024-10-16 21:25:30.000000000 +0200
-+++ src/conf.c	2024-10-17 20:16:44.926073000 +0200
-@@ -1327,7 +1327,7 @@
+--- src/conf.c.orig	2025-03-06 17:25:31.000000000 +0100
++++ src/conf.c	2025-03-07 22:36:07.811512000 +0100
+@@ -1326,7 +1326,7 @@
  				}else if(!strcmp(token, "include_dir")){
  					if(level == 0){
  						/* Only process include_dir from the main config file. */
@@ -184,8 +184,8 @@ Index: src/conf.c
  							log__printf(NULL, MOSQ_LOG_ERR, "Error: Empty include_dir value in configuration.");
  							return 1;
 Index: src/mosquitto.c
---- src/mosquitto.c.orig	2024-10-16 21:25:30.000000000 +0200
-+++ src/mosquitto.c	2024-10-17 20:16:44.926234000 +0200
+--- src/mosquitto.c.orig	2025-03-06 17:25:31.000000000 +0100
++++ src/mosquitto.c	2025-03-07 22:36:07.811752000 +0100
 @@ -18,6 +18,11 @@
  
  #include "config.h"
@@ -216,8 +216,8 @@ Index: src/mosquitto.c
  #  include <systemd/sd-daemon.h>
  #endif
 Index: src/mosquitto_broker_internal.h
---- src/mosquitto_broker_internal.h.orig	2024-10-16 21:25:30.000000000 +0200
-+++ src/mosquitto_broker_internal.h	2024-10-17 20:16:44.926420000 +0200
+--- src/mosquitto_broker_internal.h.orig	2025-03-06 17:25:31.000000000 +0100
++++ src/mosquitto_broker_internal.h	2025-03-07 22:36:07.811995000 +0100
 @@ -22,10 +22,12 @@
  
  #include "config.h"
@@ -233,8 +233,8 @@ Index: src/mosquitto_broker_internal.h
  #  endif
  #endif
 Index: src/signals.c
---- src/signals.c.orig	2024-10-16 21:25:30.000000000 +0200
-+++ src/signals.c	2024-10-17 20:16:44.926511000 +0200
+--- src/signals.c.orig	2025-03-06 17:25:31.000000000 +0100
++++ src/signals.c	2025-03-07 22:36:07.812120000 +0100
 @@ -28,6 +28,8 @@
  #include <stdio.h>
  #include <stdbool.h>
@@ -245,8 +245,8 @@ Index: src/signals.c
  #include "mosquitto_broker_internal.h"
  
 Index: src/websockets.c
---- src/websockets.c.orig	2024-10-16 21:25:30.000000000 +0200
-+++ src/websockets.c	2024-10-17 20:16:44.926661000 +0200
+--- src/websockets.c.orig	2025-03-06 17:25:31.000000000 +0100
++++ src/websockets.c	2025-03-07 22:36:07.812316000 +0100
 @@ -20,6 +20,8 @@
  
  #include "config.h"
