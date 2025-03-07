@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      1.3.0
-Release:      20241206
+Version:      1.3.1
+Release:      20250307
 
 #   list of sources
 Source0:      https://github.com/meetecho/janus-gateway/archive/v%{version}.tar.gz
@@ -44,8 +44,8 @@ Patch0:       janus.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, automake, autoconf, libtool, pkgconfig, gengetopt
 PreReq:       OpenPKG, openpkg >= 20160101, cfssl, mosquitto
-BuildPreReq:  glib, jansson, openssl, zlib, libnice, libconfig, libsrtp, gengetopt, libmicrohttpd, libwebsockets
-PreReq:       glib, jansson, openssl, zlib, libnice, libconfig, libsrtp, gengetopt, libmicrohttpd, libwebsockets
+BuildPreReq:  glib, jansson, openssl3, zlib, libnice, libconfig, libsrtp, gengetopt, libmicrohttpd, libwebsockets
+PreReq:       glib, jansson, openssl3, zlib, libnice, libconfig, libsrtp, gengetopt, libmicrohttpd, libwebsockets
 BuildPreReq:  opus, vorbis-libs, curl, paho, usrsctp, sofia-sip, lua, duktape
 PreReq:       opus, vorbis-libs, curl, paho, usrsctp, sofia-sip, lua, duktape
 
@@ -72,8 +72,8 @@ PreReq:       opus, vorbis-libs, curl, paho, usrsctp, sofia-sip, lua, duktape
     CXX="%{l_cxx}" \
     CFLAGS="%{l_cflags -O}" \
     CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    CPPFLAGS="%{l_cppflags openssl3 .}" \
+    LDFLAGS="%{l_ldflags openssl3 .}" \
     LIBS="-lnice -lgnutls -lcurl -lssl -lcrypto -liconv" \
     %{l_bash} ./configure \
         --prefix=%{l_prefix} \
