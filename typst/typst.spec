@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.13.0
-%define       V_snap  20250219
+%define       V_opkg  0.13.1
+%define       V_snap  20250307
 
 #   package information
 Name:         typst
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20250219
+Release:      20250307
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/typst/typst-%{V_snap}.tar.xz
