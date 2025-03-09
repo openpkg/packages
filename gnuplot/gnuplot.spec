@@ -31,16 +31,18 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Diagram
 License:      GPL
-Version:      6.0.1
-Release:      20240530
+Version:      6.0.2
+Release:      20250309
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/gnuplot/gnuplot-%{version}.tar.gz
 Patch0:       gnuplot.patch
 
 #   build information
-BuildPreReq:  OpenPKG, openpkg >= 20160101, png, zlib, readline, ncurses, texinfo
-PreReq:       OpenPKG, openpkg >= 20160101, png, zlib, readline, ncurses
+BuildPreReq:  OpenPKG, openpkg >= 20160101, texinfo
+PreReq:       OpenPKG, openpkg >= 20160101
+BuildPreReq:  libiconv, freetype, png, bzip2, zlib, readline, ncurses
+PreReq:       libiconv, freetype, png, bzip2, zlib, readline, ncurses
 
 %description
     Gnuplot is a command-driven interactive function plotting program.
@@ -65,7 +67,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, png, zlib, readline, ncurses
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    LIBS="-lz" \
+    LIBS="-liconv -lfreetype -lpng -lbz2 -lz" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
