@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_k9s_base  0.40.7
-%define       V_k9s_snap  20250311
+%define       V_k9s_base  0.40.8
+%define       V_k9s_snap  20250312
 
 #   package information
 Name:         k9s
