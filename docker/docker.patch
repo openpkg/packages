@@ -1,6 +1,6 @@
 Index: src/github.com/docker/cli/cli-plugins/manager/manager_unix.go
---- src/github.com/docker/cli/cli-plugins/manager/manager_unix.go.orig	2024-06-26 15:43:55.616519000 +0200
-+++ src/github.com/docker/cli/cli-plugins/manager/manager_unix.go	2024-06-26 15:50:17.849753000 +0200
+--- src/github.com/docker/cli/cli-plugins/manager/manager_unix.go.orig	2025-03-20 08:31:41.000000000 +0100
++++ src/github.com/docker/cli/cli-plugins/manager/manager_unix.go	2025-03-20 21:46:24.917891000 +0100
 @@ -13,8 +13,5 @@
  //
  // [ConfigFile.CLIPluginsExtraDirs]: https://pkg.go.dev/github.com/docker/cli@v26.1.4+incompatible/cli/config/configfile#ConfigFile.CLIPluginsExtraDirs
@@ -12,8 +12,8 @@ Index: src/github.com/docker/cli/cli-plugins/manager/manager_unix.go
 +	"@l_prefix@/lib/docker/cli-plugins",
  }
 Index: src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go
---- src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go.orig	2024-06-26 15:43:16.000000000 +0200
-+++ src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go	2024-06-26 15:43:55.616686000 +0200
+--- src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go.orig	2025-03-20 08:31:43.000000000 +0100
++++ src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go	2025-03-20 21:46:24.917974000 +0100
 @@ -1,4 +1,4 @@
 -//go:build !windows && !darwin && !linux
 +//go:build !windows && !darwin && !linux && !freebsd
@@ -21,20 +21,20 @@ Index: src/github.com/docker/cli/cli/config/credentials/default_store_unsupporte
  package credentials
  
 Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go
---- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2024-06-26 15:43:16.000000000 +0200
-+++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go	2024-06-26 15:43:55.616792000 +0200
+--- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2025-03-20 21:46:24.918075000 +0100
++++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go	2025-03-20 21:48:01.954212000 +0100
 @@ -79,7 +79,7 @@
- 	s, ok := stat.(*syscall.Stat_t)
- 
- 	if ok {
--		inode = s.Ino
-+		inode = uint64(s.Ino)
+ 		// FIXME(thaJeztah): this should likely return an error; see https://github.com/moby/moby/pull/49493#discussion_r1979152897
+ 		return 0, nil
  	}
+-	return s.Ino, nil
++	return uint64(s.Ino), nil
+ }
  
- 	return
+ func getFileUIDGID(stat interface{}) (idtools.Identity, error) {
 Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go
---- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2024-06-26 15:43:16.000000000 +0200
-+++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go	2024-06-26 15:43:55.616872000 +0200
+--- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2025-03-20 08:32:01.000000000 +0100
++++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go	2025-03-20 21:46:24.918184000 +0100
 @@ -35,7 +35,7 @@
  }
  
