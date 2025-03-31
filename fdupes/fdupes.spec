@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      MIT
-Version:      2.3.2
-Release:      20240715
+Version:      2.4.0
+Release:      20250331
 
 #   list of sources
 Source0:      https://github.com/adrianlopezroche/fdupes/releases/download/v%{version}/fdupes-%{version}.tar.gz
