@@ -1,56 +1,35 @@
 Index: Makefile.in
---- Makefile.in.orig	2012-05-28 19:11:45.000000000 +0200
-+++ Makefile.in	2012-05-29 09:48:13.000000000 +0200
-@@ -1166,7 +1166,7 @@
- top_build_prefix = @top_build_prefix@
- top_builddir = @top_builddir@
+--- Makefile.in.orig	2025-03-31 08:47:38.307492000 +0200
++++ Makefile.in	2025-03-31 08:48:56.421986000 +0200
+@@ -2182,7 +2182,7 @@
  top_srcdir = @top_srcdir@
--SUBDIRS = lib po gl src examples tests doc gltests
-+SUBDIRS = po gl src
- EXTRA_DIST = cfg.mk maint.mk .clcopying
- ACLOCAL_AMFLAGS = -I m4 -I gl/m4 -I lib/m4 -I lib/gl/m4
- DISTCHECK_CONFIGURE_FLAGS = --enable-gtk-doc --disable-obsolete --with-gssapi-impl=no
-Index: src/Makefile.in
---- src/Makefile.in.orig	2012-05-28 19:11:45.000000000 +0200
-+++ src/Makefile.in	2012-05-29 09:48:13.000000000 +0200
-@@ -181,7 +181,7 @@
- 	callbacks.$(OBJEXT)
- gsasl_OBJECTS = $(am_gsasl_OBJECTS)
- am__DEPENDENCIES_1 =
--gsasl_DEPENDENCIES = ../lib/src/libgsasl.la ../gl/libgl.la \
-+gsasl_DEPENDENCIES = ../gl/libgl.la \
- 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
- 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) libgsasl_cmd.la
- DEFAULT_INCLUDES = -I.@am__isrc@ -I$(top_builddir)
-@@ -1156,7 +1156,7 @@
- 	imap.c imap.h smtp.c smtp.h \
- 	callbacks.h callbacks.c internal.h
+ AM_DISTCHECK_CONFIGURE_FLAGS = --enable-gtk-doc --with-gssapi-impl=no
+ ACLOCAL_AMFLAGS = -I m4 -I lib/m4
+-SUBDIRS = lib po gl src examples tests doc
++SUBDIRS = lib po gl src
  
--gsasl_LDADD = ../lib/src/libgsasl.la ../gl/libgl.la \
-+gsasl_LDADD = @LDFLAGS@ @LIBS@ ../gl/libgl.la \
- 	$(LTLIBREADLINE) $(LTLIBGNUTLS) $(LIBSOCKET) $(LTLIBINTL) \
- 	libgsasl_cmd.la
- 
+ # version-stamp
+ EXTRA_DIST = cfg.mk maint.mk CONTRIBUTING.md m4/gnulib-cache.m4 \
 Index: src/callbacks.c
---- src/callbacks.c.orig	2012-05-16 00:35:28.000000000 +0200
-+++ src/callbacks.c	2012-05-29 09:49:34.000000000 +0200
-@@ -83,6 +83,7 @@
-       rc = GSASL_OK;
+--- src/callbacks.c.orig	2025-03-30 20:19:52.000000000 +0200
++++ src/callbacks.c	2025-03-31 08:47:38.307750000 +0200
+@@ -82,6 +82,7 @@
+ 			       args_info.anonymous_token_arg);
        break;
  
 +#ifdef GSASL_CB_TLS_UNIQUE
      case GSASL_CB_TLS_UNIQUE:
        if (!args_info.no_cb_flag && b64cbtlsunique == NULL
  	  && args_info.hostname_arg == NULL)
-@@ -92,6 +93,7 @@
- 	gsasl_property_set (sctx, prop, b64cbtlsunique);
-       rc = GSASL_OK;
+@@ -91,6 +92,7 @@
+       if (!args_info.no_cb_flag && b64cbtlsunique && *b64cbtlsunique)
+ 	rc = gsasl_property_set (sctx, prop, b64cbtlsunique);
        break;
 +#endif
  
-     case GSASL_PASSWORD:
-       if (args_info.password_arg == NULL)
-@@ -227,7 +229,8 @@
+     case GSASL_CB_TLS_EXPORTER:
+       if (!args_info.no_cb_flag && b64cbtlsexporter == NULL
+@@ -236,7 +238,8 @@
        }
        break;
  
@@ -60,7 +39,7 @@ Index: src/callbacks.c
        {
  	const char *url = gsasl_property_get (sctx,
  					      GSASL_OPENID20_REDIRECT_URL);
-@@ -238,6 +241,7 @@
+@@ -247,6 +250,7 @@
  	rc = GSASL_OK;
        }
        break;

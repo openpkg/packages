@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      GPL
-Version:      1.10.0
-Release:      20210101
+Version:      2.2.2
+Release:      20250401
 
 #   package options
 %option       with_kerberos  no
@@ -66,13 +66,6 @@ PreReq:       gcrypt, libgsasl, readline
     %patch -p0
 
 %build
-    mv lib/build-aux .
-    rm -rf lib/*
-    ( echo "#!/bin/sh"
-      echo "true"
-    ) >lib/configure
-    mv build-aux lib/
-    chmod a+x lib/configure
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
@@ -89,7 +82,7 @@ PreReq:       gcrypt, libgsasl, readline
         --without-gnutls \
         --disable-shared \
         --disable-nls
-    %{l_make} %{l_mflags -O}
+    %{l_make} %{l_mflags}
 
 %install
     %{l_make} %{l_mflags} install AM_MAKEFLAGS="DESTDIR=$RPM_BUILD_ROOT"
