@@ -59,7 +59,7 @@
 %define       V_plugin_metaslider          3.97.0
 %define       V_plugin_wpseo               24.8.1
 %define       V_plugin_wpsso               18.20.0
-%define       V_plugin_contactform7        6.0.5
+%define       V_plugin_contactform7        6.0.6
 %define       V_plugin_yarpp               5.30.11
 %define       V_plugin_gdpr_core           2.1.1
 
