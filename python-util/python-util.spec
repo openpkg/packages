@@ -22,15 +22,15 @@
 ##
 
 #   package versions
-%define       V_python         3.12
+%define       V_python         3.13
 %define       V_utils          1.0.2
 %define       V_zope_component 6.0
 %define       V_zope_interface 7.2
 %define       V_zope_event     5.0
 %define       V_zope_hookable  7.0
-%define       V_attrs          24.3.0
+%define       V_attrs          25.3.0
 %define       V_constantly     23.10.4
-%define       V_automat        22.10.0
+%define       V_automat        24.8.1
 %define       V_monk           0.13.2
 %define       V_pluginbase     1.0.1
 
@@ -45,7 +45,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20250102
+Release:      20250410
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/u/utils/utils-%{V_utils}.tar.gz
@@ -55,7 +55,7 @@ Source3:      https://files.pythonhosted.org/packages/source/z/zope.event/zope.e
 Source4:      https://files.pythonhosted.org/packages/source/z/zope.hookable/zope_hookable-%{V_zope_hookable}.tar.gz
 Source5:      https://files.pythonhosted.org/packages/source/a/attrs/attrs-%{V_attrs}.tar.gz
 Source6:      https://files.pythonhosted.org/packages/source/c/constantly/constantly-%{V_constantly}.tar.gz
-Source7:      https://files.pythonhosted.org/packages/source/A/Automat/Automat-%{V_automat}.tar.gz
+Source7:      https://files.pythonhosted.org/packages/source/A/Automat/automat-%{V_automat}.tar.gz
 Source8:      https://files.pythonhosted.org/packages/source/m/monk/monk-%{V_monk}.tar.gz
 Source9:      https://files.pythonhosted.org/packages/source/p/pluginbase/pluginbase-%{V_pluginbase}.tar.gz
 
@@ -106,7 +106,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     prog python-util:automat = {
         version   = %{V_automat}
         url       = https://pypi.python.org/pypi/Automat
-        regex     = Automat-(__VER__)\.tar\.gz
+        regex     = automat-(__VER__)\.tar\.gz
     }
     prog python-util:monk = {
         version   = %{V_monk}
@@ -180,11 +180,14 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
-    ( cd Automat-%{V_automat}
-      %{l_prefix}/bin/python \
-          setup.py install \
+    ( cd automat-%{V_automat}
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd monk-%{V_monk}
       %{l_prefix}/bin/python \
