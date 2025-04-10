@@ -22,10 +22,10 @@
 ##
 
 #   package versions
-%define       V_python         3.12
+%define       V_python         3.13
 %define       V_pycparser      2.22
 %define       V_configargparse 1.7
-%define       V_click          8.1.7
+%define       V_click          8.1.8
 %define       V_argh           0.31.3
 %define       V_confu          1.9.0
 %define       V_parse          1.20.2
@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240714
+Release:      20250410
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pycparser/pycparser-%{V_pycparser}.tar.gz
@@ -123,10 +123,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}, python-setup
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd click-%{V_click}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd argh-%{V_argh}
       HOME=`pwd` %{l_prefix}/bin/python \
