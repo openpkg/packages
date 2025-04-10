@@ -1,7 +1,7 @@
 Index: Modules/Compiler/GNU.cmake
---- Modules/Compiler/GNU.cmake.orig	2024-04-05 00:05:10.462868000 +0200
-+++ Modules/Compiler/GNU.cmake	2024-04-05 00:08:00.615047000 +0200
-@@ -109,8 +109,8 @@
+--- Modules/Compiler/GNU.cmake.orig	2025-04-10 16:58:22.000000000 +0200
++++ Modules/Compiler/GNU.cmake	2025-04-10 21:47:01.585027000 +0200
+@@ -57,8 +57,8 @@
    # Initial configuration flags.
    string(APPEND CMAKE_${lang}_FLAGS_INIT " ")
    string(APPEND CMAKE_${lang}_FLAGS_DEBUG_INIT " -g")
@@ -13,23 +13,23 @@ Index: Modules/Compiler/GNU.cmake
    if(NOT "x${lang}" STREQUAL "xFortran")
      string(APPEND CMAKE_${lang}_FLAGS_MINSIZEREL_INIT " -DNDEBUG")
 Index: Source/cmGlobalNinjaGenerator.cxx
---- Source/cmGlobalNinjaGenerator.cxx.orig	2024-04-03 17:45:14.000000000 +0200
-+++ Source/cmGlobalNinjaGenerator.cxx	2024-04-05 00:05:10.463429000 +0200
-@@ -1,5 +1,11 @@
- /* Distributed under the OSI-approved BSD 3-Clause License.  See accompanying
-    file Copyright.txt or https://cmake.org/licensing for details.  */
-+
+--- Source/cmGlobalNinjaGenerator.cxx.orig	2025-04-10 21:47:01.585471000 +0200
++++ Source/cmGlobalNinjaGenerator.cxx	2025-04-10 21:49:07.807808000 +0200
+@@ -2,6 +2,11 @@
+    file LICENSE.rst or https://cmake.org/licensing for details.  */
+ #include "cmGlobalNinjaGenerator.h"
+ 
 +#include <stdio.h>
 +#include <stdlib.h>
 +#include <sys/types.h>
 +#include <sys/stat.h>
 +
- #include "cmGlobalNinjaGenerator.h"
- 
  #include <algorithm>
+ #include <cassert>
+ #include <cctype>
 Index: Source/kwsys/Encoding.h.in
---- Source/kwsys/Encoding.h.in.orig	2024-04-03 17:45:14.000000000 +0200
-+++ Source/kwsys/Encoding.h.in	2024-04-05 00:05:10.463566000 +0200
+--- Source/kwsys/Encoding.h.in.orig	2025-04-10 16:58:22.000000000 +0200
++++ Source/kwsys/Encoding.h.in	2025-04-10 21:47:01.585677000 +0200
 @@ -5,6 +5,7 @@
  
  #include <@KWSYS_NAMESPACE@/Configure.h>
