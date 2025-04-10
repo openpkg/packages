@@ -22,16 +22,16 @@
 ##
 
 #   package versions
-%define       V_python        3.12
+%define       V_python        3.13
 %define       V_cheetah3      3.1.0
 %define       V_genshi        0.7.7
 %define       V_html5lib      1.1
-%define       V_django        5.1a1
+%define       V_django        5.2
 %define       V_meld3         0.6.5
 %define       V_requests      2.32.3
-%define       V_werkzeug      2.2.3
+%define       V_werkzeug      3.1.3
 %define       V_tornado       4.5.1
-%define       V_bottle        0.13.1
+%define       V_bottle        0.13.2
 
 #   package information
 Name:         python-www
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240909
+Release:      20250410
 
 #   list of sources
 Source0:      https://pypi.python.org/packages/source/C/Cheetah3/Cheetah3-%{V_cheetah3}.tar.gz
@@ -53,7 +53,7 @@ Source2:      https://github.com/html5lib/html5lib-python/archive/%{V_html5lib}.
 Source3:      https://github.com/django/django/archive/%{V_django}.tar.gz
 Source4:      http://www.plope.com/software/meld3/meld3-%{V_meld3}.tar.gz
 Source5:      https://files.pythonhosted.org/packages/source/r/requests/requests-%{V_requests}.tar.gz
-Source6:      https://files.pythonhosted.org/packages/source/W/Werkzeug/Werkzeug-%{V_werkzeug}.tar.gz
+Source6:      https://files.pythonhosted.org/packages/source/W/Werkzeug/werkzeug-%{V_werkzeug}.tar.gz
 Source7:      https://pypi.python.org/packages/source/t/tornado/tornado-%{V_tornado}.tar.gz
 Source8:      https://pypi.python.org/packages/source/b/bottle/bottle-%{V_bottle}.tar.gz
 
@@ -98,7 +98,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     prog python-www:werkzeug = {
         version   = %{V_werkzeug}
         url       = https://pypi.python.org/pypi/Werkzeug
-        regex     = Werkzeug-(__VER__)\.tar\.gz
+        regex     = werkzeug-(__VER__)\.tar\.gz
     }
     prog python-www:tornado = {
         version   = %{V_tornado}
@@ -145,10 +145,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd django-%{V_django}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd meld3-%{V_meld3}
       %{l_prefix}/bin/python \
@@ -162,11 +165,14 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
-    ( cd Werkzeug-%{V_werkzeug}
-      %{l_prefix}/bin/python \
-          setup.py install \
+    ( cd werkzeug-%{V_werkzeug}
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd tornado-%{V_tornado}
       %{l_prefix}/bin/python \
