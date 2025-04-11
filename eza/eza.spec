@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      MIT
 Version:      0.20.24
-Release:      20250313
+Release:      20250411
 
 #   list of sources
 Source0:      https://github.com/eza-community/eza/archive/refs/tags/v%{version}.tar.gz
