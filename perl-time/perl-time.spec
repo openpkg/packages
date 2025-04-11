@@ -32,17 +32,17 @@
 %define       V_benchmark_timer         0.7112
 %define       V_time_modules            2013.0912
 %define       V_time_tai64              2.11
-%define       V_datetime_locale         1.42
+%define       V_datetime_locale         1.45
 %define       V_datetime                0.66
-%define       V_datetime_timezone       2.63
+%define       V_datetime_timezone       2.65
 %define       V_datetime_businesshours  2.03
-%define       V_datetime_format_natural 1.18
+%define       V_datetime_format_natural 1.20
 %define       V_datetime_format_mail    0.3001
 %define       V_datetime_format_http    0.43
 %define       V_datetime_format_w3cdtf  0.05
 %define       V_time_piece              1.20
 %define       V_time_duration           1.1
-%define       V_time_progress           2.14
+%define       V_time_progress           2.15
 
 #   package information
 Name:         perl-time
@@ -55,7 +55,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20250101
+Release:      20250411
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/G/GB/GBARR/TimeDate-%{V_time_date}.tar.gz
