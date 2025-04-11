@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base  4.2.1
-%define       V_patch 0
+%define       V_base  4.2.2
+%define       V_patch 00
 
 #   package information
 Name:         mpfr
@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Algorithm
 License:      LGPL
 Version:      %{V_base}.%{V_patch}
-Release:      20230825
+Release:      20250411
 
 #   list of sources
 Source0:      http://www.mpfr.org/mpfr-current/mpfr-%{V_base}.tar.gz
