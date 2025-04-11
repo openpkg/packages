@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_openpkg    1.87.0
-%define       V_dist       1_87_0
+%define       V_openpkg    1.88.0
+%define       V_dist       1_88_0
 
 #   package information
 Name:         boost
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Language
 License:      Boost Software License
 Version:      %{V_openpkg}
-Release:      20241213
+Release:      20250411
 
 #   package options
 %option       with_threads   yes
@@ -48,7 +48,7 @@ Release:      20241213
 %option       with_pch       no
 
 #   list of sources
-Source0:      https://boostorg.jfrog.io/artifactory/main/release/%{V_openpkg}/source/boost_%{V_dist}.tar.gz
+Source0:      https://archives.boost.io/release/%{V_openpkg}/source/boost_%{V_dist}.tar.gz
 Patch0:       boost.patch
 
 #   build information
