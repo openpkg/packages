@@ -47,6 +47,7 @@
 %define       V_module_install           1.14
 %define       V_class_inspector          1.28
 %define       V_file_sharedir            1.03
+%define       V_file_sharedir_install    0.14
 %define       V_cpan                     2.38
 %define       V_cpan_wait                0.27-2
 %define       V_version                  0.9924
@@ -63,7 +64,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20250410
+Release:      20250411
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/F/FL/FLORA/ExtUtils-Depends-%{V_extutils_depends}.tar.gz
@@ -83,12 +84,13 @@ Source13:     http://www.cpan.org/modules/by-module/CPAN/CPAN-WAIT-%{V_cpan_wait
 Source14:     http://www.cpan.org/authors/id/J/JP/JPEACOCK/version-%{V_version}.tar.gz
 Source15:     http://www.cpan.org/authors/id/G/GR/GRICHTER/ExtUtils-XSBuilder-%{V_extutils_xsbuilder}.tar.gz
 Source16:     http://www.cpan.org/authors/id/A/AD/ADAMK/File-ShareDir-%{V_file_sharedir}.tar.gz
-Source17:     http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-Config-%{V_extutils_config}.tar.gz
-Source18:     http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-Helpers-%{V_extutils_helpers}.tar.gz
-Source19:     http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-InstallPaths-%{V_extutils_installpaths}.tar.gz
-Source20:     http://www.cpan.org/authors/id/L/LE/LEONT/Module-Build-Tiny-%{V_module_build_tiny}.tar.gz
-Source21:     http://www.cpan.org/authors/id/B/BI/BINGOS/Module-Install-%{V_module_install}.tar.gz
-Source22:     http://www.cpan.org/authors/id/M/MA/MATTN/Devel-CheckLib-%{V_devel_checklib}.tar.gz
+Source17:     http://www.cpan.org/authors/id/E/ET/ETHER/File-ShareDir-Install-%{V_file_sharedir_install}.tar.gz
+Source18:     http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-Config-%{V_extutils_config}.tar.gz
+Source19:     http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-Helpers-%{V_extutils_helpers}.tar.gz
+Source20:     http://www.cpan.org/authors/id/L/LE/LEONT/ExtUtils-InstallPaths-%{V_extutils_installpaths}.tar.gz
+Source21:     http://www.cpan.org/authors/id/L/LE/LEONT/Module-Build-Tiny-%{V_module_build_tiny}.tar.gz
+Source22:     http://www.cpan.org/authors/id/B/BI/BINGOS/Module-Install-%{V_module_install}.tar.gz
+Source23:     http://www.cpan.org/authors/id/M/MA/MATTN/Devel-CheckLib-%{V_devel_checklib}.tar.gz
 Patch0:       perl-module.patch
 
 #   build information
@@ -116,6 +118,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
     - Module::Install (%{V_module_install})
     - Class::Inspector (%{V_class_inspector})
     - File::ShareDir (%{V_file_sharedir})
+    - File::ShareDir::Install (%{V_file_sharedir_install})
     - CPAN (%{V_cpan})
     - CPAN::WAIT (%{V_cpan_wait})
     - version (%{V_version})
@@ -217,6 +220,11 @@ PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
         url       = http://www.cpan.org/authors/id/A/AD/ADAMK/
         regex     = File-ShareDir-(__VER__)\.tar\.gz
     }
+    prog perl-module:File-ShareDir-Install = {
+        version   = %{V_file_sharedir_install}
+        url       = https://www.cpan.org/authors/id/E/ET/ETHER/
+        regex     = File-ShareDir-Install-(__VER__)\.tar\.gz
+    }
     prog perl-module:CPAN = {
         version   = %{V_cpan}
         url       = http://www.cpan.org/authors/id/A/AN/ANDK/
@@ -262,7 +270,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
     %setup -q -T -D -a 20
     %setup -q -T -D -a 21
     %setup -q -T -D -a 22
-    find . -type f -print | xargs chmod u+w
+    %setup -q -T -D -a 23
     %patch -p0
 
 %build
@@ -292,6 +300,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, perl >= %{V_perl}
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE20} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE21} configure build install
     %{l_prefix}/bin/perl-openpkg -d %{SOURCE22} configure build install
+    %{l_prefix}/bin/perl-openpkg -d %{SOURCE23} configure build install
     %{l_prefix}/bin/perl-openpkg -F perl-openpkg-files fixate cleanup
     rm -f $RPM_BUILD_ROOT%{l_prefix}/bin/{cpan,instmodsh}
     mv  $RPM_BUILD_ROOT%{l_prefix}/bin/scandeps.pl \
