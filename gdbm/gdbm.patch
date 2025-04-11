@@ -1,0 +1,35 @@
+Index: src/lock.c
+--- src/lock.c.orig	2025-03-06 17:24:09.000000000 +0100
++++ src/lock.c	2025-04-11 08:04:24.295473000 +0200
+@@ -79,7 +79,9 @@
+     }
+   else if (errno == EINTR)
+     {
++#ifdef ETIME
+       errno = ETIME;
++#endif
+       return TRY_LOCK_FAIL;
+     }
+ #endif
+@@ -115,8 +117,10 @@
+ 
+       switch (errno)
+ 	{
++#ifdef ETIME
+ 	case EINTR:
+ 	  errno = ETIME;
++#endif
+ 	case EACCES:
+ 	case EAGAIN:
+ 	case EDEADLK:
+@@ -161,8 +165,10 @@
+ 
+   switch (errno)
+     {
++#ifdef ETIME
+     case EINTR:
+       errno = ETIME;
++#endif
+     case EACCES:
+     case EAGAIN:
+     case EDEADLK:
