@@ -1,6 +1,6 @@
 Index: src/github.com/docker/cli/cli-plugins/manager/manager_unix.go
---- src/github.com/docker/cli/cli-plugins/manager/manager_unix.go.orig	2025-03-20 08:31:41.000000000 +0100
-+++ src/github.com/docker/cli/cli-plugins/manager/manager_unix.go	2025-03-20 21:46:24.917891000 +0100
+--- src/github.com/docker/cli/cli-plugins/manager/manager_unix.go.orig	2025-04-17 23:43:19.000000000 +0200
++++ src/github.com/docker/cli/cli-plugins/manager/manager_unix.go	2025-04-17 23:43:47.997063000 +0200
 @@ -13,8 +13,5 @@
  //
  // [ConfigFile.CLIPluginsExtraDirs]: https://pkg.go.dev/github.com/docker/cli@v26.1.4+incompatible/cli/config/configfile#ConfigFile.CLIPluginsExtraDirs
@@ -12,35 +12,11 @@ Index: src/github.com/docker/cli/cli-plugins/manager/manager_unix.go
 +	"@l_prefix@/lib/docker/cli-plugins",
  }
 Index: src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go
---- src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go.orig	2025-03-20 08:31:43.000000000 +0100
-+++ src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go	2025-03-20 21:46:24.917974000 +0100
+--- src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go.orig	2025-04-17 23:43:22.000000000 +0200
++++ src/github.com/docker/cli/cli/config/credentials/default_store_unsupported.go	2025-04-17 23:43:47.997150000 +0200
 @@ -1,4 +1,4 @@
 -//go:build !windows && !darwin && !linux
 +//go:build !windows && !darwin && !linux && !freebsd
  
  package credentials
  
-Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go
---- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go.orig	2025-03-20 21:46:24.918075000 +0100
-+++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/archive_unix.go	2025-03-20 21:48:01.954212000 +0100
-@@ -79,7 +79,7 @@
- 		// FIXME(thaJeztah): this should likely return an error; see https://github.com/moby/moby/pull/49493#discussion_r1979152897
- 		return 0, nil
- 	}
--	return s.Ino, nil
-+	return uint64(s.Ino), nil
- }
- 
- func getFileUIDGID(stat interface{}) (idtools.Identity, error) {
-Index: src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go
---- src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go.orig	2025-03-20 08:32:01.000000000 +0100
-+++ src/github.com/docker/cli/vendor/github.com/docker/docker/pkg/archive/changes_unix.go	2025-03-20 21:46:24.918184000 +0100
-@@ -35,7 +35,7 @@
- }
- 
- func getIno(fi os.FileInfo) uint64 {
--	return fi.Sys().(*syscall.Stat_t).Ino
-+	return uint64(fi.Sys().(*syscall.Stat_t).Ino)
- }
- 
- func hasHardlinks(fi os.FileInfo) bool {
