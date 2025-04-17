@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      4.4.2
-Release:      20241031
+Version:      4.5.0
+Release:      20250417
 
 #   list of sources
 Source0:      http://cran.r-project.org/src/base/R-4/R-%{version}.tar.gz
@@ -74,7 +74,8 @@ PreReq:       readline, png, jpeg, zlib, bzip2, pcre
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    LDFLAGS="%{l_ldflags openssl3 .}" \
+    LIBS="-lssl -lcrypto" \
     ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
