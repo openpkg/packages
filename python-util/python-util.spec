@@ -30,7 +30,7 @@
 %define       V_zope_hookable  7.0
 %define       V_attrs          25.3.0
 %define       V_constantly     23.10.4
-%define       V_automat        24.8.1
+%define       V_automat        25.4.16
 %define       V_monk           0.13.2
 %define       V_pluginbase     1.0.1
 
@@ -45,7 +45,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20250410
+Release:      20250420
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/u/utils/utils-%{V_utils}.tar.gz
