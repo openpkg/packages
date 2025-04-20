@@ -24,7 +24,7 @@
 #   package version
 %define       V_python           3.13
 %define       V_semantic_version 2.10.0
-%define       V_setuptools       78.1.0
+%define       V_setuptools       79.0.0
 %define       V_setuptools_git   1.2
 %define       V_setuptools_rust  1.6.0
 %define       V_pip              25.0.1
