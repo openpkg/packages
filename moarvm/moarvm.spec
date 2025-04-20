@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2025.03
-%define       V_dist  2025.03
+%define       V_opkg  2025.04
+%define       V_dist  2025.04
 
 #   package information
 Name:         moarvm
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20250324
+Release:      20250420
 
 #   list of sources
 Source0:      http://moarvm.com/releases/MoarVM-%{V_dist}.tar.gz
@@ -63,7 +63,7 @@ AutoReqProv:  no
     }
 
 %prep
-    %setup -q -n MoarVM-%{V_dist}0
+    %setup -q -n MoarVM-%{V_dist}
 
 %build
     export CC="%{l_cc}"
