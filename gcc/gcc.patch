@@ -1,6 +1,6 @@
 Index: gcc/config/i386/sol2.h
---- gcc/config/i386/sol2.h.orig	2023-04-26 09:09:39.000000000 +0200
-+++ gcc/config/i386/sol2.h	2023-04-27 22:39:40.245779000 +0200
+--- gcc/config/i386/sol2.h.orig	2025-04-25 10:18:00.000000000 +0200
++++ gcc/config/i386/sol2.h	2025-04-25 16:12:46.398095000 +0200
 @@ -140,6 +140,9 @@
    } while (0)
  #endif
@@ -12,9 +12,9 @@ Index: gcc/config/i386/sol2.h
  #define ASM_OUTPUT_DEF_FROM_DECLS(FILE, DECL, TARGET)	\
    do {							\
 Index: gcc/config/sol2.h
---- gcc/config/sol2.h.orig	2023-04-26 09:09:39.000000000 +0200
-+++ gcc/config/sol2.h	2023-04-27 22:39:40.245941000 +0200
-@@ -415,9 +415,9 @@
+--- gcc/config/sol2.h.orig	2025-04-25 10:18:00.000000000 +0200
++++ gcc/config/sol2.h	2025-04-25 16:12:46.398219000 +0200
+@@ -401,9 +401,9 @@
    "%{h*} %{v:-V} \
     %{!shared:%{!static:%{rdynamic: " RDYNAMIC_SPEC "}}} \
     %{static:-dn -Bstatic} \
@@ -27,8 +27,8 @@ Index: gcc/config/sol2.h
     %{Qy:} %{!Qn:-Qy}"
  
 Index: gcc/system.h
---- gcc/system.h.orig	2023-04-26 09:09:40.000000000 +0200
-+++ gcc/system.h	2023-04-27 22:39:40.246169000 +0200
+--- gcc/system.h.orig	2025-04-25 10:18:01.000000000 +0200
++++ gcc/system.h	2025-04-25 16:12:46.398397000 +0200
 @@ -94,7 +94,7 @@
  #  undef getchar
  #  define getchar() getchar_unlocked ()
@@ -39,9 +39,9 @@ Index: gcc/system.h
  #  define fputc(C, Stream) fputc_unlocked (C, Stream)
  # endif
 Index: libcpp/internal.h
---- libcpp/internal.h.orig	2023-04-26 09:09:42.000000000 +0200
-+++ libcpp/internal.h	2023-04-27 22:39:40.246395000 +0200
-@@ -28,6 +28,7 @@
+--- libcpp/internal.h.orig	2025-04-25 10:18:04.000000000 +0200
++++ libcpp/internal.h	2025-04-25 16:12:46.398533000 +0200
+@@ -29,6 +29,7 @@
  #if HAVE_ICONV
  #include <iconv.h>
  #else
@@ -50,8 +50,8 @@ Index: libcpp/internal.h
  typedef int iconv_t;  /* dummy */
  #endif
 Index: libcpp/system.h
---- libcpp/system.h.orig	2023-04-26 09:09:42.000000000 +0200
-+++ libcpp/system.h	2023-04-27 22:39:40.246549000 +0200
+--- libcpp/system.h.orig	2025-04-25 10:18:04.000000000 +0200
++++ libcpp/system.h	2025-04-25 16:12:46.398636000 +0200
 @@ -90,7 +90,7 @@
  #  undef getchar
  #  define getchar() getchar_unlocked ()
