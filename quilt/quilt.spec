@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Patching
 License:      GPL
-Version:      0.68
-Release:      20240327
+Version:      0.69
+Release:      20250428
 
 #   list of sources
 Source0:      http://download.savannah.gnu.org/releases/quilt/quilt-%{version}.tar.gz
