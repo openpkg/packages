@@ -1,22 +1,23 @@
 Index: Makefile.in
---- Makefile.in.orig	2017-05-15 07:41:14.128442000 +0200
-+++ Makefile.in	2017-05-15 07:44:28.689441000 +0200
-@@ -1,6 +1,6 @@
+--- Makefile.in.orig	2025-04-30 23:03:29.757322000 +0200
++++ Makefile.in	2025-04-30 23:03:47.315848000 +0200
+@@ -19,7 +19,7 @@
+ 
  CC		= @CC@
- DEFS		= @DEFS@ -DPREFIX=\"${prefix}\"
+ DEFS		= @DEFS@ -DPREFIX=\"${prefix}\" -DSYSCONFDIR=\"${etcdir}\"
 -CFLAGS		= @CFLAGS@ $(DEFS) -I@srcdir@ -I.
 +CFLAGS		= @CFLAGS@ @CPPFLAGS@ $(DEFS) -I@srcdir@ -I.
  LDFLAGS		= @LDFLAGS@
  LIBS		= @LIBS@
  EXE		= @EXEEXT@
 Index: log.c
---- log.c.orig	2017-05-14 20:43:44.000000000 +0200
-+++ log.c	2017-05-15 07:41:14.128754000 +0200
-@@ -36,6 +36,7 @@
+--- log.c.orig	2025-04-30 01:11:07.000000000 +0200
++++ log.c	2025-04-30 23:03:29.757454000 +0200
+@@ -37,6 +37,7 @@
  #endif
  #include <sys/types.h>
  #include <unistd.h>
 +#include <limits.h>
  
- int Verbose = 3, Log = STDERR_FILENO, ErrorOccurred = 0, ErrorsFatal = 0;
- extern char *Prefix;
+ verbose_t Verbose = warnings;
+ int Log = STDERR_FILENO, ErrorOccurred = 0, ErrorsFatal = 0;
