@@ -34,9 +34,9 @@ Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Database
-License:      BSD
+License:      AGPL
 Version:      %{V_opkg}
-Release:      20250101
+Release:      20250501
 
 #   package options
 %option       with_cluster  no
