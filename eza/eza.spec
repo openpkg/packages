@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Filesystem
 License:      MIT
-Version:      0.21.2
-Release:      20250425
+Version:      0.21.3
+Release:      20250502
 
 #   list of sources
 Source0:      https://github.com/eza-community/eza/archive/refs/tags/v%{version}.tar.gz
@@ -42,8 +42,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, rust
 PreReq:       OpenPKG, openpkg >= 20160101
 
 %description
-    eza(1) is a modern replacement for the command-line program ls that
-    ships with Unix and Linux operating systems, with more features
+    eza(1) is a modern replacement for the command-line program ls(1)
+    that ships with Unix and Linux operating systems, with more features
     and better defaults. It uses colours to distinguish file types and
     metadata. It knows about symlinks and extended attributes.
 
