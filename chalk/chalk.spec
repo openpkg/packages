@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_chalk      4.1.0
-%define       V_chalk_snap 20201226
+%define       V_chalk      6.0.0
+%define       V_chalk_snap 20250502
 
 #   package information
 Name:         chalk
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Terminal
 License:      MIT
 Version:      %{V_chalk}
-Release:      20201226
+Release:      20250502
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/chalk/chalk-%{V_chalk}-%{V_chalk_snap}.tar.gz
