@@ -1,18 +1,6 @@
-Index: libqpdf/QPDFJob.cc
---- libqpdf/QPDFJob.cc.orig	2025-04-06 15:23:49.000000000 +0200
-+++ libqpdf/QPDFJob.cc	2025-04-11 09:32:15.595736000 +0200
-@@ -123,7 +123,7 @@
-         // Recompress existing jpeg.
-         decode_level = qpdf_dl_all;
-         config = Pl_DCT::make_compress_config(
--            [quality](jpeg_compress_struct* cinfo) { jpeg_set_quality(cinfo, quality, false); });
-+            [quality](jpeg_compress_struct* cinfo) { jpeg_set_quality(cinfo, quality, FALSE); });
-     }
- }
- 
 Index: libqpdf/QUtil.cc
---- libqpdf/QUtil.cc.orig	2025-04-06 15:23:49.000000000 +0200
-+++ libqpdf/QUtil.cc	2025-04-11 09:28:40.603611000 +0200
+--- libqpdf/QUtil.cc.orig	2025-05-04 18:40:46.000000000 +0200
++++ libqpdf/QUtil.cc	2025-05-05 10:43:05.561769000 +0200
 @@ -893,7 +893,7 @@
  # else
      ltime = *localtime(&now);
@@ -23,8 +11,8 @@ Index: libqpdf/QUtil.cc
      int tzoff = -static_cast<int>(ltime.tm_gmtoff / 60);
  # elif HAVE_EXTERN_LONG_TIMEZONE
 Index: libqpdf/qpdf/qpdf-config.h.in
---- libqpdf/qpdf/qpdf-config.h.in.orig	2025-04-06 15:23:49.000000000 +0200
-+++ libqpdf/qpdf/qpdf-config.h.in	2025-04-11 09:28:40.603692000 +0200
+--- libqpdf/qpdf/qpdf-config.h.in.orig	2025-05-04 18:40:46.000000000 +0200
++++ libqpdf/qpdf/qpdf-config.h.in	2025-05-05 10:43:05.561930000 +0200
 @@ -21,7 +21,7 @@
  #cmakedefine HAVE_FSEEKO64 1
  #cmakedefine HAVE_LOCALTIME_R 1
