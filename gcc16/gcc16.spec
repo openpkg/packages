@@ -24,7 +24,7 @@
 #   package version
 %define       V_full         16
 %define       V_comp         16
-%define       V_snap         20250427
+%define       V_snap         20250504
 
 #   package information
 Name:         gcc16
@@ -37,7 +37,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}s%{V_snap}
-Release:      20250429
+Release:      20250505
 
 #   package options
 %option       with_binutils  yes
@@ -96,7 +96,7 @@ Provides:     gcc::with_gcc = %{with_gcc}
     Fortran, Java, Go and D languages.
 
 %track
-    prog gcc15 = {
+    prog gcc16 = {
         version   = %{V_full}-%{V_snap}
         url       = https://gcc.gnu.org/pub/gcc/snapshots/
         regex     = (%{V_full}-\d{8})
