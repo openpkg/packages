@@ -31,7 +31,7 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Cryptography
 License:      OpenSSL/Apache
-Version:      1.51.0
+Version:      1.51.1
 Release:      20250507
 
 #   list of sources
