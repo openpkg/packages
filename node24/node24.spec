@@ -69,7 +69,7 @@ Provides:     node = %{version}
     prog node24 = {
         version   = %{V_dist}
         url       = https://nodejs.org/download/release/
-        regex     = v(23\.\d+\.\d+)/
+        regex     = v(24\.\d+\.\d+)/
     }
 
 %prep
