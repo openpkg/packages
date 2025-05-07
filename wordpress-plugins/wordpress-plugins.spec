@@ -35,7 +35,7 @@
 %define       V_plugin_peterantispam       3.2.2
 %define       V_plugin_cumulus             1.23
 %define       V_plugin_optimize            4.2.1
-%define       V_plugin_dlmanager           3.3.15
+%define       V_plugin_dlmanager           3.3.17
 %define       V_plugin_duplicatepost       4.5
 %define       V_plugin_tablepress          3.1.2
 %define       V_plugin_breadcrumbnavxt     7.4.1
