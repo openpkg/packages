@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_sqlite   3.47.2
-%define       V_dist     3470200
-%define       V_year     2024
+%define       V_sqlite   3.49.2
+%define       V_dist     3490200
+%define       V_year     2025
 %define       V_odbc     0.99991
 %define       V_jdbc     20150419
 
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20241208
+Release:      20250507
 
 #   package options
 %option       with_debug           no
@@ -118,16 +118,11 @@ PreReq:       java, JAVA-JDK
 
 %build
     #   configure SQLite
-    CC="%{l_cc}"
-    CFLAGS="%{l_cflags -O}"
-    CPPFLAGS="-I. %{l_cppflags}"
-    LDFLAGS="-L. %{l_ldflags}"
-    LIBS="-lm"
-    export CC
-    export CPPFLAGS
-    export CFLAGS
-    export LDFLAGS
-    export LIBS
+    export CC="%{l_cc}"
+    export CFLAGS="%{l_cflags -O}"
+    export CPPFLAGS="-I. %{l_cppflags}"
+    export LDFLAGS="-L. %{l_ldflags}"
+    export LIBS="-lm"
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \

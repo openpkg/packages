@@ -1,26 +1,11 @@
-Index: configure
---- configure.orig	2017-05-22 17:30:59.000000000 +0200
-+++ configure	2017-05-22 19:32:18.625616000 +0200
-@@ -6013,10 +6013,7 @@
- if $ac_preproc_ok; then :
- 
- else
--  { { $as_echo "$as_me:${as_lineno-$LINENO}: error: in \`$ac_pwd':" >&5
--$as_echo "$as_me: error: in \`$ac_pwd':" >&2;}
--as_fn_error $? "C preprocessor \"$CPP\" fails sanity check
--See \`config.log' for more details" "$LINENO" 5; }
-+    :
- fi
- 
- ac_ext=c
 Index: sqlite3.pc.in
---- sqlite3.pc.in.orig	2017-05-22 17:30:59.000000000 +0200
-+++ sqlite3.pc.in	2017-05-22 19:32:18.625883000 +0200
+--- sqlite3.pc.in.orig	2025-01-14 23:37:45.396832000 +0100
++++ sqlite3.pc.in	2025-01-14 23:38:11.658973000 +0100
 @@ -8,6 +8,5 @@
  Name: SQLite
  Description: SQL database engine
  Version: @PACKAGE_VERSION@
 -Libs: -L${libdir} -lsqlite3
--Libs.private: @LIBS@
-+Libs: -L${libdir} -lsqlite3 @LIBS@
+-Libs.private: @LDFLAGS_MATH@ @LDFLAGS_ZLIB@ @LDFLAGS_ICU@
++Libs: -L${libdir} -lsqlite3 @LIBS@ @LDFLAGS_MATH@ @LDFLAGS_ZLIB@ @LDFLAGS_ICU@
  Cflags: -I${includedir}
