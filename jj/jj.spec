@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        SCM
 License:      Apache
-Version:      0.28.2
-Release:      20250410
+Version:      0.29.0
+Release:      20250508
 
 #   list of sources
 Source0:      https://github.com/martinvonz/jj/archive/refs/tags/v%{version}.tar.gz
