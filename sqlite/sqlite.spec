@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Database
 License:      PD
 Version:      %{V_sqlite}
-Release:      20250507
+Release:      20250508
 
 #   package options
 %option       with_debug           no
@@ -122,7 +122,6 @@ PreReq:       java, JAVA-JDK
     export CFLAGS="%{l_cflags -O}"
     export CPPFLAGS="-I. %{l_cppflags}"
     export LDFLAGS="-L. %{l_ldflags}"
-    export LIBS="-lm"
     GREP="grep" \
     ./configure \
         --prefix=%{l_prefix} \
