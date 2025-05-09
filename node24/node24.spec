@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       24.0.0
-%define       V_dist       24.0.0
+%define       V_opkg       24.0.1
+%define       V_dist       24.0.1
 
 #   package information
 Name:         node24
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20250507
+Release:      20250509
 
 #   package options
 %option       with_icu   yes
