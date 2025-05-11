@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        CORE
 Group:        MacroProcessor
 License:      GPL
-Version:      1.4.19
-Release:      20210529
+Version:      1.4.20
+Release:      20250511
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/m4/m4-%{version}.tar.gz
-Patch0:       m4.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make
@@ -58,7 +57,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     #   configure package
