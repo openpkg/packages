@@ -27,7 +27,7 @@
 %define       V_rspec_expectations 3.12.0
 %define       V_rspec_mocks        3.12.0
 %define       V_rspec_support      3.12.0
-%define       V_diff_lcs           1.6.1
+%define       V_diff_lcs           1.6.2
 
 #   package information
 Name:         ruby-spec
@@ -40,7 +40,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      0
-Release:      20250325
+Release:      20250512
 
 #   list of sources
 Source0:      http://rubygems.org/downloads/rspec-%{V_rspec}.gem
