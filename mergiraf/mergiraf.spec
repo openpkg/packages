@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.7.0
-%define       V_snap  20250501
+%define       V_opkg  0.8.0
+%define       V_snap  20250513
 
 #   package information
 Name:         mergiraf
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}.%{V_snap}
-Release:      20250501
+Release:      20250513
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mergiraf/mergiraf-%{V_snap}.tar.xz
