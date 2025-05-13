@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 8.0.0
-%define       V_dist 8.0.0
+%define       V_opkg 8.0.1
+%define       V_dist 8.0.1
 
 #   package information
 Name:         redis
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      AGPL
 Version:      %{V_opkg}
-Release:      20250502
+Release:      20250513
 
 #   package options
 %option       with_cluster  no
