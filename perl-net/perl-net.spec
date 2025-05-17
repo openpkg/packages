@@ -30,7 +30,7 @@
 %define       V_net_server            2.014
 %define       V_net_ext               1.011
 %define       V_libnet                1.22_01
-%define       V_net_netmask           2.0002
+%define       V_net_netmask           2.0003
 %define       V_net_ftp_common        7.0.d
 %define       V_net_snmp              5.2.0
 %define       V_net_tftp              0.1901
@@ -71,7 +71,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20250429
+Release:      20250518
 
 #   package options
 %option       with_pcap   no
