@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        ShellUtils
 License:      GPL
-Version:      668
-Release:      20241018
+Version:      678
+Release:      20250518
 
 #   list of sources
 Source0:      http://www.greenwoodsoftware.com/less/less-%{version}-beta.tar.gz
