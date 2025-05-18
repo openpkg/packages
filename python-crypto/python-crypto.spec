@@ -25,7 +25,7 @@
 %define       V_python           3.13
 %define       V_pycrypto         2.6.1
 %define       V_pyopenssl        25.1.0
-%define       V_cryptography     45.0.0
+%define       V_cryptography     45.0.2
 %define       V_pyasn1           0.6.1
 %define       V_pyasn1_modules   0.2.8
 %define       V_ndg_httpsclient  0.5.1
