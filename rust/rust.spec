@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT/Apache
 Version:      %{V_opkg}
-Release:      20250516
+Release:      20250518
 
 #   list of sources
 Source0:      https://static.rust-lang.org/dist/rust-%{V_dist}-x86_64-unknown-linux-gnu.tar.xz
@@ -91,7 +91,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, x509
     mv  $RPM_BUILD_ROOT%{l_prefix}/share/man \
         $RPM_BUILD_ROOT%{l_prefix}/man
     rm -rf $RPM_BUILD_ROOT%{l_prefix}/share/doc
-    for prog in cargo cargo-clippy cargo-fmt clippy-driver rls rust-gdb rust-lldb rustc rustdoc rustfmt; do
+    for prog in cargo cargo-clippy cargo-fmt clippy-driver rust-gdb rust-lldb rustc rustdoc rustfmt; do
         (   echo "#!/bin/sh"
             echo "PATH=%{l_prefix}/bin:\$PATH"
             echo "export PATH"
