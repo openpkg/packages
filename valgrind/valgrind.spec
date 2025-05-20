@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_valgrind  3.25.0
+%define       V_valgrind  3.25.1
 
 #   package information
 Name:         valgrind
@@ -35,7 +35,7 @@ Class:        EVAL
 Group:        Debugging
 License:      Development
 Version:      %{V_valgrind}
-Release:      20250425
+Release:      20250520
 
 #   list of sources
 Source0:      ftp://sourceware.org/pub/valgrind/valgrind-%{V_valgrind}.tar.bz2
