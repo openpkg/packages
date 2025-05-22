@@ -22,10 +22,10 @@
 ##
 
 #   package version
-%define       V_opkg       27.3
-%define       V_real_src   27.3
-%define       V_real_man   27.0
-%define       V_subdir     27.3
+%define       V_opkg       28.0
+%define       V_real_src   28.0
+%define       V_real_man   28.0
+%define       V_subdir     28.0
 
 #   package information
 Name:         erlang
@@ -38,7 +38,7 @@ Class:        PLUS
 Group:        Language
 License:      Erlang Public License
 Version:      %{V_opkg}
-Release:      20250307
+Release:      20250522
 
 #   package options
 %option       with_jit no
