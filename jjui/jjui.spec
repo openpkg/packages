@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     prog jjui:base = {
         version   = %{V_jjui_base}
         url       = https://github.com/idursun/jjui/releases
-        regex     = (\d+\.\d+\.\d+)\.tar\.gz
+        regex     = tree/v(\d+\.\d+\.\d+)
     }
     prog jjui:snap = {
         version   = %{V_jjui_snap}
