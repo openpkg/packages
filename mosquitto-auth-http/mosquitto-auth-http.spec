@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base 2.1.0
-%define       V_snap 20240324
+%define       V_base 3.0.0
+%define       V_snap 20250527
 
 #   package information
 Name:         mosquitto-auth-http
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_base}.%{V_snap}
-Release:      20240324
+Release:      20250527
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mosquitto-go-auth/mosquitto-go-auth-%{V_snap}.tar.xz
