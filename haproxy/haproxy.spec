@@ -22,9 +22,9 @@
 ##
 
 #   package version
-%define       V_opkg  3.1.7
-%define       V_dist  3.1.7
-%define       V_major 3.1
+%define       V_opkg  3.2.0
+%define       V_dist  3.2.0
+%define       V_major 3.2
 
 #   package information
 Name:         haproxy
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Networking
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20250418
+Release:      20250528
 
 #   package options
 %option       with_fsl   yes
