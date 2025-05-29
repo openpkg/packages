@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Parsing
 License:      LGPL
-Version:      1.8
-Release:      20250429
+Version:      1.8.1
+Release:      20250529
 
 #   package options
 %option       with_cxx  no
