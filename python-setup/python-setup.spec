@@ -46,7 +46,7 @@ Class:        EVAL
 Group:        Language
 License:      PSF/ZPL
 Version:      %{V_python}
-Release:      20250527
+Release:      20250529
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/s/setuptools/setuptools-%{V_setuptools}.tar.gz
@@ -61,6 +61,7 @@ Source8:      https://files.pythonhosted.org/packages/source/s/semantic_version/
 Source9:      https://files.pythonhosted.org/packages/source/f/flit/flit-%{V_flit}.tar.gz
 Source10:     https://files.pythonhosted.org/packages/source/f/flit_core/flit_core-%{V_flit}.tar.gz
 Source11:     https://files.pythonhosted.org/packages/source/v/versioneer/versioneer-%{V_versioneer}.tar.gz
+Source12:     https://bootstrap.pypa.io/get-pip.py
 Patch0:       python-setup.patch
 
 #   build information
@@ -157,18 +158,21 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
+    (   cd pip-%{V_pip}
+        HOME=`pwd` %{l_prefix}/bin/python \
+            %{SOURCE get-pip.py} \
+            --root=$RPM_BUILD_ROOT \
+            --prefix=%{l_prefix} \
+            --ignore-installed \
+            --no-deps \
+            .
+    ) || exit $?
+    PATH=$PATH:$RPM_BUILD_ROOT%{l_prefix}/bin
     (   cd semantic_version-%{V_semantic_version}
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
             --prefix=%{l_prefix}
     ) || exit $?
-    (   cd pip-%{V_pip}
-        HOME=`pwd` %{l_prefix}/bin/python \
-            -m ensurepip \
-            --root=$RPM_BUILD_ROOT \
-            --upgrade
-    ) || exit $?
-    PATH=$PATH:`pwd`/pip-%{V_pip}/.local/bin
     (   cd pbr-%{V_pbr}
         %{l_prefix}/bin/python setup.py install \
             --root=$RPM_BUILD_ROOT \
