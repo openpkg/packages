@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.73.0
-%define       V_dist  20250520
+%define       V_opkg  2.74.0
+%define       V_dist  20250530
 
 #   package information
 Name:         gh
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Development
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20250520
+Release:      20250530
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gh/gh-%{V_dist}.tar.xz
