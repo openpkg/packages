@@ -22,13 +22,13 @@
 ##
 
 #   package versions
-%define       V_python        3.12
-%define       V_reportlab     4.2.2
+%define       V_python        3.13
+%define       V_reportlab     4.4.1
 %define       V_pypdf         1.13
 %define       V_pypdf2        3.0.1
-%define       V_papersize     1.5.0
+%define       V_papersize     1.6.0
 %define       V_pdfrw         0.4
-%define       V_pymupdf       1.24.6
+%define       V_pymupdf       1.26.0
 
 #   package information
 Name:         python-pdf
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20240626
+Release:      20250531
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/r/reportlab/reportlab-%{V_reportlab}.tar.gz
@@ -49,7 +49,7 @@ Source1:      http://pybrary.net/pyPdf/pyPdf-%{V_pypdf}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/P/PyPDF2/PyPDF2-%{V_pypdf2}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/p/papersize/papersize-%{V_papersize}.tar.gz
 Source4:      https://files.pythonhosted.org/packages/source/p/pdfrw/pdfrw-%{V_pdfrw}.tar.gz
-Source5:      https://files.pythonhosted.org/packages/source/P/PyMuPDF/PyMuPDF-%{V_pymupdf}.tar.gz
+Source5:      https://files.pythonhosted.org/packages/source/P/PyMuPDF/pymupdf-%{V_pymupdf}.tar.gz
 Patch0:       python-pdf.patch
 
 #   build information
@@ -90,7 +90,7 @@ PreReq:       mupdf, freetype
     prog python-pdf:pymupdf = {
         version   = %{V_pymupdf}
         url       = https://pypi.org/project/PyMuPDF/
-        regex     = PyMuPDF-(__VER__)\.tar\.gz
+        regex     = pymupdf-(__VER__)\.tar\.gz
     }
 
 %prep
@@ -103,7 +103,7 @@ PreReq:       mupdf, freetype
     %patch -p0
 
 %build
-    %{l_shtool} subst %{l_value -s -a} PyMuPDF-*/setup.py
+    %{l_shtool} subst %{l_value -s -a} pymupdf-*/setup.py
 
 %install
     export PYTHONPATH=$RPM_BUILD_ROOT%{l_prefix}/lib/python%{V_python}/site-packages
@@ -146,26 +146,26 @@ PreReq:       mupdf, freetype
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
-    (   cd PyMuPDF-%{V_pymupdf}
-        CFLAGS="%{l_cflags -O} %{l_cppflags freetype .}" \
-        CXXFLAGS="%{l_cxxflags -O} %{l_cppflags freetype .}" \
-        LDFLAGS="%{l_ldflags} -lmupdf -lopenjp2" \
-        PYMUPDF_INCLUDES="%{l_prefix}/include" \
-        PYMUPDF_MUPDF_LIB="%{l_prefix}/lib" \
-        PYMUPDF_SETUP_MUPDF_CLEAN=0 \
-        PYMUPDF_SETUP_MUPDF_THIRD=0 \
-        PYMUPDF_SETUP_MUPDF_BUILD="" \
-        PYMUPDF_SETUP_MUPDF_TGZ="" \
-        PYMUPDF_SETUP_MUPDF_REBUILD=0 \
-        PYMUPDF_SETUP_IMPLEMENTATIONS=a \
-        HOME=`pwd` %{l_prefix}/bin/python \
-            -m pip install \
-            --root=$RPM_BUILD_ROOT \
-            --prefix=%{l_prefix} \
-            --ignore-installed \
-            --no-deps \
-            .
-    ) || exit $?
+    #   (   cd pymupdf-%{V_pymupdf}
+    #       CFLAGS="%{l_cflags -O} %{l_cppflags freetype .}" \
+    #       CXXFLAGS="%{l_cxxflags -O} %{l_cppflags freetype .}" \
+    #       LDFLAGS="%{l_ldflags} -lmupdf -lopenjp2" \
+    #       PYMUPDF_INCLUDES="%{l_prefix}/include" \
+    #       PYMUPDF_MUPDF_LIB="%{l_prefix}/lib" \
+    #       PYMUPDF_SETUP_MUPDF_CLEAN=0 \
+    #       PYMUPDF_SETUP_MUPDF_THIRD=0 \
+    #       PYMUPDF_SETUP_MUPDF_BUILD="" \
+    #       PYMUPDF_SETUP_MUPDF_TGZ="" \
+    #       PYMUPDF_SETUP_MUPDF_REBUILD=0 \
+    #       PYMUPDF_SETUP_IMPLEMENTATIONS=a \
+    #       HOME=`pwd` %{l_prefix}/bin/python \
+    #           -m pip install \
+    #           --root=$RPM_BUILD_ROOT \
+    #           --prefix=%{l_prefix} \
+    #           --ignore-installed \
+    #           --no-deps \
+    #           .
+    #   ) || exit $?
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
