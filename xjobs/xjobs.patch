@@ -1,6 +1,6 @@
 Index: Makefile.in
---- Makefile.in.orig	2019-12-17 12:41:05.000000000 +0100
-+++ Makefile.in	2019-12-17 20:19:25.605410000 +0100
+--- Makefile.in.orig	2025-05-30 22:25:27.000000000 +0200
++++ Makefile.in	2025-06-01 01:20:55.602802000 +0200
 @@ -49,7 +49,7 @@
  $(OBJECTS): config.h Makefile
  
@@ -10,9 +10,20 @@ Index: Makefile.in
  
  always:
  
+Index: jobctrl.c
+--- jobctrl.c.orig	2025-05-30 22:25:27.000000000 +0200
++++ jobctrl.c	2025-06-01 01:21:32.425727000 +0200
+@@ -29,6 +29,7 @@
+ #include <sys/wait.h>
+ #include <sys/stat.h>
+ #include <sys/types.h>
++#include <signal.h>
+ #include <sys/wait.h>
+ #include <unistd.h>
+ 
 Index: tokenizer.l
---- tokenizer.l.orig	2019-12-17 20:19:25.605560000 +0100
-+++ tokenizer.l	2019-12-17 20:19:48.422003000 +0100
+--- tokenizer.l.orig	2025-05-30 22:25:27.000000000 +0200
++++ tokenizer.l	2025-06-01 01:20:55.602889000 +0200
 @@ -1,10 +1,4 @@
  %pointer
 -%e 150
