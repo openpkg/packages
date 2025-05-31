@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      BSD
-Version:      4.6.3
-Release:      20241213
+Version:      4.7.0
+Release:      20250531
 
 #   list of sources
 Source0:      https://github.com/coturn/coturn/archive/%{version}.tar.gz
