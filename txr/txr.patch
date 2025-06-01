@@ -1,6 +1,6 @@
 Index: args.c
---- args.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ args.c	2023-08-05 22:02:22.812838000 +0200
+--- args.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ args.c	2025-06-01 09:44:55.727240000 +0200
 @@ -29,8 +29,8 @@
  #include <stddef.h>
  #include <signal.h>
@@ -12,8 +12,8 @@ Index: args.c
  #include "signal.h"
  #include "unwind.h"
 Index: arith.c
---- arith.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ arith.c	2023-08-05 22:02:22.813293000 +0200
+--- arith.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ arith.c	2025-06-01 09:44:55.727680000 +0200
 @@ -40,7 +40,6 @@
  #if HAVE_ROUNDING_CTL_H
  #include <fenv.h>
@@ -23,8 +23,8 @@ Index: arith.c
  #include "signal.h"
  #include "unwind.h"
 Index: combi.c
---- combi.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ combi.c	2023-08-05 22:02:22.813397000 +0200
+--- combi.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ combi.c	2025-06-01 09:44:55.727812000 +0200
 @@ -26,6 +26,7 @@
   * POSSIBILITY OF SUCH DAMAGE.
   */
@@ -34,27 +34,39 @@ Index: combi.c
  #include <wchar.h>
  #include <signal.h>
 Index: configure
---- configure.orig	2023-07-29 16:17:35.000000000 +0200
-+++ configure	2023-08-05 22:02:22.813706000 +0200
-@@ -1111,16 +1111,7 @@
+--- configure.orig	2025-05-31 22:15:51.000000000 +0200
++++ configure	2025-06-01 09:47:22.610388000 +0200
+@@ -1110,28 +1110,7 @@
  
  output=$($make conftest.ccver)
  set -- $output
 -if [ "$1" = "gcc" ] ; then
--  gcc_version=$3
--  save_ifs=$IFS ; IFS=. ; set -- $gcc_version ; IFS=$save_ifs
--  if [ $1 -lt 4 ] || [ $1 -eq 4 -a $2 -le 3 ] ; then
--    broken128=y
--  fi
--  [ $1 -lt 5 ] && do_nopie=
+-  shift;
+-
+-  while [ $# -gt 0 ] ; do
+-    case $1 in
+-    [0-9].[0-9].[0-9] | [0-9].[0-9].[1-9][0-9] | \
+-    [0-9].[1-9][0-9].[0-9] | [0-9].[1-9][0-9].[1-9][0-9] | \
+-    [1-9][0-9].[0-9].[0-9] | [1-9][0-9].[0-9].[1-9][0-9] | \
+-    [1-9][0-9].[1-9][0-9].[0-9] | [1-9][0-9].[1-9][0-9].[1-9][0-9] )
+-      gcc_version=$1
+-      save_ifs=$IFS ; IFS=. ; set -- $gcc_version ; IFS=$save_ifs
+-      printf "(%s)\n" "$*"
+-      if [ $1 -lt 4 ] || [ $1 -eq 4 -a $2 -le 3 ] ; then
+-        broken128=y
+-      fi
+-      [ $1 -lt 5 ] && do_nopie=
+-      break
+-      ;;
+-    esac
+-    shift
+-  done
 -elif [ "$1" = "clang" -o "$2" = "clang" ] ; then
--  do_nopie=
--fi
-+do_nopie=
- 
- printf "done\n"
- 
-@@ -1187,6 +1178,7 @@
++if [ "$1" = "clang" -o "$2" = "clang" ] ; then
+   printf "(clang)\n"
+   do_nopie=
+ else
+@@ -1201,6 +1180,7 @@
  #include <sys/wait.h>
  #include <time.h>
  #include <unistd.h>
@@ -62,7 +74,7 @@ Index: configure
  #include <wchar.h>
  #include <wctype.h>
  
-@@ -2808,6 +2800,7 @@
+@@ -2842,6 +2822,7 @@
  cat > conftest.c <<!
  #include "config.h"
  #include <process.h>
@@ -71,8 +83,8 @@ Index: configure
  
  int main(int argc, char **argv)
 Index: eval.c
---- eval.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ eval.c	2023-08-05 22:02:22.814280000 +0200
+--- eval.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ eval.c	2025-06-01 09:44:55.728908000 +0200
 @@ -35,7 +35,6 @@
  #include <time.h>
  #include <assert.h>
@@ -82,9 +94,9 @@ Index: eval.c
  #include "gc.h"
  #include "args.h"
 Index: ffi.c
---- ffi.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ ffi.c	2023-08-05 22:08:44.398851000 +0200
-@@ -52,7 +52,6 @@
+--- ffi.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ ffi.c	2025-06-01 09:44:55.729426000 +0200
+@@ -53,7 +53,6 @@
  #include <unistd.h>
  #include <errno.h>
  #endif
@@ -92,7 +104,7 @@ Index: ffi.c
  #include "lib.h"
  #include "stream.h"
  #include "gc.h"
-@@ -73,6 +72,8 @@
+@@ -74,6 +73,8 @@
  #include "ffi.h"
  #include "txr.h"
  
@@ -102,8 +114,8 @@ Index: ffi.c
  
  #define pad_retval(size) (convert(size_t, size) > sizeof (ffi_arg) \
 Index: ftw.c
---- ftw.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ ftw.c	2023-08-05 22:02:22.814870000 +0200
+--- ftw.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ ftw.c	2025-06-01 09:44:55.729498000 +0200
 @@ -34,7 +34,6 @@
  #include <errno.h>
  #include <ftw.h>
@@ -113,19 +125,19 @@ Index: ftw.c
  #include "gc.h"
  #include "args.h"
 Index: hash.c
---- hash.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ hash.c	2023-08-05 22:02:22.815063000 +0200
-@@ -34,7 +34,6 @@
- #include <limits.h>
+--- hash.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ hash.c	2025-06-01 09:44:55.729731000 +0200
+@@ -35,7 +35,6 @@
  #include <signal.h>
+ #include <wchar.h>
  #include "config.h"
 -#include "alloca.h"
  #if HAVE_UNISTD_H
  #include <unistd.h>
  #endif
 Index: lib.c
---- lib.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ lib.c	2023-08-05 22:02:22.816057000 +0200
+--- lib.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ lib.c	2025-06-01 09:44:55.730770000 +0200
 @@ -40,7 +40,6 @@
  #include <assert.h>
  #include <locale.h>
@@ -135,8 +147,8 @@ Index: lib.c
  #define NOMINMAX
  #include <windows.h>
 Index: match.c
---- match.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ match.c	2023-08-05 22:02:22.816473000 +0200
+--- match.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ match.c	2025-06-01 09:44:55.731170000 +0200
 @@ -33,7 +33,6 @@
  #include <wchar.h>
  #include <signal.h>
@@ -146,8 +158,8 @@ Index: match.c
  #include "gc.h"
  #include "args.h"
 Index: parser.c
---- parser.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ parser.c	2023-08-05 22:02:22.816653000 +0200
+--- parser.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ parser.c	2025-06-01 09:44:55.731384000 +0200
 @@ -37,7 +37,6 @@
  #include <wctype.h>
  #include <errno.h>
@@ -157,8 +169,8 @@ Index: parser.c
  #include <sys/utsname.h>
  #endif
 Index: parser.y
---- parser.y.orig	2023-07-29 16:17:35.000000000 +0200
-+++ parser.y	2023-08-05 22:02:22.816857000 +0200
+--- parser.y.orig	2025-05-31 22:15:51.000000000 +0200
++++ parser.y	2025-06-01 09:44:55.731591000 +0200
 @@ -35,8 +35,8 @@
  #include <stdlib.h>
  #include <wchar.h>
@@ -170,8 +182,8 @@ Index: parser.y
  #include "signal.h"
  #include "unwind.h"
 Index: regex.c
---- regex.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ regex.c	2023-08-05 22:02:22.817110000 +0200
+--- regex.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ regex.c	2025-06-01 09:44:55.731848000 +0200
 @@ -35,7 +35,6 @@
  #include <signal.h>
  #include <stdarg.h>
@@ -181,8 +193,8 @@ Index: regex.c
  #include "parser.h"
  #include "signal.h"
 Index: socket.c
---- socket.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ socket.c	2023-08-05 22:09:08.262281000 +0200
+--- socket.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ socket.c	2025-06-01 09:44:55.731994000 +0200
 @@ -39,8 +39,10 @@
  #include <sys/socket.h>
  #include <sys/un.h>
@@ -195,7 +207,7 @@ Index: socket.c
  #if HAVE_POLL
  #include <poll.h>
  #elif HAVE_SELECT
-@@ -70,6 +72,8 @@
+@@ -71,6 +73,8 @@
  
  #define MIN(A, B) ((A) < (B) ? (A) : (B))
  
@@ -205,8 +217,8 @@ Index: socket.c
    struct strm_base a;
    val stream;
 Index: stream.c
---- stream.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ stream.c	2023-08-05 22:02:22.817707000 +0200
+--- stream.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ stream.c	2025-06-01 09:44:55.732415000 +0200
 @@ -37,8 +37,13 @@
  #include <ctype.h>
  #include <wchar.h>
@@ -230,19 +242,19 @@ Index: stream.c
  #include "gc.h"
  #include "signal.h"
 Index: struct.c
---- struct.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ struct.c	2023-08-05 22:02:22.817888000 +0200
-@@ -35,7 +35,6 @@
- #include <signal.h>
+--- struct.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ struct.c	2025-06-01 09:44:55.732645000 +0200
+@@ -36,7 +36,6 @@
  #include <assert.h>
+ #include <wchar.h>
  #include "config.h"
 -#include "alloca.h"
  #include "lib.h"
  #include "hash.h"
  #include "eval.h"
 Index: sysif.c
---- sysif.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ sysif.c	2023-08-05 22:02:22.818133000 +0200
+--- sysif.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ sysif.c	2025-06-01 09:44:55.732888000 +0200
 @@ -31,6 +31,7 @@
  #include <stddef.h>
  #include <stdio.h>
@@ -259,7 +271,7 @@ Index: sysif.c
  #include "lib.h"
  #include "stream.h"
  #include "hash.h"
-@@ -2674,7 +2674,9 @@
+@@ -2716,7 +2716,9 @@
  #endif
    reg_varl(intern(lit("enotsock"), user_package), num_fast(ENOTSOCK));
    reg_varl(intern(lit("enotsup"), user_package), num_fast(ENOTSUP));
@@ -270,19 +282,19 @@ Index: sysif.c
    reg_varl(intern(lit("eopnotsupp"), user_package), num_fast(EOPNOTSUPP));
    reg_varl(intern(lit("eoverflow"), user_package), num_fast(EOVERFLOW));
 Index: syslog.c
---- syslog.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ syslog.c	2023-08-05 22:02:22.818213000 +0200
+--- syslog.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ syslog.c	2025-06-01 09:44:55.732965000 +0200
 @@ -33,7 +33,6 @@
  #include <wchar.h>
  #include <syslog.h>
  #include "config.h"
 -#include "alloca.h"
  #include "lib.h"
- #include "stream.h"
- #include "gc.h"
+ #include "utf8.h"
+ #define STREAM_IMPL
 Index: termios.c
---- termios.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ termios.c	2023-08-05 22:02:22.818296000 +0200
+--- termios.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ termios.c	2025-06-01 09:44:55.733049000 +0200
 @@ -36,7 +36,6 @@
  #include <errno.h>
  #include <termios.h>
@@ -292,8 +304,8 @@ Index: termios.c
  #include "gc.h"
  #include "args.h"
 Index: txr.c
---- txr.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ txr.c	2023-08-05 22:02:22.818435000 +0200
+--- txr.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ txr.c	2025-06-01 09:44:55.733181000 +0200
 @@ -30,6 +30,7 @@
  #include <stdlib.h>
  #include <limits.h>
@@ -314,8 +326,8 @@ Index: txr.c
  }
  #endif
 Index: unwind.c
---- unwind.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ unwind.c	2023-08-05 22:02:22.818570000 +0200
+--- unwind.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ unwind.c	2025-06-01 09:44:55.733308000 +0200
 @@ -47,7 +47,6 @@
  #include "eval.h"
  #include "struct.h"
@@ -325,8 +337,8 @@ Index: unwind.c
  #include "debug.h"
  
 Index: vm.c
---- vm.c.orig	2023-07-29 16:17:35.000000000 +0200
-+++ vm.c	2023-08-05 22:02:22.818703000 +0200
+--- vm.c.orig	2025-05-31 22:15:51.000000000 +0200
++++ vm.c	2025-06-01 09:44:55.733436000 +0200
 @@ -33,7 +33,6 @@
  #include <signal.h>
  #include <assert.h>
