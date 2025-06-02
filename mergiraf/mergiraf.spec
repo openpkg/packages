@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.9.0
-%define       V_snap  20250527
+%define       V_opkg  0.10.0
+%define       V_snap  20250602
 
 #   package information
 Name:         mergiraf
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      GPL
 Version:      %{V_opkg}.%{V_snap}
-Release:      20250527
+Release:      20250602
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mergiraf/mergiraf-%{V_snap}.tar.xz
@@ -54,7 +54,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %track
     prog mergiraf = {
-        version   = %{version}
+        version   = %{V_opkg}
         url       = https://codeberg.org/mergiraf/mergiraf/releases
         regex     = tag/v(\d+\.\d+\.\d+)
     }
