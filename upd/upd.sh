@@ -1,9 +1,6 @@
 #!/bin/sh
 
-NODE_PATH=@l_prefix@/lib/upd
-export NODE_PATH
-
 exec @l_prefix@/bin/node \
-    @l_prefix@/lib/upd/upd/upd.js \
+    @l_prefix@/lib/upd/node_modules/upd/upd.js \
     ${1+"$@"}
 
