@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_nunjucks      1.5.3
-%define       V_nunjucks_snap 20240628
+%define       V_nunjucks      1.6.0
+%define       V_nunjucks_snap 20250603
 
 #   package information
 Name:         nunjucks
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Development
 License:      MIT
 Version:      %{V_nunjucks}
-Release:      20240629
+Release:      20250603
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nunjucks/nunjucks-%{V_nunjucks}-%{V_nunjucks_snap}.tar.gz
@@ -75,13 +75,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/nunjucks \
+        $RPM_BUILD_ROOT%{l_prefix}/lib/nunjucks/node_modules \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE nunjucks.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/nunjucks
     %{l_prefix}/bin/node-openpkg install \
-        %{l_prefix}/lib/nunjucks/
+        %{l_prefix}/lib/nunjucks/node_modules
     %{l_shtool} install -c -m 644 \
         node_modules/@rse/nunjucks-cli/nunjucks.1 \
         $RPM_BUILD_ROOT%{l_prefix}/man/man1/
