@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Development
 License:      MIT
 Version:      %{V_kickout}
-Release:      20250602
+Release:      20250603
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/kickout/kickout-%{V_kickout}-%{V_kickout_snap}.tar.gz
@@ -70,12 +70,12 @@ PreReq:       OpenPKG, openpkg >= 20160101, node
 %install
     %{l_shtool} mkdir -f -p -m 755 \
         $RPM_BUILD_ROOT%{l_prefix}/bin \
-        $RPM_BUILD_ROOT%{l_prefix}/lib/kickout
+        $RPM_BUILD_ROOT%{l_prefix}/lib/kickout/node_modules
     %{l_shtool} install -c -m 755 %{l_value -s -a} \
         %{SOURCE kickout.sh} \
         $RPM_BUILD_ROOT%{l_prefix}/bin/kickout
     %{l_prefix}/bin/node-openpkg install \
-        %{l_prefix}/lib/kickout/
+        %{l_prefix}/lib/kickout/node_modules/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
