@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_full         13.3.0
+%define       V_full         13.4.0
 %define       V_comp         13
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20240521
+Release:      20250605
 
 #   package options
 %option       with_binutils  yes
