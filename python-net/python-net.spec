@@ -36,7 +36,7 @@
 %define       V_ipaddress     1.0.23
 %define       V_idna          3.10
 %define       V_wsaccel       0.6.7
-%define       V_treq          24.9.1
+%define       V_treq          25.5.0
 %define       V_txaio         23.1.1
 %define       V_txtorcon      24.8.0
 %define       V_paramiko      3.5.1
@@ -58,7 +58,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20250602
+Release:      20250605
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/py3dns/py3dns-%{V_py3dns}.tar.gz
@@ -331,10 +331,13 @@ PreReq:       python-setup, python-util, python-www
           .
     ) || exit $?
     ( cd treq-%{V_treq}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd txaio-%{V_txaio}
       %{l_prefix}/bin/python \
