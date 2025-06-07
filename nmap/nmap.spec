@@ -31,18 +31,17 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Mapping
 License:      GPL
-Version:      7.95
-Release:      20240423
+Version:      7.97
+Release:      20250607
 
 #   list of sources
 Source0:      http://nmap.org/dist/nmap-%{version}.tar.bz2
-Patch0:       nmap.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc, gcc::with_cxx = yes, bison, flex
 PreReq:       OpenPKG, openpkg >= 20160101
-BuildPreReq:  python, libpcap, openssl, pcre
-PreReq:       python, libpcap, openssl, pcre
+BuildPreReq:  libpcap, openssl, pcre
+PreReq:       libpcap, openssl, pcre
 
 %description
     Nmap is a utility for network exploration or security auditing.
@@ -64,7 +63,6 @@ PreReq:       python, libpcap, openssl, pcre
 
 %prep
     %setup -q
-    %patch -p0
     %{l_shtool} subst \
         -e 's;/usr/local/;%{l_prefix}/;g' \
         configure */configure
@@ -94,7 +92,8 @@ PreReq:       python, libpcap, openssl, pcre
         --with-libpcre=%{l_prefix} \
         --with-openssl=%{l_prefix} \
         --without-nmapfe \
-        --without-zenmap
+        --without-zenmap \
+        --without-ndiff
     %{l_make} %{l_mflags}
 
 %install
