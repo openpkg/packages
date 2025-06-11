@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Mail
 License:      GPL
 Version:      6.5.3
-Release:      20250611
+Release:      20250612
 
 #   package options
 %option       with_conf  no
