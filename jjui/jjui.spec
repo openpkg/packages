@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_jjui_base  0.8.8
-%define       V_jjui_snap  20250526
+%define       V_jjui_base  0.8.10
+%define       V_jjui_snap  20250612
 
 #   package information
 Name:         jjui
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        VCS
 License:      MIT
 Version:      %{V_jjui_base}.%{V_jjui_snap}
-Release:      20250526
+Release:      20250612
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/jjui/jjui-%{V_jjui_snap}.tar.xz
