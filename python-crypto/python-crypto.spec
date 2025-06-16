@@ -33,7 +33,7 @@
 %define       V_libnacl          2.1.0
 %define       V_service_identity 24.2.0
 %define       V_asn1crypto       1.5.1
-%define       V_certifi          2025.4.26
+%define       V_certifi          2025.6.15
 %define       V_passlib          1.7.4
 
 #   package information
@@ -47,7 +47,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20250612
+Release:      20250616
 
 #   package options
 %option       with_libnacl      no
