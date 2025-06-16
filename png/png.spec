@@ -32,7 +32,7 @@ Class:        BASE
 Group:        Graphics
 License:      BSD
 Version:      1.6.49
-Release:      20250615
+Release:      20250616
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/sourceforge/libpng/libpng-%{version}.tar.xz
