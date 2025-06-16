@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      OpenSSL/Apache
 Version:      1.53.0
-Release:      20250615
+Release:      20250616
 
 #   list of sources
 Source0:      https://github.com/aws/aws-lc/archive/refs/tags/v%{version}.tar.gz
