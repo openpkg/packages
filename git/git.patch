@@ -1,7 +1,7 @@
 Index: Documentation/Makefile
---- Documentation/Makefile.orig	2024-04-30 17:08:30.000000000 +0200
-+++ Documentation/Makefile	2024-05-18 11:21:59.492139000 +0200
-@@ -168,12 +168,12 @@
+--- Documentation/Makefile.orig	2025-06-16 07:42:57.000000000 +0200
++++ Documentation/Makefile	2025-06-17 21:01:42.718150000 +0200
+@@ -174,12 +174,12 @@
  
  MAKEINFO = makeinfo
  INSTALL_INFO = install-info
@@ -17,15 +17,16 @@ Index: Documentation/Makefile
  
  -include ../config.mak.autogen
 Index: Makefile
---- Makefile.orig	2024-04-30 17:08:30.000000000 +0200
-+++ Makefile	2024-05-18 11:21:59.492521000 +0200
-@@ -605,16 +605,16 @@
+--- Makefile.orig	2025-06-16 07:42:57.000000000 +0200
++++ Makefile	2025-06-17 22:25:36.475469000 +0200
+@@ -613,17 +613,17 @@
  
  prefix = $(HOME)
  bindir = $(prefix)/bin
 -mandir = $(prefix)/share/man
 +mandir = $(prefix)/man
  infodir = $(prefix)/share/info
+ bash_completion_dir = $(prefix)/share/bash-completion/completions
 -gitexecdir = libexec/git-core
 +gitexecdir = libexec/git
  mergetoolsdir = $(gitexecdir)/mergetools
@@ -39,7 +40,7 @@ Index: Makefile
  htmldir = $(prefix)/share/doc/git-doc
  ETC_GITCONFIG = $(sysconfdir)/gitconfig
  ETC_GITATTRIBUTES = $(sysconfdir)/gitattributes
-@@ -3474,6 +3474,11 @@
+@@ -3541,6 +3541,11 @@
  	$(INSTALL) -m 644 $(SCRIPT_LIB) '$(DESTDIR_SQ)$(gitexec_instdir_SQ)'
  	$(INSTALL) $(INSTALL_STRIP) $(install_bindir_xprograms) '$(DESTDIR_SQ)$(bindir_SQ)'
  	$(INSTALL) $(BINDIR_PROGRAMS_NO_X) '$(DESTDIR_SQ)$(bindir_SQ)'
@@ -52,8 +53,8 @@ Index: Makefile
  ifdef MSVC
  	# We DO NOT install the individual foo.o.pdb files because they
 Index: builtin/archive.c
---- builtin/archive.c.orig	2024-05-18 11:22:00.688065000 +0200
-+++ builtin/archive.c	2024-05-18 11:24:42.026845000 +0200
+--- builtin/archive.c.orig	2025-06-16 07:42:57.000000000 +0200
++++ builtin/archive.c	2025-06-17 21:01:42.718785000 +0200
 @@ -3,7 +3,7 @@
   * Copyright (c) 2006 Rene Scharfe
   */
@@ -64,11 +65,11 @@ Index: builtin/archive.c
  #include "transport.h"
  #include "parse-options.h"
 Index: builtin/upload-archive.c
---- builtin/upload-archive.c.orig	2024-05-18 11:22:00.644102000 +0200
-+++ builtin/upload-archive.c	2024-05-18 11:25:47.553900000 +0200
-@@ -2,7 +2,7 @@
-  * Copyright (c) 2006 Franck Bui-Huu
+--- builtin/upload-archive.c.orig	2025-06-16 07:42:57.000000000 +0200
++++ builtin/upload-archive.c	2025-06-17 21:01:42.718855000 +0200
+@@ -3,7 +3,7 @@
   */
+ #define USE_THE_REPOSITORY_VARIABLE
  #include "builtin.h"
 -#include "archive.h"
 +#include "../archive.h"
@@ -76,8 +77,8 @@ Index: builtin/upload-archive.c
  #include "pkt-line.h"
  #include "sideband.h"
 Index: config.mak.in
---- config.mak.in.orig	2024-04-30 17:08:30.000000000 +0200
-+++ config.mak.in	2024-05-18 11:21:59.492588000 +0200
+--- config.mak.in.orig	2025-06-16 07:42:57.000000000 +0200
++++ config.mak.in	2025-06-17 21:01:42.718929000 +0200
 @@ -14,9 +14,9 @@
  prefix = @prefix@
  exec_prefix = @exec_prefix@
@@ -91,9 +92,9 @@ Index: config.mak.in
  docdir = @docdir@
  
 Index: templates/Makefile
---- templates/Makefile.orig	2024-04-30 17:08:30.000000000 +0200
-+++ templates/Makefile	2024-05-18 11:21:59.492659000 +0200
-@@ -6,7 +6,7 @@
+--- templates/Makefile.orig	2025-06-16 07:42:57.000000000 +0200
++++ templates/Makefile	2025-06-17 21:01:42.718991000 +0200
+@@ -9,7 +9,7 @@
  TAR ?= tar
  RM ?= rm -f
  prefix ?= $(HOME)
