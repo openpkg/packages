@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Video
 License:      BSD
-Version:      0.8.0
-Release:      20250527
+Version:      0.8.1
+Release:      20250618
 
 #   list of sources
 Source0:      https://github.com/xiph/rav1e/archive/refs/tags/v%{version}.tar.gz
