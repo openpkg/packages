@@ -23,7 +23,7 @@
 
 #   package information
 %define       V_tldx_base  1.2.3
-%define       V_tldx_snap  20250611
+%define       V_tldx_snap  20250620
 
 #   package information
 Name:         tldx
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_tldx_base}.%{V_tldx_snap}
-Release:      20250612
+Release:      20250620
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/tldx/tldx-%{V_tldx_snap}.tar.xz
