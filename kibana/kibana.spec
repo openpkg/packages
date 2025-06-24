@@ -32,7 +32,7 @@ Class:        PLUS
 Group:        Database
 License:      Apache
 Version:      9.0.3
-Release:      20250624
+Release:      20250625
 
 #   list of sources
 Source0:      https://artifacts.elastic.co/downloads/kibana/kibana-%{version}-linux-x86_64.tar.gz
