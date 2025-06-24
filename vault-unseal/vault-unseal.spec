@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.7.1
-%define       V_dist  20250623
+%define       V_opkg  0.7.2
+%define       V_dist  20250624
 
 #   package information
 Name:         vault-unseal
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      MIT
 Version:      %{V_opkg}.%{V_dist}
-Release:      20250623
+Release:      20250624
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/vault-unseal/vault-unseal-%{V_dist}.tar.xz
