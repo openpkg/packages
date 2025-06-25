@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg       22.16.0
-%define       V_dist       22.16.0
+%define       V_opkg       22.17.0
+%define       V_dist       22.17.0
 
 #   package information
 Name:         node22
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Web
 License:      MIT/BSD
 Version:      %{V_opkg}
-Release:      20250531
+Release:      20250625
 
 #   package options
 %option       with_icu   yes
