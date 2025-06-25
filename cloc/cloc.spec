@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Development
 License:      GPL
-Version:      2.04
-Release:      20250131
+Version:      2.06
+Release:      20250625
 
 #   list of sources
 Source0:      https://github.com/AlDanial/cloc/releases/download/v%{version}/cloc-%{version}.pl
