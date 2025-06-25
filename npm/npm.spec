@@ -26,7 +26,6 @@
 %define       V_node24  24.3.0
 %define       V_node22  22.17.0
 %define       V_node20  20.19.3
-%define       V_node18  18.20.8
 
 #   package information
 Name:         npm
@@ -46,7 +45,6 @@ Source0:      https://github.com/npm/cli/archive/v%{V_npm}.tar.gz
 Source1:      http://nodejs.org/download/release/v%{V_node24}/node-v%{V_node24}-headers.tar.gz
 Source2:      http://nodejs.org/download/release/v%{V_node22}/node-v%{V_node22}-headers.tar.gz
 Source3:      http://nodejs.org/download/release/v%{V_node20}/node-v%{V_node20}-headers.tar.gz
-Source4:      http://nodejs.org/download/release/v%{V_node18}/node-v%{V_node18}-headers.tar.gz
 Patch0:       npm.patch
 
 #   build information
@@ -77,11 +75,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         version   = %{V_node20}
         url       = https://nodejs.org/download/release/
         regex     = v(20.\d+\.\d+)
-    }
-    prog npm:node18 = {
-        version   = %{V_node18}
-        url       = https://nodejs.org/download/release/
-        regex     = v(18.\d+\.\d+)
     }
 
 %prep
@@ -166,8 +159,6 @@ PreReq:       OpenPKG, openpkg >= 20160101, node, python
         mv node-v%{V_node22} %{V_node22}
         %{l_gzip} -d -c %{SOURCE3} | %{l_tar} xf -
         mv node-v%{V_node20} %{V_node20}
-        %{l_gzip} -d -c %{SOURCE4} | %{l_tar} xf -
-        mv node-v%{V_node18} %{V_node18}
     ) || exit $?
 
     #   determine installation files
