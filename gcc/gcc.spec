@@ -36,7 +36,7 @@ Class:        CORE
 Group:        Compiler
 License:      GPL
 Version:      %{V_full}
-Release:      20250425
+Release:      20250628
 
 #   package options
 %option       with_binutils  yes
@@ -79,7 +79,7 @@ PreReq:       libiconv
     prog gcc = {
         version   = %{V_full}
         url       = https://gcc.gnu.org/pub/gcc/releases/
-        regex     = gcc-(14\.\d+\.\d+)
+        regex     = gcc-(15\.\d+\.\d+)
     }
 
 %prep
