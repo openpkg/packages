@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_prometheus_base 3.4.1
-%define       V_prometheus_snap 20250601
+%define       V_prometheus_base 3.4.2
+%define       V_prometheus_snap 20250628
 
 #   package information
 Name:         prometheus
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_prometheus_base}.%{V_prometheus_snap}
-Release:      20250601
+Release:      20250628
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/prometheus/prometheus-%{V_prometheus_snap}.tar.xz
