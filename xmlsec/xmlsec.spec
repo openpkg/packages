@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        XML
 License:      MIT
-Version:      1.3.2
-Release:      20231102
+Version:      1.3.7
+Release:      20250628
 
 #   list of sources
 Source0:      http://www.aleksey.com/xmlsec/download/xmlsec1-%{version}.tar.gz
@@ -51,7 +51,7 @@ PreReq:       libxml, libxslt, openssl
 %track
     prog xmlsec = {
         version   = %{version}
-        url       = http://www.aleksey.com/xmlsec/download.html
+        url       = https://www.aleksey.com/xmlsec/download.html
         regex     = xmlsec1-(__VER__)\.tar\.gz
     }
 
