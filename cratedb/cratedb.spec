@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      Apache
-Version:      5.10.9
-Release:      20250618
+Version:      5.10.10
+Release:      20250630
 
 #   list of sources
 Source0:      https://cdn.crate.io/downloads/releases/crate-%{version}.tar.gz
