@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python         3.13
 %define       V_pycparser      2.22
-%define       V_configargparse 1.7
+%define       V_configargparse 1.7.1
 %define       V_click          8.2.1
 %define       V_argh           0.31.3
 %define       V_confu          1.9.0
@@ -42,11 +42,11 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20250608
+Release:      20250702
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pycparser/pycparser-%{V_pycparser}.tar.gz
-Source1:      https://files.pythonhosted.org/packages/source/C/ConfigArgParse/ConfigArgParse-%{V_configargparse}.tar.gz
+Source1:      https://files.pythonhosted.org/packages/source/C/ConfigArgParse/configargparse-%{V_configargparse}.tar.gz
 Source2:      https://files.pythonhosted.org/packages/source/c/click/click-%{V_click}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/a/argh/argh-%{V_argh}.tar.gz
 Source4:      https://files.pythonhosted.org/packages/source/c/confu/confu-%{V_confu}.tar.gz
@@ -116,7 +116,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}, python-setup
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
-    ( cd ConfigArgParse-%{V_configargparse}
+    ( cd configargparse-%{V_configargparse}
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
