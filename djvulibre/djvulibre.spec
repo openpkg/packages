@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Postscript
 License:      GPL
-Version:      3.5.28
-Release:      20201122
+Version:      3.5.29
+Release:      20250703
 
 #   list of sources
 Source0:      http://download.sourceforge.net/djvu/djvulibre-%{version}.tar.gz
