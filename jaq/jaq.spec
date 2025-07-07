@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Text
 License:      MIT
-Version:      2.2.0
-Release:      20250427
+Version:      2.3.0
+Release:      20250707
 
 #   list of sources
 Source0:      https://github.com/01mf02/jaq/archive/v%{version}.tar.gz
