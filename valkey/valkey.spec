@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 8.1.2
-%define       V_dist 8.1.2
+%define       V_opkg 8.1.3
+%define       V_dist 8.1.3
 
 #   package information
 Name:         valkey
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Database
 License:      BSD
 Version:      %{V_opkg}
-Release:      20250612
+Release:      20250707
 
 #   package options
 %option       with_cluster  no
