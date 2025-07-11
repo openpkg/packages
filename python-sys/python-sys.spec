@@ -30,7 +30,7 @@
 %define       V_six               1.17.0
 %define       V_shutilwhich       1.1.0
 %define       V_watchdog          6.0.0
-%define       V_pybind11          2.13.6
+%define       V_pybind11          3.0.0
 %define       V_typing_extensions 4.4.0
 
 #   package information
@@ -44,7 +44,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20250430
+Release:      20250711
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/psutil/psutil-%{V_psutil}.tar.gz
@@ -175,10 +175,13 @@ PreReq:       libffi
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd pybind11-%{V_pybind11}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd typing_extensions-%{V_typing_extensions}
       HOME=`pwd` %{l_prefix}/bin/python \
