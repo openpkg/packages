@@ -1,7 +1,7 @@
 Index: configure
---- configure.orig	2025-02-05 09:05:05.000000000 +0100
-+++ configure	2025-02-06 23:03:21.679976000 +0100
-@@ -5660,10 +5660,7 @@
+--- configure.orig	2025-07-16 08:22:04.000000000 +0200
++++ configure	2025-07-17 08:51:44.045416000 +0200
+@@ -5645,10 +5645,7 @@
  then :
  
  else $as_nop
@@ -13,7 +13,7 @@ Index: configure
  fi
  
  ac_ext=c
-@@ -24442,7 +24439,7 @@
+@@ -29364,7 +29361,7 @@
    printf %s "(cached) " >&6
  else $as_nop
    ac_check_lib_save_LIBS=$LIBS
@@ -22,25 +22,52 @@ Index: configure
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -24477,7 +24474,7 @@
- #define `printf "%s\n" "HAVE_LIB"$LDAPLIBNAME"" | $as_tr_cpp` 1
+@@ -29408,7 +29405,7 @@
+   printf %s "(cached) " >&6
+ else $as_nop
+   ac_check_lib_save_LIBS=$LIBS
+-LIBS="-l"$LDAPLIBNAME" -l$LBERLIBNAME $LIBS"
++LIBS="-l$LDAPLIBNAME -l$LBERLIBNAME $LIBS"
+ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+ 
+@@ -29458,7 +29455,7 @@
+   printf %s "(cached) " >&6
+ else $as_nop
+   ac_check_lib_save_LIBS=$LIBS
+-LIBS="-l"$LDAPLIBNAME"  $LIBS"
++LIBS="-l$LDAPLIBNAME  $LIBS"
+ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+ 
+@@ -29664,7 +29661,7 @@
+   printf %s "(cached) " >&6
+ else $as_nop
+   ac_check_lib_save_LIBS=$LIBS
+-LIBS="-l"$LBERLIBNAME"  $LIBS"
++LIBS="-l$LBERLIBNAME  $LIBS"
+ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+ 
+@@ -29698,7 +29695,7 @@
+ #define `printf "%s\n" "HAVE_LIB"$LBERLIBNAME"" | $as_tr_cpp` 1
  _ACEOF
  
--  LIBS="-l"$LDAPLIBNAME" $LIBS"
-+  LIBS="-l$LDAPLIBNAME $LIBS"
+-  LIBS="-l"$LBERLIBNAME" $LIBS"
++  LIBS="-l$LBERLIBNAME $LIBS"
  
  else $as_nop
  
 Index: lib/vtls/openssl.c
---- lib/vtls/openssl.c.orig	2025-02-05 09:05:05.000000000 +0100
-+++ lib/vtls/openssl.c	2025-02-06 23:03:21.681019000 +0100
-@@ -134,6 +134,9 @@
- #if defined(USE_OPENSSL_ENGINE) || defined(OPENSSL_HAS_PROVIDERS)
- #include <openssl/ui.h>
+--- lib/vtls/openssl.c.orig	2025-07-16 08:22:04.000000000 +0200
++++ lib/vtls/openssl.c	2025-07-17 08:50:40.058192000 +0200
+@@ -127,6 +127,9 @@
+      !defined(OPENSSL_IS_BORINGSSL))
+   #define HAVE_SSL_CTX_SET_DEFAULT_READ_BUFFER_LEN 1
  #endif
 +#if defined(HAVE_ENGINE_LOAD_BUILTIN_ENGINES)
 +#include <openssl/engine.h>
 +#endif
  
- #if OPENSSL_VERSION_NUMBER >= 0x00909000L
- #define SSL_METHOD_QUAL const
+ #include "../curlx/warnless.h"
+ 
