@@ -22,21 +22,21 @@
 ##
 
 #   package version
-%define       V_opkg  1.11.1
-%define       V_snap  20250610
+%define       V_opkg  1.12.0
+%define       V_snap  20250719
 
 #   package information
 Name:         gleam
 Summary:      Gleam Programming Language
 URL:          https://gleam.run/
-Vendor:       ?
+Vendor:       Gleam Community
 Packager:     OpenPKG Project
 Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20250610
+Release:      20250719
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gleam/gleam-%{V_snap}.tar.xz
