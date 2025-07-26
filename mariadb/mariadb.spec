@@ -23,7 +23,7 @@
 
 #   package version
 %define       V_major   10.6
-%define       V_minor   4
+%define       V_minor   22
 %define       V_mariadb %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20210806
+Release:      20250727
 
 #   package options
 %option       with_server      yes
@@ -74,8 +74,8 @@ Patch0:       mariadb.patch
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20140101, perl, make, gcc, gcc::with_cxx = yes, cmake, pkgconfig
 PreReq:       OpenPKG, openpkg >= 20140101, perl
-BuildPreReq:  zlib, readline, ncurses, libevent, openssl, pcre, libexecinfo, thrift
-PreReq:       zlib, readline, ncurses, libevent, openssl, pcre, libexecinfo, thrift
+BuildPreReq:  zlib, readline, ncurses, libevent, openssl, pcre, libexecinfo, thrift, judy
+PreReq:       zlib, readline, ncurses, libevent, openssl, pcre, libexecinfo, thrift, judy
 %if "%{with_galera}" == "yes"
 PreReq:       galera
 %endif
@@ -115,6 +115,7 @@ Provides:     mysql = %{version}
     cd build
     cmake \
         -Wno-dev \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DMYSQL_DATADIR="%{l_prefix}/var/mariadb/db" \
