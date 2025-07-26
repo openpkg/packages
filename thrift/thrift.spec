@@ -31,14 +31,15 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RPC
 License:      Apache
-Version:      0.12.0
-Release:      20190106
+Version:      0.22.0
+Release:      20250726
 
 #   package options
 %option       with_java no
 
 #   list of sources
 Source0:      http://www.apache.org/dist/thrift/%{version}/thrift-%{version}.tar.gz
+Patch0:       thrift.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, flex, bison
@@ -66,15 +67,16 @@ PreReq:       java, JAVA-JDK
 
 %prep
     %setup -q
+    %patch -p0
     chmod a+x configure install-sh
 
 %build
-    CC="%{l_cc}" \
-    CXX="%{l_cxx}" \
-    CFLAGS="%{l_cflags -O}" \
-    CXXFLAGS="%{l_cxxflags -O}" \
-    CPPFLAGS="%{l_cppflags}" \
-    LDFLAGS="%{l_ldflags}" \
+    CC="%{l_cc} %{l_cppflags openssl10 . }" \
+    CXX="%{l_cxx} %{l_cppflags openssl10 . }" \
+    CFLAGS="%{l_cflags -O} %{l_cppflags openssl10 . }" \
+    CXXFLAGS="%{l_cxxflags -O} %{l_cppflags openssl10 . }" \
+    CPPFLAGS="%{l_cppflags openssl10 . }" \
+    LDFLAGS="%{l_ldflags openssl10 . }" \
     ./configure \
         --prefix=%{l_prefix} \
         --with-cpp \
