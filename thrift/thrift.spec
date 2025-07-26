@@ -46,6 +46,8 @@ BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, gcc::with_cxx = yes, flex, biso
 PreReq:       OpenPKG, openpkg >= 20160101
 BuildPreReq:  boost, libevent, zlib
 PreReq:       boost, libevent, zlib
+BuildPreReq:  openssl10
+PreReq:       openssl10
 %if "%{with_java}" == "yes"
 BuildPreReq:  java, JAVA-JDK
 PreReq:       java, JAVA-JDK
