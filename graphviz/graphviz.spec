@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_graphviz                     3.0.0
+%define       V_graphviz                     13.1.1
 %define       V_graphviz_perl_base           2.24
 %define       V_graphviz_perl_data_structure 0.20
 
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Diagram
 License:      GPL
 Version:      %{V_graphviz}
-Release:      20220301
+Release:      20250729
 
 #   package options
 %option       with_perl  no
@@ -100,9 +100,11 @@ PreReq:       pango, cairo
         -e 's;SF_FLAGS;SFIO_FLAGS;g' \
         lib/sfio/*.[ch]
     CC="%{l_cc}" \
-    CFLAGS="%{l_cflags -O}" \
+    CFLAGS="%{l_cflags -O} -Wno-conversion -Wno-sign-conversion -Wno-float-conversion -Wno-switch-default" \
+    CPPFLAGS="%{l_cppflags}" \
     LDFLAGS="%{l_ldflags}" \
-    ./configure \
+    LIBS="-lbz2" \
+    %{l_bash} ./configure \
         --prefix=%{l_prefix} \
         --mandir=%{l_prefix}/man \
         --with-extraincludedir=%{l_prefix}/include \
