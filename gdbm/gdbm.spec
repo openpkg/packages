@@ -31,15 +31,14 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Database
 License:      GPL
-Version:      1.25
-Release:      20250411
+Version:      1.26
+Release:      20250731
 
 #   package options
 %option       with_ndbm    yes
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/gdbm/gdbm-%{version}.tar.gz
-Patch0:       gdbm.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -58,7 +57,6 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
