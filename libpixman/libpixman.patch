@@ -1,11 +1,11 @@
 Index: meson.build
---- meson.build.orig	2024-02-29 17:13:20.000000000 +0100
-+++ meson.build	2024-06-10 22:09:08.357122000 +0200
-@@ -614,6 +614,6 @@
+--- meson.build.orig	2025-07-20 18:14:02.000000000 +0200
++++ meson.build	2025-08-24 00:33:17.018775000 +0200
+@@ -616,6 +616,5 @@
    name : 'Pixman',
    filebase : 'pixman-1',
    description : 'The pixman library (version 1)',
 -  subdirs: 'pixman-1',
-   version : meson.project_version(),
-+  dataonly: true,
+-  version : meson.project_version(),
++  version : meson.project_version()
  )

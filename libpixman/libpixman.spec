@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        XWindow
 License:      MIT-style
 Version:      0.46.4
-Release:      20250720
+Release:      20250824
 
 #   list of sources
 Source0:      http://cairographics.org/releases/pixman-%{version}.tar.gz
@@ -58,6 +58,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     %patch -p0
 
 %build
+    %{l_shtool} subst %{l_value -s -a} meson.build
     export CC="%{l_cc}"
     export CFLAGS="%{l_cflags -O}"
     meson build \
@@ -69,7 +70,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %install
     DESTDIR=$RPM_BUILD_ROOT ninja -C build install
-    mv  $RPM_BUILD_ROOT%{l_prefix}/share/pkgconfig \
+    mv  $RPM_BUILD_ROOT%{l_prefix}/libdata/pkgconfig \
         $RPM_BUILD_ROOT%{l_prefix}/lib/pkgconfig
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
