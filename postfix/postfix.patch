@@ -1,25 +1,18 @@
-Index: makedefs
---- makedefs.orig	2019-02-11 00:11:21.000000000 +0100
-+++ makedefs	2019-02-28 09:04:04.516504000 +0100
-@@ -298,6 +298,15 @@
- 		: ${SHLIB_ENV="LD_LIBRARY_PATH=`pwd`/lib"}
- 		: ${PLUGIN_LD="${CC} -shared"}
- 		;;
-+  FreeBSD.12*)	SYSTYPE=FREEBSD12
-+		: ${CC=cc}
-+		: ${SHLIB_SUFFIX=.so}
-+		: ${SHLIB_CFLAGS=-fPIC}
-+		: ${SHLIB_LD="${CC} -shared"' -Wl,-soname,${LIB}'}
-+		: ${SHLIB_RPATH='-Wl,-rpath,${SHLIB_DIR}'}
-+		: ${SHLIB_ENV="LD_LIBRARY_PATH=`pwd`/lib"}
-+		: ${PLUGIN_LD="${CC} -shared"}
-+		;;
-  DragonFly.*)	SYSTYPE=DRAGONFLY
- 		;;
-   OpenBSD.2*)	SYSTYPE=OPENBSD2
+Index: src/global/mail_params.h
+--- src/global/mail_params.h.orig	2025-08-18 22:06:41.000000000 +0200
++++ src/global/mail_params.h	2025-08-23 10:28:42.069229000 +0200
+@@ -14,7 +14,7 @@
+  /*
+   * This is to make it easier to auto-generate tables.
+   */
+-typedef int bool;
++#define bool int
+ 
+ #ifdef USE_TLS
+ #include <openssl/opensslv.h>		/* OPENSSL_VERSION_NUMBER */
 Index: src/util/file_limit.c
 --- src/util/file_limit.c.orig	2003-10-22 20:48:36.000000000 +0200
-+++ src/util/file_limit.c	2019-02-28 09:04:04.516644000 +0100
++++ src/util/file_limit.c	2025-08-23 10:28:21.052301000 +0200
 @@ -80,12 +80,21 @@
  void    set_file_limit(off_t limit)
  {
@@ -44,7 +37,7 @@ Index: src/util/file_limit.c
  #ifdef SIGXFSZ
 Index: src/util/msg_syslog.c
 --- src/util/msg_syslog.c.orig	2019-01-29 23:24:42.000000000 +0100
-+++ src/util/msg_syslog.c	2019-02-28 09:04:04.516791000 +0100
++++ src/util/msg_syslog.c	2025-08-23 10:28:21.052392000 +0200
 @@ -63,6 +63,11 @@
  #include <syslog.h>
  #include <string.h>

@@ -22,8 +22,8 @@
 ##
 
 #   package versions
-%define       V_postfix      3.10.2
-%define       V_pflogsumm    1.1.5
+%define       V_postfix      3.10.4
+%define       V_pflogsumm    1.1.6
 %define       V_whoson       2.4.0
 
 #   package information
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Mail
 License:      IPL
 Version:      %{V_postfix}
-Release:      20250423
+Release:      20250823
 
 #   package options
 %option       with_fsl       yes
@@ -57,8 +57,7 @@ Source2:      postfix.txt
 Source3:      fsl.postfix
 Source4:      rc.postfix
 Patch0:       postfix.patch
-Patch1:       postfix.patch.pfls
-Patch2:       http://download.openpkg.org/components/versioned/postfix/postfix-%{V_whoson}-whoson.patch
+Patch1:       http://download.openpkg.org/components/versioned/postfix/postfix-%{V_whoson}-whoson.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, perl, gcc
@@ -142,11 +141,10 @@ Conflicts:    exim, sendmail, ssmtp
 
     #   apply OpenPKG patches
     %patch -p0
-    ( cd pflogsumm-%{V_pflogsumm} && %{l_patch} -p0 -b <%{PATCH1} ) || exit $?
 
     #   apply vendor WHOSON patch
 %if "%{with_whoson}" == "yes"
-    %patch -p0 -P 2
+    %patch -p0 -P 1
 %endif
 
 %build
