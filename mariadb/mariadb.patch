@@ -1,7 +1,16 @@
 Index: CMakeLists.txt
---- CMakeLists.txt.orig	2025-04-27 08:05:48.000000000 +0200
-+++ CMakeLists.txt	2025-07-27 00:00:11.156818000 +0200
-@@ -478,21 +478,15 @@
+--- CMakeLists.txt.orig	2025-05-22 09:28:45.000000000 +0200
++++ CMakeLists.txt	2025-07-27 18:53:01.197782000 +0200
+@@ -314,8 +314,6 @@
+   ADD_DEFINITIONS(-DWITHOUT_PACKED_SORT_KEYS)
+ ENDIF()
+ 
+-MY_CHECK_AND_SET_COMPILER_FLAG(-ggdb3 DEBUG)
+-
+ SET(ENABLED_LOCAL_INFILE "AUTO" CACHE STRING "If we should should enable LOAD DATA LOCAL by default (OFF/ON/AUTO)")
+ IF (ENABLED_LOCAL_INFILE MATCHES "^(0|FALSE)$")
+   SET(ENABLED_LOCAL_INFILE OFF)
+@@ -489,21 +487,15 @@
  ADD_SUBDIRECTORY(sql/share)
  
  IF(NOT WITHOUT_SERVER)
@@ -23,7 +32,7 @@ Index: CMakeLists.txt
    IF(WIN32)
      ADD_SUBDIRECTORY(win/upgrade_wizard)
      ADD_SUBDIRECTORY(win/packaging)
-@@ -610,7 +604,6 @@
+@@ -628,7 +620,6 @@
     mariadb-admin
     mariadb-binlog
     mariadb-check
@@ -31,7 +40,7 @@ Index: CMakeLists.txt
     mariadb-conv
     mariadb-dump
     mariadb-import
-@@ -622,7 +615,6 @@
+@@ -640,7 +631,6 @@
     mariadb-upgrade
     mariadbd
     my_print_defaults
@@ -40,8 +49,8 @@ Index: CMakeLists.txt
     myisamchk
     myisamlog
 Index: include/CMakeLists.txt
---- include/CMakeLists.txt.orig	2025-04-27 08:05:49.000000000 +0200
-+++ include/CMakeLists.txt	2025-07-26 23:59:14.445847000 +0200
+--- include/CMakeLists.txt.orig	2025-05-22 09:28:45.000000000 +0200
++++ include/CMakeLists.txt	2025-07-27 17:32:41.007671000 +0200
 @@ -22,6 +22,7 @@
  )
  
@@ -51,8 +60,8 @@ Index: include/CMakeLists.txt
    mysql_com.h
    mysql_com_server.h
 Index: include/my_compare.h
---- include/my_compare.h.orig	2025-04-27 08:05:49.000000000 +0200
-+++ include/my_compare.h	2025-07-26 23:59:14.445938000 +0200
+--- include/my_compare.h.orig	2025-05-22 09:28:45.000000000 +0200
++++ include/my_compare.h	2025-07-27 17:32:41.007874000 +0200
 @@ -40,7 +40,7 @@
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and HA_MAX_KEY_LENGTH.
  */
@@ -63,8 +72,8 @@ Index: include/my_compare.h
  
  #define HA_MAX_POSSIBLE_KEY_BUFF    (HA_MAX_KEY_LENGTH + 24+ 6+6)
 Index: include/myisam.h
---- include/myisam.h.orig	2025-04-27 08:05:49.000000000 +0200
-+++ include/myisam.h	2025-07-26 23:59:14.446029000 +0200
+--- include/myisam.h.orig	2025-05-22 09:28:45.000000000 +0200
++++ include/myisam.h	2025-07-27 17:32:41.008065000 +0200
 @@ -45,7 +45,7 @@
    The following defines can be increased if necessary.
    But beware the dependency of MI_MAX_POSSIBLE_KEY_BUFF and MI_MAX_KEY_LENGTH.
@@ -75,8 +84,8 @@ Index: include/myisam.h
  
  #define MI_NAME_IEXT	".MYI"
 Index: libmariadb/mariadb_config/libmariadb.pc.in
---- libmariadb/mariadb_config/libmariadb.pc.in.orig	2025-04-27 08:05:52.000000000 +0200
-+++ libmariadb/mariadb_config/libmariadb.pc.in	2025-07-26 23:59:14.446094000 +0200
+--- libmariadb/mariadb_config/libmariadb.pc.in.orig	2025-05-22 09:28:51.000000000 +0200
++++ libmariadb/mariadb_config/libmariadb.pc.in	2025-07-27 17:32:41.008232000 +0200
 @@ -13,8 +13,7 @@
  Name: libmariadb
  Version: @CPACK_PACKAGE_VERSION@
@@ -89,9 +98,9 @@ Index: libmariadb/mariadb_config/libmariadb.pc.in
  
 -
 Index: mysys/CMakeLists.txt
---- mysys/CMakeLists.txt.orig	2025-04-27 08:05:50.000000000 +0200
-+++ mysys/CMakeLists.txt	2025-07-26 23:59:14.446176000 +0200
-@@ -179,14 +179,3 @@
+--- mysys/CMakeLists.txt.orig	2025-05-22 09:28:48.000000000 +0200
++++ mysys/CMakeLists.txt	2025-07-27 17:32:41.008429000 +0200
+@@ -181,14 +181,3 @@
    TARGET_LINK_LIBRARIES(mysys pthread)
  ENDIF()
  
@@ -107,9 +116,9 @@ Index: mysys/CMakeLists.txt
 -TARGET_LINK_LIBRARIES(test_hash mysys)
 -SET_TARGET_PROPERTIES(test_hash PROPERTIES COMPILE_FLAGS "-DMAIN")
 Index: sql/share/CMakeLists.txt
---- sql/share/CMakeLists.txt.orig	2025-04-27 08:05:50.000000000 +0200
-+++ sql/share/CMakeLists.txt	2025-07-26 23:59:14.446322000 +0200
-@@ -15,32 +15,7 @@
+--- sql/share/CMakeLists.txt.orig	2025-05-22 09:28:48.000000000 +0200
++++ sql/share/CMakeLists.txt	2025-07-27 17:32:41.008607000 +0200
+@@ -15,34 +15,7 @@
  # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1335 USA
  
  SET (dirs 
@@ -122,6 +131,7 @@ Index: sql/share/CMakeLists.txt
 -estonian
 -french
 -german
+-georgian
 -greek
 -hindi
 -hungarian
@@ -137,14 +147,15 @@ Index: sql/share/CMakeLists.txt
 -serbian
 -slovak
 -spanish
+-swahili
 -swedish
 -ukrainian
  )
  
- SET(files 
+ INSTALL(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/charsets DESTINATION ${INSTALL_MYSQLSHAREDIR}
 Index: support-files/mariadb.pc.in
---- support-files/mariadb.pc.in.orig	2025-04-27 08:05:51.000000000 +0200
-+++ support-files/mariadb.pc.in	2025-07-26 23:59:14.446385000 +0200
+--- support-files/mariadb.pc.in.orig	2025-05-22 09:28:50.000000000 +0200
++++ support-files/mariadb.pc.in	2025-07-27 17:32:41.008761000 +0200
 @@ -20,5 +20,5 @@
  Description: @CPACK_PACKAGE_DESCRIPTION_SUMMARY@
  URL: @CPACK_PACKAGE_URL@

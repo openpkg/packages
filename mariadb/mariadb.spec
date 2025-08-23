@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_major   10.6
-%define       V_minor   22
+%define       V_major   12.0
+%define       V_minor   2
 %define       V_mariadb %{V_major}.%{V_minor}
 %define       V_opkg    %{V_major}.%{V_minor}
 
@@ -38,7 +38,7 @@ Class:        EVAL
 Group:        Database
 License:      GPL
 Version:      %{V_opkg}
-Release:      20250727
+Release:      20250824
 
 #   package options
 %option       with_server      yes
@@ -129,9 +129,9 @@ Provides:     mysql = %{version}
         -DINSTALL_PLUGINDIR="%{l_prefix}/libexec/mariadb/plugin" \
         -DINSTALL_UNIX_ADDRDIR="%{l_prefix}/var/mariadb/run/mysqld.sock" \
         -DCMAKE_C_COMPILER="%{l_cc}" \
-        -DCMAKE_C_FLAGS="%{l_cflags -O} -I`pwd`/include -I`pwd`/../include %{l_cppflags ncurses .}" \
+        -DCMAKE_C_FLAGS="%{l_cflags} -I`pwd`/include -I`pwd`/../include %{l_cppflags ncurses .}" \
         -DCMAKE_CXX_COMPILER="%{l_cxx}" \
-        -DCMAKE_CXX_FLAGS="%{l_cxxflags -O} -I`pwd`/include -I`pwd`/../include %{l_cppflags ncurses .}" \
+        -DCMAKE_CXX_FLAGS="%{l_cxxflags} -I`pwd`/include -I`pwd`/../include %{l_cppflags ncurses .}" \
         -DCMAKE_EXE_LINKER_FLAGS="%{l_ldflags}" \
         -DDISABLE_SHARED=ON \
         -DWITH_UNIT_TESTS=OFF \
