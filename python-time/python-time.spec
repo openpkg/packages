@@ -24,7 +24,7 @@
 #   package versions
 %define       V_python        3.13
 %define       V_pytz          2025.2
-%define       V_pyRFC3339     2.0.1
+%define       V_pyRFC3339     2.1.0
 %define       V_parsedatetime 2.6
 %define       V_dateutil      2.8.2
 
@@ -39,7 +39,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20250410
+Release:      20250824
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pytz/pytz-%{V_pytz}.tar.gz
@@ -93,10 +93,13 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           --prefix=%{l_prefix}
     ) || exit $?
     ( cd pyrfc3339-%{V_pyRFC3339}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd parsedatetime-%{V_parsedatetime}
       %{l_prefix}/bin/python \
