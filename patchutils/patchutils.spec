@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Patching
 License:      GPL
-Version:      0.4.2
-Release:      20200717
+Version:      0.4.3
+Release:      20250826
 
 #   list of sources
 Source0:      http://cyberelk.net/tim/data/patchutils/stable/patchutils-%{version}.tar.xz
-Patch0:       patchutils.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, make, gcc
@@ -75,16 +74,14 @@ PreReq:       patch, diffutils, perl, mktemp
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
-    rm -f gendiff.in.orig
     %{l_shtool} subst \
         -e 's;/bin/bash;%{l_bash};g' \
-        scripts/editdiff.in scripts/espdiff.in scripts/gendiff.in tests/combine[23]/run-test
+        scripts/editdiff.in scripts/espdiff.in tests/combine[23]/run-test
     %{l_shtool} subst \
         -e 's;diff;%{l_prefix}/bin/diff;g' \
-        scripts/gendiff.in tests/combine[23]/run-test
+        tests/combine[23]/run-test
     CC="%{l_cc}" \
     CFLAGS="%{l_cflags -O}" \
     PERL="%{l_prefix}/bin/perl" \
@@ -98,10 +95,6 @@ PreReq:       patch, diffutils, perl, mktemp
 %install
     %{l_make} %{l_mflags} install DESTDIR=$RPM_BUILD_ROOT
     strip $RPM_BUILD_ROOT%{l_prefix}/bin/* >/dev/null 2>&1 || true
-    %{l_shtool} mkdir -f -p -m 755 \
-        $RPM_BUILD_ROOT%{l_prefix}/man/man1
-    %{l_shtool} install -c -m 644 \
-        doc/*.1 $RPM_BUILD_ROOT%{l_prefix}/man/man1/
     %{l_rpmtool} files -v -ofiles -r$RPM_BUILD_ROOT %{l_files_std}
 
 %files -f files
