@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2025.06
-%define       V_dist  2025.06
+%define       V_opkg  2025.08
+%define       V_dist  2025.08
 
 #   package information
 Name:         moarvm
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20250628
+Release:      20250829
 
 #   list of sources
 Source0:      http://moarvm.com/releases/MoarVM-%{V_dist}.tar.gz
@@ -59,7 +59,7 @@ AutoReqProv:  no
     prog moarvm = {
         version   = %{V_dist}
         url       = https://github.com/MoarVM/MoarVM/releases
-        regex     = (\d{4}\.\d{2}(?:\.\d+)?)\.tar\.gz
+        regex     = tree/(\d{4}\.\d{2}(?:\.\d+)?)
     }
 
 %prep
