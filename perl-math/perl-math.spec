@@ -24,7 +24,7 @@
 #   versions of individual parts
 %define       V_perl                         5.22
 %define       V_math_gmp                     2.07
-%define       V_math_mpfr                    4.43
+%define       V_math_mpfr                    4.44
 %define       V_math_bigint                  1.99
 %define       V_math_bigint_gmp              1.32
 %define       V_math_bigint_constant         1.16
@@ -50,7 +50,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20250711
+Release:      20250829
 
 #   package options
 %option       with_gmp    no
