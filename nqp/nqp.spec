@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2025.06.1
-%define       V_dist  2025.06.1
+%define       V_opkg  2025.08
+%define       V_dist  2025.08
 
 #   package information
 Name:         nqp
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Artistic
 Version:      %{V_opkg}
-Release:      20250701
+Release:      20250829
 
 #   package options
 %option       with_parrot  no
@@ -73,7 +73,7 @@ AutoReqProv:  no
     prog nqp = {
         version   = %{V_dist}
         url       = https://github.com/perl6/nqp/releases
-        regex     = (\d+\.\d+)\.tar\.gz
+        regex     = tree/(\d+\.\d+)
     }
 
 %prep
