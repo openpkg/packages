@@ -27,7 +27,7 @@
 %define       V_configobj     5.0.9
 %define       V_python_gflags 3.1.2
 %define       V_jinja2        3.1.6
-%define       V_mistune       3.1.3
+%define       V_mistune       3.1.4
 %define       V_chardet       5.2.0
 
 #   package information
@@ -41,7 +41,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20250622
+Release:      20250830
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pygments/pygments-%{V_pygments}.tar.gz
