@@ -26,7 +26,7 @@
 %define       V_plugin_dbmanager           2.80
 %define       V_plugin_pagenavi            2.93
 %define       V_plugin_polls               2.74
-%define       V_plugin_postviews           1.77
+%define       V_plugin_postviews           1.78
 %define       V_plugin_print               2.58
 %define       V_plugin_relativedate        1.51
 %define       V_plugin_ban                 1.69
