@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      0.8.0
-Release:      20241109
+Version:      0.8.1
+Release:      20250905
 
 #   list of sources
 Source0:      https://github.com/pgvector/pgvector/archive/refs/tags/v%{version}.tar.gz
