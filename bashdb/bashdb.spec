@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 5.0.1.1.2
-%define       V_dist 5.0-1.1.2
+%define       V_opkg 5.2.1.2.0
+%define       V_dist 5.2-1.2.0
 
 #   package information
 Name:         bashdb
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Debugging
 License:      GPL
 Version:      %{V_opkg}
-Release:      20191210
+Release:      20250905
 
 #   list of sources
 Source0:      http://download.sourceforge.net/bashdb/bashdb-%{V_dist}.tar.bz2
