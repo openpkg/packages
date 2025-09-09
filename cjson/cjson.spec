@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      MIT
-Version:      1.7.18
-Release:      20240513
+Version:      1.7.19
+Release:      20250909
 
 #   list of sources
 Source0:      https://github.com/DaveGamble/cJSON/archive/v%{version}.tar.gz
@@ -61,6 +61,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     cd build
     cmake \
         -Wno-dev \
+        -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
         -DCMAKE_BUILD_TYPE="Release" \
         -DCMAKE_INSTALL_PREFIX="%{l_prefix}" \
         -DCMAKE_C_COMPILER="%{l_cc}" \
