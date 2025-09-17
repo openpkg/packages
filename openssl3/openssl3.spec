@@ -23,8 +23,8 @@
 
 #   package version
 %define       V_short   3
-%define       V_opkg    3.5.2
-%define       V_openssl 3.5.2
+%define       V_opkg    3.5.3
+%define       V_openssl 3.5.3
 %define       V_zlib    1.3.1
 
 #   package information
@@ -38,7 +38,7 @@ Class:        CORE
 Group:        SSL
 License:      BSD-style
 Version:      %{V_opkg}
-Release:      20250806
+Release:      20250917
 
 #   package options
 %option       with_zlib     no
