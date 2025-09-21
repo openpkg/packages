@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Shell
 License:      MIT
 Version:      %{V_opkg}.%{V_snap}
-Release:      20250920
+Release:      20250921
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mcfly/mcfly-%{V_snap}.tar.xz
@@ -53,7 +53,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
     network.
 
 %track
-    prog funzzy = {
+    prog mcfly = {
         version   = %{V_opkg}
         url       = https://github.com/cantino/mcfly/releases
         regex     = tree/v(__VER__)
