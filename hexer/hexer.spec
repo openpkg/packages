@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        PLUS
 Group:        Editor
 License:      BSD
-Version:      1.0.6
-Release:      20200425
+Version:      1.0.7
+Release:      20250922
 
 #   list of sources
 Source0:      http://ftp.de.debian.org/debian/pool/main/h/hexer/hexer_%{version}.orig.tar.xz
