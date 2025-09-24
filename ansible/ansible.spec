@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  2.19.1
-%define       V_dist  2.19.1
+%define       V_opkg  2.19.2
+%define       V_dist  2.19.2
 
 #   package information
 Name:         ansible
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      GPL
 Version:      %{V_opkg}
-Release:      20250903
+Release:      20250924
 
 #   list of sources
 Source0:      https://github.com/ansible/ansible/archive/v%{V_dist}.tar.gz
