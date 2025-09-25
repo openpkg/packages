@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Networking
 License:      GPL/LGPL
 Version:      %{V_opkg}
-Release:      20250924
+Release:      20250925
 
 #   package options
 %option       with_fsl   yes
