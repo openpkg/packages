@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      GPL
-Version:      4.0.8
-Release:      20250920
+Version:      4.1.0
+Release:      20250928
 
 #   list of sources
 Source0:      https://github.com/fish-shell/fish-shell/releases/download/%{version}/fish-%{version}.tar.xz
