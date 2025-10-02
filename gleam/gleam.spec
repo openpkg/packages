@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  1.12.0
-%define       V_snap  20250719
+%define       V_opkg  1.13.0
+%define       V_snap  20251002
 
 #   package information
 Name:         gleam
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_opkg}.%{V_snap}
-Release:      20250719
+Release:      20251002
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/gleam/gleam-%{V_snap}.tar.xz
