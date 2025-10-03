@@ -24,7 +24,7 @@
 #   package versions
 %define       V_vl  9.1
 %define       V_vs  91
-%define       V_pl  1813
+%define       V_pl  1822
 
 #   package information
 Name:         vim
@@ -37,7 +37,7 @@ Class:        CORE
 Group:        Editor
 License:      Charityware
 Version:      %{V_vl}.%{V_pl}
-Release:      20251002
+Release:      20251003
 
 #   package options
 %option       with_features   normal
