@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        RDBMS
 License:      GPL
-Version:      26.4.23
-Release:      20250624
+Version:      26.4.24
+Release:      20251006
 
 #   list of sources
 Source0:      http://releases.galeracluster.com/galera-4/source/galera-4-%{version}.tar.gz
