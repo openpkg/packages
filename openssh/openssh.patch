@@ -1,7 +1,7 @@
 Index: Makefile.in
---- Makefile.in.orig	2025-02-18 09:15:08.000000000 +0100
-+++ Makefile.in	2025-02-19 18:12:20.862790000 +0100
-@@ -388,7 +388,7 @@
+--- Makefile.in.orig	2025-10-06 04:25:16.000000000 +0200
++++ Makefile.in	2025-10-06 20:15:18.515788000 +0200
+@@ -412,7 +412,7 @@
  	$(AUTORECONF)
  	-rm -rf autom4te.cache .depend.bak
  
@@ -11,9 +11,9 @@ Index: Makefile.in
  install-nosysconf: $(CONFIGFILES) $(MANPAGES) $(TARGETS) install-files
  
 Index: openbsd-compat/bsd-openpty.c
---- openbsd-compat/bsd-openpty.c.orig	2025-02-18 09:15:08.000000000 +0100
-+++ openbsd-compat/bsd-openpty.c	2025-02-19 18:12:20.862964000 +0100
-@@ -72,7 +72,7 @@
+--- openbsd-compat/bsd-openpty.c.orig	2025-10-06 04:25:16.000000000 +0200
++++ openbsd-compat/bsd-openpty.c	2025-10-06 20:15:18.515888000 +0200
+@@ -68,7 +68,7 @@
  #define O_NOCTTY 0
  #endif
  
@@ -23,9 +23,9 @@ Index: openbsd-compat/bsd-openpty.c
  openpty_streams(int *amaster, int *aslave)
  {
 Index: session.c
---- session.c.orig	2025-02-18 09:15:08.000000000 +0100
-+++ session.c	2025-02-19 18:12:20.863344000 +0100
-@@ -120,6 +120,10 @@
+--- session.c.orig	2025-10-06 04:25:16.000000000 +0200
++++ session.c	2025-10-06 20:15:18.516154000 +0200
+@@ -116,6 +116,10 @@
  	  c[sizeof(INTERNAL_SFTP_NAME) - 1] == ' ' || \
  	  c[sizeof(INTERNAL_SFTP_NAME) - 1] == '\t'))
  
@@ -36,7 +36,7 @@ Index: session.c
  /* func */
  
  Session *session_new(void);
-@@ -670,6 +674,20 @@
+@@ -632,6 +636,20 @@
  	int ret;
  	const char *forced = NULL, *tty = NULL;
  	char session_type[1024];
@@ -57,7 +57,7 @@ Index: session.c
  
  	if (options.adm_forced_command) {
  		original_command = command;
-@@ -732,6 +750,8 @@
+@@ -694,6 +712,8 @@
  		ret = do_exec_no_pty(ssh, s, command);
  
  	original_command = NULL;
@@ -67,11 +67,11 @@ Index: session.c
  	/*
  	 * Clear loginmsg: it's the child's responsibility to display
 Index: version.h
---- version.h.orig	2025-02-19 18:12:20.863468000 +0100
-+++ version.h	2025-02-19 18:14:54.721359000 +0100
+--- version.h.orig	2025-10-06 20:15:18.516228000 +0200
++++ version.h	2025-10-06 20:16:10.860936000 +0200
 @@ -3,4 +3,4 @@
- #define SSH_VERSION	"OpenSSH_9.9"
+ #define SSH_VERSION	"OpenSSH_10.1"
  
- #define SSH_PORTABLE	"p2"
+ #define SSH_PORTABLE	"p1"
 -#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE
 +#define SSH_RELEASE	SSH_VERSION SSH_PORTABLE " @l_openpkg_release@"
