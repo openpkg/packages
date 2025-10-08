@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python           3.13
+%define       V_python           3.14
 %define       V_pyzmq            27.1.0
 
 #   package information
@@ -36,7 +36,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20250909
+Release:      20251008
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pyzmq/pyzmq-%{V_pyzmq}.tar.gz
