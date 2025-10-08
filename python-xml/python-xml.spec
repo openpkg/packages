@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python        3.13
+%define       V_python        3.14
 %define       V_lxml          6.0.2
 %define       V_markupsafe    3.0.3
 
@@ -37,7 +37,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20250928
+Release:      20251008
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/l/lxml/lxml-%{V_lxml}.tar.gz
