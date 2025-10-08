@@ -28,7 +28,7 @@
 %define       V_zope_interface 7.2
 %define       V_zope_event     6.0
 %define       V_zope_hookable  7.0
-%define       V_attrs          25.3.0
+%define       V_attrs          25.4.0
 %define       V_constantly     23.10.4
 %define       V_automat        25.4.16
 %define       V_monk           0.13.2
