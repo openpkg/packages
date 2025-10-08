@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_python         3.13
+%define       V_python         3.14
 %define       V_pycparser      2.23
 %define       V_configargparse 1.7.1
 %define       V_click          8.2.1
@@ -42,7 +42,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20250911
+Release:      20251008
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/p/pycparser/pycparser-%{V_pycparser}.tar.gz
