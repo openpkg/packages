@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base   3.4.0
-%define       V_subdir 3147391d946bb4b6c68edd901f2add6ac1f31f8c
+%define       V_base   5.0.0
+%define       V_subdir 549bf8c75b6aae071cde2f28aa48f16ee3ae60b0
 
 #   package information
 Name:         eigen
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Algorithm
 License:      MPL/LGPL
 Version:      %{V_base}
-Release:      20210828
+Release:      20251009
 
 #   list of sources
 Source0:      https://gitlab.com/libeigen/eigen/-/archive/%{V_base}/%{V_base}.tar.bz2
