@@ -25,7 +25,7 @@
 %define       V_python         3.14
 %define       V_utils          1.0.2
 %define       V_zope_component 7.0
-%define       V_zope_interface 7.2
+%define       V_zope_interface 8.0.1
 %define       V_zope_event     6.0
 %define       V_zope_hookable  7.0
 %define       V_attrs          25.4.0
@@ -45,12 +45,12 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20251008
+Release:      20251012
 
 #   list of sources
 Source0:      https://files.pythonhosted.org/packages/source/u/utils/utils-%{V_utils}.tar.gz
 Source1:      https://files.pythonhosted.org/packages/source/z/zope.component/zope_component-%{V_zope_component}.tar.gz
-Source2:      https://files.pythonhosted.org/packages/source/z/zope.interface/zope.interface-%{V_zope_interface}.tar.gz
+Source2:      https://files.pythonhosted.org/packages/source/z/zope.interface/zope_interface-%{V_zope_interface}.tar.gz
 Source3:      https://files.pythonhosted.org/packages/source/z/zope.event/zope_event-%{V_zope_event}.tar.gz
 Source4:      https://files.pythonhosted.org/packages/source/z/zope.hookable/zope_hookable-%{V_zope_hookable}.tar.gz
 Source5:      https://files.pythonhosted.org/packages/source/a/attrs/attrs-%{V_attrs}.tar.gz
@@ -81,7 +81,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
     prog python-util:zope_interface = {
         version   = %{V_zope_interface}
         url       = https://pypi.python.org/pypi/zope.interface
-        regex     = zope.interface-(__VER__)\.tar\.gz
+        regex     = zope_interface-(__VER__)\.tar\.gz
     }
     prog python-util:zope_event = {
         version   = %{V_zope_event}
@@ -147,7 +147,7 @@ PreReq:       OpenPKG, openpkg >= 20160101, python >= %{V_python}
           --root=$RPM_BUILD_ROOT \
           --prefix=%{l_prefix}
     ) || exit $?
-    ( cd zope.interface-%{V_zope_interface}
+    ( cd zope_interface-%{V_zope_interface}
       %{l_prefix}/bin/python \
           setup.py install \
           --root=$RPM_BUILD_ROOT \
