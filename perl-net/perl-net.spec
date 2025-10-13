@@ -46,7 +46,7 @@
 %define       V_net_packet            3.28
 %define       V_net_xmpp              1.02
 %define       V_net_jabber            2.0
-%define       V_net_patricia          1.23
+%define       V_net_patricia          1.24
 %define       V_net_irc               0.79
 %define       V_ip_country            2.28
 %define       V_io_socket_multicast   1.12
@@ -71,7 +71,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20250518
+Release:      20251013
 
 #   package options
 %option       with_pcap   no
