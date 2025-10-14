@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_yamlfmt_base  0.17.2
-%define       V_yamlfmt_snap  20250711
+%define       V_yamlfmt_base  0.18.0
+%define       V_yamlfmt_snap  20251014
 
 #   package information
 Name:         yamlfmt
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      Apache
 Version:      %{V_yamlfmt_base}.%{V_yamlfmt_snap}
-Release:      20250711
+Release:      20251014
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/yamlfmt/yamlfmt-%{V_yamlfmt_snap}.tar.xz
