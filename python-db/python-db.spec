@@ -26,7 +26,7 @@
 #   package version
 %define       V_python         3.14
 %define       V_lmdb           1.6.2
-%define       V_psycopg2       2.9.10
+%define       V_psycopg2       2.9.11
 %define       V_mysql_python   1.2.5
 %define       V_cx_oracle      5.1.2
 
@@ -41,7 +41,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      %{V_python}
-Release:      20251008
+Release:      20251019
 
 #   package options
 %option       with_lmdb       yes
