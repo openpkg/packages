@@ -86,18 +86,19 @@
 %define       V_patch60 20250720
 %define       V_patch61 20250726
 %define       V_patch62 20250802
-%define       V_patch63 20250816
-%define       V_patch64 20250823
-%define       V_patch65 20250830
-%define       V_patch66 20250913
-%define       V_patch67 20250920
-%define       V_patch68 20250927
-%define       V_patch69 20251004
-%define       V_patch70 20251010
-%define       V_patch71 20251018
-%define       V_patch72 20251025
-%define       V_patchL  %{V_patch72}
-%define       V_patches 72
+%define       V_patch63 20250809
+%define       V_patch64 20250816
+%define       V_patch65 20250823
+%define       V_patch66 20250830
+%define       V_patch67 20250913
+%define       V_patch68 20250920
+%define       V_patch69 20250927
+%define       V_patch70 20251004
+%define       V_patch71 20251010
+%define       V_patch72 20251018
+%define       V_patch73 20251025
+%define       V_patchL  %{V_patch73}
+%define       V_patches 73
 
 #   package information
 Name:         ncurses
@@ -190,6 +191,7 @@ Patch69:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{
 Patch70:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch70}.patch.gz
 Patch71:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch71}.patch.gz
 Patch72:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch72}.patch.gz
+Patch73:      https://invisible-mirror.net/archives/ncurses/%{V_base}/ncurses-%{V_base}-%{V_patch73}.patch.gz
 Patch100:     ncurses.patch
 
 #   build information
