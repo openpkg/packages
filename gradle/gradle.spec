@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 9.1.0
-%define       V_dist 9.1.0
+%define       V_opkg 9.2.0
+%define       V_dist 9.2.0
 
 #   package information
 Name:         gradle
@@ -36,7 +36,7 @@ Class:        PLUS
 Group:        Building
 License:      Apache
 Version:      %{V_opkg}
-Release:      20250920
+Release:      20251029
 
 #   list of sources
 Source0:      https://services.gradle.org/distributions/gradle-%{V_dist}-bin.zip
