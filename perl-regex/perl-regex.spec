@@ -28,7 +28,7 @@
 %define       V_re_engine_pcre           0.17
 %define       V_re_engine_tre            0.04
 %define       V_re_engine_plan9          0.16
-%define       V_re_engine_lua            0.20
+%define       V_re_engine_lua            0.22
 %define       V_re_engine_onig           0.04
 %define       V_re_engine_re2            0.18
 %define       V_regexp_bind              0.05
