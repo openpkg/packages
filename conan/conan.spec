@@ -22,7 +22,7 @@
 ##
 
 #   package versions
-%define       V_conan_base  2.22.0
+%define       V_conan_base  2.22.1
 %define       V_conan_snap  20251030
 
 #   package information
