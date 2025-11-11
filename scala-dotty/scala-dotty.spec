@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg 3.7.3
-%define       V_dist 3.7.3
+%define       V_opkg 3.7.4
+%define       V_dist 3.7.4
 
 #   package information
 Name:         scala-dotty
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      BSD
 Version:      %{V_opkg}
-Release:      20250909
+Release:      20251111
 
 #   list of sources
 Source0:      https://github.com/lampepfl/dotty/releases/download/%{V_dist}/scala3-%{V_dist}.tar.gz
