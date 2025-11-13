@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      BSD
-Version:      18.0
-Release:      20250926
+Version:      18.1
+Release:      20251113
 
 #   list of sources
 Source0:      https://ftp.postgresql.org/pub/source/v%{version}/postgresql-%{version}.tar.gz
