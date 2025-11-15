@@ -22,7 +22,7 @@
 ##
 
 #   package version
-%define       V_base       4.05
+%define       V_base       4.06
 %define       V_patchlevel 0
 
 #   package information
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Postscript
 License:      GPL
 Version:      %{V_base}pl%{V_patchlevel}
-Release:      20240211
+Release:      20251115
 
 #   list of sources
 Source0:      https://dl.xpdfreader.com/xpdf-%{V_base}.tar.gz
