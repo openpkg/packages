@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      BSD
-Version:      1.9.6
-Release:      20240311
+Version:      1.9.8
+Release:      20251121
 
 #   list of sources
 Source0:      http://download.camlcity.org/download/findlib-%{version}.tar.gz
