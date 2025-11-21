@@ -1,0 +1,63 @@
+#!@l_prefix@/bin/openpkg rc
+##
+##  rc.mimir -- Run-Commands
+##
+
+%config
+    mimir_enable="$openpkg_rc_def"
+    mimir_daemon="yes"
+    mimir_log_prolog="true"
+    mimir_log_epilog="true"
+    mimir_log_numfiles="10"
+    mimir_log_minsize="1M"
+    mimir_log_complevel="9"
+
+%common
+    mimir_cfgfile="@l_prefix@/etc/mimir/mimir.yaml"
+    mimir_pidfile="@l_prefix@/var/mimir/run/mimir.pid"
+    mimir_logfile="@l_prefix@/var/mimir/log/mimir.log"
+    mimir_signal () {
+        [ -f $mimir_pidfile ] && kill -$1 `cat $mimir_pidfile`
+    }
+
+%status -u @l_rusr@ -o
+    mimir_usable="unknown"
+    mimir_active="no"
+    rcService mimir enable yes && \
+        mimir_signal 0 && mimir_active="yes"
+    echo "mimir_enable=\"$mimir_enable\""
+    echo "mimir_usable=\"$mimir_usable\""
+    echo "mimir_active=\"$mimir_active\""
+
+%start -u @l_rusr@
+    rcService mimir enable yes || exit 0
+    rcService mimir active yes && exit 0
+    rcVarIsYes mimir_daemon || exit 0
+    (   eval "nohup @l_prefix@/sbin/mimir -config.file $mimir_cfgfile </dev/null >>$mimir_logfile 2>&1 &"
+        echo $! >$mimir_pidfile
+    ) >/dev/null 2>&1
+
+%stop -u @l_rusr@
+    rcService mimir enable yes || exit 0
+    rcService mimir active no  && exit 0
+    rcVarIsYes mimir_daemon || exit 0
+    mimir_signal TERM
+    sleep 2
+    rm -f $mimir_pidfile >/dev/null 2>&1 || true
+
+%restart -u @l_rusr@
+    rcService mimir enable yes || exit 0
+    rcService mimir active no  && exit 0
+    rcVarIsYes mimir_daemon || exit 0
+    rc mimir stop start
+
+%daily -u @l_susr@
+    rcService mimir enable yes || exit 0
+    rcVarIsYes mimir_daemon || exit 0
+    shtool rotate -f \
+        -n ${mimir_log_numfiles} -s ${mimir_log_minsize} -d \
+        -z ${mimir_log_complevel} -m 664 -o @l_rusr@ -g @l_rgrp@ \
+        -P "${mimir_log_prolog}" \
+        -E "${mimir_log_epilog}; rc mimir restart" \
+        $mimir_logfile
+
