@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      Apache
 Version:      %{V_base}.%{V_snap}
-Release:      20251112
+Release:      20251121
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/etcd/etcd-%{V_snap}.tar.xz
@@ -93,7 +93,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
         src/github.com/etcd-io/etcd/bin/etcdctl \
         $RPM_BUILD_ROOT%{l_prefix}/sbin/
 
-    #   install default configutation
+    #   install default configuration
     %{l_shtool} install -c -m 644 %{l_value -s -a} \
         %{SOURCE etcd.conf} $RPM_BUILD_ROOT%{l_prefix}/etc/etcd/
 
