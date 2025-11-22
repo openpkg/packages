@@ -31,11 +31,12 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      GPL
-Version:      1.9.0
-Release:      20160702
+Version:      1.10.0
+Release:      20251122
 
 #   list of sources
 Source0:      http://noping.cc/files/liboping-%{version}.tar.bz2
+Patch0:       liboping.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101
@@ -56,6 +57,7 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q
+    %patch -p0
 
 %build
     CC="%{l_cc}" \
