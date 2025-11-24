@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        SCM
 License:      Apache
 Version:      1.9.1
-Release:      20251115
+Release:      20251124
 
 #   list of sources
 Source0:      https://github.com/mesonbuild/meson/archive/%{version}.tar.gz
@@ -62,7 +62,7 @@ PreReq:       python, python::with_lzma = yes, python-setup, ninja
     prog meson = {
         version   = %{version}
         url       = https://github.com/mesonbuild/meson/releases
-        regex     = tree/(__VER__)
+        regex     = tree/(\d+\.\d+\.\d+)[^r]
     }
 
 %prep
