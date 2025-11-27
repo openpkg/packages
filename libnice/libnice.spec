@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Networking
 License:      MPL/LGPL
-Version:      0.1.22
-Release:      20240414
+Version:      0.1.23
+Release:      20251127
 
 #   list of sources
 Source0:      https://libnice.freedesktop.org/releases/libnice-%{version}.tar.gz
