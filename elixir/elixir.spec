@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Language
 License:      Apache
-Version:      1.19.3
-Release:      20251114
+Version:      1.19.4
+Release:      20251128
 
 #   list of sources
 Source0:      https://github.com/elixir-lang/elixir/archive/v%{version}.tar.gz
