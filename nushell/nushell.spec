@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Shell
 License:      MIT
-Version:      0.108.0
-Release:      20251015
+Version:      0.109.0
+Release:      20251130
 
 #   list of sources
 Source0:      https://github.com/nushell/nushell/archive/refs/tags/%{version}.tar.gz
