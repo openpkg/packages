@@ -32,7 +32,7 @@ Class:        EVAL
 Group:        Language
 License:      GPL
 Version:      4.0.0
-Release:      20251203
+Release:      20251204
 
 #   list of sources
 Source0:      https://rubygems.org/rubygems/rubygems-%{version}.tgz
