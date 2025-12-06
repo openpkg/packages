@@ -37,7 +37,7 @@
 %define       V_idna          3.11
 %define       V_wsaccel       0.6.7
 %define       V_treq          25.5.0
-%define       V_txaio         25.9.2
+%define       V_txaio         25.12.1
 %define       V_txtorcon      24.8.0
 %define       V_paramiko      4.0.0
 %define       V_priority      1.3.0
@@ -340,10 +340,13 @@ PreReq:       python-setup, python-util, python-www
           .
     ) || exit $?
     ( cd txaio-%{V_txaio}
-      %{l_prefix}/bin/python \
-          setup.py install \
+      HOME=`pwd` %{l_prefix}/bin/python \
+          -m pip install \
           --root=$RPM_BUILD_ROOT \
-          --prefix=%{l_prefix}
+          --prefix=%{l_prefix} \
+          --ignore-installed \
+          --no-deps \
+          .
     ) || exit $?
     ( cd txtorcon-%{V_txtorcon}
       %{l_prefix}/bin/python \
