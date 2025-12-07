@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_mediamtx_base  1.15.4
-%define       V_mediamtx_snap  20251121
+%define       V_mediamtx_base  1.15.5
+%define       V_mediamtx_snap  20251207
 
 #   package information
 Name:         mediamtx
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Multimedia
 License:      MIT
 Version:      %{V_mediamtx_base}.%{V_mediamtx_snap}
-Release:      20251121
+Release:      20251207
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mediamtx/mediamtx-%{V_mediamtx_snap}.tar.xz
