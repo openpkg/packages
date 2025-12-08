@@ -31,12 +31,11 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        CompilerCompiler
 License:      BSD-style
-Version:      4.3.1
-Release:      20250416
+Version:      4.4.1
+Release:      20251208
 
 #   list of sources
 Source0:      http://downloads.sourceforge.net/swig/swig-%{version}.tar.gz
-Patch0:       swig.patch
 
 #   build information
 BuildPreReq:  OpenPKG, openpkg >= 20160101, gcc, make, libtool
@@ -61,7 +60,6 @@ PreReq:       pcre
 
 %prep
     %setup -q
-    %patch -p0
 
 %build
     CC="%{l_cc}" \
