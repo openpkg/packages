@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Database
 License:      MIT
-Version:      1.4.2
-Release:      20251112
+Version:      1.4.3
+Release:      20251209
 
 #   list of sources
 Source0:      https://github.com/duckdb/duckdb/archive/refs/tags/v%{version}.tar.gz
