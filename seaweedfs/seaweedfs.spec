@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_seaweedfs_base  4.01
-%define       V_seaweedfs_snap  20251128
+%define       V_seaweedfs_base  4.02
+%define       V_seaweedfs_snap  20251210
 
 #   package information
 Name:         seaweedfs
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Database
 License:      Apache
 Version:      %{V_seaweedfs_base}.%{V_seaweedfs_snap}
-Release:      20251128
+Release:      20251210
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/seaweedfs/seaweedfs-%{V_seaweedfs_snap}.tar.xz
