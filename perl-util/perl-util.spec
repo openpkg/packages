@@ -57,7 +57,7 @@
 %define       V_data_hierarchy           0.34
 %define       V_exception_class          1.44
 %define       V_geography_countries      2009041301
-%define       V_object_realize_later     0.21
+%define       V_object_realize_later     4.00
 %define       V_object_multitype         0.05
 %define       V_object_lexical           0.02
 %define       V_params_validate          1.31
@@ -109,7 +109,7 @@ Class:        BASE
 Group:        Perl
 License:      GPL/Artistic
 Version:      %{V_perl}
-Release:      20241115
+Release:      20251212
 
 #   list of sources
 Source0:      http://www.cpan.org/authors/id/S/SB/SBURKE/Test-%{V_test}.tar.gz
