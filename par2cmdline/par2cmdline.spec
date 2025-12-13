@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base 0.8.1
-%define       V_snap 20210117
+%define       V_base 1.0.0
+%define       V_snap 20251212
 
 #   package information
 Name:         par2cmdline
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Filesystem
 License:      GPL
 Version:      %{V_base}.%{V_snap}
-Release:      20210117
+Release:      20251213
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/par2cmdline/par2cmdline-%{V_snap}.tar.xz
@@ -66,6 +66,8 @@ PreReq:       OpenPKG, openpkg >= 20160101
 
 %prep
     %setup -q -n par2cmdline
+    autoreconf
+    automake
     %patch -p0
 
 %build
