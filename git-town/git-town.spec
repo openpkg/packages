@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base  22.2.0
-%define       V_snap  20251101
+%define       V_base  22.3.0
+%define       V_snap  20251214
 
 #   package information
 Name:         git-town
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        SCM
 License:      MIT
 Version:      %{V_base}.%{V_snap}
-Release:      20251101
+Release:      20251214
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/git-town/git-town-%{V_snap}.tar.xz
