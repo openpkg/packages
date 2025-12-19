@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_go2rtc_base  1.9.12
-%define       V_go2rtc_snap  20251120
+%define       V_go2rtc_base  1.9.13
+%define       V_go2rtc_snap  20251219
 
 #   package information
 Name:         go2rtc
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Multimedia
 License:      MIT
 Version:      %{V_go2rtc_base}.%{V_go2rtc_snap}
-Release:      20251120
+Release:      20251219
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/go2rtc/go2rtc-%{V_go2rtc_snap}.tar.xz
