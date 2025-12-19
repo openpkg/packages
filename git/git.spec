@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        SCM
 License:      GPL
-Version:      2.51.1
-Release:      20251017
+Version:      2.52.0
+Release:      20251219
 
 #   package options
 %option       with_doc     no
@@ -73,8 +73,8 @@ PreReq:       subversion-perl, perl-sys
 %track
     prog git = {
         version   = %{version}
-        url       = http://git-scm.com/downloads
-        regex     = version.>\s*(\d+(\.\d+)+)
+        url       = https://git-scm.com/install/source
+        regex     = git-(\d+(\.\d+)+)\.tar\.gz
     }
 
 %prep
