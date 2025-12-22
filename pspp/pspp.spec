@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        EVAL
 Group:        Algorithm
 License:      GPL
-Version:      1.2.0
-Release:      20181108
+Version:      2.0.1
+Release:      20251222
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/pspp/pspp-%{version}.tar.gz
