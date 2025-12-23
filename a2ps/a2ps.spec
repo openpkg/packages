@@ -31,8 +31,8 @@ Distribution: OpenPKG Community
 Class:        BASE
 Group:        Postscript
 License:      GPL
-Version:      4.15.7
-Release:      20250712
+Version:      4.15.8
+Release:      20251223
 
 #   list of sources
 Source0:      http://ftp.gnu.org/gnu/a2ps/a2ps-%{version}.tar.gz
