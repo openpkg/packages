@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_base 1.13.1
-%define       V_snap 20251124
+%define       V_base 1.14.0
+%define       V_snap 20251223
 
 #   package information
 Name:         nghttp3
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Networking
 License:      MIT
 Version:      %{V_base}
-Release:      20251124
+Release:      20251223
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nghttp3/nghttp3-%{V_snap}.tar.xz
