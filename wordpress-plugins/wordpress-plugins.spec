@@ -35,10 +35,10 @@
 %define       V_plugin_peterantispam       3.2.2
 %define       V_plugin_cumulus             1.23
 %define       V_plugin_optimize            4.4.0
-%define       V_plugin_dlmanager           3.3.37
+%define       V_plugin_dlmanager           3.3.39
 %define       V_plugin_duplicatepost       4.5
 %define       V_plugin_tablepress          3.2.6
-%define       V_plugin_breadcrumbnavxt     7.5.0
+%define       V_plugin_breadcrumbnavxt     7.5.1
 %define       V_plugin_externallinks       6.8.1
 %define       V_plugin_youtube             14.2.4
 %define       V_plugin_youtubeadvanced     5.5
@@ -47,7 +47,7 @@
 %define       V_plugin_bbpress             2.6.14
 %define       V_plugin_jetpack             15.3.1
 %define       V_plugin_jetpackmarkdown     3.9.6
-%define       V_plugin_googlesitemaps      4.1.21
+%define       V_plugin_googlesitemaps      4.1.22
 %define       V_plugin_twitterwidget       1.3
 %define       V_plugin_twitterconnect      1.6.2
 %define       V_plugin_twitterstream       2.7.1
@@ -58,7 +58,7 @@
 %define       V_plugin_wordpressimporter   0.9.5
 %define       V_plugin_metaslider          3.104.0
 %define       V_plugin_wpseo               26.6
-%define       V_plugin_wpsso               21.11.0
+%define       V_plugin_wpsso               21.11.1
 %define       V_plugin_contactform7        6.1.4
 %define       V_plugin_yarpp               5.30.11
 %define       V_plugin_gdpr_core           2.1.1
