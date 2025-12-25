@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_opkg  0.9.3
-%define       V_snap  20250920
+%define       V_opkg  0.9.4
+%define       V_snap  20251225
 
 #   package information
 Name:         mcfly
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Shell
 License:      MIT
 Version:      %{V_opkg}.%{V_snap}
-Release:      20250921
+Release:      20251225
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/mcfly/mcfly-%{V_snap}.tar.xz
