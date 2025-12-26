@@ -22,10 +22,10 @@
 ##
 
 #   package versions
-%define       V_opkg   3.4.8
-%define       V_dist   3.4.8
-%define       V_subdir 3.4.8
-%define       V_major  3.4
+%define       V_opkg   4.0.0
+%define       V_dist   4.0.0
+%define       V_subdir 4.0.0
+%define       V_major  4.0
 
 #   package information
 Name:         ruby
@@ -38,7 +38,7 @@ Class:        BASE
 Group:        Language
 License:      GPL
 Version:      %{V_opkg}
-Release:      20251217
+Release:      20251226
 
 #   list of sources
 Source0:      https://cache.ruby-lang.org/pub/ruby/%{V_major}/ruby-%{V_dist}.tar.gz
