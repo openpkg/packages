@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_dasel_base  3.1.4
-%define       V_dasel_snap  20251218
+%define       V_dasel_base  3.2.0
+%define       V_dasel_snap  20251228
 
 #   package information
 Name:         dasel
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Text
 License:      MIT
 Version:      %{V_dasel_base}.%{V_dasel_snap}
-Release:      20251218
+Release:      20251228
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/dasel/dasel-%{V_dasel_snap}.tar.xz
