@@ -22,8 +22,8 @@
 ##
 
 #   package information
-%define       V_age_base  1.2.1
-%define       V_age_snap  20250801
+%define       V_age_base  1.3.0
+%define       V_age_snap  20251228
 
 #   package information
 Name:         age
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Cryptography
 License:      BSD
 Version:      %{V_age_base}.%{V_age_snap}
-Release:      20250801
+Release:      20251228
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/age/age-%{V_age_snap}.tar.xz
