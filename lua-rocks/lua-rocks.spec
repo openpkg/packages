@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_lua      5.4
-%define       V_luarocks 3.12.2
+%define       V_lua      5.5
+%define       V_luarocks 3.13.0
 
 #   package information
 Name:         lua-rocks
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Language
 License:      MIT
 Version:      %{V_luarocks}
-Release:      20250627
+Release:      20251229
 
 #   list of sources
 Source0:      http://luarocks.org/releases/luarocks-%{V_luarocks}.tar.gz
