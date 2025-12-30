@@ -22,8 +22,8 @@
 ##
 
 #   package version
-%define       V_nunjucks      2.2.1
-%define       V_nunjucks_snap 20251228
+%define       V_nunjucks      2.2.3
+%define       V_nunjucks_snap 20251230
 
 #   package information
 Name:         nunjucks
@@ -36,7 +36,7 @@ Class:        EVAL
 Group:        Development
 License:      MIT
 Version:      %{V_nunjucks}
-Release:      20251228
+Release:      20251230
 
 #   list of sources
 Source0:      http://download.openpkg.org/components/versioned/nunjucks/nunjucks-%{V_nunjucks}-%{V_nunjucks_snap}.tar.gz
