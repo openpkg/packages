@@ -1,11 +1,11 @@
 Index: include/curses.h.in
---- include/curses.h.in.orig	2021-09-24 18:07:37.000000000 +0200
-+++ include/curses.h.in	2021-10-22 21:03:43.312176000 +0200
-@@ -108,7 +108,11 @@
+--- include/curses.h.in.orig	2025-12-31 22:56:37.456553000 +0100
++++ include/curses.h.in	2025-12-31 22:57:24.492806000 +0100
+@@ -109,7 +109,11 @@
   * User-definable tweak to disable the include of <stdbool.h>.
   */
  #ifndef NCURSES_ENABLE_STDBOOL_H
--#define NCURSES_ENABLE_STDBOOL_H @cf_cv_header_stdbool_h@
+-#define NCURSES_ENABLE_STDBOOL_H @USE_STDBOOL_H@
 +#if defined(__STDC__) && (__STDC_VERSION__ >= 199901L) && !defined(__osf__)
 +#define NCURSES_ENABLE_STDBOOL_H 1
 +#else
@@ -15,9 +15,9 @@ Index: include/curses.h.in
  
  /*
 Index: ncurses/Makefile.in
---- ncurses/Makefile.in.orig	2021-08-20 01:43:40.000000000 +0200
-+++ ncurses/Makefile.in	2021-10-22 21:13:30.564364000 +0200
-@@ -197,7 +197,7 @@
+--- ncurses/Makefile.in.orig	2025-10-25 19:29:43.000000000 +0200
++++ ncurses/Makefile.in	2025-12-31 22:56:37.456756000 +0100
+@@ -198,7 +198,7 @@
  	$(srcdir)/term.priv.h
  
  TEST_DEPS	= ../lib/@LIB_PREFIX@ncurses@DFT_DEP_SUFFIX@
@@ -26,7 +26,7 @@ Index: ncurses/Makefile.in
  TEST_LDFLAGS	= @LD_MODEL@ $(TEST_ARGS) @LIBS@ @LOCAL_LDFLAGS@ @LDFLAGS@
  
  TEST_PROGS = \
-@@ -345,7 +345,8 @@
+@@ -356,7 +356,8 @@
  	@ECHO_LD@ $(LIBTOOL_LINK) -o $@ $(CFLAGS_DEFAULT) -DHASHDEBUG $(serial)/hashmap.c $(serial)/hardscroll.c $(TEST_LDFLAGS)
  
  lib_mvcur$x : $(serial)/lib_mvcur.c $(TEST_DEPS) \
@@ -37,11 +37,11 @@ Index: ncurses/Makefile.in
  
  link_test$x : ./link_test.c $(TEST_DEPS) \
 Index: ncurses/tinfo/comp_error.c
---- ncurses/tinfo/comp_error.c.orig	2020-02-03 00:34:34.000000000 +0100
-+++ ncurses/tinfo/comp_error.c	2021-10-22 21:03:43.312510000 +0200
+--- ncurses/tinfo/comp_error.c.orig	2024-12-07 21:04:23.000000000 +0100
++++ ncurses/tinfo/comp_error.c	2025-12-31 22:56:37.456836000 +0100
 @@ -44,7 +44,7 @@
  
- MODULE_ID("$Id: comp_error.c,v 1.40 2020/02/02 23:34:34 tom Exp $")
+ MODULE_ID("$Id: comp_error.c,v 1.45 2024/12/07 20:04:23 tom Exp $")
  
 -NCURSES_EXPORT_VAR(bool) _nc_suppress_warnings = FALSE;
 +NCURSES_EXPORT_VAR(bool) _nc_suppress_warnings = TRUE;
@@ -49,28 +49,41 @@ Index: ncurses/tinfo/comp_error.c
  NCURSES_EXPORT_VAR(int) _nc_curr_col = 0; /* current column # in input */
  
 Index: ncurses/tinfo/comp_parse.c
---- ncurses/tinfo/comp_parse.c.orig	2021-05-08 17:03:42.000000000 +0200
-+++ ncurses/tinfo/comp_parse.c	2021-10-22 21:03:43.312666000 +0200
-@@ -397,6 +397,7 @@
+--- ncurses/tinfo/comp_parse.c.orig	2025-12-27 13:33:34.000000000 +0100
++++ ncurses/tinfo/comp_parse.c	2025-12-31 22:56:37.456979000 +0100
+@@ -410,6 +410,7 @@
  
-     DEBUG(2, ("RESOLUTION BEGINNING"));
+     DEBUG(2, (T_CALLED("_nc_resolve_uses2")));
  
 +#if 0
      /*
       * Check for multiple occurrences of the same name.
       */
-@@ -424,6 +425,7 @@
- 	return (FALSE);
+@@ -439,6 +440,7 @@
+     }
  
      DEBUG(2, ("NO MULTIPLE NAME OCCURRENCES"));
 +#endif
  
      /*
       * First resolution stage: compute link pointers corresponding to names.
+Index: ncurses/tty/tty_update.c
+--- ncurses/tty/tty_update.c.orig	2025-12-27 13:34:03.000000000 +0100
++++ ncurses/tty/tty_update.c	2025-12-31 22:56:37.457465000 +0100
+@@ -84,6 +84,9 @@
+ #endif
+ 
+ #include <ctype.h>
++#if USE_WIDEC_SUPPORT
++#include <wctype.h>
++#endif
+ 
+ #if USE_WIDEC_SUPPORT
+ #if HAVE_WCTYPE_H
 Index: progs/Makefile.in
---- progs/Makefile.in.orig	2021-07-03 17:45:33.000000000 +0200
-+++ progs/Makefile.in	2021-10-22 21:03:43.312796000 +0200
-@@ -122,10 +122,10 @@
+--- progs/Makefile.in.orig	2025-10-18 15:34:20.000000000 +0200
++++ progs/Makefile.in	2025-12-31 22:56:37.457061000 +0100
+@@ -124,10 +124,10 @@
  
  LDFLAGS_DEFAULT	= $(LDFLAGS_@DFT_UPR_MODEL@)
  
@@ -84,9 +97,9 @@ Index: progs/Makefile.in
  
  LINT		= @LINT@
 Index: test/Makefile.in
---- test/Makefile.in.orig	2021-07-03 17:45:33.000000000 +0200
-+++ test/Makefile.in	2021-10-22 21:13:49.990697000 +0200
-@@ -115,7 +115,7 @@
+--- test/Makefile.in.orig	2025-10-18 18:08:41.000000000 +0200
++++ test/Makefile.in	2025-12-31 22:56:37.457128000 +0100
+@@ -120,7 +120,7 @@
  LDFLAGS_PROFILE	= $(LDFLAGS) $(CFLAGS_PROFILE)
  LDFLAGS_SHARED	= $(LDFLAGS) $(CFLAGS_SHARED) @LD_SHARED_OPTS@
  
@@ -95,7 +108,7 @@ Index: test/Makefile.in
  
  # use these for linking with all of the libraries
  LIBS_DEFAULT	= $(TEST_ARGS) @LIBS@ $(TEST_LIBS)
-@@ -133,7 +133,7 @@
+@@ -138,7 +138,7 @@
  LDFLAGS_CURSES_M= $(LDFLAGS_CURSES) $(MATH_LIB)
  
  # use these for linking with the tinfo library if we have it, or curses library if not
@@ -105,27 +118,14 @@ Index: test/Makefile.in
  
  LINT		= @LINT@
 Index: test/programs
---- test/programs.orig	2021-03-13 21:37:44.000000000 +0100
-+++ test/programs	2021-10-22 21:03:43.313067000 +0200
-@@ -41,7 +41,7 @@
- color_content	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	color_content
+--- test/programs.orig	2024-06-29 20:49:58.000000000 +0200
++++ test/programs	2025-12-31 22:56:37.457190000 +0100
+@@ -42,7 +42,7 @@
  color_set	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	color_set
+ combine		$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	combine dump_window popup_msg
  demo_altkeys	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	demo_altkeys
 -demo_defkey	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	demo_defkey
 +demo_defkey	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	demo_defkey key_defined
  demo_forms	$(LDFLAGS_DEFAULT)	$(LOCAL_LIBS)	demo_forms edit_field popup_msg
  demo_keyok	$(LDFLAGS_CURSES)	$(LOCAL_LIBS)	demo_keyok
  demo_menus	$(LDFLAGS_DEFAULT)	$(LOCAL_LIBS)	demo_menus
-Index: ncurses/tty/tty_update.c
---- ncurses/tty/tty_update.c.orig	2025-10-26 23:12:02.572735000 +0100
-+++ ncurses/tty/tty_update.c	2025-10-26 23:13:40.525241000 +0100
-@@ -84,6 +84,9 @@
- #endif
- 
- #include <ctype.h>
-+#if USE_WIDEC_SUPPORT
-+#include <wctype.h>
-+#endif
- 
- MODULE_ID("$Id: tty_update.c,v 1.319 2025/10/25 23:40:17 tom Exp $")
- 
