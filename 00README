@@ -1,6 +1,6 @@
 
    This is the official OpenPKG Package source tree.
-   It contains all OpenPKG RPM package source files provided by
-   the OpenPKG Project. It is originally located in the
-   Git-based OpenPKG Packages version control repository.
+   It contains all RPM package source files of OpenPKG.
+   OpenPKG (http://openpkg.org) is a cross-platform,
+   multiple-instance Unix software packaging solution.
 

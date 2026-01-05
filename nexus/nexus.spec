@@ -1,6 +1,6 @@
 ##
 ##  nexus.spec -- OpenPKG RPM Package Specification
-##  Copyright (c) 2000-2025 OpenPKG Project <http://openpkg.org/>
+##  Copyright (c) 2000-2026 OpenPKG Project <http://openpkg.org/>
 ##
 ##  Permission to use, copy, modify, and distribute this software for
 ##  any purpose with or without fee is hereby granted, provided that
